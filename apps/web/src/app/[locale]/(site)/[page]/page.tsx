@@ -3,7 +3,7 @@ import { ComingSoon } from "@/components/site/coming-soon";
 import { routing } from "@/i18n/routing";
 
 // Pages still to build (see PROJECT.md). Anything else is a 404.
-const PAGES = ["recruitment", "legal", "ai-usage", "privacy"];
+const PAGES = ["recruitment"];
 
 export const dynamicParams = false;
 

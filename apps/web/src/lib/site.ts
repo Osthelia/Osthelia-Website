@@ -5,6 +5,12 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://osthelia.o
 
 export const CONTACT_EMAIL = "contact@osthelia.org";
 
+/** Address for data protection (GDPR) requests. */
+export const BOARD_EMAIL = "board@osthelia.org";
+
+/** Last edit of the legal pages (ISO date), shown as "last updated". Bump it when their content changes. */
+export const LEGAL_UPDATED_AT = "2026-12-04";
+
 /** Ko-fi page. Unset = the option shows as "coming soon" in the support dialog, the footer link is hidden. */
 export const KOFI_URL = process.env.NEXT_PUBLIC_KOFI_URL || null;
 

@@ -82,6 +82,7 @@
       "gcstats": "Stats and coverage",
       "gcscouting": "Scouting"
     },
+    "previewAlt": "Preview of the {name} website",
     "logoAlt": "{name} logo",
     "linksLabel": "{name} links",
     "discover": "Discover {name}",
@@ -93,6 +94,65 @@
     "descriptions": {
       "gcstats": "Covering Valorant Game Changers tournaments: scores, stats and stories that deserve more visibility.",
       "gcscouting": "A scouting platform for Game Changers: post, search and check history, backed by GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "The platform that covers Valorant Game Changers in full, with data that stays open to everyone.",
+        "aboutEyebrow": "The project",
+        "aboutTitle": "Game Changers deserve to be followed, whatever the tier.",
+        "aboutBody": "GC Stats is a platform dedicated to Valorant Game Changers. It gathers results, stats and stories of the tournaments, from the biggest events to the smallest open qualifiers, in one place that anyone can consult for free.",
+        "aboutBody2": "It started from a simple frustration: Game Changers tournaments were too rarely covered, and the data that existed was scattered, late or incomplete. GC Stats was built to fix that, and it is the project Osthelia grew out of.",
+        "goalEyebrow": "Our goal",
+        "goalTitle": "Give the scene the visibility it has earned.",
+        "goalBody": "Our goal is to offer the best coverage of Game Changers there is. Every official tournament is tracked, from the biggest events to the smallest open qualifiers, so that no match, team or player falls through the cracks.",
+        "objectivesEyebrow": "Objectives",
+        "objectivesTitle": "What we work towards, tournament after tournament.",
+        "objectives": {
+          "coverage": {
+            "title": "Cover everything",
+            "body": "Every official tournament, from Tier 1 to Tier 3, with no event left out because of its size or level."
+          },
+          "reliable": {
+            "title": "Keep data reliable",
+            "body": "One clean database, actively verified, so that what you read is what happened."
+          },
+          "open": {
+            "title": "Stay open",
+            "body": "Public data, free to consult and reuse. The code is open to read, though its usage stays restricted."
+          },
+          "tools": {
+            "title": "Serve the community",
+            "body": "Widgets and overlays for broadcasts, and a project that keeps evolving with the feedback it receives."
+          }
+        },
+        "impactEyebrow": "Impact",
+        "impactTitle": "Already useful to the scene.",
+        "impactBody": "Used by those who make the scene run.",
+        "impact": {
+          "casters": {
+            "title": "Casters",
+            "body": "Casters use GC Stats to prepare their casts."
+          },
+          "prep": {
+            "title": "Match preparation",
+            "body": "IGLs and coaches use GC Stats to prepare their matches."
+          },
+          "teams": {
+            "title": "Teams and players",
+            "body": "Look at opponents, track progress and get noticed."
+          },
+          "fans": {
+            "title": "Fans",
+            "body": "Fans follow the tournaments through GC Stats."
+          }
+        },
+        "ctaTitle": "Check the data yourself.",
+        "ctaBody": "Spot something wrong or missing? Reach out.",
+        "visit": "Visit gc-stats.app",
+        "write": "Write to the team",
+        "goalBody2": "We want to cover more than anyone else, and to make all of it easy to reach. Results, stats, brackets and history sit in one place, organized so that you find what you are looking for in a few clicks, whether you are on your phone before a match or at a desk preparing a broadcast.",
+        "goalBody3": "Behind it, a team and a community keep the data accurate and the platform moving, tournament after tournament, so that the Game Changers scene always has a complete and reliable reference."
+      }
     }
   },
   "sponsors": {
@@ -530,5 +590,195 @@
         "empty": "No sponsors yet."
       }
     }
+  },
+  "legalNotice": {
+    "eyebrow": "Information",
+    "title": "Legal notice",
+    "lead": "Who publishes this site, who hosts it and under which terms its content is used.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Publisher",
+        "paragraphs": [
+          "The website osthelia.org is published by Osthelia, a non-profit association governed by the French law of 1 July 1901.",
+          "Publication director: Alice Alleman."
+        ],
+        "mail": "contact"
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "The site, its database and its server logs are hosted by Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Switzerland.",
+          "Offsite backups are encrypted and stored at Exoscale, in Zurich and Geneva. Public files such as images and logos are delivered through the Bunny.net CDN, set up to collect no IP address."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Intellectual property",
+        "paragraphs": [
+          "The general structure of the site and its original content (texts, visuals, logos, brand identity) belong to Osthelia unless stated otherwise. Any reproduction or representation, in whole or in part, without prior authorization is prohibited.",
+          "Some Osthelia projects make part or all of their code or data available. Where it is explicitly stated, the terms of each project take precedence over this notice."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Third party content",
+        "paragraphs": [
+          "Logos, names and images of teams, tournaments, players and games shown on our projects belong to their respective authors or rights holders. They are used for information and illustration only, and Osthelia claims no right over them.",
+          "If you hold rights over content shown on one of our sites and want it removed or changed, write to us with the page concerned and we will handle your request."
+        ],
+        "mail": "contact"
+      },
+      {
+        "id": "data",
+        "title": "Personal data",
+        "paragraphs": [
+          "The data we process, why we process it and how long we keep it are described in our privacy policy. Under the GDPR you can access, correct and delete your data by writing to the address given there. You can also lodge a complaint with the CNIL, the French data protection authority."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "External links",
+        "paragraphs": [
+          "This site contains links to third party sites (social networks, partner projects). Osthelia has no control over them and declines any responsibility for their content or practices."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "paragraphs": [
+          "For any question about this notice, write to us."
+        ],
+        "mail": "contact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Information",
+    "title": "Privacy policy",
+    "lead": "What we collect on this site, why, and for how long. We keep it to the strict minimum.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "The site, its database and its server logs are hosted by Infomaniak, in Switzerland. Offsite backups are encrypted and stored at Exoscale, in Zurich and Geneva. Public files (images, logos) go through the Bunny.net CDN, set up to collect no IP address."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Navigation and statistics",
+        "paragraphs": [
+          "We measure the audience of the site from our server logs only. There is no tracker in your browser, no tracking cookie and no fingerprinting.",
+          "To follow traffic and protect the site against bots and abuse, our servers log every request (IP address, requested page, browser, date) for 14 days, together with the country and network operator deduced from the IP address. The overall figures drawn from these logs contain no IP address."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Contact form",
+        "paragraphs": [
+          "When you use the contact form, we receive the name, the email address, the subject and the message you type. They are used only to answer you, are never shared or resold, and are kept no longer than needed to handle your request."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Fonts and third party services",
+        "paragraphs": [
+          "Fonts are served by our own site, so your browser contacts no font provider. The site loads no advertising, no analytics service and no social network widget. Links to Discord, X, GitHub and other platforms only leave the site when you click them, and their own privacy policy then applies."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Accounts",
+        "paragraphs": [
+          "This site has no public account system. Accounts for our projects, such as GC Stats, have their own privacy policy on the project site."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies",
+        "paragraphs": [
+          "This site does not use any advertising or profiling cookie. Only strictly necessary technical cookies, such as the one remembering your language, may be used."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Data retention",
+        "paragraphs": [
+          "Access logs are deleted after 14 days. Messages sent through the contact form are kept only as long as needed to answer them. You can ask for your data to be corrected or deleted at any time."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights (GDPR)",
+        "paragraphs": [
+          "In accordance with the GDPR, you have the right to access, correct and delete your personal data, and to object to its processing. You can also lodge a complaint with the CNIL, the French data protection authority.",
+          "For any request, write to us."
+        ],
+        "mail": "board"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Information",
+    "title": "AI usage",
+    "lead": "Transparency on how we use AI.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Our policy",
+        "paragraphs": [
+          "Osthelia exists to build a more ethical, human esport. We use AI as a tool to assist us in our work, never as a replacement for people or for their judgment."
+        ],
+        "items": [
+          "A person is always accountable: nothing AI assisted is published or merged without human review.",
+          "AI never makes a final decision about a person, a team or a roster. It only flags information for us to verify.",
+          "We say clearly where AI is used, on this page.",
+          "AI never replaces human work."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "Where we use AI today",
+        "paragraphs": [
+          "AI assists us on the following tasks, and a person reviews the result every time."
+        ],
+        "items": [
+          "Source code: occasional assistance on the code itself.",
+          "Code review.",
+          "Translation.",
+          "Security review of our source code."
+        ]
+      },
+      {
+        "id": "gcsRoster",
+        "title": "GC Stats: roster watch",
+        "paragraphs": [
+          "We fetch the public tweets of teams and have them analysed by AI to detect possible roster changes. This helps us keep rosters up to date, and our team verifies every change."
+        ]
+      },
+      {
+        "id": "gcsLft",
+        "title": "GC Scouting: LFT and LFP watch",
+        "paragraphs": [
+          "Coming soon. We plan to apply the same approach to the \"looking for team\" (LFT) and \"looking for player\" (LFP) posts of players, to add them to GC Scouting and make all LFT and LFP visible in one place. This is not live yet, and this page will be updated when it is."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Questions",
+        "paragraphs": [
+          "If you have a question or a concern about how we use AI, write to us."
+        ],
+        "mail": "contact"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "writeUs": "Write to {email}",
+    "privacyLink": "Read our privacy policy"
   }
 }

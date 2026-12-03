@@ -828,7 +828,16 @@
     background-image: radial-gradient(#e2dcea 1px, transparent 1px);
     background-size: 16px 16px;
   }
+  .project-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
   .project-preview .tag {
+    z-index: 1;
     position: absolute;
     top: 16px;
     left: 16px;
@@ -847,6 +856,9 @@
     color: var(--color-ink-muted);
     font-size: 15px;
     flex: 1;
+  }
+  .project-block {
+    margin-bottom: 96px;
   }
   .tag {
     display: inline-flex;
@@ -1498,5 +1510,84 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+}
+
+/* Text pages: legal notice, privacy, AI usage. */
+@layer components {
+  .legal-updated {
+    margin: -40px 0 40px;
+  }
+  .legal-sections {
+    border-top: 1px solid var(--color-line);
+  }
+  .legal-section {
+    display: grid;
+    gap: 16px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .legal-body {
+    display: grid;
+    gap: 14px;
+  }
+  @media (min-width: 900px) {
+    .legal-section {
+      grid-template-columns: minmax(220px, 1fr) 3fr;
+      gap: 48px;
+    }
+  }
+  .legal-section p {
+    margin: 0;
+    line-height: 1.7;
+  }
+  .legal-section .h3 {
+    align-self: start;
+  }
+  .legal-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legal-list li {
+    position: relative;
+    padding-left: 22px;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+  .legal-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.65em;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-violet);
+  }
+  .legal-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--color-violet);
+    transition:
+      color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .legal-mail:hover {
+    color: var(--color-violet-hover);
+    text-decoration: underline;
+  }
+  .legal-mail:active {
+    transform: scale(0.97);
+  }
+  .legal-mail svg {
+    width: 17px;
+    height: 17px;
   }
 }

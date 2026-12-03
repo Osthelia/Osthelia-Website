@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ProjectPreview } from "@/components/site/project-preview";
 import { SectionHead } from "@/components/ui/section-head";
 import { Link } from "@/i18n/navigation";
 import { LOREM_IPSUM } from "@/lib/placeholder";
@@ -17,9 +18,13 @@ export function Projects() {
             <article className="card card--hover project-card" key={project.slug}>
               <div className="project-preview">
                 <span className="tag">{t(`tags.${project.tagKey}`)}</span>
-                <span className="logo-tile logo-tile--lg" role="img" aria-label={t("logoAlt", { name: project.name })}>
-                  {project.initials}
-                </span>
+                {project.links.some((link) => link.key === "website") ? (
+                  <ProjectPreview slug={project.slug} initials={project.initials} alt={t("previewAlt", { name: project.name })} />
+                ) : (
+                  <span className="logo-tile logo-tile--lg" role="img" aria-label={t("logoAlt", { name: project.name })}>
+                    {project.initials}
+                  </span>
+                )}
               </div>
               <div className="project-body">
                 <h3 className="h3">{project.name}</h3>
