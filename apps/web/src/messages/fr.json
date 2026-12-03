@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, l'association indépendante derrière GC Stats et GC Scouting : un meilleur esport, construit avec sa communauté."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "brandHome": "Osthelia, retour à l'accueil",
+    "support": "Nous soutenir",
+    "supportShort": "Soutenir",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "language": "Langue"
+  },
+  "nav": {
+    "projects": "Projets",
+    "team": "Équipe",
+    "transparency": "Transparence",
+    "recruitment": "Recrutement"
+  },
+  "hero": {
+    "titleBefore": "Pour un meilleur esport, ",
+    "titleAccent": "construit avec sa communauté",
+    "titleAfter": ".",
+    "lead": "Osthelia est une initiative indépendante qui crée des alternatives plus justes, plus éthiques et plus inclusives pour l'esport : gratuites, simples à utiliser et ouvertes à tous.",
+    "ctaProjects": "Découvrir nos projets",
+    "ctaSupport": "Nous soutenir"
+  },
+  "about": {
+    "eyebrow": "L'association",
+    "title": "Tout est parti d'une frustration.",
+    "lead": "Osthelia est née de GC Stats, un projet lancé par frustration et devenu bien plus grand que prévu.",
+    "p1": "Tout a commencé par un constat : les plateformes existantes avaient cessé de couvrir les tournois Game Changers de tier 2, de tier 3 et en dessous. Pas de scores, pas de statistiques, et des équipes qui jouent sans laisser de trace.",
+    "p2": "GC Stats est né pour combler ce vide, avec trois engagements : des données publiques, un projet qui évolue avec la communauté, et aucun tournoi exclu, quels que soient sa taille ou son niveau.",
+    "teamLink": "Rencontrer l'équipe",
+    "stats": {
+      "projects": "Projets édités",
+      "second": "Sponsors",
+      "third": "Membres"
+    },
+    "p3": "Une fois GC Stats lancé, une question s'est imposée : si nous avons pu réparer ça, que pouvons-nous réparer d'autre ? Nous avons pris l'habitude de repérer ce qui ne va pas dans l'esport, puis de proposer des solutions concrètes plutôt que de nous en plaindre.",
+    "p4": "GC Scouting en est la suite logique : une plateforme qui aide les joueurs à trouver leur équipe, et les équipes à trouver leurs joueurs, adossée aux données de GC Stats. Chaque outil répond à un manque réel, observé et travaillé avec les personnes concernées, pas seulement par nous. Et il reste gratuit et ouvert à tous."
+  },
+  "values": {
+    "eyebrow": "Nos valeurs",
+    "title": "Des valeurs simples, trop souvent oubliées.",
+    "lead": "Ce qui guide chacun de nos choix, du premier prototype à la dernière ligne de code.",
+    "items": {
+      "inclusion": {
+        "title": "Inclusion",
+        "body": "Votre genre, votre origine, votre orientation ou votre handicap ne regardent que vous. Personne ne devrait se demander s'il a sa place ici."
+      },
+      "ethics": {
+        "title": "Éthique",
+        "body": "Nous refusons de faire passer le drame permanent, les paris et les communautés conçues pour extraire de l'argent pour une fatalité. Tout ce qui fonctionne ne mérite pas d'être construit."
+      },
+      "equity": {
+        "title": "Équité",
+        "body": "Jouer, apprendre et faire partie d'une communauté ne devrait pas dépendre de votre portefeuille. Tout n'a pas vocation à passer derrière un paywall."
+      },
+      "transparency": {
+        "title": "Transparence",
+        "body": "Notre équipe, nos comptes et nos choix sont publics. Vous savez qui construit Osthelia et où va chaque euro."
+      },
+      "ecology": {
+        "title": "Écologie",
+        "body": "Nous gardons nos services sobres : des pages légères et pas de gadgets qui consomment pour rien. Nous utilisons aussi un hébergeur qui travaille à réduire son impact climatique, car le numérique a lui aussi un coût pour la planète."
+      },
+      "privacy": {
+        "title": "Vie privée",
+        "body": "Nous collectons le strict nécessaire, sans pistage publicitaire ni revente de données. Vos informations servent à faire fonctionner le service, rien d'autre."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Nos projets",
+    "title": "Des outils, un projet à la fois.",
+    "lead": "Osthelia n'est pas un seul projet, c'est tout ce qui gravite autour : des outils et des espaces construits un à un pour devenir l'esport que nous voulons voir.",
+    "tags": {
+      "gcstats": "Stats et couverture",
+      "gcscouting": "Scouting"
+    },
+    "logoAlt": "Logo {name}",
+    "linksLabel": "Liens {name}",
+    "discover": "Découvrir {name}",
+    "links": {
+      "website": "Site web",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "La couverture des tournois Valorant Game Changers : scores, statistiques et histoires qui méritent plus de visibilité.",
+      "gcscouting": "Une plateforme de scouting pour les Game Changers : publier, chercher et consulter l'historique, adossée à GC Stats."
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Nos sponsors",
+    "title": "Ils y croient.",
+    "lead": "Merci aux personnes et aux organisations qui aident Osthelia à rester libre et indépendante.",
+    "tier": "Partenaire",
+    "logoAlt": "Logo {name}",
+    "visit": "Visiter le site de {name}",
+    "bandTitle": "Envie de nous aider à rester indépendants ?",
+    "bandBody": "Un partenariat ou un don, chaque coup de main nous évite de faire payer les communautés.",
+    "becomePartner": "Devenir partenaire",
+    "items": {
+      "uptimerobot": "UptimeRobot nous offre une surveillance avancée via son programme de sponsoring pour les associations. Nos sites et services sont suivis jour et nuit, sans dépenser un argent qui appartient à la communauté."
+    },
+    "support": "Nous soutenir"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Construisons quelque chose de mieux.",
+    "lead": "Une idée, l'envie d'aider, ou simplement quelque chose à nous reprocher ? Nous cherchons encore notre voie, et c'est justement le but.",
+    "byEmail": "Par e-mail",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail",
+      "emailPlaceholder": "nom@domaine.fr",
+      "subject": "Sujet",
+      "subjectPlaceholder": "Choisir un sujet",
+      "subjects": {
+        "projects": "Nos projets",
+        "partnership": "Partenariat",
+        "volunteering": "Bénévolat",
+        "other": "Autre demande"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Dites-nous tout…",
+      "messageHint": "20 caractères minimum.",
+      "required": "Champs marqués <star>*</star> obligatoires. Vos données servent uniquement à vous répondre.",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours…",
+      "errorSummary": "{count, plural, one {# champ à corriger} other {# champs à corriger}} avant l'envoi.",
+      "errors": {
+        "name": "Veuillez indiquer votre nom.",
+        "emailRequired": "Veuillez indiquer votre adresse e-mail.",
+        "emailInvalid": "Adresse e-mail invalide (ex. nom@domaine.fr).",
+        "subject": "Veuillez choisir un sujet.",
+        "message": "Votre message doit contenir au moins 20 caractères."
+      },
+      "sendFailed": "Le message n'a pas pu être envoyé. Réessayez dans un instant, ou écrivez-nous directement par e-mail.",
+      "successTitle": "Message envoyé",
+      "successBody": "Merci ! Nous revenons vers vous rapidement.",
+      "another": "Envoyer un autre message",
+      "honeypot": "Ne pas remplir"
+    },
+    "discord": "Discord",
+    "discordValue": "Rejoindre notre serveur"
+  },
+  "footer": {
+    "title": "Pied de page",
+    "tagline": "Une initiative indépendante, construite avec sa communauté. Pour un meilleur esport.",
+    "association": "Association",
+    "projects": "Projets",
+    "information": "Informations",
+    "social": "Réseaux",
+    "contact": "Contact",
+    "recruitment": "Recrutement / Contribution",
+    "legal": "Mentions légales",
+    "aiUsage": "Usage de l'IA",
+    "privacy": "Confidentialité",
+    "copyright": "© {year} Osthelia. Pour un meilleur esport.",
+    "support": "Nous soutenir",
+    "dashboard": "Dashboard"
+  },
+  "comingSoon": {
+    "eyebrow": "Bientôt",
+    "title": "Cette page arrive bientôt.",
+    "body": "Nous la construisons dans le cadre de la refonte du site.",
+    "back": "Retour à l'accueil"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas ou a été déplacée."
+  },
+  "support": {
+    "title": "Soutenir Osthelia",
+    "lead": "Osthelia reste gratuite et indépendante grâce à vous. Choisissez la plateforme qui vous convient.",
+    "close": "Fermer",
+    "unavailable": "Bientôt disponible",
+    "kofi": {
+      "name": "Ko-fi",
+      "body": "Un don ponctuel ou mensuel, sans engagement."
+    },
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Un don à l'association, via une plateforme dédiée aux associations."
+    }
+  },
+  "team": {
+    "eyebrow": "Association",
+    "title": "L'équipe",
+    "lead": "Les bénévoles qui font vivre Osthelia et ses projets, sur leur temps libre et par passion de l'esport.",
+    "categories": {
+      "executive": "Bureau",
+      "communication": "Communication",
+      "editors": "Éditeurs esport"
+    },
+    "roles": {
+      "president": "Président",
+      "coPresident": "Co-présidente",
+      "communityManager": "Community manager",
+      "valorantEditor": "Éditeur Valorant",
+      "lolEditor": "Éditeur LoL"
+    },
+    "socialsOf": "Réseaux de {name}",
+    "joinTitle": "Envie de nous rejoindre ?",
+    "joinBody": "Osthelia est faite par sa communauté. Si vous voulez donner un coup de main, il y a sûrement une place pour vous.",
+    "joinCta": "Recrutement et contribution"
+  },
+  "transparency": {
+    "eyebrow": "Association",
+    "title": "Transparence",
+    "lead": "Comment Osthelia est développée, hébergée et financée. Le code, l'infrastructure et chaque euro sont publics.",
+    "dev": {
+      "title": "Développement",
+      "body": "Le code source de nos projets est ouvert et disponible sur GitHub. Chacun peut le relire, signaler un bug ou proposer une amélioration.",
+      "body2": "Les décisions sur les ajouts ou les nouvelles fonctionnalités sont prises par l'équipe après discussion et vote, en tenant compte des retours de la communauté.",
+      "link": "Voir le code source"
+    },
+    "funding": {
+      "title": "Financement",
+      "body": "Osthelia est une association à but non lucratif. Elle vit grâce aux dons et au soutien de ses partenaires, sans publicité ni revente de données.",
+      "body2": "Les dépenses servent uniquement à faire tourner les projets : serveurs, noms de domaine et outils."
+    },
+    "data": {
+      "title": "Données collectées",
+      "body": "Nous ne collectons aucune donnée sans raison liée au fonctionnement du site. Le détail des données personnelles est précisé dans notre politique de confidentialité."
+    },
+    "hosting": {
+      "eyebrow": "Infrastructure",
+      "title": "Hébergement",
+      "lead": "Un petit nombre de prestataires fait tourner nos services. Voici qui héberge quoi, sans jamais revendre les données collectées.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, mail et domaine",
+        "body": "Prestataire suisse. Il héberge nos serveurs Public Cloud, nos emails, nos fichiers internes et la gestion de notre nom de domaine."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Met en cache nos fichiers statiques et nos images sur des serveurs répartis dans le monde, pour alléger nos propres serveurs. Le CDN est configuré pour ne collecter aucune adresse IP."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Sauvegardes externes",
+        "body": "Sauvegarde quotidienne chiffrée de nos bases et fichiers, stockée en Suisse. Chaque sauvegarde est verrouillée 30 jours, puis supprimée."
+      }
+    },
+    "finance": {
+      "eyebrow": "Finances",
+      "title": "Chaque euro, à découvert",
+      "lead": "Chaque entrée et chaque dépense est publiée dans ce registre public, mis à jour à chaque mouvement.",
+      "income": "Total des entrées",
+      "expense": "Total des dépenses",
+      "balance": "Solde",
+      "ledger": "Registre des mouvements",
+      "receipt": "Justificatif",
+      "incomeEntry": "Entrée :",
+      "expenseEntry": "Dépense :",
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Logiciels et licences",
+        "donation": "Don"
+      }
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Dashboard",
+      "manage": "Gestion",
+      "overview": "Vue d'ensemble",
+      "sponsors": "Sponsors",
+      "finance": "Finances",
+      "backToSite": "Retour au site",
+      "playground": "Playground"
+    },
+    "settings": {
+      "title": "Réglages",
+      "open": "Ouvrir les réglages",
+      "lead": "Appliqués à ce navigateur uniquement.",
+      "theme": "Thème",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Système",
+      "language": "Langue",
+      "timezone": "Fuseau horaire",
+      "timezoneAuto": "Automatique ({zone})",
+      "timezoneNow": "Heure actuelle",
+      "density": "Affichage",
+      "sidebarDensity": "Barre latérale",
+      "densityNormal": "Normal",
+      "densityCompact": "Compact",
+      "densityNormalHint": "Espacement confortable, facile à lire.",
+      "densityCompactHint": "Espacement réduit, plus de lignes à l'écran."
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "lead": "L'état de l'association en un coup d'œil.",
+      "balance": "Solde",
+      "income": "Entrées",
+      "expenses": "Dépenses",
+      "sponsors": "Sponsors",
+      "recent": "Dernières écritures",
+      "recentLead": "Les cinq mouvements les plus récents.",
+      "sponsorsTitle": "Sponsors"
+    },
+    "error": {
+      "title": "Impossible de charger les données",
+      "body": "La base de données ne répond pas. Vérifie qu'elle est démarrée, puis réessaie.",
+      "retry": "Réessayer"
+    },
+    "common": {
+      "actions": "Actions",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "editItem": "Modifier {name}",
+      "deleteItem": "Supprimer {name}",
+      "moreInfo": "Plus d'informations",
+      "search": "Rechercher",
+      "choose": "Choisir",
+      "add": "Ajouter",
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "added": "Ajouté.",
+      "saved": "Modifications enregistrées.",
+      "deleted": "Supprimé.",
+      "deleteFailed": "La suppression a échoué.",
+      "requiredNote": "Les champs marqués d'une étoile rouge sont obligatoires."
+    },
+    "delete": {
+      "title": "Confirmer la suppression",
+      "body": "« {name} » sera supprimé définitivement.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer",
+      "deleting": "Suppression..."
+    },
+    "formAlert": {
+      "fields": "Certains champs sont invalides, corrige-les puis réessaie.",
+      "disabled": "Le dashboard est désactivé sur ce serveur.",
+      "notFound": "Cet élément n'existe plus, recharge la page.",
+      "failed": "L'enregistrement a échoué, réessaie dans un instant."
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "tooLong": "Le texte est trop long.",
+      "invalidUrl": "Saisis une adresse complète qui commence par http:// ou https://.",
+      "invalidChoice": "Choisis une valeur dans la liste.",
+      "invalidAmount": "Saisis un montant positif avec au plus deux décimales, par exemple 12,50.",
+      "invalidDate": "Saisis une date valide.",
+      "invalidSlug": "Le nom doit contenir au moins une lettre ou un chiffre.",
+      "duplicate": "Un élément avec ce nom existe déjà."
+    },
+    "sponsors": {
+      "title": "Sponsors",
+      "lead": "Les partenaires affichés sur l'accueil.",
+      "addTitle": "Ajouter un sponsor",
+      "editTitle": "Modifier le sponsor",
+      "empty": "Aucun sponsor pour le moment.",
+      "searchPlaceholder": "Rechercher un sponsor",
+      "columns": {
+        "name": "Nom",
+        "href": "Lien",
+        "description": "Description"
+      },
+      "fields": {
+        "name": "Nom",
+        "href": "Lien du site",
+        "logo": "Logo",
+        "description": "Description"
+      },
+      "hints": {
+        "logo": "Adresse d'une image. Sans logo, les initiales sont affichées."
+      }
+    },
+    "finance": {
+      "title": "Finances",
+      "lead": "Les entrées et dépenses affichées sur la page transparence.",
+      "addTitle": "Ajouter une écriture",
+      "editTitle": "Modifier l'écriture",
+      "empty": "Aucune écriture pour le moment.",
+      "searchPlaceholder": "Rechercher une écriture",
+      "allTypes": "Tous les types",
+      "allCategories": "Toutes les catégories",
+      "openSource": "Ouvrir le justificatif de {name}",
+      "columns": {
+        "date": "Date",
+        "label": "Libellé",
+        "type": "Type",
+        "category": "Catégorie",
+        "amount": "Montant",
+        "source": "Justificatif"
+      },
+      "fields": {
+        "date": "Date",
+        "type": "Type",
+        "category": "Catégorie",
+        "amount": "Montant en euros",
+        "label": "Libellé",
+        "sourceUrl": "Lien du justificatif",
+        "description": "Description (en anglais)"
+      },
+      "hints": {
+        "amount": "Toujours positif, le type indique le sens."
+      },
+      "types": {
+        "income": "Entrée",
+        "expense": "Dépense"
+      },
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Logiciels et licences",
+        "donation": "Don"
+      }
+    },
+    "select": {
+      "placeholder": "Choisir",
+      "search": "Rechercher...",
+      "empty": "Aucun résultat.",
+      "idle": "Tapez pour rechercher.",
+      "loading": "Chargement...",
+      "custom": "Autre...",
+      "customPlaceholder": "Saisissez une valeur",
+      "backToList": "Revenir à la liste",
+      "openLink": "Ouvrir le lien"
+    },
+    "playground": {
+      "title": "Playground",
+      "lead": "Page de test des composants du dashboard, remplie avec des données fictives. Développement uniquement.",
+      "value": "Valeur :",
+      "team": "équipe",
+      "role": "Rôle",
+      "country": "Pays",
+      "player": "Joueur",
+      "teamLabel": "Équipe",
+      "teamPlaceholder": "Choisir une équipe",
+      "roles": {
+        "duelist": "Duelliste",
+        "controller": "Contrôleur",
+        "initiator": "Initiateur",
+        "sentinel": "Sentinelle",
+        "coach": "Coach",
+        "captain": "Capitaine"
+      },
+      "plain": {
+        "title": "Liste simple avec icônes",
+        "lead": "Pas de barre de recherche, une icône classique devant chaque option."
+      },
+      "flags": {
+        "title": "Recherche avec drapeaux",
+        "lead": "Recherche par nom dans les deux langues ou par code pays (essayez \"be\" ou \"germany\")."
+      },
+      "players": {
+        "title": "Recherche sur plusieurs champs",
+        "lead": "Correspond au pseudo, à l'ID ou à l'ID VLR. Des suggestions s'affichent avant la saisie, et la sélection s'ouvre sur VLR.",
+        "search": "Pseudo, ID ou ID VLR...",
+        "placeholder": "Choisir un joueur"
+      },
+      "remote": {
+        "title": "Recherche côté serveur",
+        "lead": "Rien n'est listé tant que vous ne tapez pas, puis un indicateur de chargement s'affiche pendant la réception des résultats."
+      },
+      "logos": {
+        "title": "Logos et lien",
+        "lead": "Logos d'équipe avec un repli quand l'image est absente ou cassée, et un bouton pour ouvrir l'équipe sélectionnée."
+      },
+      "custom": {
+        "title": "Saisie libre",
+        "lead": "La dernière option remplace le select par un champ libre, avec un bouton pour revenir à la liste.",
+        "other": "Autre...",
+        "rolePlaceholder": "Saisissez un rôle",
+        "teamPlaceholder": "Saisissez un nom d'équipe"
+      },
+      "combined": {
+        "title": "Tout combiné",
+        "lead": "Recherche, logos, lien et saisie libre dans le même select."
+      },
+      "components": {
+        "title": "Composants",
+        "lead": "Les briques réutilisables du dashboard, les plus récentes en premier.",
+        "lastUpdated": {
+          "title": "Dernière mise à jour",
+          "lead": "Temps relatif qui se rafraîchit seul, la date et l'heure exactes (dans le fuseau choisi) s'affichent au survol."
+        },
+        "widgets": {
+          "title": "Micro tables",
+          "lead": "Widgets compacts avec onglets ou titre, lignes sur deux niveaux, état vide et pagination. Une ligne sans logo (ou dont le logo ne charge pas) affiche l'icône de remplacement.",
+          "tournaments": "Tournois",
+          "matches": "Matchs",
+          "modifications": "Dernières modifications",
+          "sponsors": "Sponsors",
+          "empty": "État vide"
+        }
+      }
+    },
+    "lastUpdated": {
+      "label": "Mis à jour {time}",
+      "justNow": "à l'instant",
+      "never": "Jamais mis à jour"
+    },
+    "widgets": {
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "tournaments": {
+        "live": "En cours",
+        "upcoming": "À venir",
+        "inactive": "Inactifs",
+        "empty": "Aucun tournoi.",
+        "statusActive": "Actif",
+        "statusInactive": "Inactif"
+      },
+      "matches": {
+        "title": "Matchs",
+        "empty": "Aucun match.",
+        "vs": "vs",
+        "live": "En direct",
+        "pending": "À venir"
+      },
+      "modifications": {
+        "empty": "Aucune modification.",
+        "deleted": "Supprimé",
+        "system": "Système"
+      },
+      "sponsors": {
+        "partner": "Partenaire",
+        "empty": "Aucun sponsor pour l'instant."
+      }
+    }
+  }
+}

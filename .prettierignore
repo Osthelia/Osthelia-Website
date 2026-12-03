@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+*.tsbuildinfo
+
+# Generated files
+package-lock.json
+next-env.d.ts
+
+# Reference material, not ours to reformat
+legacy/
+design/
+
+# Markdown is written by hand
+*.md
+
+# Local tooling
+.idea/
+.claude/

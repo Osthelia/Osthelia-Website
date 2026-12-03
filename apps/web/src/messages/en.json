@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, the independent non-profit behind GC Stats and GC Scouting: a better esport, built with its community."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "brandHome": "Osthelia, back to home",
+    "support": "Support us",
+    "supportShort": "Support",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "language": "Language"
+  },
+  "nav": {
+    "projects": "Projects",
+    "team": "Team",
+    "transparency": "Transparency",
+    "recruitment": "Recruitment"
+  },
+  "hero": {
+    "titleBefore": "For a better esport, ",
+    "titleAccent": "built with its community",
+    "titleAfter": ".",
+    "lead": "Osthelia is an independent initiative building fairer, more ethical and more inclusive alternatives for esport: free, easy to use and open to everyone.",
+    "ctaProjects": "Discover our projects",
+    "ctaSupport": "Support us"
+  },
+  "about": {
+    "eyebrow": "The association",
+    "title": "It all started with frustration.",
+    "lead": "Osthelia grew out of GC Stats, a project started out of frustration that became much bigger than planned.",
+    "p1": "It all began with an observation: existing platforms had stopped covering Game Changers tournaments at tier 2, tier 3 and below. No scores, no stats, and teams playing without leaving a trace.",
+    "p2": "GC Stats was born to fill that gap, with three commitments: public data, a project that evolves with the community, and no tournament left out, whatever its size or level.",
+    "teamLink": "Meet the team",
+    "stats": {
+      "projects": "Projects published",
+      "second": "Sponsors",
+      "third": "Members"
+    },
+    "p3": "Once GC Stats was live, one question stood out: if we could fix this, what else can we fix? We got into the habit of spotting what is wrong in esport, then proposing concrete solutions instead of just complaining about it.",
+    "p4": "GC Scouting is the natural next step: a platform that helps players find their team, and teams find their players, backed by GC Stats data. Each tool answers a real gap, observed and worked on with the people it concerns, not just by us. And it stays free and open to everyone."
+  },
+  "values": {
+    "eyebrow": "Our values",
+    "title": "Basic values, too often forgotten.",
+    "lead": "What guides every choice we make, from the first prototype to the last line of code.",
+    "items": {
+      "inclusion": {
+        "title": "Inclusion",
+        "body": "Your gender, ethnicity, sexual orientation or disability is nobody's business but yours. No one should have to wonder if they belong here."
+      },
+      "ethics": {
+        "title": "Ethics",
+        "body": "We won't pretend constant drama, betting platforms and communities built to extract money are just how it is. Not everything that works is worth building."
+      },
+      "equity": {
+        "title": "Equity",
+        "body": "Competing, learning and being part of a community shouldn't depend on your wallet. Not everything belongs behind a paywall."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "body": "Our team, our accounts and our choices are public. You know who builds Osthelia and where every euro goes."
+      },
+      "ecology": {
+        "title": "Ecology",
+        "body": "We keep our services lean: light pages and no gadgets that burn resources for nothing. We also host on a provider committed to reducing its climate impact, because digital has a cost for the planet too."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "body": "We collect only what is necessary, with no ad tracking and no reselling of data. Your information is used to run the service, nothing else."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Our projects",
+    "title": "Tools, one project at a time.",
+    "lead": "Osthelia isn't one project, it's everything gravitating around it: tools and spaces built one by one to become the esport we actually want to see.",
+    "tags": {
+      "gcstats": "Stats and coverage",
+      "gcscouting": "Scouting"
+    },
+    "logoAlt": "{name} logo",
+    "linksLabel": "{name} links",
+    "discover": "Discover {name}",
+    "links": {
+      "website": "Website",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Covering Valorant Game Changers tournaments: scores, stats and stories that deserve more visibility.",
+      "gcscouting": "A scouting platform for Game Changers: post, search and check history, backed by GC Stats."
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Our sponsors",
+    "title": "They believe in it.",
+    "lead": "Thanks to the people and organizations who help keep Osthelia free and independent.",
+    "tier": "Partner",
+    "logoAlt": "{name} logo",
+    "visit": "Visit the {name} website",
+    "bandTitle": "Want to help us stay independent?",
+    "bandBody": "A partnership or a donation, every bit of help keeps us from making communities pay.",
+    "becomePartner": "Become a partner",
+    "items": {
+      "uptimerobot": "UptimeRobot sponsors Osthelia with advanced monitoring through its program for non-profits. Our sites and services are watched around the clock, without spending money that belongs to the community."
+    },
+    "support": "Support us"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's build something better.",
+    "lead": "Got an idea, want to help out, or just want to tell us we're wrong about something? We're still figuring a lot of this out, and that's kind of the point.",
+    "byEmail": "By email",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "Choose a subject",
+      "subjects": {
+        "projects": "Our projects",
+        "partnership": "Partnership",
+        "volunteering": "Volunteering",
+        "other": "Other request"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Tell us everything…",
+      "messageHint": "20 characters minimum.",
+      "required": "Fields marked <star>*</star> are required. Your data is only used to reply to you.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "errorSummary": "{count, plural, one {# field to fix} other {# fields to fix}} before sending.",
+      "errors": {
+        "name": "Please enter your name.",
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Invalid email address (e.g. name@domain.com).",
+        "subject": "Please choose a subject.",
+        "message": "Your message must be at least 20 characters long."
+      },
+      "sendFailed": "The message could not be sent. Try again in a moment, or email us directly.",
+      "successTitle": "Message sent",
+      "successBody": "Thank you! We will get back to you shortly.",
+      "another": "Send another message",
+      "honeypot": "Leave empty"
+    },
+    "discord": "Discord",
+    "discordValue": "Join our server"
+  },
+  "footer": {
+    "title": "Footer",
+    "tagline": "An independent initiative, built with its community. For a better esport.",
+    "association": "Association",
+    "projects": "Projects",
+    "information": "Information",
+    "social": "Social",
+    "contact": "Contact",
+    "recruitment": "Recruitment / Contribution",
+    "legal": "Legal notice",
+    "aiUsage": "AI usage",
+    "privacy": "Privacy",
+    "copyright": "© {year} Osthelia. For a better esport.",
+    "support": "Support us",
+    "dashboard": "Dashboard"
+  },
+  "comingSoon": {
+    "eyebrow": "Soon",
+    "title": "This page is coming soon.",
+    "body": "We are building it as part of the website rework.",
+    "back": "Back to home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has been moved."
+  },
+  "support": {
+    "title": "Support Osthelia",
+    "lead": "Osthelia stays free and independent thanks to you. Pick the platform that suits you.",
+    "close": "Close",
+    "unavailable": "Coming soon",
+    "kofi": {
+      "name": "Ko-fi",
+      "body": "A one-off or monthly donation, no commitment."
+    },
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "A donation to the non-profit, through a platform made for associations."
+    }
+  },
+  "team": {
+    "eyebrow": "Association",
+    "title": "The team",
+    "lead": "The volunteers who keep Osthelia and its projects running, in their spare time and out of love for esport.",
+    "categories": {
+      "executive": "Executive board",
+      "communication": "Communication",
+      "editors": "Esport editors"
+    },
+    "roles": {
+      "president": "President",
+      "coPresident": "Co-president",
+      "communityManager": "Community manager",
+      "valorantEditor": "Valorant editor",
+      "lolEditor": "LoL editor"
+    },
+    "socialsOf": "{name}'s links",
+    "joinTitle": "Want to join us?",
+    "joinBody": "Osthelia is built by its community. If you want to lend a hand, there is probably a place for you.",
+    "joinCta": "Recruitment and contribution"
+  },
+  "transparency": {
+    "eyebrow": "Association",
+    "title": "Transparency",
+    "lead": "How Osthelia is developed, hosted and funded. The code, the infrastructure and every euro are public.",
+    "dev": {
+      "title": "Development",
+      "body": "The source code of our projects is open and available on GitHub. Anyone can review it, report a bug or suggest an improvement.",
+      "body2": "Decisions about additions or new features are made by the team after discussion and a vote, taking community feedback into account.",
+      "link": "View the source code"
+    },
+    "funding": {
+      "title": "Funding",
+      "body": "Osthelia is a non-profit association. It lives on donations and the support of its partners, with no advertising and no resale of data.",
+      "body2": "Expenses only go to running the projects: servers, domain names and tools."
+    },
+    "data": {
+      "title": "Data collected",
+      "body": "We collect no data without a reason tied to running the site. The details of the personal data we store are given in our privacy policy."
+    },
+    "hosting": {
+      "eyebrow": "Infrastructure",
+      "title": "Hosting",
+      "lead": "A small set of providers runs our services. Here is exactly who hosts what, without ever reselling the data we collect.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, mail and domain",
+        "body": "A Swiss provider. It hosts our Public Cloud servers, our emails, our internal files and the management of our domain name."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Caches our static files and images on servers around the world to lighten the load on our own servers. The CDN is set up to collect no IP address."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Offsite backups",
+        "body": "Daily encrypted backup of our databases and files, stored in Switzerland. Each backup cannot be changed for 30 days, then it is deleted."
+      }
+    },
+    "finance": {
+      "eyebrow": "Finances",
+      "title": "Every euro, out in the open",
+      "lead": "Every income and expense is published in this public ledger, updated with every movement.",
+      "income": "Total income",
+      "expense": "Total expenses",
+      "balance": "Balance",
+      "ledger": "Ledger of movements",
+      "receipt": "Receipt",
+      "incomeEntry": "Income:",
+      "expenseEntry": "Expense:",
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Software and licenses",
+        "donation": "Donation"
+      }
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Dashboard",
+      "manage": "Manage",
+      "overview": "Overview",
+      "sponsors": "Sponsors",
+      "finance": "Finances",
+      "backToSite": "Back to the site",
+      "playground": "Playground"
+    },
+    "settings": {
+      "title": "Settings",
+      "open": "Open settings",
+      "lead": "Applied to this browser only.",
+      "theme": "Theme",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "System",
+      "language": "Language",
+      "timezone": "Time zone",
+      "timezoneAuto": "Automatic ({zone})",
+      "timezoneNow": "Current time",
+      "density": "Display",
+      "sidebarDensity": "Sidebar",
+      "densityNormal": "Normal",
+      "densityCompact": "Compact",
+      "densityNormalHint": "Comfortable spacing, easy to read.",
+      "densityCompactHint": "Tighter spacing, more rows on screen."
+    },
+    "overview": {
+      "title": "Overview",
+      "lead": "The state of the association at a glance.",
+      "balance": "Balance",
+      "income": "Income",
+      "expenses": "Expenses",
+      "sponsors": "Sponsors",
+      "recent": "Latest entries",
+      "recentLead": "The five most recent movements.",
+      "sponsorsTitle": "Sponsors"
+    },
+    "error": {
+      "title": "Could not load the data",
+      "body": "The database is not responding. Check that it is running, then try again.",
+      "retry": "Try again"
+    },
+    "common": {
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editItem": "Edit {name}",
+      "deleteItem": "Delete {name}",
+      "moreInfo": "More information",
+      "search": "Search",
+      "choose": "Choose",
+      "add": "Add",
+      "save": "Save",
+      "saving": "Saving...",
+      "added": "Added.",
+      "saved": "Changes saved.",
+      "deleted": "Deleted.",
+      "deleteFailed": "Deletion failed.",
+      "requiredNote": "Fields marked with a red star are required."
+    },
+    "delete": {
+      "title": "Confirm deletion",
+      "body": "\"{name}\" will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "formAlert": {
+      "fields": "Some fields are invalid, fix them and try again.",
+      "disabled": "The dashboard is disabled on this server.",
+      "notFound": "This item no longer exists, reload the page.",
+      "failed": "Saving failed, try again in a moment."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "The text is too long.",
+      "invalidUrl": "Enter a full address starting with http:// or https://.",
+      "invalidChoice": "Pick a value from the list.",
+      "invalidAmount": "Enter a positive amount with at most two decimals, for example 12.50.",
+      "invalidDate": "Enter a valid date.",
+      "invalidSlug": "The name must contain at least one letter or digit.",
+      "duplicate": "An item with this name already exists."
+    },
+    "sponsors": {
+      "title": "Sponsors",
+      "lead": "The partners shown on the home page.",
+      "addTitle": "Add a sponsor",
+      "editTitle": "Edit the sponsor",
+      "empty": "No sponsors yet.",
+      "searchPlaceholder": "Search a sponsor",
+      "columns": {
+        "name": "Name",
+        "href": "Link",
+        "description": "Description"
+      },
+      "fields": {
+        "name": "Name",
+        "href": "Website link",
+        "logo": "Logo",
+        "description": "Description"
+      },
+      "hints": {
+        "logo": "Address of an image. Without a logo, the initials are shown."
+      }
+    },
+    "finance": {
+      "title": "Finances",
+      "lead": "The income and expenses shown on the transparency page.",
+      "addTitle": "Add an entry",
+      "editTitle": "Edit the entry",
+      "empty": "No entries yet.",
+      "searchPlaceholder": "Search an entry",
+      "allTypes": "All types",
+      "allCategories": "All categories",
+      "openSource": "Open the receipt of {name}",
+      "columns": {
+        "date": "Date",
+        "label": "Label",
+        "type": "Type",
+        "category": "Category",
+        "amount": "Amount",
+        "source": "Receipt"
+      },
+      "fields": {
+        "date": "Date",
+        "type": "Type",
+        "category": "Category",
+        "amount": "Amount in euros",
+        "label": "Label",
+        "sourceUrl": "Receipt link",
+        "description": "Description"
+      },
+      "hints": {
+        "amount": "Always positive, the type gives the direction."
+      },
+      "types": {
+        "income": "Income",
+        "expense": "Expense"
+      },
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Software and licenses",
+        "donation": "Donation"
+      }
+    },
+    "select": {
+      "placeholder": "Choose",
+      "search": "Search...",
+      "empty": "No result.",
+      "idle": "Type to search.",
+      "loading": "Loading...",
+      "custom": "Other...",
+      "customPlaceholder": "Type a value",
+      "backToList": "Back to the list",
+      "openLink": "Open the link"
+    },
+    "playground": {
+      "title": "Playground",
+      "lead": "Test page for the dashboard components, filled with fake data. Development only.",
+      "value": "Value:",
+      "team": "team",
+      "role": "Role",
+      "country": "Country",
+      "player": "Player",
+      "teamLabel": "Team",
+      "teamPlaceholder": "Choose a team",
+      "roles": {
+        "duelist": "Duelist",
+        "controller": "Controller",
+        "initiator": "Initiator",
+        "sentinel": "Sentinel",
+        "coach": "Coach",
+        "captain": "Captain"
+      },
+      "plain": {
+        "title": "Plain list with icons",
+        "lead": "No search bar, a regular icon in front of each option."
+      },
+      "flags": {
+        "title": "Search with flags",
+        "lead": "Search by name in either language or by country code (try \"be\" or \"allemagne\")."
+      },
+      "players": {
+        "title": "Search on several fields",
+        "lead": "Matches the name, the ID or the VLR ID. Suggestions are shown before typing, and the selection can be opened on VLR.",
+        "search": "Name, ID or VLR ID...",
+        "placeholder": "Choose a player"
+      },
+      "remote": {
+        "title": "Server side search",
+        "lead": "Nothing is listed until you type, then a loading indicator shows while the results come in."
+      },
+      "logos": {
+        "title": "Logos and link",
+        "lead": "Team logos with a fallback when the image is missing or broken, and a button to open the selected team."
+      },
+      "custom": {
+        "title": "Custom entry",
+        "lead": "The last option replaces the select with a free input, with a button to go back to the list.",
+        "other": "Other...",
+        "rolePlaceholder": "Type a role",
+        "teamPlaceholder": "Type a team name"
+      },
+      "combined": {
+        "title": "Everything combined",
+        "lead": "Search, logos, link and custom entry in the same select."
+      },
+      "components": {
+        "title": "Components",
+        "lead": "Reusable building blocks of the dashboard, newest first.",
+        "lastUpdated": {
+          "title": "Last updated",
+          "lead": "Relative time that refreshes by itself, the exact date and time (in the chosen time zone) show on hover."
+        },
+        "widgets": {
+          "title": "Micro tables",
+          "lead": "Compact widgets with tabs or a title, two line rows, an empty state and a pagination. Rows without a logo (or with one that fails to load) show the placeholder icon instead.",
+          "tournaments": "Tournaments",
+          "matches": "Matches",
+          "modifications": "Latest changes",
+          "sponsors": "Sponsors",
+          "empty": "Empty state"
+        }
+      }
+    },
+    "lastUpdated": {
+      "label": "Updated {time}",
+      "justNow": "just now",
+      "never": "Never updated"
+    },
+    "widgets": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "tournaments": {
+        "live": "Live",
+        "upcoming": "Upcoming",
+        "inactive": "Inactive",
+        "empty": "No tournaments.",
+        "statusActive": "Active",
+        "statusInactive": "Inactive"
+      },
+      "matches": {
+        "title": "Matches",
+        "empty": "No matches.",
+        "vs": "vs",
+        "live": "Live",
+        "pending": "Upcoming"
+      },
+      "modifications": {
+        "empty": "No changes.",
+        "deleted": "Deleted",
+        "system": "System"
+      },
+      "sponsors": {
+        "partner": "Partner",
+        "empty": "No sponsors yet."
+      }
+    }
+  }
+}
