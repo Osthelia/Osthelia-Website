@@ -421,8 +421,7 @@
       "sponsors": "Sponsors",
       "positions": "Postes",
       "finance": "Finances",
-      "backToSite": "Retour au site",
-      "playground": "Playground"
+      "backToSite": "Retour au site"
     },
     "settings": {
       "title": "Réglages",
@@ -608,80 +607,6 @@
       "backToList": "Revenir à la liste",
       "openLink": "Ouvrir le lien"
     },
-    "playground": {
-      "title": "Playground",
-      "lead": "Page de test des composants du dashboard, remplie avec des données fictives. Développement uniquement.",
-      "value": "Valeur :",
-      "team": "équipe",
-      "role": "Rôle",
-      "country": "Pays",
-      "player": "Joueur·euse",
-      "teamLabel": "Équipe",
-      "teamPlaceholder": "Choisir une équipe",
-      "roles": {
-        "duelist": "Duelliste",
-        "controller": "Contrôleur·euse",
-        "initiator": "Initiateur·ice",
-        "sentinel": "Sentinelle",
-        "coach": "Coach",
-        "captain": "Capitaine"
-      },
-      "plain": {
-        "title": "Liste simple avec icônes",
-        "lead": "Pas de barre de recherche, une icône classique devant chaque option."
-      },
-      "flags": {
-        "title": "Recherche avec drapeaux",
-        "lead": "Recherche par nom dans les deux langues ou par code pays (essayez \"be\" ou \"germany\")."
-      },
-      "players": {
-        "title": "Recherche sur plusieurs champs",
-        "lead": "Correspond au pseudo, à l'ID ou à l'ID VLR. Des suggestions s'affichent avant la saisie, et la sélection s'ouvre sur VLR.",
-        "search": "Pseudo, ID ou ID VLR...",
-        "placeholder": "Choisir un·e joueur·euse"
-      },
-      "remote": {
-        "title": "Recherche côté serveur",
-        "lead": "Rien n'est listé tant que vous ne tapez pas, puis un indicateur de chargement s'affiche pendant la réception des résultats."
-      },
-      "logos": {
-        "title": "Logos et lien",
-        "lead": "Logos d'équipe avec un repli quand l'image est absente ou cassée, et un bouton pour ouvrir l'équipe sélectionnée."
-      },
-      "custom": {
-        "title": "Saisie libre",
-        "lead": "La dernière option remplace le select par un champ libre, avec un bouton pour revenir à la liste.",
-        "other": "Autre...",
-        "rolePlaceholder": "Saisissez un rôle",
-        "teamPlaceholder": "Saisissez un nom d'équipe"
-      },
-      "combined": {
-        "title": "Tout combiné",
-        "lead": "Recherche, logos, lien et saisie libre dans le même select."
-      },
-      "components": {
-        "title": "Composants",
-        "lead": "Les briques réutilisables du dashboard, les plus récentes en premier.",
-        "localePicker": {
-          "title": "Sélecteur de langue",
-          "lead": "Liste filtrable de toutes les langues connues du site, avec leur drapeau. Le site public utilise un menu déroulant basé sur les mêmes données.",
-          "fallback": "Une langue sans drapeau connu affiche un globe."
-        },
-        "lastUpdated": {
-          "title": "Dernière mise à jour",
-          "lead": "Temps relatif qui se rafraîchit seul, la date et l'heure exactes (dans le fuseau choisi) s'affichent au survol."
-        },
-        "widgets": {
-          "title": "Micro tables",
-          "lead": "Widgets compacts avec onglets ou titre, lignes sur deux niveaux, état vide et pagination. Une ligne sans logo (ou dont le logo ne charge pas) affiche l'icône de remplacement.",
-          "tournaments": "Tournois",
-          "matches": "Matchs",
-          "modifications": "Dernières modifications",
-          "sponsors": "Sponsors",
-          "empty": "État vide"
-        }
-      }
-    },
     "lastUpdated": {
       "label": "Mis à jour {time}",
       "justNow": "à l'instant",
@@ -690,26 +615,6 @@
     "widgets": {
       "previous": "Page précédente",
       "next": "Page suivante",
-      "tournaments": {
-        "live": "En cours",
-        "upcoming": "À venir",
-        "inactive": "Inactifs",
-        "empty": "Aucun tournoi.",
-        "statusActive": "Actif",
-        "statusInactive": "Inactif"
-      },
-      "matches": {
-        "title": "Matchs",
-        "empty": "Aucun match.",
-        "vs": "vs",
-        "live": "En direct",
-        "pending": "À venir"
-      },
-      "modifications": {
-        "empty": "Aucune modification.",
-        "deleted": "Supprimé",
-        "system": "Système"
-      },
       "sponsors": {
         "partner": "Partenaire",
         "empty": "Aucun sponsor pour l'instant."
@@ -773,7 +678,9 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": ["Pour toute question sur cette notice, écrivez-nous."],
+        "paragraphs": [
+          "Pour toute question sur cette notice, écrivez-nous."
+        ],
         "mail": "contact"
       }
     ]
@@ -865,8 +772,15 @@
       {
         "id": "today",
         "title": "Où nous utilisons l'IA aujourd'hui",
-        "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
-        "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
+        "paragraphs": [
+          "L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."
+        ],
+        "items": [
+          "Code source : assistance ponctuelle sur le code lui-même.",
+          "Revue de code.",
+          "Traduction.",
+          "Revue de sécurité de notre code source."
+        ]
       },
       {
         "id": "gcsRoster",
@@ -885,7 +799,9 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": ["Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."],
+        "paragraphs": [
+          "Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."
+        ],
         "mail": "contact"
       }
     ]

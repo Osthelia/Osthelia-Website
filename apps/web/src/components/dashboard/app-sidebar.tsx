@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Briefcase, FlaskConical, HandCoins, Handshake, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Briefcase, HandCoins, Handshake, LayoutDashboard, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
@@ -18,13 +18,11 @@ import {
   useSidebar,
 } from "@osthelia/dashboard-ui/components/sidebar";
 
-const ITEMS: { href: string; key: "overview" | "sponsors" | "positions" | "finance" | "playground"; icon: LucideIcon }[] = [
+const ITEMS: { href: string; key: "overview" | "sponsors" | "positions" | "finance"; icon: LucideIcon }[] = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard },
   { href: "/dashboard/sponsors", key: "sponsors", icon: Handshake },
   { href: "/dashboard/positions", key: "positions", icon: Briefcase },
   { href: "/dashboard/finance", key: "finance", icon: HandCoins },
-  // Test pages of the UI kit, hidden in production.
-  ...(process.env.NODE_ENV === "production" ? [] : [{ href: "/dashboard/playground", key: "playground" as const, icon: FlaskConical }]),
 ];
 
 export function AppSidebar() {

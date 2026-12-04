@@ -421,8 +421,7 @@
       "sponsors": "Sponsors",
       "positions": "Positions",
       "finance": "Finances",
-      "backToSite": "Back to the site",
-      "playground": "Playground"
+      "backToSite": "Back to the site"
     },
     "settings": {
       "title": "Settings",
@@ -608,80 +607,6 @@
       "backToList": "Back to the list",
       "openLink": "Open the link"
     },
-    "playground": {
-      "title": "Playground",
-      "lead": "Test page for the dashboard components, filled with fake data. Development only.",
-      "value": "Value:",
-      "team": "team",
-      "role": "Role",
-      "country": "Country",
-      "player": "Player",
-      "teamLabel": "Team",
-      "teamPlaceholder": "Choose a team",
-      "roles": {
-        "duelist": "Duelist",
-        "controller": "Controller",
-        "initiator": "Initiator",
-        "sentinel": "Sentinel",
-        "coach": "Coach",
-        "captain": "Captain"
-      },
-      "plain": {
-        "title": "Plain list with icons",
-        "lead": "No search bar, a regular icon in front of each option."
-      },
-      "flags": {
-        "title": "Search with flags",
-        "lead": "Search by name in either language or by country code (try \"be\" or \"allemagne\")."
-      },
-      "players": {
-        "title": "Search on several fields",
-        "lead": "Matches the name, the ID or the VLR ID. Suggestions are shown before typing, and the selection can be opened on VLR.",
-        "search": "Name, ID or VLR ID...",
-        "placeholder": "Choose a player"
-      },
-      "remote": {
-        "title": "Server side search",
-        "lead": "Nothing is listed until you type, then a loading indicator shows while the results come in."
-      },
-      "logos": {
-        "title": "Logos and link",
-        "lead": "Team logos with a fallback when the image is missing or broken, and a button to open the selected team."
-      },
-      "custom": {
-        "title": "Custom entry",
-        "lead": "The last option replaces the select with a free input, with a button to go back to the list.",
-        "other": "Other...",
-        "rolePlaceholder": "Type a role",
-        "teamPlaceholder": "Type a team name"
-      },
-      "combined": {
-        "title": "Everything combined",
-        "lead": "Search, logos, link and custom entry in the same select."
-      },
-      "components": {
-        "title": "Components",
-        "lead": "Reusable building blocks of the dashboard, newest first.",
-        "localePicker": {
-          "title": "Language picker",
-          "lead": "Searchable list of every language the site knows, with its flag. The public site uses a dropdown with the same data.",
-          "fallback": "A language without a known flag shows a globe."
-        },
-        "lastUpdated": {
-          "title": "Last updated",
-          "lead": "Relative time that refreshes by itself, the exact date and time (in the chosen time zone) show on hover."
-        },
-        "widgets": {
-          "title": "Micro tables",
-          "lead": "Compact widgets with tabs or a title, two line rows, an empty state and a pagination. Rows without a logo (or with one that fails to load) show the placeholder icon instead.",
-          "tournaments": "Tournaments",
-          "matches": "Matches",
-          "modifications": "Latest changes",
-          "sponsors": "Sponsors",
-          "empty": "Empty state"
-        }
-      }
-    },
     "lastUpdated": {
       "label": "Updated {time}",
       "justNow": "just now",
@@ -690,26 +615,6 @@
     "widgets": {
       "previous": "Previous page",
       "next": "Next page",
-      "tournaments": {
-        "live": "Live",
-        "upcoming": "Upcoming",
-        "inactive": "Inactive",
-        "empty": "No tournaments.",
-        "statusActive": "Active",
-        "statusInactive": "Inactive"
-      },
-      "matches": {
-        "title": "Matches",
-        "empty": "No matches.",
-        "vs": "vs",
-        "live": "Live",
-        "pending": "Upcoming"
-      },
-      "modifications": {
-        "empty": "No changes.",
-        "deleted": "Deleted",
-        "system": "System"
-      },
       "sponsors": {
         "partner": "Partner",
         "empty": "No sponsors yet."
@@ -773,7 +678,9 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": ["For any question about this notice, write to us."],
+        "paragraphs": [
+          "For any question about this notice, write to us."
+        ],
         "mail": "contact"
       }
     ]
@@ -865,8 +772,15 @@
       {
         "id": "today",
         "title": "Where we use AI today",
-        "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
-        "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
+        "paragraphs": [
+          "AI assists us on the following tasks, and a person reviews the result every time."
+        ],
+        "items": [
+          "Source code: occasional assistance on the code itself.",
+          "Code review.",
+          "Translation.",
+          "Security review of our source code."
+        ]
       },
       {
         "id": "gcsRoster",
@@ -885,7 +799,9 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": ["If you have a question or a concern about how we use AI, write to us."],
+        "paragraphs": [
+          "If you have a question or a concern about how we use AI, write to us."
+        ],
         "mail": "contact"
       }
     ]
