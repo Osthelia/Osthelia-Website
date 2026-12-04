@@ -1,13 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FinanceLedger, type LedgerEntry } from "@/components/site/finance-ledger";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHead } from "@/components/ui/page-head";
 import { Eyebrow } from "@/components/ui/section-head";
 import { type AppLocale } from "@/i18n/routing";
 import { FINANCE_ENTRIES, getFinanceSummary } from "@/lib/finance";
 import { SOCIALS } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,11 +23,12 @@ export default async function TransparencyPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("transparency");
-  const format = await getFormatter();
 
-  const euro = (value: number) => format.number(value, { style: "currency", currency: "EUR" });
   const summary = getFinanceSummary(FINANCE_ENTRIES);
-  const entries = [...FINANCE_ENTRIES].reverse();
+  const entries: LedgerEntry[] = FINANCE_ENTRIES.map(({ description, ...entry }) => ({
+    ...entry,
+    description: description?.[locale as AppLocale],
+  }));
 
   return (
     <>
@@ -97,51 +98,7 @@ export default async function TransparencyPage({ params }: Props) {
             <p className="lead">{t("finance.lead")}</p>
           </div>
 
-          <dl className="finance-summary">
-            <div className="card">
-              <dt>{t("finance.income")}</dt>
-              <dd className="finance-income">{euro(summary.income)}</dd>
-            </div>
-            <div className="card">
-              <dt>{t("finance.expense")}</dt>
-              <dd>{euro(summary.expense)}</dd>
-            </div>
-            <div className="card">
-              <dt>{t("finance.balance")}</dt>
-              <dd className={cn(summary.balance < 0 && "finance-negative")}>{euro(summary.balance)}</dd>
-            </div>
-          </dl>
-
-          <ul className="ledger" aria-label={t("finance.ledger")}>
-            {entries.map((entry, index) => {
-              const description = entry.description?.[locale as AppLocale];
-              const income = entry.type === "income";
-              return (
-                <li className="ledger-row" key={`${entry.date}-${entry.label}-${index}`}>
-                  <time className="ledger-date" dateTime={entry.date}>
-                    {format.dateTime(new Date(entry.date), { dateStyle: "medium", timeZone: "UTC" })}
-                  </time>
-                  <div className="ledger-main">
-                    <p className="ledger-label">{entry.label}</p>
-                    {description ? <p className="ledger-desc">{description}</p> : null}
-                    <div className="ledger-tags">
-                      <span className={cn("tag", income ? "tag--accent" : "tag--rose")}>{t(`finance.categories.${entry.category}`)}</span>
-                      {entry.sourceUrl ? (
-                        <a className="text-link" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-                          {t("finance.receipt")}
-                          <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                  <p className={cn("ledger-amount", income && "finance-income")}>
-                    <span className="sr-only">{t(income ? "finance.incomeEntry" : "finance.expenseEntry")}</span>
-                    {income ? "+" : "-"} {euro(entry.amount)}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
+          <FinanceLedger entries={entries} balance={summary.balance} />
         </div>
       </section>
     </>

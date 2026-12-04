@@ -3,13 +3,16 @@ import { routing, type AppLocale } from "./routing";
 
 type Messages = { [key: string]: AbstractIntlMessages | string };
 
-/** Keys missing from a partial translation fall back to the default locale. */
+function isPlainObject(value: unknown): value is Messages {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Keys missing from a partial translation fall back to the default locale. Arrays are replaced, not merged. */
 function withFallback(base: Messages, override: Messages): Messages {
   const merged: Messages = { ...base };
   for (const [key, value] of Object.entries(override)) {
     const current = merged[key];
-    merged[key] =
-      typeof value === "object" && typeof current === "object" ? withFallback(current as Messages, value as Messages) : value;
+    merged[key] = isPlainObject(value) && isPlainObject(current) ? withFallback(current, value) : value;
   }
   return merged;
 }

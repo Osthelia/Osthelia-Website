@@ -130,7 +130,7 @@ export const FINANCE_ENTRIES: FinanceEntry[] = [
   { date: "2026-11-27", type: "expense", category: "infrastructure", label: "Domain Name", amount: 54 },
 ];
 
-export function getFinanceSummary(entries: FinanceEntry[]) {
+export function getFinanceSummary(entries: Pick<FinanceEntry, "type" | "amount">[]) {
   // Sum in cents to avoid float drift.
   const cents = (type: FinanceEntry["type"]) => entries.filter((e) => e.type === type).reduce((sum, e) => sum + Math.round(e.amount * 100), 0);
   const income = cents("income");

@@ -391,6 +391,18 @@
       "expense": "Total expenses",
       "balance": "Balance",
       "ledger": "Ledger of movements",
+      "count": "{count, plural, =0 {No movements} one {# movement} other {# movements}}",
+      "period": {
+        "label": "Displayed period",
+        "months": "Last {count} months",
+        "all": "All"
+      },
+      "pagination": {
+        "label": "Ledger pagination",
+        "previous": "Previous page",
+        "next": "Next page",
+        "status": "Page {page} of {total}"
+      },
       "receipt": "Receipt",
       "incomeEntry": "Income:",
       "expenseEntry": "Expense:",
