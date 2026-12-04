@@ -6,6 +6,7 @@
 #   runtime  -> base image of the final stage, with the pending Debian security fixes
 #   deps     -> installs the full workspace tree (incl. devDependencies)
 #   builder  -> runs `next build` (output: "standalone", see apps/web/next.config.mjs)
+#   migrator -> drizzle-orm + pg only, applies packages/db/drizzle (no drizzle-kit)
 #   runner   -> slim runtime image, only the traced standalone server
 
 ARG NODE_VERSION=24-slim
@@ -36,6 +37,24 @@ ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 ARG ASSET_PREFIX=
 ENV ASSET_PREFIX=${ASSET_PREFIX}
 RUN npm run build --workspace=apps/web
+
+# Migration image (Argo CD PreSync Job): its own dependency tree, resolved from packages/db/migrate/package-lock.json, plus the
+# raw drizzle/ SQL folder and migrate.mjs. No drizzle-kit, esbuild or tsx: nothing to scan or patch beyond the base image.
+FROM node:${NODE_VERSION} AS migrator-deps
+WORKDIR /app
+COPY packages/db/migrate/package.json packages/db/migrate/package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts
+
+FROM runtime AS migrator
+ENV NODE_ENV=production
+# npm and corepack ship their own dependency copies and are not needed at runtime.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+WORKDIR /app
+COPY --from=migrator-deps --chown=node:node /app/node_modules ./node_modules
+COPY --chown=node:node packages/db/migrate/package.json packages/db/migrate/migrate.mjs ./
+COPY --chown=node:node packages/db/drizzle ./drizzle
+USER node
+CMD ["node", "migrate.mjs"]
 
 FROM runtime AS runner
 WORKDIR /app

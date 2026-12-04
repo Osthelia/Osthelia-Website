@@ -34,7 +34,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} dir={localeInfo(locale).dir ?? "ltr"}>
+    // The dashboard init script sets theme and density attributes on <html> before hydration.
+    <html lang={locale} dir={localeInfo(locale).dir ?? "ltr"} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
