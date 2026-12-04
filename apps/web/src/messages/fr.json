@@ -154,6 +154,65 @@
         "write": "Écrire à l'équipe",
         "goalBody2": "Nous voulons couvrir plus que quiconque, et rendre tout cela facile d'accès. Résultats, stats, brackets et historique sont réunis au même endroit, organisés pour trouver ce que l'on cherche en quelques clics, que l'on soit sur son téléphone avant un match ou à son bureau pour préparer une diffusion.",
         "goalBody3": "Derrière, une équipe et une communauté gardent les données justes et la plateforme en mouvement, tournoi après tournoi, pour que la scène Game Changers ait toujours une référence complète et fiable."
+      },
+      "gcscouting": {
+        "lead": "La plateforme de scouting pour Valorant Game Changers : les joueur·ses trouvent leur équipe, les équipes trouvent leurs joueur·ses.",
+        "aboutEyebrow": "Le projet",
+        "aboutTitle": "Trouver une équipe ne devrait pas dépendre de la chance.",
+        "aboutBody": "GC Scouting est une plateforme où les joueur·ses et les équipes Game Changers publient ce qu'iels cherchent : une équipe (LFT), un·e joueur·se (LFP), un membre de staff (LFS) ou une organisation (LFO). Tout est au même endroit, au lieu d'être éparpillé entre des serveurs Discord et les réseaux sociaux.",
+        "aboutBody2": "C'est la suite logique de GC Stats : les données des tournois donnent déjà une vision claire de qui joue où, et GC Scouting en fait un moyen de mettre les gens en relation. Rien de plus que le nécessaire : deux pages publiques et un formulaire d'annonce.",
+        "goalEyebrow": "Notre but",
+        "goalTitle": "Rendre la scène plus facile à rejoindre.",
+        "goalBody": "Notre but est de donner à chaque joueur·se et à chaque équipe Game Changers un moyen simple d'être trouvé·e. Une annonce se rédige en une minute, et elle peut être lue, triée et filtrée par toute personne qui cherche le bon profil.",
+        "goalBody2": "Les annonces affichent les informations qui comptent : rang, rôles, agents, langues, région et disponibilités. Les filtres sont entièrement personnalisables et gardés d'une visite à l'autre, pour ne voir que ce qui vous concerne.",
+        "goalBody3": "Les annonces expirent au bout de 10 jours, pour que la liste reflète toujours des personnes qui cherchent vraiment, et pas des offres comblées depuis longtemps.",
+        "objectivesEyebrow": "Objectifs",
+        "objectivesTitle": "Ce vers quoi nous travaillons, annonce après annonce.",
+        "objectives": {
+          "simple": {
+            "title": "Rester simple",
+            "body": "Quelques pages et un formulaire. Pas de labyrinthe de comptes, pas de fonctionnalité qui gêne quand on cherche quelqu'un."
+          },
+          "reliable": {
+            "title": "Des profils de confiance",
+            "body": "Des profils vérifiés et des données issues de GC Stats, pour que ce que vous lisez sur un·e joueur·se soit réel."
+          },
+          "free": {
+            "title": "Rester gratuit",
+            "body": "Gratuit pour tout le monde, sans mise en avant payante ni classement des annonces selon l'argent."
+          },
+          "community": {
+            "title": "Écouter la scène",
+            "body": "Construit avec les joueur·ses et les équipes concerné·es, et amélioré grâce à leurs retours."
+          }
+        },
+        "featuresEyebrow": "Fonctionnalités",
+        "featuresTitle": "Tout pour trouver le bon match.",
+        "featuresBody": "Ce que la plateforme propose aujourd'hui et ce qui arrive ensuite.",
+        "features": {
+          "types": {
+            "title": "Quatre types d'annonces",
+            "body": "LFT, LFP, LFS et LFO, chacun avec les champs qui ont du sens pour lui."
+          },
+          "filters": {
+            "title": "Filtres et tri",
+            "body": "Région, langue, rang, rôle et plus encore. Vos filtres sont gardés sur votre appareil."
+          },
+          "tierlist": {
+            "title": "Tierlist d'agents",
+            "body": "Les joueur·ses présentent leurs agents sous forme de tierlist, lisible en un coup d'œil."
+          },
+          "bot": {
+            "title": "Notifications Discord",
+            "body": "Un bot publie les nouvelles annonces dans votre serveur, selon les filtres que vous choisissez."
+          }
+        },
+        "ctaTitle": "Vous cherchez une équipe ou un·e joueur·se ?",
+        "ctaBody": "Rendez-vous sur le site pour publier ou parcourir les annonces.",
+        "visit": "Visiter scouting.gc-stats.app",
+        "join": "Rejoindre le Discord",
+        "reworkTitle": "Un rework complet du projet est en cours.",
+        "reworkBody": "Nous reconstruisons GC Scouting de zéro. Ce que vous voyez sur le site actuel va changer, et certaines fonctionnalités peuvent être indisponibles ou différentes en attendant."
       }
     }
   },

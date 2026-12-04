@@ -1117,6 +1117,33 @@
   .sponsor-card .text-link {
     margin-top: 16px;
   }
+  .project-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    border: 1px solid #f0c36d;
+    background: #fff7e6;
+    color: #6b4a00;
+  }
+  .project-warning svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    color: #b7791f;
+  }
+  .project-warning .h3 {
+    font-size: 18px;
+    color: #6b4a00;
+  }
+  .project-warning p {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #7a5a14;
+  }
   .partner-band {
     position: relative;
     overflow: hidden;

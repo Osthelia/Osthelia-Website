@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ComingSoon } from "@/components/site/coming-soon";
 import { ProjectDetail } from "@/components/site/project-detail";
 import { type AppLocale, routing } from "@/i18n/routing";
 import { getProject, PROJECTS } from "@/lib/projects";
@@ -27,6 +26,5 @@ export default async function ProjectPage({ params }: Props) {
   setRequestLocale(locale);
   const project = getProject(slug);
   if (!project) notFound();
-  if (project.tagKey !== "gcstats") return <ComingSoon title={project.name} />;
   return <ProjectDetail project={project} />;
 }

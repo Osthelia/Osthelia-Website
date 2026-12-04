@@ -154,6 +154,65 @@
         "write": "Write to the team",
         "goalBody2": "We want to cover more than anyone else, and to make all of it easy to reach. Results, stats, brackets and history sit in one place, organized so that you find what you are looking for in a few clicks, whether you are on your phone before a match or at a desk preparing a broadcast.",
         "goalBody3": "Behind it, a team and a community keep the data accurate and the platform moving, tournament after tournament, so that the Game Changers scene always has a complete and reliable reference."
+      },
+      "gcscouting": {
+        "lead": "The scouting platform for Valorant Game Changers: players find their team, teams find their players.",
+        "aboutEyebrow": "The project",
+        "aboutTitle": "Finding a team shouldn't depend on luck.",
+        "aboutBody": "GC Scouting is a platform where Game Changers players and teams post what they are looking for: a team (LFT), a player (LFP), a staff member (LFS) or an organization (LFO). Everything lives in one place, instead of being scattered across Discord servers and social media.",
+        "aboutBody2": "It is the natural next step of GC Stats: the tournament data already gives a clear picture of who plays where, and GC Scouting turns it into a way to connect people. Nothing more than what is needed: two public pages and a post form.",
+        "goalEyebrow": "Our goal",
+        "goalTitle": "Make the scene easier to join.",
+        "goalBody": "Our goal is to give every Game Changers player and team a simple way to be found. A post takes a minute to write, and it can be read, sorted and filtered by anyone looking for the right profile.",
+        "goalBody2": "Posts show the details that matter: rank, roles, agents, languages, region and availability. Filters are fully customizable and remembered from one visit to the next, so you only look at what concerns you.",
+        "goalBody3": "Posts expire after 10 days, so the list always reflects people who are really looking, and not offers that were filled a long time ago.",
+        "objectivesEyebrow": "Objectives",
+        "objectivesTitle": "What we work towards, post after post.",
+        "objectives": {
+          "simple": {
+            "title": "Stay simple",
+            "body": "A few pages and one form. No account maze, no feature that gets in the way of finding someone."
+          },
+          "reliable": {
+            "title": "Trust the profiles",
+            "body": "Verified profiles and data coming from GC Stats, so that what you read about a player is real."
+          },
+          "free": {
+            "title": "Stay free",
+            "body": "Free for everyone, with no paid placement and no ranking of posts by money."
+          },
+          "community": {
+            "title": "Listen to the scene",
+            "body": "Built with the players and teams it concerns, and improved with their feedback."
+          }
+        },
+        "featuresEyebrow": "Features",
+        "featuresTitle": "Everything to find the right match.",
+        "featuresBody": "What the platform offers today and what is coming next.",
+        "features": {
+          "types": {
+            "title": "Four post types",
+            "body": "LFT, LFP, LFS and LFO, each with the fields that make sense for it."
+          },
+          "filters": {
+            "title": "Filters and sorting",
+            "body": "Region, language, rank, role and more. Your filters are saved on your device."
+          },
+          "tierlist": {
+            "title": "Agent tier list",
+            "body": "Players show their agents as a tier list, readable at a glance."
+          },
+          "bot": {
+            "title": "Discord notifications",
+            "body": "A bot posts new announcements in your server, based on the filters you choose."
+          }
+        },
+        "ctaTitle": "Looking for a team or a player?",
+        "ctaBody": "Head to the website to post or browse announcements.",
+        "visit": "Visit scouting.gc-stats.app",
+        "join": "Join the Discord",
+        "reworkTitle": "A complete rework of the project is underway.",
+        "reworkBody": "We are rebuilding GC Scouting from the ground up. What you see on the current website will change, and some features may be unavailable or behave differently in the meantime."
       }
     }
   },
