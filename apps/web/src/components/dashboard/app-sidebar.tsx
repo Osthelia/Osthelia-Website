@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, FlaskConical, HandCoins, Handshake, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Briefcase, FlaskConical, HandCoins, Handshake, LayoutDashboard, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
@@ -18,9 +18,10 @@ import {
   useSidebar,
 } from "@osthelia/dashboard-ui/components/sidebar";
 
-const ITEMS: { href: string; key: "overview" | "sponsors" | "finance" | "playground"; icon: LucideIcon }[] = [
+const ITEMS: { href: string; key: "overview" | "sponsors" | "positions" | "finance" | "playground"; icon: LucideIcon }[] = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard },
   { href: "/dashboard/sponsors", key: "sponsors", icon: Handshake },
+  { href: "/dashboard/positions", key: "positions", icon: Briefcase },
   { href: "/dashboard/finance", key: "finance", icon: HandCoins },
   // Test pages of the UI kit, hidden in production.
   ...(process.env.NODE_ENV === "production" ? [] : [{ href: "/dashboard/playground", key: "playground" as const, icon: FlaskConical }]),
@@ -39,7 +40,7 @@ export function AppSidebar() {
             <SidebarMenuButton size="lg" asChild tooltip="Osthelia">
               <Link href="/dashboard" onClick={() => setOpenMobile(false)}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
-                <img src="/logo.png" alt="" className="size-9 rounded-xl" />
+                <img src="https://cdn.osthelia.org/Osthelia/logo/black/250x250.webp" alt="" className="size-9 rounded-xl" />
                 <div className="grid flex-1 text-left leading-tight">
                   <span className="truncate font-semibold text-sidebar-foreground">Osthelia</span>
                   <span className="truncate text-xs text-muted-foreground">{t("title")}</span>

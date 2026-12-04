@@ -1,16 +1,16 @@
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Eyebrow } from "@/components/ui/section-head";
 import { Link } from "@/i18n/navigation";
 import { PROJECTS } from "@/lib/projects";
 import { MEMBERS_COUNT } from "@/lib/site";
-import { SPONSORS } from "@/lib/sponsors";
+import { getSponsors } from "@/lib/sponsors";
 
-export function About() {
-  const t = useTranslations("about");
+export async function About() {
+  const [t, sponsors] = await Promise.all([getTranslations("about"), getSponsors()]);
   const stats = [
     { label: t("stats.projects"), value: String(PROJECTS.length).padStart(2, "0") },
-    { label: t("stats.second"), value: String(SPONSORS.length).padStart(2, "0") },
+    { label: t("stats.second"), value: String(sponsors.length).padStart(2, "0") },
     { label: t("stats.third"), value: String(MEMBERS_COUNT).padStart(2, "0") },
     { label: "TBD", value: "00" },
   ];

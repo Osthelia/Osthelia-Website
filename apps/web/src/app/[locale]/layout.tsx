@@ -4,7 +4,7 @@ import "@fontsource-variable/geist-mono";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing, type AppLocale } from "@/i18n/routing";
+import { localeInfo, routing, type AppLocale } from "@/i18n/routing";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s · ${SITE_NAME}` },
     description: t("description"),
-    openGraph: { siteName: SITE_NAME, type: "website", locale: locale === "fr" ? "fr_FR" : "en_GB" },
-    alternates: { languages: { fr: "/", en: "/en" } },
+    openGraph: { siteName: SITE_NAME, type: "website", locale: localeInfo(locale).tag.replace("-", "_") },
+    alternates: { languages: Object.fromEntries(routing.locales.map((code) => [code, code === routing.defaultLocale ? "/" : `/${code}`])) },
   };
 }
 
@@ -34,7 +34,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} dir={localeInfo(locale).dir ?? "ltr"}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

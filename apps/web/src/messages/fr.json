@@ -12,7 +12,9 @@
     "closeMenu": "Fermer le menu",
     "mainNav": "Navigation principale",
     "mobileNav": "Navigation mobile",
-    "language": "Langue"
+    "language": "Langue",
+    "languageSearch": "Rechercher une langue...",
+    "languageEmpty": "Aucune langue trouvée."
   },
   "nav": {
     "projects": "Projets",
@@ -165,9 +167,7 @@
     "bandTitle": "Envie de nous aider à garder notre indépendance ?",
     "bandBody": "Un partenariat ou un don, chaque coup de main nous évite de faire payer les communautés.",
     "becomePartner": "Devenir partenaire",
-    "items": {
-      "uptimerobot": "UptimeRobot nous offre une surveillance avancée via son programme de sponsoring pour les associations. Nos sites et services sont suivis jour et nuit, sans dépenser un argent qui appartient à la communauté."
-    },
+    "empty": "Aucun sponsor pour l’instant. Soyez les premier·ères à nous soutenir.",
     "support": "Nous soutenir"
   },
   "contact": {
@@ -242,13 +242,15 @@
     "lead": "Osthelia reste gratuite et indépendante grâce à vous. Choisissez la plateforme qui vous convient.",
     "close": "Fermer",
     "unavailable": "Bientôt disponible",
-    "kofi": {
-      "name": "Ko-fi",
-      "body": "Un don ponctuel ou mensuel, sans engagement."
-    },
     "helloasso": {
       "name": "HelloAsso",
-      "body": "Un don à l'association, via une plateforme dédiée aux associations."
+      "body": "Un don à l'association, via une plateforme dédiée aux associations.",
+      "fee": "Sans frais"
+    },
+    "kofi": {
+      "name": "Ko-fi",
+      "body": "Un don ponctuel ou mensuel, sans engagement.",
+      "fee": "Petits frais"
     }
   },
   "team": {
@@ -271,6 +273,76 @@
     "joinTitle": "Envie de nous rejoindre ?",
     "joinBody": "Osthelia est faite par sa communauté. Si vous voulez donner un coup de main, il y a sûrement une place pour vous.",
     "joinCta": "Recrutement et contribution"
+  },
+  "recruitment": {
+    "eyebrow": "Association",
+    "title": "Recrutement",
+    "lead": "Osthelia est portée par des bénévoles. Si vous avez envie de donner un coup de main à l'esport que nous construisons, il y a sûrement une place pour vous.",
+    "expectations": {
+      "eyebrow": "Ce que nous attendons",
+      "title": "Pas besoin d'un CV, besoin de motivation.",
+      "lead": "Nous cherchons des personnes qui se reconnaissent dans ce que nous faisons, quel que soit leur parcours.",
+      "items": {
+        "passion": {
+          "title": "De la passion",
+          "body": "Vous aimez l'esport et vous avez envie de le rendre meilleur, pas seulement de le regarder."
+        },
+        "scene": {
+          "title": "Faire partie de la scène",
+          "body": "Vous suivez les compétitions, vous connaissez la communauté et ses besoins. Vous savez ce qui manque, car vous l'avez vécu."
+        },
+        "values": {
+          "title": "Nos valeurs",
+          "body": "Inclusion, éthique, équité, transparence, écologie et vie privée : vous les partagez, et vous les appliquez dans votre manière de travailler."
+        },
+        "pace": {
+          "title": "Un engagement à votre rythme",
+          "body": "Tout le monde est bénévole et a une vie à côté. Ce que nous demandons, c'est de la fiabilité et de la communication, pas des heures."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Comment postuler",
+      "title": "Une candidature simple, sans formulaire.",
+      "lead": "Écrivez-nous par e-mail ou sur Discord, comme vous préférez. Une candidature spontanée est toujours la bienvenue.",
+      "steps": {
+        "choose": {
+          "title": "Choisissez un poste",
+          "body": "Repérez un poste ouvert dans la liste plus bas, ou proposez-nous un rôle qui n'y figure pas."
+        },
+        "write": {
+          "title": "Présentez-vous",
+          "body": "Dites-nous qui vous êtes, ce qui vous motive et ce que vous aimeriez apporter. Quelques lignes suffisent."
+        },
+        "talk": {
+          "title": "Discutons",
+          "body": "Nous revenons vers vous rapidement pour échanger, puis nous vous présentons l'équipe et les projets."
+        }
+      },
+      "bandTitle": "Où nous écrire",
+      "bandBody": "Par e-mail à {email}, ou directement sur notre serveur Discord.",
+      "mail": "Envoyer un e-mail",
+      "discord": "Rejoindre le Discord",
+      "spontaneousSubject": "Candidature spontanée"
+    },
+    "positions": {
+      "eyebrow": "Postes ouverts",
+      "title": "Ce que nous cherchons en ce moment.",
+      "lead": "Les postes ci-dessous sont ouverts aujourd'hui. Aucun ne correspond à votre profil ? Écrivez-nous quand même.",
+      "empty": "Aucun poste n'est ouvert pour le moment, mais les candidatures spontanées sont les bienvenues.",
+      "unavailable": "La liste des postes n'a pas pu être chargée. Réessayez dans un instant, ou écrivez-nous directement.",
+      "readMore": "Lire la suite",
+      "close": "Fermer",
+      "apply": "Postuler",
+      "applySubject": "Candidature : {title}",
+      "areas": {
+        "development": "Développement",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Rédaction et couverture",
+        "community": "Communauté et modération"
+      }
+    }
   },
   "transparency": {
     "eyebrow": "Association",
@@ -335,6 +407,7 @@
       "manage": "Gestion",
       "overview": "Vue d'ensemble",
       "sponsors": "Sponsors",
+      "positions": "Postes",
       "finance": "Finances",
       "backToSite": "Retour au site",
       "playground": "Playground"
@@ -435,6 +508,41 @@
       },
       "hints": {
         "logo": "Adresse d'une image. Sans logo, les initiales sont affichées."
+      }
+    },
+    "positions": {
+      "title": "Postes",
+      "lead": "Les postes affichés sur la page recrutement. Un poste fermé reste ici mais n'est plus public.",
+      "addTitle": "Ajouter un poste",
+      "editTitle": "Modifier le poste",
+      "empty": "Aucun poste pour le moment.",
+      "searchPlaceholder": "Rechercher un poste",
+      "allAreas": "Tous les domaines",
+      "allStatuses": "Tous les statuts",
+      "columns": {
+        "title": "Intitulé",
+        "area": "Domaine",
+        "status": "Statut"
+      },
+      "fields": {
+        "title": "Intitulé (en anglais)",
+        "description": "Description (en anglais)",
+        "area": "Domaine",
+        "status": "Statut"
+      },
+      "hints": {
+        "status": "Seuls les postes ouverts sont visibles sur le site."
+      },
+      "statuses": {
+        "open": "Ouvert",
+        "closed": "Fermé"
+      },
+      "areas": {
+        "development": "Développement",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Rédaction et couverture",
+        "community": "Communauté et modération"
       }
     },
     "finance": {
@@ -542,6 +650,11 @@
       "components": {
         "title": "Composants",
         "lead": "Les briques réutilisables du dashboard, les plus récentes en premier.",
+        "localePicker": {
+          "title": "Sélecteur de langue",
+          "lead": "Liste filtrable de toutes les langues connues du site, avec leur drapeau. Le site public utilise un menu déroulant basé sur les mêmes données.",
+          "fallback": "Une langue sans drapeau connu affiche un globe."
+        },
         "lastUpdated": {
           "title": "Dernière mise à jour",
           "lead": "Temps relatif qui se rafraîchit seul, la date et l'heure exactes (dans le fuseau choisi) s'affichent au survol."
@@ -648,9 +761,7 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": [
-          "Pour toute question sur cette notice, écrivez-nous."
-        ],
+        "paragraphs": ["Pour toute question sur cette notice, écrivez-nous."],
         "mail": "contact"
       }
     ]
@@ -742,15 +853,8 @@
       {
         "id": "today",
         "title": "Où nous utilisons l'IA aujourd'hui",
-        "paragraphs": [
-          "L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."
-        ],
-        "items": [
-          "Code source : assistance ponctuelle sur le code lui-même.",
-          "Revue de code.",
-          "Traduction.",
-          "Revue de sécurité de notre code source."
-        ]
+        "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
+        "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
       },
       {
         "id": "gcsRoster",
@@ -769,9 +873,7 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": [
-          "Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."
-        ],
+        "paragraphs": ["Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."],
         "mail": "contact"
       }
     ]

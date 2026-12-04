@@ -1,7 +1,7 @@
 import { eq, max } from "drizzle-orm";
-import type { FinanceValue, SponsorValue } from "@/lib/dashboard/validation";
+import type { FinanceValue, PositionValue, SponsorValue } from "@/lib/dashboard/validation";
 import { slugify } from "@/lib/dashboard/validation";
-import { financeEntries, getDb, sponsors } from "@osthelia/db";
+import { financeEntries, getDb, positions, sponsors } from "@osthelia/db";
 
 /** Postgres unique violation, possibly wrapped by the driver or by Drizzle. */
 export function isUniqueViolation(error: unknown): boolean {
@@ -31,6 +31,27 @@ export async function updateSponsor(slug: string, value: SponsorValue): Promise<
 
 export async function deleteSponsor(slug: string): Promise<boolean> {
   const rows = await getDb().delete(sponsors).where(eq(sponsors.slug, slug)).returning({ slug: sponsors.slug });
+  return rows.length > 0;
+}
+
+// Positions
+
+export async function createPosition(value: PositionValue) {
+  const db = getDb();
+  const [{ last }] = await db
+    .select({ last: max(positions.position) })
+    .from(positions)
+    .then((rows) => rows as [{ last: number | null }]);
+  await db.insert(positions).values({ ...value, position: (last ?? -1) + 1 });
+}
+
+export async function updatePosition(id: string, value: PositionValue): Promise<boolean> {
+  const rows = await getDb().update(positions).set(value).where(eq(positions.id, id)).returning({ id: positions.id });
+  return rows.length > 0;
+}
+
+export async function deletePosition(id: string): Promise<boolean> {
+  const rows = await getDb().delete(positions).where(eq(positions.id, id)).returning({ id: positions.id });
   return rows.length > 0;
 }
 

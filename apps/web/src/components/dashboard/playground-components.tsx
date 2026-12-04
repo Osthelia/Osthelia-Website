@@ -2,7 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { LOCALE_CATALOG } from "@/i18n/locales";
+import { localeInfo } from "@/i18n/routing";
+import { LocaleFlag } from "@/components/ui/locale-flag";
 import { LastUpdated } from "./last-updated";
+import { SelectField } from "./select-field";
 import { MatchesWidget, ModificationsWidget, SponsorsWidget, TournamentsWidget, type MatchItem, type TournamentItem, type TournamentTab } from "./widgets";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
 
@@ -76,6 +80,7 @@ export function PlaygroundComponents() {
   const w = useTranslations("dashboard.playground.components.widgets");
   const [tab, setTab] = useState<TournamentTab>("live");
   const [page, setPage] = useState(1);
+  const [language, setLanguage] = useState("fr");
 
   return (
     <section className="flex flex-col gap-4">
@@ -83,6 +88,33 @@ export function PlaygroundComponents() {
         <h2 className="text-lg font-semibold tracking-tight">{t("title")}</h2>
         <p className="text-sm text-muted-foreground">{t("lead")}</p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("localePicker.title")}</CardTitle>
+          <CardDescription>{t("localePicker.lead")}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <SelectField
+            className="max-w-xs"
+            aria-label={t("localePicker.title")}
+            value={language}
+            onValueChange={setLanguage}
+            options={Object.keys(LOCALE_CATALOG).map((code) => ({
+              value: code,
+              label: localeInfo(code).name,
+              keywords: [localeInfo(code).code],
+              icon: <LocaleFlag locale={code} />,
+            }))}
+          />
+          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <LocaleFlag locale="fr" />
+            <LocaleFlag locale="ja" />
+            <LocaleFlag locale="unknown" />
+            <span>{t("localePicker.fallback")}</span>
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

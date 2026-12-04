@@ -1,5 +1,14 @@
-import { asc, count, desc, max, sum } from "drizzle-orm";
-import { financeEntries, getDb, sponsors } from "@osthelia/db";
+import { asc, count, desc, eq, max, sum } from "drizzle-orm";
+import { financeEntries, getDb, positions, sponsors } from "@osthelia/db";
+
+export async function listPositions() {
+  return getDb().select().from(positions).orderBy(asc(positions.position), asc(positions.createdAt));
+}
+
+/** Positions shown on the public recruitment page. */
+export async function listOpenPositions() {
+  return getDb().select().from(positions).where(eq(positions.isOpen, true)).orderBy(asc(positions.position), asc(positions.createdAt));
+}
 
 export async function listSponsors() {
   return getDb().select().from(sponsors).orderBy(asc(sponsors.position), asc(sponsors.name));

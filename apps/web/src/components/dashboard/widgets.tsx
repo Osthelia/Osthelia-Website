@@ -1,3 +1,5 @@
+"use client";
+
 import { Building2, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DateTime } from "./date-time";

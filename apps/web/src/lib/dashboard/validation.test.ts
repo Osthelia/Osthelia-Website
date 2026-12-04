@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAmountToCents, slugify, validateFinanceEntry, validateSponsor } from "./validation";
+import { EMPTY_POSITION, parseAmountToCents, slugify, validateFinanceEntry, validatePosition, validateSponsor } from "./validation";
 
 describe("parseAmountToCents", () => {
   it("accepts comma and dot decimals", () => {
@@ -42,5 +42,25 @@ describe("validateSponsor", () => {
       ok: false,
       errors: { name: "required", href: "invalidUrl", description: "required" },
     });
+  });
+});
+
+describe("validatePosition", () => {
+  const filled = { ...EMPTY_POSITION, area: "design", title: "Designer", description: "Draws things" };
+
+  it("reports the missing fields", () => {
+    expect(validatePosition(EMPTY_POSITION)).toEqual({ ok: false, errors: { area: "required", title: "required", description: "required" } });
+  });
+
+  it("rejects an unknown area and a too long title", () => {
+    expect(validatePosition({ ...filled, area: "cooking", title: "x".repeat(101) })).toEqual({
+      ok: false,
+      errors: { area: "invalidChoice", title: "tooLong" },
+    });
+  });
+
+  it("accepts a complete position, open by default", () => {
+    const result = validatePosition(filled);
+    expect(result.ok && result.value.isOpen).toBe(true);
   });
 });

@@ -11,8 +11,8 @@ export const BOARD_EMAIL = "board@osthelia.org";
 /** Last edit of the legal pages (ISO date), shown as "last updated". Bump it when their content changes. */
 export const LEGAL_UPDATED_AT = "2026-12-04";
 
-/** Ko-fi page. Unset = the option shows as "coming soon" in the support dialog, the footer link is hidden. */
-export const KOFI_URL = process.env.NEXT_PUBLIC_KOFI_URL || null;
+/** Ko-fi page, overridable with NEXT_PUBLIC_KOFI_URL. */
+export const KOFI_URL = process.env.NEXT_PUBLIC_KOFI_URL || "https://ko-fi.com/osthelia";
 
 export const SOCIALS = {
   discord: "https://discord.gg/kFHNN8cDXJ",

@@ -8,8 +8,8 @@ import { HELLOASSO_URL, KOFI_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const OPTIONS = [
-  { key: "kofi", href: KOFI_URL },
   { key: "helloasso", href: HELLOASSO_URL },
+  { key: "kofi", href: KOFI_URL },
 ] as const;
 
 const SupportContext = createContext<{ open: () => void } | null>(null);
@@ -71,11 +71,11 @@ function SupportDialog({ open, onClose }: { open: boolean; onClose: () => void }
             <li key={key}>
               {href ? (
                 <a className="support-option" href={href} target="_blank" rel="noopener noreferrer" onClick={onClose}>
-                  <OptionBody name={t(`${key}.name`)} body={t(`${key}.body`)} icon={<ArrowUpRight aria-hidden="true" strokeWidth={1.6} />} />
+                  <OptionBody name={t(`${key}.name`)} body={t(`${key}.body`)} fee={t(`${key}.fee`)} icon={<ArrowUpRight aria-hidden="true" strokeWidth={1.6} />} />
                 </a>
               ) : (
                 <div className={cn("support-option", "is-disabled")} aria-disabled="true">
-                  <OptionBody name={t(`${key}.name`)} body={t(`${key}.body`)} icon={<span className="tag">{t("unavailable")}</span>} />
+                  <OptionBody name={t(`${key}.name`)} body={t(`${key}.body`)} fee={t(`${key}.fee`)} icon={<span className="tag">{t("unavailable")}</span>} />
                 </div>
               )}
             </li>
@@ -86,12 +86,13 @@ function SupportDialog({ open, onClose }: { open: boolean; onClose: () => void }
   );
 }
 
-function OptionBody({ name, body, icon }: { name: string; body: string; icon: React.ReactNode }) {
+function OptionBody({ name, body, fee, icon }: { name: string; body: string; fee: string; icon: React.ReactNode }) {
   return (
     <>
       <span className="support-option-text">
         <strong>{name}</strong>
         <span>{body}</span>
+        <span className="support-fee">{fee}</span>
       </span>
       {icon}
     </>

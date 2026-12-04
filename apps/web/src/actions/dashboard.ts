@@ -1,9 +1,29 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createFinanceEntry, createSponsor, deleteFinanceEntry, deleteSponsor, isUniqueViolation, updateFinanceEntry, updateSponsor } from "@/db/mutations";
+import {
+  createFinanceEntry,
+  createPosition,
+  createSponsor,
+  deleteFinanceEntry,
+  deletePosition,
+  deleteSponsor,
+  isUniqueViolation,
+  updateFinanceEntry,
+  updatePosition,
+  updateSponsor,
+} from "@/db/mutations";
 import { isDashboardEnabled } from "@/lib/dashboard/access";
-import { str, validateFinanceEntry, validateSponsor, type FieldErrors, type FinanceInput, type SponsorInput } from "@/lib/dashboard/validation";
+import {
+  str,
+  validateFinanceEntry,
+  validatePosition,
+  validateSponsor,
+  type FieldErrors,
+  type FinanceInput,
+  type PositionInput,
+  type SponsorInput,
+} from "@/lib/dashboard/validation";
 
 export type ActionResult = { ok: true } | { ok: false; reason: "disabled" | "notFound" | "failed"; errors?: FieldErrors };
 
@@ -40,6 +60,20 @@ export async function saveSponsor(slug: string | null, input: Partial<SponsorInp
 export async function removeSponsor(slug: string): Promise<ActionResult> {
   if (!isDashboardEnabled()) return disabled;
   return guarded(() => deleteSponsor(str(slug)));
+}
+
+// Positions
+
+export async function savePosition(id: string | null, input: Partial<PositionInput>): Promise<ActionResult> {
+  if (!isDashboardEnabled()) return disabled;
+  const result = validatePosition(input);
+  if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+  return id ? guarded(() => updatePosition(str(id), result.value)) : guarded(() => createPosition(result.value));
+}
+
+export async function removePosition(id: string): Promise<ActionResult> {
+  if (!isDashboardEnabled()) return disabled;
+  return guarded(() => deletePosition(str(id)));
 }
 
 // Finance entries

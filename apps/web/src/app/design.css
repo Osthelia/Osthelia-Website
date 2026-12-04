@@ -270,6 +270,11 @@
     color: var(--color-ink-muted);
     font-size: 14px;
   }
+  .support-option-text .support-fee {
+    color: var(--color-violet);
+    font-size: 13px;
+    font-weight: 600;
+  }
   .support-option svg {
     width: 20px;
     height: 20px;
@@ -299,6 +304,144 @@
   .icon-btn svg {
     width: 20px;
     height: 20px;
+  }
+  .locale-switcher {
+    position: relative;
+  }
+  .locale-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .locale-trigger:hover,
+  .locale-trigger[aria-expanded="true"] {
+    border-color: var(--color-night-muted);
+  }
+  .locale-trigger:active {
+    transform: scale(0.97);
+  }
+  .locale-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--color-ink-muted);
+    transition: transform 0.15s ease;
+  }
+  .locale-trigger[aria-expanded="true"] .locale-chevron {
+    transform: rotate(180deg);
+  }
+  .locale-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: 30;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 6px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(10, 6, 18, 0.16);
+  }
+  .locale-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 2px 6px;
+    padding: 0 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    color: var(--color-ink-muted);
+  }
+  .locale-search:focus-within {
+    border-color: var(--color-violet-bright);
+  }
+  .locale-search svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .locale-search input {
+    width: 100%;
+    height: 38px;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .locale-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 296px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+  .locale-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    color: var(--color-ink);
+    font-size: 15px;
+    transition:
+      background-color 0.12s ease,
+      transform 0.1s ease;
+  }
+  .locale-option:hover,
+  .locale-option:focus-visible {
+    background: var(--color-soft);
+    color: var(--color-ink);
+  }
+  .locale-option:active {
+    transform: scale(0.98);
+  }
+  .locale-option[aria-current="true"] {
+    background: var(--color-soft);
+    font-weight: 600;
+  }
+  .locale-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .locale-option-code {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .locale-check {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--color-violet);
+  }
+  .locale-empty {
+    margin: 0;
+    padding: 16px 10px;
+    color: var(--color-ink-muted);
+    font-size: 14px;
+    text-align: center;
   }
   .text-link {
     display: inline-flex;
@@ -941,13 +1084,18 @@
     justify-content: center;
     height: 104px;
     border-radius: 14px;
-    border: 1px dashed var(--color-night-muted);
     background: var(--color-soft);
     color: var(--color-ink-muted);
     font-family: var(--font-mono);
     letter-spacing: 0.24em;
     font-size: 13px;
     margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .sponsor-logo img {
+    max-width: 80%;
+    max-height: 72px;
+    object-fit: contain;
   }
   .sponsor-card {
     display: flex;
@@ -1406,6 +1554,23 @@
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+  .position-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+  }
+  .position-dialog {
+    width: min(640px, calc(100vw - 32px));
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+  .position-dialog .support-panel {
+    padding-right: 64px;
+  }
+  .position-full {
+    margin-top: 16px;
   }
   .team-bio {
     margin: 18px 0 0;

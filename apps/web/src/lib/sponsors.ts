@@ -1,3 +1,11 @@
-export type Sponsor = { slug: string; name: string; href: string };
+import { cache } from "react";
+import { listSponsors } from "@/db/queries";
 
-export const SPONSORS: Sponsor[] = [];
+/** Sponsors for the public site, empty when the database cannot be reached. */
+export const getSponsors = cache(async () => {
+  try {
+    return await listSponsors();
+  } catch {
+    return [];
+  }
+});

@@ -12,7 +12,9 @@
     "closeMenu": "Close menu",
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
-    "language": "Language"
+    "language": "Language",
+    "languageSearch": "Search a language...",
+    "languageEmpty": "No language found."
   },
   "nav": {
     "projects": "Projects",
@@ -165,9 +167,7 @@
     "bandTitle": "Want to help us stay independent?",
     "bandBody": "A partnership or a donation, every bit of help keeps us from making communities pay.",
     "becomePartner": "Become a partner",
-    "items": {
-      "uptimerobot": "UptimeRobot sponsors Osthelia with advanced monitoring through its program for non-profits. Our sites and services are watched around the clock, without spending money that belongs to the community."
-    },
+    "empty": "No sponsors yet. Be the first to support Osthelia.",
     "support": "Support us"
   },
   "contact": {
@@ -242,13 +242,15 @@
     "lead": "Osthelia stays free and independent thanks to you. Pick the platform that suits you.",
     "close": "Close",
     "unavailable": "Coming soon",
-    "kofi": {
-      "name": "Ko-fi",
-      "body": "A one-off or monthly donation, no commitment."
-    },
     "helloasso": {
       "name": "HelloAsso",
-      "body": "A donation to the non-profit, through a platform made for associations."
+      "body": "A donation to the non-profit, through a platform made for associations.",
+      "fee": "No fee"
+    },
+    "kofi": {
+      "name": "Ko-fi",
+      "body": "A one-off or monthly donation, no commitment.",
+      "fee": "Small fee"
     }
   },
   "team": {
@@ -271,6 +273,76 @@
     "joinTitle": "Want to join us?",
     "joinBody": "Osthelia is built by its community. If you want to lend a hand, there is probably a place for you.",
     "joinCta": "Recruitment and contribution"
+  },
+  "recruitment": {
+    "eyebrow": "Association",
+    "title": "Recruitment",
+    "lead": "Osthelia is run by volunteers. If you want to help build the esport we believe in, there is probably a place for you.",
+    "expectations": {
+      "eyebrow": "What we expect",
+      "title": "No résumé needed, motivation is.",
+      "lead": "We look for people who recognise themselves in what we do, whatever their background.",
+      "items": {
+        "passion": {
+          "title": "Passion",
+          "body": "You love esport and want to make it better, not just watch it."
+        },
+        "scene": {
+          "title": "Part of the scene",
+          "body": "You follow the competitions and you know the community and its needs. You know what is missing because you have lived it."
+        },
+        "values": {
+          "title": "Our values",
+          "body": "Inclusion, ethics, equity, transparency, ecology and privacy: you share them, and they show in the way you work."
+        },
+        "pace": {
+          "title": "Commitment at your own pace",
+          "body": "Everyone is a volunteer with a life outside Osthelia. What we ask for is reliability and communication, not hours."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "How to apply",
+      "title": "A simple application, no form.",
+      "lead": "Write to us by email or on Discord, whichever you prefer. A spontaneous application is always welcome.",
+      "steps": {
+        "choose": {
+          "title": "Pick a position",
+          "body": "Find an open position in the list below, or suggest a role that is not listed."
+        },
+        "write": {
+          "title": "Introduce yourself",
+          "body": "Tell us who you are, what motivates you and what you would like to bring. A few lines are enough."
+        },
+        "talk": {
+          "title": "Let's talk",
+          "body": "We get back to you quickly to chat, then introduce you to the team and the projects."
+        }
+      },
+      "bandTitle": "Where to write",
+      "bandBody": "By email at {email}, or directly on our Discord server.",
+      "mail": "Send an email",
+      "discord": "Join the Discord",
+      "spontaneousSubject": "Spontaneous application"
+    },
+    "positions": {
+      "eyebrow": "Open positions",
+      "title": "What we are looking for right now.",
+      "lead": "The positions below are open today. None of them fits your profile? Write to us anyway.",
+      "empty": "No position is open at the moment, but spontaneous applications are welcome.",
+      "unavailable": "The list of positions could not be loaded. Try again in a moment, or write to us directly.",
+      "readMore": "Read more",
+      "close": "Close",
+      "apply": "Apply",
+      "applySubject": "Application: {title}",
+      "areas": {
+        "development": "Development",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Writing and coverage",
+        "community": "Community and moderation"
+      }
+    }
   },
   "transparency": {
     "eyebrow": "Association",
@@ -335,6 +407,7 @@
       "manage": "Manage",
       "overview": "Overview",
       "sponsors": "Sponsors",
+      "positions": "Positions",
       "finance": "Finances",
       "backToSite": "Back to the site",
       "playground": "Playground"
@@ -435,6 +508,41 @@
       },
       "hints": {
         "logo": "Address of an image. Without a logo, the initials are shown."
+      }
+    },
+    "positions": {
+      "title": "Positions",
+      "lead": "The positions shown on the recruitment page. A closed position stays here but is no longer public.",
+      "addTitle": "Add a position",
+      "editTitle": "Edit the position",
+      "empty": "No position yet.",
+      "searchPlaceholder": "Search a position",
+      "allAreas": "All areas",
+      "allStatuses": "All statuses",
+      "columns": {
+        "title": "Title",
+        "area": "Area",
+        "status": "Status"
+      },
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "area": "Area",
+        "status": "Status"
+      },
+      "hints": {
+        "status": "Only open positions are visible on the site."
+      },
+      "statuses": {
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "areas": {
+        "development": "Development",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Writing and coverage",
+        "community": "Community and moderation"
       }
     },
     "finance": {
@@ -542,6 +650,11 @@
       "components": {
         "title": "Components",
         "lead": "Reusable building blocks of the dashboard, newest first.",
+        "localePicker": {
+          "title": "Language picker",
+          "lead": "Searchable list of every language the site knows, with its flag. The public site uses a dropdown with the same data.",
+          "fallback": "A language without a known flag shows a globe."
+        },
         "lastUpdated": {
           "title": "Last updated",
           "lead": "Relative time that refreshes by itself, the exact date and time (in the chosen time zone) show on hover."
@@ -648,9 +761,7 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": [
-          "For any question about this notice, write to us."
-        ],
+        "paragraphs": ["For any question about this notice, write to us."],
         "mail": "contact"
       }
     ]
@@ -742,15 +853,8 @@
       {
         "id": "today",
         "title": "Where we use AI today",
-        "paragraphs": [
-          "AI assists us on the following tasks, and a person reviews the result every time."
-        ],
-        "items": [
-          "Source code: occasional assistance on the code itself.",
-          "Code review.",
-          "Translation.",
-          "Security review of our source code."
-        ]
+        "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
+        "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
       },
       {
         "id": "gcsRoster",
@@ -769,9 +873,7 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": [
-          "If you have a question or a concern about how we use AI, write to us."
-        ],
+        "paragraphs": ["If you have a question or a concern about how we use AI, write to us."],
         "mail": "contact"
       }
     ]

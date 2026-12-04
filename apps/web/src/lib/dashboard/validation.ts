@@ -1,4 +1,11 @@
-import { FINANCE_CATEGORIES, FINANCE_TYPES, type FinanceCategoryValue, type FinanceTypeValue } from "@osthelia/db/options";
+import {
+  FINANCE_CATEGORIES,
+  FINANCE_TYPES,
+  POSITION_AREAS,
+  type FinanceCategoryValue,
+  type FinanceTypeValue,
+  type PositionAreaValue,
+} from "@osthelia/db/options";
 
 /** Error codes, translated under `dashboard.errors` in the messages. */
 export type ErrorCode = "required" | "tooLong" | "invalidUrl" | "invalidChoice" | "invalidAmount" | "invalidDate" | "invalidSlug" | "duplicate";
@@ -9,6 +16,7 @@ export type Validation<V, K extends string> = { ok: true; value: V } | { ok: fal
 const NAME_MAX = 100;
 const LABEL_MAX = 200;
 const DESCRIPTION_MAX = 500;
+const POSITION_DESCRIPTION_MAX = 3000;
 const URL_MAX = 500;
 const AMOUNT_MAX_CENTS = 100_000_000;
 
@@ -74,6 +82,28 @@ export function validateSponsor(raw: Partial<SponsorInput>): Validation<SponsorV
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
   return { ok: true, value: { name, href, logo: logo || null, description } };
+}
+
+// Positions
+
+export type PositionInput = { area: string; isOpen: boolean; title: string; description: string };
+export type PositionValue = { area: PositionAreaValue; isOpen: boolean; title: string; description: string };
+export type PositionErrorKey = "area" | "title" | "description";
+
+export const EMPTY_POSITION: PositionInput = { area: "", isOpen: true, title: "", description: "" };
+
+export function validatePosition(raw: Partial<PositionInput>): Validation<PositionValue, PositionErrorKey> {
+  const errors: FieldErrors<PositionErrorKey> = {};
+  const area = str(raw.area);
+  const title = str(raw.title);
+  const description = str(raw.description);
+
+  if (!oneOf(POSITION_AREAS, area)) errors.area = area ? "invalidChoice" : "required";
+  checkText(errors, "title", title, NAME_MAX, true);
+  checkText(errors, "description", description, POSITION_DESCRIPTION_MAX, true);
+
+  if (Object.keys(errors).length > 0 || !oneOf(POSITION_AREAS, area)) return { ok: false, errors };
+  return { ok: true, value: { area, isOpen: raw.isOpen !== false, title, description } };
 }
 
 // Finance entries

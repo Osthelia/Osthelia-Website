@@ -4,10 +4,11 @@ import { Clock, Languages, MonitorIcon, MoonIcon, Palette, Rows2, Rows3, PanelLe
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { localeDisplay, routing, type AppLocale } from "@/i18n/routing";
+import { localeInfo, routing } from "@/i18n/routing";
+import { LocaleFlag } from "@/components/ui/locale-flag";
+import { SelectField } from "./select-field";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Segmented } from "@osthelia/dashboard-ui/components/segmented";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@osthelia/dashboard-ui/components/select";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@osthelia/dashboard-ui/components/sheet";
 import { useTheme } from "@osthelia/dashboard-ui/components/theme-provider";
 import { useDashboardSettings } from "./settings-provider";
@@ -53,10 +54,13 @@ export function SettingsMenu() {
   useEffect(() => {
     setZones(Intl.supportedValuesOf("timeZone"));
   }, []);
-  const zoneOptions = useMemo(
-    () => (timeZoneSetting !== "auto" && !zones.includes(timeZoneSetting) ? [timeZoneSetting, ...zones] : zones),
-    [zones, timeZoneSetting],
-  );
+  const timezoneOptions = useMemo(() => {
+    const list = timeZoneSetting !== "auto" && !zones.includes(timeZoneSetting) ? [timeZoneSetting, ...zones] : zones;
+    return [
+      { value: "auto", label: t("timezoneAuto", { zone: timeZone }) },
+      ...list.map((zone) => ({ value: zone, label: zone.replaceAll("_", " "), keywords: [zone] })),
+    ];
+  }, [zones, timeZoneSetting, timeZone, t]);
 
   return (
     <Sheet>
@@ -86,28 +90,28 @@ export function SettingsMenu() {
           </Section>
 
           <Section icon={Languages} title={t("language")}>
-            <Segmented
-              label={t("language")}
-              value={locale as AppLocale}
+            <SelectField
+              aria-label={t("language")}
+              value={locale}
               onValueChange={(code) => router.replace(pathname, { locale: code })}
-              options={routing.locales.map((code) => ({ value: code, label: localeDisplay[code].name }))}
+              searchable={routing.locales.length > 6}
+              options={routing.locales.map((code) => ({
+                value: code,
+                label: localeInfo(code).name,
+                keywords: [code, localeInfo(code).code],
+                icon: <LocaleFlag locale={code} />,
+              }))}
             />
           </Section>
 
           <Section icon={Clock} title={t("timezone")}>
-            <Select value={timeZoneSetting} onValueChange={setTimeZoneSetting}>
-              <SelectTrigger aria-label={t("timezone")} className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="max-h-72">
-                <SelectItem value="auto">{t("timezoneAuto", { zone: timeZone })}</SelectItem>
-                {zoneOptions.map((zone) => (
-                  <SelectItem key={zone} value={zone}>
-                    {zone.replaceAll("_", " ")}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SelectField
+              aria-label={t("timezone")}
+              value={timeZoneSetting}
+              onValueChange={setTimeZoneSetting}
+              searchable
+              options={timezoneOptions}
+            />
             <div className="flex flex-col gap-0.5 rounded-xl bg-muted px-3 py-2">
               <span className="text-xs text-muted-foreground">{t("timezoneNow")}</span>
               <ZoneClock timeZone={timeZone} locale={locale} />

@@ -8,6 +8,13 @@
       "when": 1796332377158,
       "tag": "0000_daffy_energizer",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796341295049,
+      "tag": "0001_tense_kitty_pryde",
+      "breakpoints": true
     }
   ]
 }
