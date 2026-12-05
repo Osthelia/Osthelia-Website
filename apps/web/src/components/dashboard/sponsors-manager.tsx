@@ -58,7 +58,14 @@ function SponsorForm({ sponsor, onDone }: { sponsor?: SponsorRow; onDone: () => 
         <FormField id={`${id}-logo`} label={t("fields.logo")} error={errors.logo} hint={t("hints.logo")}>
           <Input id={`${id}-logo`} value={values.logo} onChange={(e) => set("logo", e.target.value)} placeholder="https://" aria-invalid={!!errors.logo} />
         </FormField>
-        <FormField id={`${id}-description`} label={t("fields.description")} required error={errors.description} className="sm:col-span-2">
+        <FormField
+          id={`${id}-description`}
+          label={t("fields.description")}
+          hint={t("hints.description")}
+          required
+          error={errors.description}
+          className="sm:col-span-2"
+        >
           <Textarea
             id={`${id}-description`}
             rows={3}

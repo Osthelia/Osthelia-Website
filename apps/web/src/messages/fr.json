@@ -606,7 +606,8 @@
         "description": "Description"
       },
       "hints": {
-        "logo": "Adresse d'une image. Sans logo, les initiales sont affichées."
+        "logo": "Adresse d'une image. Sans logo, les initiales sont affichées.",
+        "description": "Le Markdown est supporté (gras, listes, liens)."
       }
     },
     "positions": {

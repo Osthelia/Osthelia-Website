@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHead } from "@/components/ui/section-head";
 import { getSponsors } from "@/lib/sponsors";
+import { Markdown } from "./markdown";
 import { SponsorLogo } from "./sponsor-logo";
 import { SupportButton } from "./support-dialog";
 
@@ -21,7 +22,7 @@ export async function Sponsors() {
                 <h3 className="h3">{sponsor.name}</h3>
                 <span className="tag">{t("tier")}</span>
               </div>
-              {sponsor.description ? <p className="desc">{sponsor.description}</p> : null}
+              {sponsor.description ? <Markdown className="desc">{sponsor.description}</Markdown> : null}
               <a className="text-link" href={sponsor.href} target="_blank" rel="noopener noreferrer">
                 {t("visit", { name: sponsor.name })}
                 <ArrowRight aria-hidden="true" strokeWidth={1.6} />

@@ -79,7 +79,14 @@ function PositionForm({ position, onDone }: { position?: PositionRow; onDone: ()
         <FormField id={`${id}-title`} label={t("fields.title")} required error={errors.title} className="sm:col-span-2">
           <Input id={`${id}-title`} value={values.title} onChange={(e) => set("title", e.target.value)} aria-invalid={!!errors.title} />
         </FormField>
-        <FormField id={`${id}-description`} label={t("fields.description")} hint={t("hints.description")} required error={errors.description} className="sm:col-span-2">
+        <FormField
+          id={`${id}-description`}
+          label={t("fields.description")}
+          hint={t("hints.description")}
+          required
+          error={errors.description}
+          className="sm:col-span-2"
+        >
           <Textarea
             id={`${id}-description`}
             rows={8}
