@@ -630,7 +630,8 @@
         "status": "Statut"
       },
       "hints": {
-        "status": "Seuls les postes ouverts sont visibles sur le site."
+        "status": "Seuls les postes ouverts sont visibles sur le site.",
+        "description": "Le Markdown est supporté (gras, listes, liens)."
       },
       "statuses": {
         "open": "Ouvert",

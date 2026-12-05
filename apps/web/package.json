@@ -28,6 +28,7 @@
     "pg": "^8.23.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "react-markdown": "^10.1.0",
     "resend": "^6.42.0",
     "tailwind-merge": "^3.7.0"
   },

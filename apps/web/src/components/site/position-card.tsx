@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
+import { Markdown } from "@/components/site/markdown";
 import { Button, ButtonLink } from "@/components/ui/button";
 
 type Props = { title: string; description: string; applyHref: string };
@@ -11,7 +12,7 @@ type Props = { title: string; description: string; applyHref: string };
 export function PositionCard({ title, description, applyHref }: Props) {
   const t = useTranslations("recruitment.positions");
   const titleId = useId();
-  const textRef = useRef<HTMLParagraphElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [truncated, setTruncated] = useState(false);
 
@@ -31,9 +32,9 @@ export function PositionCard({ title, description, applyHref }: Props) {
   return (
     <article className="card team-card">
       <h4 className="h3">{title}</h4>
-      <p ref={textRef} className="team-bio position-desc">
-        {description}
-      </p>
+      <div ref={textRef} className="team-bio position-desc">
+        <Markdown>{description}</Markdown>
+      </div>
       <div className="cta-row">
         {truncated ? (
           <Button variant="secondary" small aria-haspopup="dialog" onClick={() => dialogRef.current?.showModal()}>
@@ -61,7 +62,9 @@ export function PositionCard({ title, description, applyHref }: Props) {
           <h3 id={titleId} className="h3">
             {title}
           </h3>
-          <p className="team-bio position-full">{description}</p>
+          <div className="team-bio position-full">
+            <Markdown>{description}</Markdown>
+          </div>
           <div className="cta-row">
             <ButtonLink href={applyHref} variant="primary" small onClick={close}>
               {t("apply")}

@@ -1653,6 +1653,37 @@
     -webkit-line-clamp: 5;
     overflow: hidden;
   }
+  .team-bio:has(.markdown) {
+    white-space: normal;
+  }
+  .markdown > :first-child {
+    margin-top: 0;
+  }
+  .markdown > :last-child {
+    margin-bottom: 0;
+  }
+  .markdown p,
+  .markdown ul,
+  .markdown ol {
+    margin: 0 0 10px;
+  }
+  .markdown ul,
+  .markdown ol {
+    padding-left: 20px;
+  }
+  .markdown ul {
+    list-style: disc;
+  }
+  .markdown ol {
+    list-style: decimal;
+  }
+  .markdown a {
+    color: var(--color-violet);
+    text-decoration: underline;
+  }
+  .markdown strong {
+    color: var(--color-ink);
+  }
   .position-dialog {
     width: min(640px, calc(100vw - 32px));
     max-height: calc(100dvh - 64px);

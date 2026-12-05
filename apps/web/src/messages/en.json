@@ -630,7 +630,8 @@
         "status": "Status"
       },
       "hints": {
-        "status": "Only open positions are visible on the site."
+        "status": "Only open positions are visible on the site.",
+        "description": "Markdown is supported (bold, lists, links)."
       },
       "statuses": {
         "open": "Open",
