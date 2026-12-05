@@ -13,6 +13,33 @@ export type FinanceEntry = {
   sourceUrl?: string;
 };
 
+/** A ledger entry as exposed publicly (page and API), with a single description. */
+export type PublicFinanceEntry = Omit<FinanceEntry, "description"> & { description?: string };
+
+/** Database row shape needed to build a public entry. */
+type FinanceRowLike = {
+  date: string;
+  type: FinanceEntry["type"];
+  category: FinanceCategory;
+  label: string;
+  description: string | null;
+  amountCents: number;
+  sourceUrl: string | null;
+};
+
+/** Drops internal fields (id, timestamps) and converts cents to euros. */
+export function toPublicFinanceEntry(row: FinanceRowLike): PublicFinanceEntry {
+  return {
+    date: row.date,
+    type: row.type,
+    category: row.category,
+    label: row.label,
+    ...(row.description ? { description: row.description } : {}),
+    amount: row.amountCents / 100,
+    ...(row.sourceUrl ? { sourceUrl: row.sourceUrl } : {}),
+  };
+}
+
 const KDRIVE = "https://kdrive.infomaniak.com/app/share/3832823";
 
 // Latest entries last. Keep the cents exact, the totals are computed from them.

@@ -454,6 +454,7 @@
       "expense": "Total des dépenses",
       "balance": "Solde",
       "ledger": "Registre des mouvements",
+      "unavailable": "Le registre est momentanément indisponible, réessayez dans quelques instants.",
       "count": "{count, plural, =0 {Aucun mouvement} one {# mouvement} other {# mouvements}}",
       "period": {
         "label": "Période affichée",

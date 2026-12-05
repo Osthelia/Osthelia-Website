@@ -25,7 +25,7 @@ await db.transaction(async (tx) => {
       type: entry.type,
       category: entry.category,
       label: entry.label,
-      description: entry.description?.fr ?? null,
+      description: entry.description?.en ?? null,
       amountCents: Math.round(entry.amount * 100),
       sourceUrl: entry.sourceUrl ?? null,
     })),

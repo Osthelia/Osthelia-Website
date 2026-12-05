@@ -1,17 +1,30 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FinanceLedger, type LedgerEntry } from "@/components/site/finance-ledger";
+import { FinanceLedger } from "@/components/site/finance-ledger";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHead } from "@/components/ui/page-head";
 import { Eyebrow } from "@/components/ui/section-head";
+import { listPublicFinanceEntries } from "@/db/queries";
 import { type AppLocale } from "@/i18n/routing";
-import { FINANCE_ENTRIES, getFinanceSummary } from "@/lib/finance";
+import { getFinanceSummary } from "@/lib/finance";
 import { SOCIALS } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
+// Entries are edited in the dashboard, so the page is rendered on each request.
+export const dynamic = "force-dynamic";
+
 const PROVIDERS = ["infomaniak", "bunny", "exoscale"] as const;
+
+async function loadEntries() {
+  try {
+    return await listPublicFinanceEntries();
+  } catch (error) {
+    console.error("[transparency] could not load the finance entries", error);
+    return null;
+  }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -24,11 +37,7 @@ export default async function TransparencyPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("transparency");
 
-  const summary = getFinanceSummary(FINANCE_ENTRIES);
-  const entries: LedgerEntry[] = FINANCE_ENTRIES.map(({ description, ...entry }) => ({
-    ...entry,
-    description: description?.[locale as AppLocale],
-  }));
+  const entries = await loadEntries();
 
   return (
     <>
@@ -98,7 +107,13 @@ export default async function TransparencyPage({ params }: Props) {
             <p className="lead">{t("finance.lead")}</p>
           </div>
 
-          <FinanceLedger entries={entries} balance={summary.balance} />
+          {entries === null ? (
+            <p className="card muted" role="status">
+              {t("finance.unavailable")}
+            </p>
+          ) : (
+            <FinanceLedger entries={entries} balance={getFinanceSummary(entries).balance} />
+          )}
         </div>
       </section>
     </>

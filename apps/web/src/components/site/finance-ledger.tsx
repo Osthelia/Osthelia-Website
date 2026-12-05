@@ -4,10 +4,10 @@ import { ArrowUpRight, CalendarRange, ChevronLeft, ChevronRight } from "lucide-r
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
-import { getFinanceSummary, type FinanceEntry } from "@/lib/finance";
+import { getFinanceSummary, type PublicFinanceEntry } from "@/lib/finance";
 import { cn } from "@/lib/utils";
 
-export type LedgerEntry = Omit<FinanceEntry, "description"> & { description?: string };
+export type LedgerEntry = PublicFinanceEntry;
 
 const PERIODS = [3, 6, 12, "all"] as const;
 type Period = (typeof PERIODS)[number];

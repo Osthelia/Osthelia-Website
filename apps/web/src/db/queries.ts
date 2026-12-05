@@ -1,5 +1,6 @@
 import { asc, count, desc, eq, max, sum } from "drizzle-orm";
 import { financeEntries, getDb, positions, sponsors } from "@osthelia/db";
+import { toPublicFinanceEntry } from "@/lib/finance";
 
 export async function listPositions() {
   return getDb().select().from(positions).orderBy(asc(positions.position), asc(positions.createdAt));
@@ -16,6 +17,11 @@ export async function listSponsors() {
 
 export async function listFinanceEntries() {
   return getDb().select().from(financeEntries).orderBy(asc(financeEntries.date), asc(financeEntries.createdAt));
+}
+
+/** Entries exposed on the transparency page and the public API, oldest first. */
+export async function listPublicFinanceEntries() {
+  return (await listFinanceEntries()).map(toPublicFinanceEntry);
 }
 
 export async function getDashboardStats() {
