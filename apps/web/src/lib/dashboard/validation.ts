@@ -1,14 +1,41 @@
 import {
+  DONOR_TYPES,
   FINANCE_CATEGORIES,
+  FINANCE_PROJECTS,
   FINANCE_TYPES,
+  FOREIGN_CURRENCIES,
+  PARTY_KINDS,
+  PAYMENT_METHODS,
   POSITION_AREAS,
+  REIMBURSEMENT_STATUSES,
+  type DonorTypeValue,
   type FinanceCategoryValue,
+  type FinanceProjectValue,
   type FinanceTypeValue,
+  type PartyKindValue,
+  type PaymentMethodValue,
   type PositionAreaValue,
+  type ReimbursementStatusValue,
 } from "@osthelia/db/options";
 
 /** Error codes, translated under `dashboard.errors` in the messages. */
-export type ErrorCode = "required" | "tooLong" | "invalidUrl" | "invalidChoice" | "invalidAmount" | "invalidDate" | "invalidSlug" | "duplicate";
+export type ErrorCode =
+  | "required"
+  | "tooLong"
+  | "invalidUrl"
+  | "invalidChoice"
+  | "invalidAmount"
+  | "invalidDate"
+  | "invalidSlug"
+  | "invalidEmail"
+  | "duplicate"
+  | "vatTooHigh"
+  | "currencyPair"
+  | "needsAdvancer"
+  | "invalidFileType"
+  | "fileTooLarge"
+  | "notAnonymized"
+  | "uploadFailed";
 
 export type FieldErrors<K extends string = string> = Partial<Record<K, ErrorCode>>;
 export type Validation<V, K extends string> = { ok: true; value: V } | { ok: false; errors: FieldErrors<K> };
@@ -19,6 +46,9 @@ const DESCRIPTION_MAX = 500;
 const POSITION_DESCRIPTION_MAX = 3000;
 const URL_MAX = 500;
 const AMOUNT_MAX_CENTS = 100_000_000;
+const CODE_MAX = 60;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Reads an untrusted value as a trimmed string. */
 export function str(value: unknown): string {
@@ -57,7 +87,7 @@ function checkUrl(errors: FieldErrors, key: string, value: string, required: boo
   else if (!isHttpUrl(value)) errors[key] = "invalidUrl";
 }
 
-function oneOf<T extends string>(list: readonly T[], value: string): value is T {
+export function oneOf<T extends string>(list: readonly T[], value: string): value is T {
   return (list as readonly string[]).includes(value);
 }
 
@@ -106,6 +136,71 @@ export function validatePosition(raw: Partial<PositionInput>): Validation<Positi
   return { ok: true, value: { area, isOpen: typeof raw.isOpen === "boolean" ? raw.isOpen : true, title, description } };
 }
 
+// Parties (providers and donors)
+
+export type PartyInput = {
+  kind: string;
+  name: string;
+  donorType: string;
+  website: string;
+  email: string;
+  address: string;
+  taxId: string;
+  showNamePublicly: boolean;
+};
+
+export type PartyValue = {
+  kind: PartyKindValue;
+  name: string;
+  donorType: DonorTypeValue | null;
+  website: string | null;
+  email: string | null;
+  address: string | null;
+  taxId: string | null;
+  showNamePublicly: boolean;
+};
+
+export type PartyErrorKey = Exclude<keyof PartyInput, "showNamePublicly">;
+
+export const EMPTY_PARTY: PartyInput = { kind: "", name: "", donorType: "", website: "", email: "", address: "", taxId: "", showNamePublicly: false };
+
+export function validateParty(raw: Partial<PartyInput>): Validation<PartyValue, PartyErrorKey> {
+  const errors: FieldErrors<PartyErrorKey> = {};
+  const kind = str(raw.kind);
+  const name = str(raw.name);
+  const donorType = str(raw.donorType);
+  const website = str(raw.website);
+  const email = str(raw.email);
+  const address = str(raw.address);
+  const taxId = str(raw.taxId);
+
+  if (!oneOf(PARTY_KINDS, kind)) errors.kind = kind ? "invalidChoice" : "required";
+  checkText(errors, "name", name, NAME_MAX, true);
+  const isDonor = kind === "donor";
+  if (isDonor && !oneOf(DONOR_TYPES, donorType)) errors.donorType = donorType ? "invalidChoice" : "required";
+  checkUrl(errors, "website", website, false);
+  if (email && email.length > NAME_MAX) errors.email = "tooLong";
+  else if (email && !EMAIL.test(email)) errors.email = "invalidEmail";
+  checkText(errors, "address", address, DESCRIPTION_MAX, false);
+  checkText(errors, "taxId", taxId, CODE_MAX, false);
+
+  if (Object.keys(errors).length > 0 || !oneOf(PARTY_KINDS, kind)) return { ok: false, errors };
+  return {
+    ok: true,
+    value: {
+      kind,
+      name,
+      donorType: isDonor && oneOf(DONOR_TYPES, donorType) ? donorType : null,
+      website: website || null,
+      email: email || null,
+      address: address || null,
+      taxId: taxId || null,
+      // Only donors can be named publicly, a provider is always shown.
+      showNamePublicly: isDonor && raw.showNamePublicly === true,
+    },
+  };
+}
+
 // Finance entries
 
 export type FinanceInput = {
@@ -114,9 +209,21 @@ export type FinanceInput = {
   category: string;
   label: string;
   description: string;
-  /** Euros as typed, "12,50" and "12.5" are both accepted. */
+  /** Euros as typed, "12,50" and "12.5" are both accepted. Tax included. */
   amount: string;
-  sourceUrl: string;
+  partyId: string;
+  counterpartyName: string;
+  paymentMethod: string;
+  project: string;
+  documentNumber: string;
+  documentDate: string;
+  /** VAT included in the amount, in euros as typed. */
+  vat: string;
+  originalCurrency: string;
+  originalAmount: string;
+  advancedBy: string;
+  reimbursementStatus: string;
+  taxReceiptNumber: string;
 };
 
 export type FinanceValue = {
@@ -126,17 +233,50 @@ export type FinanceValue = {
   label: string;
   description: string | null;
   amountCents: number;
-  sourceUrl: string | null;
+  partyId: string | null;
+  counterpartyName: string | null;
+  paymentMethod: PaymentMethodValue;
+  project: FinanceProjectValue;
+  documentNumber: string | null;
+  documentDate: string | null;
+  vatCents: number | null;
+  originalCurrency: string | null;
+  originalAmountCents: number | null;
+  advancedBy: string | null;
+  reimbursementStatus: ReimbursementStatusValue;
+  taxReceiptNumber: string | null;
 };
 
-export type FinanceErrorKey = keyof FinanceInput;
+/** The receipt files are checked apart from the text fields, hence the extra key. */
+export type FinanceErrorKey = keyof FinanceInput | "receipt";
 
-/** "12,50" to 1250. Null when the text is not a positive amount with at most two decimals. */
-export function parseAmountToCents(text: string): number | null {
+export const EMPTY_FINANCE: FinanceInput = {
+  date: "",
+  type: "",
+  category: "",
+  label: "",
+  description: "",
+  amount: "",
+  partyId: "",
+  counterpartyName: "",
+  paymentMethod: "",
+  project: "association",
+  documentNumber: "",
+  documentDate: "",
+  vat: "",
+  originalCurrency: "",
+  originalAmount: "",
+  advancedBy: "",
+  reimbursementStatus: "none",
+  taxReceiptNumber: "",
+};
+
+/** "12,50" to 1250. Null when the text is not an amount with at most two decimals, zero only when allowed. */
+export function parseAmountToCents(text: string, allowZero = false): number | null {
   const match = /^(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(text.trim());
   if (!match) return null;
   const cents = Number(match[1]) * 100 + Number((match[2] ?? "").padEnd(2, "0"));
-  return cents > 0 && cents <= AMOUNT_MAX_CENTS ? cents : null;
+  return (allowZero ? cents >= 0 : cents > 0) && cents <= AMOUNT_MAX_CENTS ? cents : null;
 }
 
 function isRealDate(value: string): boolean {
@@ -153,7 +293,18 @@ export function validateFinanceEntry(raw: Partial<FinanceInput>): Validation<Fin
   const label = str(raw.label);
   const description = str(raw.description);
   const amount = str(raw.amount);
-  const sourceUrl = str(raw.sourceUrl);
+  const partyId = str(raw.partyId);
+  const counterpartyName = str(raw.counterpartyName);
+  const paymentMethod = str(raw.paymentMethod);
+  const project = str(raw.project);
+  const documentNumber = str(raw.documentNumber);
+  const documentDate = str(raw.documentDate);
+  const vat = str(raw.vat);
+  const originalCurrency = str(raw.originalCurrency);
+  const originalAmount = str(raw.originalAmount);
+  const advancedBy = str(raw.advancedBy);
+  const reimbursementStatus = str(raw.reimbursementStatus) || "none";
+  const taxReceiptNumber = str(raw.taxReceiptNumber);
 
   if (!date) errors.date = "required";
   else if (!isRealDate(date)) errors.date = "invalidDate";
@@ -161,22 +312,73 @@ export function validateFinanceEntry(raw: Partial<FinanceInput>): Validation<Fin
   if (!oneOf(FINANCE_CATEGORIES, category)) errors.category = category ? "invalidChoice" : "required";
   checkText(errors, "label", label, LABEL_MAX, true);
   checkText(errors, "description", description, DESCRIPTION_MAX, false);
+
   const amountCents = parseAmountToCents(amount);
   if (!amount) errors.amount = "required";
   else if (amountCents === null) errors.amount = "invalidAmount";
-  checkUrl(errors, "sourceUrl", sourceUrl, false);
 
-  if (Object.keys(errors).length > 0 || amountCents === null) return { ok: false, errors };
+  // A listed party or a free text name, one of the two is needed.
+  if (partyId && !UUID.test(partyId)) errors.partyId = "invalidChoice";
+  else if (!partyId && !counterpartyName) errors.partyId = "required";
+  checkText(errors, "counterpartyName", counterpartyName, NAME_MAX, false);
+
+  if (!oneOf(PAYMENT_METHODS, paymentMethod)) errors.paymentMethod = paymentMethod ? "invalidChoice" : "required";
+  if (!oneOf(FINANCE_PROJECTS, project)) errors.project = project ? "invalidChoice" : "required";
+
+  checkText(errors, "documentNumber", documentNumber, CODE_MAX, false);
+  if (documentDate && !isRealDate(documentDate)) errors.documentDate = "invalidDate";
+
+  const vatCents = vat ? parseAmountToCents(vat, true) : null;
+  if (vat && vatCents === null) errors.vat = "invalidAmount";
+  else if (vatCents !== null && amountCents !== null && vatCents > amountCents) errors.vat = "vatTooHigh";
+
+  // The original amount and its currency only make sense together.
+  const originalCents = originalAmount ? parseAmountToCents(originalAmount) : null;
+  if (originalCurrency && !oneOf(FOREIGN_CURRENCIES, originalCurrency)) errors.originalCurrency = "invalidChoice";
+  else if (originalAmount && originalCents === null) errors.originalAmount = "invalidAmount";
+  else if (originalCurrency && !originalAmount) errors.originalAmount = "currencyPair";
+  else if (originalAmount && !originalCurrency) errors.originalCurrency = "currencyPair";
+
+  // Reimbursement and tax receipts only apply to one direction of money.
+  const isExpense = type === "expense";
+  const isIncome = type === "income";
+  checkText(errors, "advancedBy", advancedBy, NAME_MAX, false);
+  if (!oneOf(REIMBURSEMENT_STATUSES, reimbursementStatus)) errors.reimbursementStatus = "invalidChoice";
+  else if (isExpense && reimbursementStatus !== "none" && !advancedBy) errors.advancedBy = "needsAdvancer";
+  checkText(errors, "taxReceiptNumber", taxReceiptNumber, CODE_MAX, false);
+
+  if (
+    Object.keys(errors).length > 0 ||
+    amountCents === null ||
+    !oneOf(FINANCE_TYPES, type) ||
+    !oneOf(FINANCE_CATEGORIES, category) ||
+    !oneOf(PAYMENT_METHODS, paymentMethod) ||
+    !oneOf(FINANCE_PROJECTS, project) ||
+    !oneOf(REIMBURSEMENT_STATUSES, reimbursementStatus)
+  ) {
+    return { ok: false, errors };
+  }
   return {
     ok: true,
     value: {
       date,
-      type: type as FinanceTypeValue,
-      category: category as FinanceCategoryValue,
+      type,
+      category,
       label,
       description: description || null,
       amountCents,
-      sourceUrl: sourceUrl || null,
+      partyId: partyId || null,
+      counterpartyName: partyId ? null : counterpartyName || null,
+      paymentMethod,
+      project,
+      documentNumber: documentNumber || null,
+      documentDate: documentDate || null,
+      vatCents,
+      originalCurrency: originalCents !== null ? originalCurrency : null,
+      originalAmountCents: originalCents,
+      advancedBy: isExpense ? advancedBy || null : null,
+      reimbursementStatus: isExpense ? reimbursementStatus : "none",
+      taxReceiptNumber: isIncome ? taxReceiptNumber || null : null,
     },
   };
 }

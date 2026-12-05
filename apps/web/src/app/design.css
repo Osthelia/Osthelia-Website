@@ -1861,6 +1861,62 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  /* Paid from a prepaid balance: listed but not counted, so it reads as secondary. */
+  .ledger-amount--balance {
+    color: var(--color-ink-muted);
+    font-weight: 500;
+  }
+  .ledger-info {
+    position: relative;
+    display: inline-flex;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .ledger-info-button {
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: help;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .ledger-info-button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ledger-info-button:hover,
+  .ledger-info-button:focus-visible {
+    background: var(--color-soft);
+    color: var(--color-violet);
+  }
+  .ledger-info-tip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 10;
+    width: max-content;
+    max-width: 260px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .ledger-info:hover .ledger-info-tip,
+  .ledger-info:focus-within .ledger-info-tip {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Text pages: legal notice, privacy, AI usage. */

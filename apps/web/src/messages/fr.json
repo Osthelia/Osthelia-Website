@@ -484,6 +484,12 @@
         "infrastructure": "Infrastructure",
         "software": "Logiciels et licences",
         "donation": "Don"
+      },
+      "from": "De {name}",
+      "to": "À {name}",
+      "balanceInfo": {
+        "label": "Payé avec le solde de compte, non compté dans les totaux",
+        "text": "Payé avec un solde déjà rechargé auprès du prestataire. Cette ligne est affichée pour la transparence, mais elle n'est pas comptée dans les dépenses ni dans le solde (la recharge l'a déjà été)."
       }
     }
   },
@@ -571,7 +577,15 @@
       "invalidAmount": "Saisis un montant positif avec au plus deux décimales, par exemple 12,50.",
       "invalidDate": "Saisis une date valide.",
       "invalidSlug": "Le nom doit contenir au moins une lettre ou un chiffre.",
-      "duplicate": "Un élément avec ce nom existe déjà."
+      "duplicate": "Cette valeur existe déjà.",
+      "invalidEmail": "Saisis une adresse e-mail valide, par exemple nom@domaine.fr.",
+      "vatTooHigh": "La TVA ne peut pas dépasser le montant.",
+      "currencyPair": "Renseigne la devise et le montant d'origine ensemble.",
+      "needsAdvancer": "Indique qui a avancé la somme.",
+      "invalidFileType": "Format non accepté, utilise un PDF, un PNG, un JPEG ou un WebP.",
+      "fileTooLarge": "Le fichier dépasse 10 Mo.",
+      "notAnonymized": "Anonymise le justificatif avant d'enregistrer.",
+      "uploadFailed": "Le justificatif n'a pas pu être envoyé, réessaie dans un instant."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -639,26 +653,51 @@
       "searchPlaceholder": "Rechercher une écriture",
       "allTypes": "Tous les types",
       "allCategories": "Toutes les catégories",
-      "openSource": "Ouvrir le justificatif de {name}",
       "columns": {
         "date": "Date",
         "label": "Libellé",
         "type": "Type",
         "category": "Catégorie",
         "amount": "Montant",
-        "source": "Justificatif"
+        "counterparty": "Prestataire ou donateur·rice",
+        "paymentMethod": "Paiement",
+        "receipt": "Justificatif",
+        "pieceNumber": "N° de pièce"
       },
       "fields": {
         "date": "Date",
         "type": "Type",
         "category": "Catégorie",
-        "amount": "Montant en euros",
+        "amount": "Montant TTC en euros",
         "label": "Libellé",
-        "sourceUrl": "Lien du justificatif",
-        "description": "Description (en anglais)"
+        "description": "Description (en anglais)",
+        "donor": "Donateur·rice",
+        "provider": "Prestataire",
+        "party": "Prestataire ou donateur·rice",
+        "paymentMethod": "Moyen de paiement",
+        "project": "Projet concerné",
+        "receipt": "Justificatif",
+        "documentNumber": "Numéro de la facture du prestataire",
+        "documentDate": "Date du justificatif",
+        "vat": "Dont TVA",
+        "originalCurrency": "Devise d'origine",
+        "originalAmount": "Montant d'origine",
+        "advancedBy": "Avancé par",
+        "reimbursementStatus": "Remboursement",
+        "taxReceiptNumber": "Numéro du reçu fiscal"
       },
       "hints": {
-        "amount": "Toujours positif, le type indique le sens."
+        "amount": "Toujours positif, le type indique le sens. Saisis le montant toutes taxes comprises.",
+        "date": "Date du paiement, celle qui apparaît dans le registre public.",
+        "party": "Choisis dans la liste, ou saisis un nom libre si la personne ou la société n'y figure pas.",
+        "receipt": "Le fichier complet reste privé. Le registre public n'affiche que la version anonymisée.",
+        "documentDate": "Date inscrite sur la facture, si elle diffère de celle du paiement.",
+        "vat": "Montant de TVA inclus dans le total, à laisser vide si inconnu ou sans TVA.",
+        "originalCurrency": "Pour un paiement fait dans une autre devise que l'euro.",
+        "advancedBy": "Nom de la personne qui a payé de sa poche.",
+        "taxReceiptNumber": "Numéro séquentiel du reçu fiscal (Cerfa) remis à la personne donatrice.",
+        "documentNumber": "Numéro écrit sur la facture reçue. Le numéro de pièce interne (par exemple 2026-0001) est attribué automatiquement, par année de la date du justificatif.",
+        "paymentMethod": "Dépense prélevée sur un crédit déjà payé (une recharge). Elle apparaît dans le registre public, mais n'est comptée ni dans les dépenses ni dans le solde."
       },
       "types": {
         "income": "Entrée",
@@ -668,7 +707,71 @@
         "infrastructure": "Infrastructure",
         "software": "Logiciels et licences",
         "donation": "Don"
-      }
+      },
+      "sections": {
+        "entry": "Écriture",
+        "payment": "Paiement",
+        "receipt": "Justificatif",
+        "accounting": "Détails comptables"
+      },
+      "paymentMethods": {
+        "card": "Carte bancaire",
+        "transfer": "Virement",
+        "direct_debit": "Prélèvement",
+        "cash": "Espèces",
+        "cheque": "Chèque",
+        "paypal": "PayPal",
+        "other": "Autre",
+        "account_balance": "Solde de compte"
+      },
+      "projects": {
+        "association": "Association",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "Aucun",
+        "pending": "À rembourser",
+        "reimbursed": "Remboursé"
+      },
+      "allPaymentMethods": "Tous les paiements",
+      "noCurrency": "Euro uniquement",
+      "openReceipt": "Ouvrir le justificatif de {name}",
+      "receipt": {
+        "choose": "Choisir un fichier",
+        "replace": "Remplacer le fichier",
+        "stored": "Justificatif enregistré",
+        "missing": "Manquant",
+        "anonymize": "Anonymiser",
+        "review": "Revoir",
+        "remove": "Retirer le fichier",
+        "anonymized": "{count, plural, =0 {Anonymisé, aucun masque} one {Anonymisé, # masque} other {Anonymisé, # masques}}",
+        "toAnonymize": "À anonymiser",
+        "rules": "PDF, PNG, JPEG ou WebP, 10 Mo maximum.",
+        "invalidFileType": "Format non accepté, utilise un PDF, un PNG, un JPEG ou un WebP.",
+        "fileTooLarge": "Le fichier dépasse 10 Mo."
+      },
+      "redactor": {
+        "title": "Vérifier le justificatif",
+        "lead": "Les informations lues dans le document sont surlignées et listées à droite, corrige-les au besoin, le formulaire est mis à jour directement. Puis dessine un rectangle sur chaque information à cacher (nom, adresse, IBAN, numéro de carte). Clique sur un masque pour le retirer. Les zones masquées sont définitivement effacées de la version publique.",
+        "failed": "Ce fichier n'a pas pu être lu. Vérifie qu'il n'est pas protégé ou abîmé.",
+        "tooLong": "Ce document est trop long pour être vérifié en entier (8 pages maximum). Découpe-le ou envoie une version plus courte.",
+        "removeMask": "Retirer ce masque",
+        "undo": "Annuler",
+        "clear": "Tout effacer",
+        "count": "{count, plural, =0 {Aucun masque} one {# masque} other {# masques}}",
+        "apply": "Valider la version publique",
+        "applying": "Création...",
+        "scanningFile": "Lecture et analyse du document...",
+        "detected": "Détecté",
+        "panelTitle": "Informations du justificatif",
+        "panelLead": "Passe sur un champ pour voir où il a été lu. Seuls les champs vides du formulaire ont été remplis.",
+        "scanning": "Analyse en cours...",
+        "found": "{count, plural, one {# information détectée} other {# informations détectées}}",
+        "nothingFound": "Rien n'a été détecté. La lecture fonctionne sur les PDF avec du texte, pas sur les photos ni les scans, saisis les champs ici."
+      },
+      "manageParties": "Prestataires et donateur·rices"
     },
     "select": {
       "placeholder": "Choisir",
@@ -693,6 +796,47 @@
         "partner": "Partenaire",
         "empty": "Aucun sponsor pour l'instant."
       }
+    },
+    "parties": {
+      "title": "Prestataires et donateur·rices",
+      "lead": "Les personnes et sociétés que l'association paie ou qui lui donnent, réutilisées dans chaque écriture.",
+      "addTitle": "Ajouter un prestataire ou un·e donateur·rice",
+      "editTitle": "Modifier la fiche",
+      "empty": "Aucune fiche pour le moment.",
+      "searchPlaceholder": "Rechercher une fiche",
+      "allKinds": "Tous les types",
+      "columns": {
+        "name": "Nom",
+        "kind": "Type",
+        "publicName": "Nom public",
+        "contact": "Contact"
+      },
+      "fields": {
+        "kind": "Type",
+        "name": "Nom",
+        "donorType": "Profil",
+        "website": "Site web",
+        "email": "E-mail",
+        "address": "Adresse postale",
+        "taxId": "Identifiant légal",
+        "showNamePublicly": "Afficher le nom publiquement"
+      },
+      "hints": {
+        "taxId": "SIRET, numéro de TVA ou tout identifiant légal.",
+        "address": "Nécessaire pour un reçu fiscal.",
+        "showNamePublicly": "Désactivé, les dons de cette personne apparaissent comme anonymes dans le registre public."
+      },
+      "kinds": {
+        "provider": "Prestataire",
+        "donor": "Donateur·rice"
+      },
+      "donorTypes": {
+        "individual": "Particulier·ère",
+        "company": "Entreprise"
+      },
+      "alwaysPublic": "Toujours affiché",
+      "public": "Nom affiché",
+      "anonymous": "Anonyme"
     }
   },
   "legalNotice": {
@@ -752,7 +896,9 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": ["Pour toute question sur cette notice, écrivez-nous."],
+        "paragraphs": [
+          "Pour toute question sur cette notice, écrivez-nous."
+        ],
         "mail": "contact"
       }
     ]
@@ -844,8 +990,15 @@
       {
         "id": "today",
         "title": "Où nous utilisons l'IA aujourd'hui",
-        "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
-        "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
+        "paragraphs": [
+          "L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."
+        ],
+        "items": [
+          "Code source : assistance ponctuelle sur le code lui-même.",
+          "Revue de code.",
+          "Traduction.",
+          "Revue de sécurité de notre code source."
+        ]
       },
       {
         "id": "gcsRoster",
@@ -864,7 +1017,9 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": ["Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."],
+        "paragraphs": [
+          "Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."
+        ],
         "mail": "contact"
       }
     ]

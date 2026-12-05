@@ -35,3 +35,13 @@ export function FormField({ id, label, required, error, hint, children, classNam
     </Field>
   );
 }
+
+/** Titled group of fields inside a long form. */
+export function FormSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <h3 className="border-b border-border pb-2 text-sm font-semibold">{title}</h3>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
+    </section>
+  );
+}

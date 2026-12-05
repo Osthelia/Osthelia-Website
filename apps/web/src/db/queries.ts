@@ -1,5 +1,6 @@
-import { asc, count, desc, eq, max, sum } from "drizzle-orm";
-import { financeEntries, getDb, positions, sponsors } from "@osthelia/db";
+import { asc, count, desc, eq, getTableColumns, max, ne, or, isNull, sum } from "drizzle-orm";
+import { financeEntries, getDb, parties, positions, sponsors } from "@osthelia/db";
+import { ACCOUNT_BALANCE_METHOD } from "@osthelia/db/options";
 import { toPublicFinanceEntry } from "@/lib/finance";
 
 export async function listPositions() {
@@ -15,13 +16,47 @@ export async function listSponsors() {
   return getDb().select().from(sponsors).orderBy(asc(sponsors.position), asc(sponsors.name));
 }
 
+/** Entries with the name of their party, for the dashboard. */
 export async function listFinanceEntries() {
-  return getDb().select().from(financeEntries).orderBy(asc(financeEntries.date), asc(financeEntries.createdAt));
+  return getDb()
+    .select({ ...getTableColumns(financeEntries), partyName: parties.name })
+    .from(financeEntries)
+    .leftJoin(parties, eq(financeEntries.partyId, parties.id))
+    .orderBy(asc(financeEntries.date), asc(financeEntries.createdAt));
 }
 
 /** Entries exposed on the transparency page and the public API, oldest first. */
 export async function listPublicFinanceEntries() {
-  return (await listFinanceEntries()).map(toPublicFinanceEntry);
+  const rows = await getDb()
+    .select({
+      ...getTableColumns(financeEntries),
+      partyKind: parties.kind,
+      partyName: parties.name,
+      partyPublic: parties.showNamePublicly,
+    })
+    .from(financeEntries)
+    .leftJoin(parties, eq(financeEntries.partyId, parties.id))
+    .orderBy(asc(financeEntries.date), asc(financeEntries.createdAt));
+  return rows.map((row) =>
+    toPublicFinanceEntry({
+      ...row,
+      party: row.partyKind && row.partyName !== null ? { kind: row.partyKind, name: row.partyName, showNamePublicly: row.partyPublic ?? false } : null,
+    }),
+  );
+}
+
+export async function getFinanceEntry(id: string) {
+  const rows = await getDb().select().from(financeEntries).where(eq(financeEntries.id, id)).limit(1);
+  return rows[0] ?? null;
+}
+
+export async function getParty(id: string) {
+  const rows = await getDb().select().from(parties).where(eq(parties.id, id)).limit(1);
+  return rows[0] ?? null;
+}
+
+export async function listParties() {
+  return getDb().select().from(parties).orderBy(asc(parties.name));
 }
 
 export async function getDashboardStats() {
@@ -31,6 +66,8 @@ export async function getDashboardStats() {
     db
       .select({ type: financeEntries.type, total: sum(financeEntries.amountCents) })
       .from(financeEntries)
+      // Entries paid from a prepaid balance were counted with the top up.
+      .where(or(isNull(financeEntries.paymentMethod), ne(financeEntries.paymentMethod, ACCOUNT_BALANCE_METHOD)))
       .groupBy(financeEntries.type),
   ]);
   const totalOf = (type: "income" | "expense") => Number(finance.find((row) => row.type === type)?.total ?? 0);

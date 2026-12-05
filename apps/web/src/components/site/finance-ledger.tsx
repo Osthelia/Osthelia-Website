@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, CalendarRange, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, CalendarRange, ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
@@ -102,18 +102,29 @@ export function FinanceLedger({ entries, balance }: { entries: LedgerEntry[]; ba
               </time>
               <div className="ledger-main">
                 <p className="ledger-label">{entry.label}</p>
+                {entry.counterparty ? <p className="ledger-desc">{t(income ? "from" : "to", { name: entry.counterparty })}</p> : null}
                 {entry.description ? <p className="ledger-desc">{entry.description}</p> : null}
                 <div className="ledger-tags">
                   <span className={cn("tag", income ? "tag--accent" : "tag--rose")}>{t(`categories.${entry.category}`)}</span>
-                  {entry.sourceUrl ? (
-                    <a className="text-link" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {entry.receiptUrl || entry.sourceUrl ? (
+                    <a className="text-link" href={entry.receiptUrl ?? entry.sourceUrl} target="_blank" rel="noopener noreferrer">
                       {t("receipt")}
                       <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />
                     </a>
                   ) : null}
                 </div>
               </div>
-              <p className={cn("ledger-amount", income && "finance-income")}>
+              <p className={cn("ledger-amount", income && !entry.paidFromBalance && "finance-income", entry.paidFromBalance && "ledger-amount--balance")}>
+                {entry.paidFromBalance ? (
+                  <span className="ledger-info">
+                    <button type="button" className="ledger-info-button" aria-label={t("balanceInfo.label")} aria-describedby={`balance-info-${index}`}>
+                      <Info aria-hidden="true" strokeWidth={1.6} />
+                    </button>
+                    <span id={`balance-info-${index}`} role="tooltip" className="ledger-info-tip">
+                      {t("balanceInfo.text")}
+                    </span>
+                  </span>
+                ) : null}
                 <span className="sr-only">{t(income ? "incomeEntry" : "expenseEntry")}</span>
                 {income ? "+" : "-"} {euro(entry.amount)}
               </p>

@@ -15,6 +15,8 @@ const nextConfig = {
   poweredByHeader: false,
   // The workspace packages ship as TypeScript source.
   transpilePackages: ["@osthelia/dashboard-ui", "@osthelia/db"],
+  // Receipts go through a server action, 10 MB for the full file plus 10 MB for the anonymized copy.
+  experimental: { serverActions: { bodySizeLimit: "22mb" } },
   allowedDevOrigins: ["localhost", "127.0.0.1"],
   // Build-time CDN host for /_next/static. Unset = served by the app itself.
   assetPrefix: process.env.ASSET_PREFIX || undefined,

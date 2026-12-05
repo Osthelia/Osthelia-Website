@@ -484,6 +484,12 @@
         "infrastructure": "Infrastructure",
         "software": "Software and licenses",
         "donation": "Donation"
+      },
+      "from": "From {name}",
+      "to": "To {name}",
+      "balanceInfo": {
+        "label": "Paid from the account balance, not counted in the totals",
+        "text": "Paid from a balance already topped up with the provider. This line is shown for transparency, but it is not counted in the expenses or in the balance (the top up already was)."
       }
     }
   },
@@ -571,7 +577,15 @@
       "invalidAmount": "Enter a positive amount with at most two decimals, for example 12.50.",
       "invalidDate": "Enter a valid date.",
       "invalidSlug": "The name must contain at least one letter or digit.",
-      "duplicate": "An item with this name already exists."
+      "duplicate": "This value already exists.",
+      "invalidEmail": "Enter a valid email address, for example name@domain.com.",
+      "vatTooHigh": "The VAT cannot be higher than the amount.",
+      "currencyPair": "Fill in the original currency and amount together.",
+      "needsAdvancer": "Say who advanced the money.",
+      "invalidFileType": "Unsupported format, use a PDF, PNG, JPEG or WebP.",
+      "fileTooLarge": "The file is larger than 10 MB.",
+      "notAnonymized": "Anonymize the receipt before saving.",
+      "uploadFailed": "The receipt could not be uploaded, try again in a moment."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -639,26 +653,51 @@
       "searchPlaceholder": "Search an entry",
       "allTypes": "All types",
       "allCategories": "All categories",
-      "openSource": "Open the receipt of {name}",
       "columns": {
         "date": "Date",
         "label": "Label",
         "type": "Type",
         "category": "Category",
         "amount": "Amount",
-        "source": "Receipt"
+        "counterparty": "Provider or donor",
+        "paymentMethod": "Payment",
+        "receipt": "Receipt",
+        "pieceNumber": "Piece no."
       },
       "fields": {
         "date": "Date",
         "type": "Type",
         "category": "Category",
-        "amount": "Amount in euros",
+        "amount": "Amount in euros, tax included",
         "label": "Label",
-        "sourceUrl": "Receipt link",
-        "description": "Description"
+        "description": "Description",
+        "donor": "Donor",
+        "provider": "Provider",
+        "party": "Provider or donor",
+        "paymentMethod": "Payment method",
+        "project": "Project",
+        "receipt": "Receipt",
+        "documentNumber": "Provider's invoice number",
+        "documentDate": "Document date",
+        "vat": "Of which VAT",
+        "originalCurrency": "Original currency",
+        "originalAmount": "Original amount",
+        "advancedBy": "Advanced by",
+        "reimbursementStatus": "Reimbursement",
+        "taxReceiptNumber": "Tax receipt number"
       },
       "hints": {
-        "amount": "Always positive, the type gives the direction."
+        "amount": "Always positive, the type gives the direction. Enter the amount with all taxes included.",
+        "date": "Date of the payment, the one shown in the public ledger.",
+        "party": "Pick from the list, or type a free name if the person or company is not listed.",
+        "receipt": "The full file stays private. The public ledger only shows the anonymized version.",
+        "documentDate": "Date written on the invoice, if it differs from the payment date.",
+        "vat": "VAT amount included in the total, leave empty if unknown or without VAT.",
+        "originalCurrency": "For a payment made in a currency other than the euro.",
+        "advancedBy": "Name of the member who paid out of their own pocket.",
+        "taxReceiptNumber": "Sequential number of the tax receipt (Cerfa) given to the donor.",
+        "documentNumber": "Number written on the invoice received. The internal piece number (for example 2026-0001) is assigned automatically, by year of the document date.",
+        "paymentMethod": "Expense taken from credit already paid for (a top up). It appears in the public ledger, but counts neither in the expenses nor in the balance."
       },
       "types": {
         "income": "Income",
@@ -668,7 +707,71 @@
         "infrastructure": "Infrastructure",
         "software": "Software and licenses",
         "donation": "Donation"
-      }
+      },
+      "sections": {
+        "entry": "Entry",
+        "payment": "Payment",
+        "receipt": "Receipt",
+        "accounting": "Accounting details"
+      },
+      "paymentMethods": {
+        "card": "Bank card",
+        "transfer": "Bank transfer",
+        "direct_debit": "Direct debit",
+        "cash": "Cash",
+        "cheque": "Cheque",
+        "paypal": "PayPal",
+        "other": "Other",
+        "account_balance": "Account balance"
+      },
+      "projects": {
+        "association": "Association",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "None",
+        "pending": "To reimburse",
+        "reimbursed": "Reimbursed"
+      },
+      "allPaymentMethods": "All payment methods",
+      "noCurrency": "Euro only",
+      "openReceipt": "Open the receipt of {name}",
+      "receipt": {
+        "choose": "Choose a file",
+        "replace": "Replace the file",
+        "stored": "Stored receipt",
+        "missing": "Missing",
+        "anonymize": "Anonymize",
+        "review": "Review",
+        "remove": "Remove the file",
+        "anonymized": "{count, plural, =0 {Anonymized, no mask} one {Anonymized, # mask} other {Anonymized, # masks}}",
+        "toAnonymize": "To anonymize",
+        "rules": "PDF, PNG, JPEG or WebP, 10 MB maximum.",
+        "invalidFileType": "Unsupported format, use a PDF, PNG, JPEG or WebP.",
+        "fileTooLarge": "The file is larger than 10 MB."
+      },
+      "redactor": {
+        "title": "Check the receipt",
+        "lead": "The information read from the document is highlighted and listed on the right, fix it if needed, the form is updated directly. Then draw a box over each piece of information to hide (name, address, IBAN, card number). Click a box to remove it. Hidden areas are permanently erased from the public version.",
+        "failed": "This file could not be read. Check that it is not protected or damaged.",
+        "tooLong": "This document is too long to be checked in full (8 pages maximum). Split it or send a shorter version.",
+        "removeMask": "Remove this mask",
+        "undo": "Undo",
+        "clear": "Clear all",
+        "count": "{count, plural, =0 {No mask} one {# mask} other {# masks}}",
+        "apply": "Confirm the public version",
+        "applying": "Creating...",
+        "scanningFile": "Reading and analyzing the document...",
+        "detected": "Detected",
+        "panelTitle": "Receipt information",
+        "panelLead": "Hover a field to see where it was read. Only the empty fields of the form were filled.",
+        "scanning": "Analyzing...",
+        "found": "{count, plural, one {# item detected} other {# items detected}}",
+        "nothingFound": "Nothing was detected. Reading works on PDFs with text, not on photos or scans, fill the fields here."
+      },
+      "manageParties": "Providers and donors"
     },
     "select": {
       "placeholder": "Choose",
@@ -693,6 +796,47 @@
         "partner": "Partner",
         "empty": "No sponsors yet."
       }
+    },
+    "parties": {
+      "title": "Providers and donors",
+      "lead": "The people and companies the association pays or receives from, reused in every entry.",
+      "addTitle": "Add a provider or a donor",
+      "editTitle": "Edit the record",
+      "empty": "No record yet.",
+      "searchPlaceholder": "Search a record",
+      "allKinds": "All types",
+      "columns": {
+        "name": "Name",
+        "kind": "Type",
+        "publicName": "Public name",
+        "contact": "Contact"
+      },
+      "fields": {
+        "kind": "Type",
+        "name": "Name",
+        "donorType": "Profile",
+        "website": "Website",
+        "email": "Email",
+        "address": "Postal address",
+        "taxId": "Legal identifier",
+        "showNamePublicly": "Show the name publicly"
+      },
+      "hints": {
+        "taxId": "SIRET, VAT number or any legal identifier.",
+        "address": "Needed for a tax receipt.",
+        "showNamePublicly": "When off, gifts from this donor appear as anonymous in the public ledger."
+      },
+      "kinds": {
+        "provider": "Provider",
+        "donor": "Donor"
+      },
+      "donorTypes": {
+        "individual": "Individual",
+        "company": "Company"
+      },
+      "alwaysPublic": "Always shown",
+      "public": "Name shown",
+      "anonymous": "Anonymous"
     }
   },
   "legalNotice": {
@@ -752,7 +896,9 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": ["For any question about this notice, write to us."],
+        "paragraphs": [
+          "For any question about this notice, write to us."
+        ],
         "mail": "contact"
       }
     ]
@@ -844,8 +990,15 @@
       {
         "id": "today",
         "title": "Where we use AI today",
-        "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
-        "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
+        "paragraphs": [
+          "AI assists us on the following tasks, and a person reviews the result every time."
+        ],
+        "items": [
+          "Source code: occasional assistance on the code itself.",
+          "Code review.",
+          "Translation.",
+          "Security review of our source code."
+        ]
       },
       {
         "id": "gcsRoster",
@@ -864,7 +1017,9 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": ["If you have a question or a concern about how we use AI, write to us."],
+        "paragraphs": [
+          "If you have a question or a concern about how we use AI, write to us."
+        ],
         "mail": "contact"
       }
     ]

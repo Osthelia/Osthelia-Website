@@ -1,9 +1,23 @@
-import { FINANCE_CATEGORIES, FINANCE_TYPES, POSITION_AREAS } from "./options";
-import { boolean, date, integer, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  DONOR_TYPES,
+  FINANCE_CATEGORIES,
+  FINANCE_PROJECTS,
+  FINANCE_TYPES,
+  PARTY_KINDS,
+  PAYMENT_METHODS,
+  POSITION_AREAS,
+  REIMBURSEMENT_STATUSES,
+} from "./options";
+import { boolean, date, integer, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 
 export const financeTypeEnum = pgEnum("finance_type", FINANCE_TYPES);
 export const financeCategoryEnum = pgEnum("finance_category", FINANCE_CATEGORIES);
 export const positionAreaEnum = pgEnum("position_area", POSITION_AREAS);
+export const partyKindEnum = pgEnum("party_kind", PARTY_KINDS);
+export const donorTypeEnum = pgEnum("donor_type", DONOR_TYPES);
+export const paymentMethodEnum = pgEnum("payment_method", PAYMENT_METHODS);
+export const financeProjectEnum = pgEnum("finance_project", FINANCE_PROJECTS);
+export const reimbursementStatusEnum = pgEnum("reimbursement_status", REIMBURSEMENT_STATUSES);
 
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -23,19 +37,85 @@ export const sponsors = pgTable("sponsors", {
   ...timestamps,
 });
 
-export const financeEntries = pgTable("finance_entries", {
+/** Providers the association pays and donors it receives money from. Shared by every finance entry. */
+export const parties = pgTable("parties", {
   id: uuid("id").primaryKey().defaultRandom(),
-  date: date("date", { mode: "string" }).notNull(),
-  type: financeTypeEnum("type").notNull(),
-  category: financeCategoryEnum("category").notNull(),
-  label: text("label").notNull(),
-  description: text("description"),
-  /** Always positive, in euro cents to avoid float drift. */
-  amountCents: integer("amount_cents").notNull(),
-  /** Receipt or invoice link. */
-  sourceUrl: text("source_url"),
+  kind: partyKindEnum("kind").notNull(),
+  name: text("name").notNull(),
+  /** Donors only. */
+  donorType: donorTypeEnum("donor_type"),
+  website: text("website"),
+  email: text("email"),
+  /** Postal address, needed on a tax receipt. */
+  address: text("address"),
+  /** SIRET, VAT number or any legal identifier. */
+  taxId: text("tax_id"),
+  /** Donors only: when false, the public ledger shows the gift as anonymous. */
+  showNamePublicly: boolean("show_name_publicly").notNull().default(false),
   ...timestamps,
 });
+
+/** Last piece number given per year. It never goes down, so a deleted entry's number is not reused. */
+export const pieceCounters = pgTable("piece_counters", {
+  year: integer("year").primaryKey(),
+  lastSeq: integer("last_seq").notNull(),
+});
+
+export const financeEntries = pgTable(
+  "finance_entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /**
+     * Internal piece number, assigned automatically from `pieceCounters`: a sequence per year of the document date
+     * (or of the payment date without one). Shown as YYYY-NNNN. Never reused after a delete, and an edit keeps it.
+     */
+    pieceYear: integer("piece_year"),
+    pieceSeq: integer("piece_seq"),
+    /** Payment date, the one used by the ledger. */
+    date: date("date", { mode: "string" }).notNull(),
+    type: financeTypeEnum("type").notNull(),
+    category: financeCategoryEnum("category").notNull(),
+    label: text("label").notNull(),
+    description: text("description"),
+    /** Always positive, in euro cents to avoid float drift. Tax included. */
+    amountCents: integer("amount_cents").notNull(),
+    /** Legacy public receipt link, replaced by the stored receipt files. */
+    sourceUrl: text("source_url"),
+
+    /** Provider or donor of the entry. Set null when the party is deleted, the name below is kept. */
+    partyId: uuid("party_id").references(() => parties.id, { onDelete: "set null" }),
+    /** Free text counterparty, used when there is no party. */
+    counterpartyName: text("counterparty_name"),
+    paymentMethod: paymentMethodEnum("payment_method"),
+    project: financeProjectEnum("project"),
+
+    /** Invoice or receipt number, and its own date. */
+    documentNumber: text("document_number"),
+    documentDate: date("document_date", { mode: "string" }),
+    /** VAT included in the amount, in cents. */
+    vatCents: integer("vat_cents"),
+    /** Original amount when it was not paid in euros. */
+    originalCurrency: text("original_currency"),
+    originalAmountCents: integer("original_amount_cents"),
+
+    /** Expenses advanced by a member. */
+    advancedBy: text("advanced_by"),
+    reimbursementStatus: reimbursementStatusEnum("reimbursement_status").notNull().default("none"),
+    /** Donations: number of the issued tax receipt (Cerfa). */
+    taxReceiptNumber: text("tax_receipt_number").unique(),
+
+    /** Full receipt (private) and its anonymized copy (public), as stored file ids. */
+    receiptFileId: text("receipt_file_id"),
+    receiptPublicFileId: text("receipt_public_file_id"),
+    receiptName: text("receipt_name"),
+    receiptMime: text("receipt_mime"),
+    receiptPublicMime: text("receipt_public_mime"),
+    /** SHA-256 of the full receipt, proves it was not altered. */
+    receiptHash: text("receipt_hash"),
+    ...timestamps,
+  },
+  (table) => [unique("finance_entries_piece_unique").on(table.pieceYear, table.pieceSeq)],
+);
 
 /** Volunteer positions listed on the recruitment page. */
 export const positions = pgTable("positions", {
@@ -52,3 +132,4 @@ export const positions = pgTable("positions", {
 export type SponsorRow = typeof sponsors.$inferSelect;
 export type PositionRow = typeof positions.$inferSelect;
 export type FinanceEntryRow = typeof financeEntries.$inferSelect;
+export type PartyRow = typeof parties.$inferSelect;
