@@ -140,7 +140,13 @@ export function ReceiptRedactor({ file, open, masks, onMasksChange, onOpenChange
         if (cancelled) return;
         documentRef.current = canvas;
         // The scan runs before the editor shows, and only once per file.
-        if (detections === null) finishScan(detectFields(items, form.parties.map(({ id, name }) => ({ id, name }))));
+        if (detections === null)
+          finishScan(
+            detectFields(
+              items,
+              form.parties.map(({ id, name }) => ({ id, name })),
+            ),
+          );
         setStatus("ready");
       })
       .catch((error) => {
@@ -244,7 +250,12 @@ export function ReceiptRedactor({ file, open, masks, onMasksChange, onOpenChange
                           active && active !== entry.field && "opacity-40",
                         )}
                       >
-                        <span className={cn("absolute -top-5 rounded bg-primary px-1.5 py-0.5 text-[10px] leading-none font-medium whitespace-nowrap text-primary-foreground", rect.x > 0.55 ? "right-0" : "left-0")}>
+                        <span
+                          className={cn(
+                            "absolute -top-5 rounded bg-primary px-1.5 py-0.5 text-[10px] leading-none font-medium whitespace-nowrap text-primary-foreground",
+                            rect.x > 0.55 ? "right-0" : "left-0",
+                          )}
+                        >
                           {labels(entry.field === "partyId" ? "party" : entry.field)}
                         </span>
                       </div>

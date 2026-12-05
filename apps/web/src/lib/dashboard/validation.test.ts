@@ -77,7 +77,9 @@ describe("validateFinanceEntry", () => {
 
   it("needs who advanced a reimbursable expense, and ignores it on income", () => {
     expect(validateFinanceEntry({ ...valid, reimbursementStatus: "pending" })).toEqual({ ok: false, errors: { advancedBy: "needsAdvancer" } });
-    expect(validateFinanceEntry({ ...valid, type: "income", category: "donation", reimbursementStatus: "pending", taxReceiptNumber: "2026-001" })).toMatchObject({
+    expect(
+      validateFinanceEntry({ ...valid, type: "income", category: "donation", reimbursementStatus: "pending", taxReceiptNumber: "2026-001" }),
+    ).toMatchObject({
       ok: true,
       value: { reimbursementStatus: "none", advancedBy: null, taxReceiptNumber: "2026-001" },
     });

@@ -102,10 +102,7 @@ export default async function TransparencyPage({ params }: Props) {
               </p>
             ))}
             <blockquote className="relative mt-6 rounded-lg border-l-4 border-[#6e35c8] bg-[#6e35c8]/5 px-6 py-5">
-              <span
-                aria-hidden="true"
-                className="absolute right-5 top-1 select-none font-serif text-6xl leading-none text-[#6e35c8]/25"
-              >
+              <span aria-hidden="true" className="absolute right-5 top-1 select-none font-serif text-6xl leading-none text-[#6e35c8]/25">
                 &rdquo;
               </span>
               <p className="font-semibold">{t("hosting.why.noteTitle")}</p>

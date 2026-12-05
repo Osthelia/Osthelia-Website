@@ -8,7 +8,8 @@ function document(rows: (string | string[])[]): TextItem[] {
   );
 }
 
-const field = (items: TextItem[], name: string, parties = [] as { id: string; name: string }[]) => detectFields(items, parties).find((found) => found.field === name);
+const field = (items: TextItem[], name: string, parties = [] as { id: string; name: string }[]) =>
+  detectFields(items, parties).find((found) => found.field === name);
 
 describe("findDates", () => {
   it("reads numeric, ISO and named dates as YYYY-MM-DD", () => {

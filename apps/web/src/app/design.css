@@ -1880,7 +1880,9 @@
     background: none;
     color: inherit;
     cursor: help;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
   }
   .ledger-info-button svg {
     width: 16px;
@@ -1910,7 +1912,9 @@
     opacity: 0;
     pointer-events: none;
     transform: translateY(4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
   }
   .ledger-info:hover .ledger-info-tip,
   .ledger-info:focus-within .ledger-info-tip {

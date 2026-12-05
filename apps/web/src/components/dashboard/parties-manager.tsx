@@ -89,7 +89,13 @@ function PartyForm({ party, onDone }: { party?: PartyRow; onDone: () => void }) 
           </FormField>
         ) : null}
         <FormField id={`${id}-website`} label={t("fields.website")} error={errors.website}>
-          <Input id={`${id}-website`} value={values.website} onChange={(e) => set("website", e.target.value)} placeholder="https://" aria-invalid={!!errors.website} />
+          <Input
+            id={`${id}-website`}
+            value={values.website}
+            onChange={(e) => set("website", e.target.value)}
+            placeholder="https://"
+            aria-invalid={!!errors.website}
+          />
         </FormField>
         <FormField id={`${id}-email`} label={t("fields.email")} error={errors.email}>
           <Input id={`${id}-email`} type="email" value={values.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} />

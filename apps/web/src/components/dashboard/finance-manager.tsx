@@ -118,7 +118,13 @@ function FinanceForm({ entry, parties, onDone }: { entry?: FinanceListItem; part
           <Input id={`${id}-date`} type="date" value={values.date} onChange={(e) => set("date", e.target.value)} aria-invalid={!!errors.date} />
         </FormField>
         <FormField id={`${id}-type`} label={t("fields.type")} required error={errors.type}>
-          <EnumSelect id={`${id}-type`} value={values.type} onChange={(value) => set("type", value)} options={options(FINANCE_TYPES, "types")} invalid={!!errors.type} />
+          <EnumSelect
+            id={`${id}-type`}
+            value={values.type}
+            onChange={(value) => set("type", value)}
+            options={options(FINANCE_TYPES, "types")}
+            invalid={!!errors.type}
+          />
         </FormField>
         <FormField id={`${id}-category`} label={t("fields.category")} required error={errors.category}>
           <EnumSelect
@@ -130,13 +136,26 @@ function FinanceForm({ entry, parties, onDone }: { entry?: FinanceListItem; part
           />
         </FormField>
         <FormField id={`${id}-amount`} label={t("fields.amount")} required error={errors.amount} hint={t("hints.amount")}>
-          <Input id={`${id}-amount`} inputMode="decimal" value={values.amount} onChange={(e) => set("amount", e.target.value)} placeholder="12,50" aria-invalid={!!errors.amount} />
+          <Input
+            id={`${id}-amount`}
+            inputMode="decimal"
+            value={values.amount}
+            onChange={(e) => set("amount", e.target.value)}
+            placeholder="12,50"
+            aria-invalid={!!errors.amount}
+          />
         </FormField>
         <FormField id={`${id}-label`} label={t("fields.label")} required error={errors.label} className="sm:col-span-2">
           <Input id={`${id}-label`} value={values.label} onChange={(e) => set("label", e.target.value)} aria-invalid={!!errors.label} />
         </FormField>
         <FormField id={`${id}-description`} label={t("fields.description")} error={errors.description} className="sm:col-span-2">
-          <Textarea id={`${id}-description`} rows={2} value={values.description} onChange={(e) => set("description", e.target.value)} aria-invalid={!!errors.description} />
+          <Textarea
+            id={`${id}-description`}
+            rows={2}
+            value={values.description}
+            onChange={(e) => set("description", e.target.value)}
+            aria-invalid={!!errors.description}
+          />
         </FormField>
       </FormSection>
 
@@ -163,7 +182,13 @@ function FinanceForm({ entry, parties, onDone }: { entry?: FinanceListItem; part
             invalid={!!errors.partyId}
           />
         </FormField>
-        <FormField id={`${id}-paymentMethod`} label={t("fields.paymentMethod")} required error={errors.paymentMethod} hint={values.paymentMethod === ACCOUNT_BALANCE_METHOD ? t("hints.paymentMethod") : undefined}>
+        <FormField
+          id={`${id}-paymentMethod`}
+          label={t("fields.paymentMethod")}
+          required
+          error={errors.paymentMethod}
+          hint={values.paymentMethod === ACCOUNT_BALANCE_METHOD ? t("hints.paymentMethod") : undefined}
+        >
           <EnumSelect
             id={`${id}-paymentMethod`}
             value={values.paymentMethod}
@@ -173,12 +198,25 @@ function FinanceForm({ entry, parties, onDone }: { entry?: FinanceListItem; part
           />
         </FormField>
         <FormField id={`${id}-project`} label={t("fields.project")} required error={errors.project}>
-          <EnumSelect id={`${id}-project`} value={values.project} onChange={(value) => set("project", value)} options={options(FINANCE_PROJECTS, "projects")} invalid={!!errors.project} />
+          <EnumSelect
+            id={`${id}-project`}
+            value={values.project}
+            onChange={(value) => set("project", value)}
+            options={options(FINANCE_PROJECTS, "projects")}
+            invalid={!!errors.project}
+          />
         </FormField>
       </FormSection>
 
       <FormSection title={t("sections.receipt")}>
-        <FormField id={`${id}-receipt`} label={t("fields.receipt")} required error={errors.receipt} hint={t("hints.receipt")} className="sm:col-span-2 lg:col-span-4">
+        <FormField
+          id={`${id}-receipt`}
+          label={t("fields.receipt")}
+          required
+          error={errors.receipt}
+          hint={t("hints.receipt")}
+          className="sm:col-span-2 lg:col-span-4"
+        >
           <ReceiptField
             id={`${id}-receipt`}
             value={receipt}
@@ -190,16 +228,34 @@ function FinanceForm({ entry, parties, onDone }: { entry?: FinanceListItem; part
           />
         </FormField>
         <FormField id={`${id}-documentNumber`} label={t("fields.documentNumber")} error={errors.documentNumber} hint={t("hints.documentNumber")}>
-          <Input id={`${id}-documentNumber`} value={values.documentNumber} onChange={(e) => set("documentNumber", e.target.value)} aria-invalid={!!errors.documentNumber} />
+          <Input
+            id={`${id}-documentNumber`}
+            value={values.documentNumber}
+            onChange={(e) => set("documentNumber", e.target.value)}
+            aria-invalid={!!errors.documentNumber}
+          />
         </FormField>
         <FormField id={`${id}-documentDate`} label={t("fields.documentDate")} error={errors.documentDate} hint={t("hints.documentDate")}>
-          <Input id={`${id}-documentDate`} type="date" value={values.documentDate} onChange={(e) => set("documentDate", e.target.value)} aria-invalid={!!errors.documentDate} />
+          <Input
+            id={`${id}-documentDate`}
+            type="date"
+            value={values.documentDate}
+            onChange={(e) => set("documentDate", e.target.value)}
+            aria-invalid={!!errors.documentDate}
+          />
         </FormField>
       </FormSection>
 
       <FormSection title={t("sections.accounting")}>
         <FormField id={`${id}-vat`} label={t("fields.vat")} error={errors.vat} hint={t("hints.vat")}>
-          <Input id={`${id}-vat`} inputMode="decimal" value={values.vat} onChange={(e) => set("vat", e.target.value)} placeholder="2,10" aria-invalid={!!errors.vat} />
+          <Input
+            id={`${id}-vat`}
+            inputMode="decimal"
+            value={values.vat}
+            onChange={(e) => set("vat", e.target.value)}
+            placeholder="2,10"
+            aria-invalid={!!errors.vat}
+          />
         </FormField>
         <FormField id={`${id}-originalCurrency`} label={t("fields.originalCurrency")} error={errors.originalCurrency} hint={t("hints.originalCurrency")}>
           <EnumSelect
@@ -278,7 +334,9 @@ export function FinanceManager({ entries, parties }: { entries: FinanceListItem[
         id: "pieceNumber",
         accessorFn: (row) => formatPieceNumber(row.pieceYear, row.pieceSeq) ?? "",
         header: ({ column }) => <SortHeader column={column}>{t("columns.pieceNumber")}</SortHeader>,
-        cell: ({ row }) => <span className="font-mono text-xs whitespace-nowrap">{formatPieceNumber(row.original.pieceYear, row.original.pieceSeq) ?? "-"}</span>,
+        cell: ({ row }) => (
+          <span className="font-mono text-xs whitespace-nowrap">{formatPieceNumber(row.original.pieceYear, row.original.pieceSeq) ?? "-"}</span>
+        ),
       },
       {
         accessorKey: "label",
@@ -323,7 +381,11 @@ export function FinanceManager({ entries, parties }: { entries: FinanceListItem[
           <div
             className={cn(
               "text-right font-mono tabular-nums",
-              row.original.paymentMethod === ACCOUNT_BALANCE_METHOD ? "text-muted-foreground" : row.original.type === "income" ? "text-emerald-700" : "text-foreground",
+              row.original.paymentMethod === ACCOUNT_BALANCE_METHOD
+                ? "text-muted-foreground"
+                : row.original.type === "income"
+                  ? "text-emerald-700"
+                  : "text-foreground",
             )}
           >
             {row.original.type === "income" ? "+" : "-"}

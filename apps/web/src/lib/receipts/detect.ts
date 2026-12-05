@@ -16,11 +16,7 @@ export type KnownParty = { id: string; name: string };
 type Span = { start: number; end: number; rect: Rect };
 type Line = { text: string; spans: Span[] };
 
-const normalize = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
+const normalize = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 function union(rects: Rect[]): Rect {
   const x = Math.min(...rects.map((rect) => rect.x));
@@ -37,7 +33,11 @@ export function buildLines(items: TextItem[]): Line[] {
   for (const item of sorted) {
     const group = groups.at(-1);
     const first = group?.[0];
-    const sameLine = group && first && first.page === item.page && Math.abs(first.rect.y + first.rect.h / 2 - (item.rect.y + item.rect.h / 2)) < Math.max(first.rect.h, item.rect.h) * 0.6;
+    const sameLine =
+      group &&
+      first &&
+      first.page === item.page &&
+      Math.abs(first.rect.y + first.rect.h / 2 - (item.rect.y + item.rect.h / 2)) < Math.max(first.rect.h, item.rect.h) * 0.6;
     if (sameLine) group.push(item);
     else groups.push([item]);
   }
@@ -63,18 +63,47 @@ function rectOf(line: Line, start: number, end: number): Rect {
 // Dates
 
 const MONTHS: Record<string, number> = {
-  jan: 1, janv: 1, janvier: 1, january: 1,
-  feb: 2, fev: 2, fevr: 2, fevrier: 2, february: 2,
-  mar: 3, mars: 3, march: 3,
-  apr: 4, avr: 4, avril: 4, april: 4,
-  may: 5, mai: 5,
-  jun: 6, juin: 6, june: 6,
-  jul: 7, juil: 7, juillet: 7, july: 7,
-  aug: 8, aout: 8, august: 8,
-  sep: 9, sept: 9, septembre: 9, september: 9,
-  oct: 10, octobre: 10, october: 10,
-  nov: 11, novembre: 11, november: 11,
-  dec: 12, decembre: 12, december: 12,
+  jan: 1,
+  janv: 1,
+  janvier: 1,
+  january: 1,
+  feb: 2,
+  fev: 2,
+  fevr: 2,
+  fevrier: 2,
+  february: 2,
+  mar: 3,
+  mars: 3,
+  march: 3,
+  apr: 4,
+  avr: 4,
+  avril: 4,
+  april: 4,
+  may: 5,
+  mai: 5,
+  jun: 6,
+  juin: 6,
+  june: 6,
+  jul: 7,
+  juil: 7,
+  juillet: 7,
+  july: 7,
+  aug: 8,
+  aout: 8,
+  august: 8,
+  sep: 9,
+  sept: 9,
+  septembre: 9,
+  september: 9,
+  oct: 10,
+  octobre: 10,
+  october: 10,
+  nov: 11,
+  novembre: 11,
+  november: 11,
+  dec: 12,
+  decembre: 12,
+  december: 12,
 };
 
 const group = (match: RegExpMatchArray, index: number) => match[index] ?? "";
@@ -100,8 +129,10 @@ export function findDates(text: string): FoundDate[] {
     // Day first, except when the second number cannot be a month.
     add(m, b > 12 && a <= 12 ? toIso(num(m, 3), a, b) : toIso(num(m, 3), b, a));
   }
-  for (const m of text.matchAll(/\b(\d{1,2})(?:st|nd|rd|th|er)?\s+([A-Za-zÀ-ÿ]{3,9})\.?,?\s+(\d{4})\b/g)) add(m, toIso(num(m, 3), MONTHS[normalize(group(m, 2))] ?? 0, num(m, 1)));
-  for (const m of text.matchAll(/\b([A-Za-zÀ-ÿ]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/g)) add(m, toIso(num(m, 3), MONTHS[normalize(group(m, 1))] ?? 0, num(m, 2)));
+  for (const m of text.matchAll(/\b(\d{1,2})(?:st|nd|rd|th|er)?\s+([A-Za-zÀ-ÿ]{3,9})\.?,?\s+(\d{4})\b/g))
+    add(m, toIso(num(m, 3), MONTHS[normalize(group(m, 2))] ?? 0, num(m, 1)));
+  for (const m of text.matchAll(/\b([A-Za-zÀ-ÿ]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/g))
+    add(m, toIso(num(m, 3), MONTHS[normalize(group(m, 1))] ?? 0, num(m, 2)));
   return found.sort((a, b) => a.start - b.start);
 }
 
@@ -123,7 +154,8 @@ export function findMoney(text: string): FoundMoney[] {
 const centsToText = (cents: number) => (cents / 100).toFixed(2);
 
 const SUBTOTAL = /(sub ?total|sous[- ]?total|\bht\b|excl|hors taxe|before tax|total (tva|vat|tax))/i;
-const TOTAL_STRONG = /(amount due|total due|balance due|amount paid|grand total|net (à|a) payer|total (ttc|incl|à payer|a payer|paid|charged)|montant (ttc|total|à payer|a payer)|\bttc\b)/i;
+const TOTAL_STRONG =
+  /(amount due|total due|balance due|amount paid|grand total|net (à|a) payer|total (ttc|incl|à payer|a payer|paid|charged)|montant (ttc|total|à payer|a payer)|\bttc\b)/i;
 const TOTAL_WEAK = /\b(total|amount)\b/i;
 
 /** Currency written on a line: euro, one of the known foreign currencies, or null when none is written. */
@@ -273,5 +305,7 @@ function detectParty(items: TextItem[], parties: KnownParty[]): Detection | null
 export function detectFields(items: TextItem[], parties: KnownParty[]): Detection[] {
   if (items.length === 0) return [];
   const lines = buildLines(items);
-  return [detectNumber(lines), detectDate(lines), ...detectAmounts(lines), detectPayment(lines), detectParty(items, parties)].filter((found): found is Detection => found !== null);
+  return [detectNumber(lines), detectDate(lines), ...detectAmounts(lines), detectPayment(lines), detectParty(items, parties)].filter(
+    (found): found is Detection => found !== null,
+  );
 }

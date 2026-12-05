@@ -80,7 +80,11 @@ export const OTHER_RECEIPTS_FOLDER = "Donations and other";
 
 export function receiptFolderName(providerName: string | null | undefined): string {
   // Characters kDrive refuses in a name, and a length cap.
-  const clean = (providerName ?? "").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 100);
+  const clean = (providerName ?? "")
+    .replace(/[\\/:*?"<>|]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 100);
   return clean || OTHER_RECEIPTS_FOLDER;
 }
 

@@ -204,12 +204,8 @@
           "name": "finance_entries_party_id_parties_id_fk",
           "tableFrom": "finance_entries",
           "tableTo": "parties",
-          "columnsFrom": [
-            "party_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["party_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -219,17 +215,12 @@
         "finance_entries_tax_receipt_number_unique": {
           "name": "finance_entries_tax_receipt_number_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "tax_receipt_number"
-          ]
+          "columns": ["tax_receipt_number"]
         },
         "finance_entries_piece_unique": {
           "name": "finance_entries_piece_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "piece_year",
-            "piece_seq"
-          ]
+          "columns": ["piece_year", "piece_seq"]
         }
       },
       "policies": {},
@@ -483,79 +474,42 @@
     "public.donor_type": {
       "name": "donor_type",
       "schema": "public",
-      "values": [
-        "individual",
-        "company"
-      ]
+      "values": ["individual", "company"]
     },
     "public.finance_category": {
       "name": "finance_category",
       "schema": "public",
-      "values": [
-        "infrastructure",
-        "software",
-        "donation"
-      ]
+      "values": ["infrastructure", "software", "donation"]
     },
     "public.finance_project": {
       "name": "finance_project",
       "schema": "public",
-      "values": [
-        "association",
-        "gc-stats",
-        "gc-scouting",
-        "playora"
-      ]
+      "values": ["association", "gc-stats", "gc-scouting", "playora"]
     },
     "public.finance_type": {
       "name": "finance_type",
       "schema": "public",
-      "values": [
-        "income",
-        "expense"
-      ]
+      "values": ["income", "expense"]
     },
     "public.party_kind": {
       "name": "party_kind",
       "schema": "public",
-      "values": [
-        "provider",
-        "donor"
-      ]
+      "values": ["provider", "donor"]
     },
     "public.payment_method": {
       "name": "payment_method",
       "schema": "public",
-      "values": [
-        "card",
-        "transfer",
-        "direct_debit",
-        "cash",
-        "cheque",
-        "paypal",
-        "account_balance",
-        "other"
-      ]
+      "values": ["card", "transfer", "direct_debit", "cash", "cheque", "paypal", "account_balance", "other"]
     },
     "public.position_area": {
       "name": "position_area",
       "schema": "public",
-      "values": [
-        "development",
-        "design",
-        "communication",
-        "editorial",
-        "community"
-      ]
+      "values": ["development", "design", "communication", "editorial", "community"]
     },
     "public.reimbursement_status": {
       "name": "reimbursement_status",
       "schema": "public",
-      "values": [
-        "none",
-        "pending",
-        "reimbursed"
-      ]
+      "values": ["none", "pending", "reimbursed"]
     }
   },
   "schemas": {},

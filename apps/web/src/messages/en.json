@@ -896,9 +896,7 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": [
-          "For any question about this notice, write to us."
-        ],
+        "paragraphs": ["For any question about this notice, write to us."],
         "mail": "contact"
       }
     ]
@@ -990,15 +988,8 @@
       {
         "id": "today",
         "title": "Where we use AI today",
-        "paragraphs": [
-          "AI assists us on the following tasks, and a person reviews the result every time."
-        ],
-        "items": [
-          "Source code: occasional assistance on the code itself.",
-          "Code review.",
-          "Translation.",
-          "Security review of our source code."
-        ]
+        "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
+        "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
       },
       {
         "id": "gcsRoster",
@@ -1017,9 +1008,7 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": [
-          "If you have a question or a concern about how we use AI, write to us."
-        ],
+        "paragraphs": ["If you have a question or a concern about how we use AI, write to us."],
         "mail": "contact"
       }
     ]

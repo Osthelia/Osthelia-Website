@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { formatPieceNumber, getFinanceSummary, getPublicCounterparty, OTHER_RECEIPTS_FOLDER, pieceYearOf, receiptFolderName, toPublicFinanceEntry, type FinanceEntry } from "./finance";
+import {
+  formatPieceNumber,
+  getFinanceSummary,
+  getPublicCounterparty,
+  OTHER_RECEIPTS_FOLDER,
+  pieceYearOf,
+  receiptFolderName,
+  toPublicFinanceEntry,
+  type FinanceEntry,
+} from "./finance";
 
 const entry = (type: FinanceEntry["type"], amount: number): FinanceEntry => ({ date: "2026-01-01", type, category: "donation", label: "x", amount });
 
@@ -20,7 +29,16 @@ describe("getFinanceSummary", () => {
 
 describe("account balance entries", () => {
   it("are flagged publicly and left out of the totals", () => {
-    const paid = toPublicFinanceEntry({ date: "2026-01-02", type: "expense", category: "infrastructure", label: "Bunny", description: null, amountCents: 300, sourceUrl: null, paymentMethod: "account_balance" });
+    const paid = toPublicFinanceEntry({
+      date: "2026-01-02",
+      type: "expense",
+      category: "infrastructure",
+      label: "Bunny",
+      description: null,
+      amountCents: 300,
+      sourceUrl: null,
+      paymentMethod: "account_balance",
+    });
     expect(paid.paidFromBalance).toBe(true);
     const topUp = { type: "expense", amount: 8.5 } as const;
     expect(getFinanceSummary([topUp, paid])).toEqual({ income: 0, expense: 8.5, balance: -8.5 });
