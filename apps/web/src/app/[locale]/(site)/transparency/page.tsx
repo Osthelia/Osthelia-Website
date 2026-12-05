@@ -16,6 +16,8 @@ type Props = { params: Promise<{ locale: string }> };
 export const dynamic = "force-dynamic";
 
 const PROVIDERS = ["infomaniak", "bunny", "exoscale"] as const;
+const WHY_PARAGRAPHS = ["p1", "p2"] as const;
+const NOTE_PARAGRAPHS = ["n1", "n2", "n3", "n4"] as const;
 
 async function loadEntries() {
   try {
@@ -92,6 +94,28 @@ export default async function TransparencyPage({ params }: Props) {
               </article>
             ))}
           </div>
+          <article className="card mt-6">
+            <h3 className="h3">{t("hosting.why.title")}</h3>
+            {WHY_PARAGRAPHS.map((key) => (
+              <p className="muted mt-3" key={key}>
+                {t(`hosting.why.${key}`)}
+              </p>
+            ))}
+            <blockquote className="relative mt-6 rounded-lg border-l-4 border-[#6e35c8] bg-[#6e35c8]/5 px-6 py-5">
+              <span
+                aria-hidden="true"
+                className="absolute right-5 top-1 select-none font-serif text-6xl leading-none text-[#6e35c8]/25"
+              >
+                &rdquo;
+              </span>
+              <p className="font-semibold">{t("hosting.why.noteTitle")}</p>
+              {NOTE_PARAGRAPHS.map((key) => (
+                <p className="muted mt-3 italic" key={key}>
+                  {t(`hosting.why.${key}`)}
+                </p>
+              ))}
+            </blockquote>
+          </article>
         </div>
       </section>
 

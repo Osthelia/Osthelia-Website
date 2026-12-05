@@ -444,6 +444,16 @@
         "name": "Exoscale",
         "role": "Offsite backups",
         "body": "Daily encrypted backup of our databases and files, stored in Switzerland. Each backup cannot be changed for 30 days, then it is deleted."
+      },
+      "why": {
+        "title": "Why Infomaniak and Switzerland",
+        "p1": "On privacy, Switzerland offers a protective legal framework: the federal data protection act strictly governs how personal data is collected and used, and the country is subject neither to US law nor to European Union surveillance laws. Hosting our servers, mail and files at Infomaniak keeps the community's data under that protection, with no advertising and no resale.",
+        "p2": "On ecology, Infomaniak powers its data centers with renewable electricity and reuses the heat from its servers to warm buildings. A host that reduces its footprint, and says so publicly, is what we want to support.",
+        "noteTitle": "Lacy, president of Osthelia",
+        "n1": "Infomaniak is a Swiss host that shares some of my values: privacy, ecology, and respect for its customers.",
+        "n2": "I already use kDrive and their VPS, and I used their NAS in the past. It was important to me that Osthelia ran with them too. I try to deploy as many services as possible there, and even if some of them cost slightly more, I think it is worth it.",
+        "n3": "I am absolutely not paid to say this, quite the opposite: our Drive and our mail would be free at Google or Microsoft, while I pay €1.90 per user per month at Infomaniak.",
+        "n4": "I found it important to explain this choice, and above all to talk about Infomaniak: it is a little known host, but one that deserves to be known. All the more so because a free mailbox or a OneDrive subscription can be moved to them without really paying more, for an equally good service, but with a minimum of respect for you, your privacy and our planet."
       }
     },
     "finance": {

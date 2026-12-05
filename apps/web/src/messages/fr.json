@@ -444,6 +444,16 @@
         "name": "Exoscale",
         "role": "Sauvegardes externes",
         "body": "Sauvegarde quotidienne chiffrée de nos bases et fichiers, stockée en Suisse. Chaque sauvegarde est verrouillée 30 jours, puis supprimée."
+      },
+      "why": {
+        "title": "Pourquoi Infomaniak et la Suisse",
+        "p1": "Côté vie privée, la Suisse offre un cadre légal protecteur : la loi fédérale sur la protection des données encadre strictement la collecte et l'usage des données personnelles, et le pays n'est soumis ni au droit américain ni aux lois de surveillance de l'Union européenne. Héberger nos serveurs, nos mails et nos fichiers chez Infomaniak, c'est garder les données de la communauté sous cette protection, sans publicité ni revente.",
+        "p2": "Côté écologie, Infomaniak alimente ses centres de données avec de l'électricité d'origine renouvelable et récupère la chaleur de ses serveurs pour chauffer des bâtiments. Un hébergeur qui réduit son empreinte, et la rend publique, correspond à ce que nous voulons soutenir.",
+        "noteTitle": "Lacy, présidente d'Osthelia",
+        "n1": "Infomaniak est un hébergeur suisse qui partage certaines de mes valeurs : la vie privée, l'écologie, et un respect envers ses clients.",
+        "n2": "J'utilise déjà kDrive, leur VPS, et j'ai utilisé leur NAS par le passé. Pour moi, c'était important qu'Osthelia passe aussi chez eux. J'essaie d'y déployer le plus de services possible, même si c'est légèrement plus cher sur certains services, je considère que ça en vaut la peine.",
+        "n3": "Je ne suis absolument pas payée pour dire ça, en vrai c'est même l'inverse : notre Drive et notre mail seraient gratuits chez Google ou Microsoft, alors que je paie 1,90 € par utilisateur·rice et par mois chez Infomaniak.",
+        "n4": "Je trouvais important d'expliquer ce choix, et surtout de parler d'Infomaniak : c'est un hébergeur peu connu, mais qui mérite de l'être. D'autant plus qu'un mail gratuit ou un abonnement OneDrive peut être migré chez eux sans vraiment payer plus, pour un service tout aussi bon, mais avec un minimum de respect pour vous, votre vie privée et notre planète."
       }
     },
     "finance": {
