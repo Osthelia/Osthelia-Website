@@ -71,7 +71,12 @@ function SupportDialog({ open, onClose }: { open: boolean; onClose: () => void }
             <li key={key}>
               {href ? (
                 <a className="support-option" href={href} target="_blank" rel="noopener noreferrer" onClick={onClose}>
-                  <OptionBody name={t(`${key}.name`)} body={t(`${key}.body`)} fee={t(`${key}.fee`)} icon={<ArrowUpRight aria-hidden="true" strokeWidth={1.6} />} />
+                  <OptionBody
+                    name={t(`${key}.name`)}
+                    body={t(`${key}.body`)}
+                    fee={t(`${key}.fee`)}
+                    icon={<ArrowUpRight aria-hidden="true" strokeWidth={1.6} />}
+                  />
                 </a>
               ) : (
                 <div className={cn("support-option", "is-disabled")} aria-disabled="true">

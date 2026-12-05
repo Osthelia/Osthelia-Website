@@ -737,9 +737,7 @@
       {
         "id": "contact",
         "title": "Contact",
-        "paragraphs": [
-          "Pour toute question sur cette notice, écrivez-nous."
-        ],
+        "paragraphs": ["Pour toute question sur cette notice, écrivez-nous."],
         "mail": "contact"
       }
     ]
@@ -831,15 +829,8 @@
       {
         "id": "today",
         "title": "Où nous utilisons l'IA aujourd'hui",
-        "paragraphs": [
-          "L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."
-        ],
-        "items": [
-          "Code source : assistance ponctuelle sur le code lui-même.",
-          "Revue de code.",
-          "Traduction.",
-          "Revue de sécurité de notre code source."
-        ]
+        "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
+        "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
       },
       {
         "id": "gcsRoster",
@@ -858,9 +849,7 @@
       {
         "id": "questions",
         "title": "Questions",
-        "paragraphs": [
-          "Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."
-        ],
+        "paragraphs": ["Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."],
         "mail": "contact"
       }
     ]

@@ -1,5 +1,37 @@
 import { Globe } from "lucide-react";
-import { AR, BG, CN, CZ, DE, DK, ES, FI, FR, GB, GR, HR, HU, ID, IL, IN, IT, JP, KR, NL, NO, PL, PT, RO, RU, SA, SE, TH, TR, UA, VN } from "country-flag-icons/react/3x2";
+import {
+  AR,
+  BG,
+  CN,
+  CZ,
+  DE,
+  DK,
+  ES,
+  FI,
+  FR,
+  GB,
+  GR,
+  HR,
+  HU,
+  ID,
+  IL,
+  IN,
+  IT,
+  JP,
+  KR,
+  NL,
+  NO,
+  PL,
+  PT,
+  RO,
+  RU,
+  SA,
+  SE,
+  TH,
+  TR,
+  UA,
+  VN,
+} from "country-flag-icons/react/3x2";
 import { localeInfo } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 

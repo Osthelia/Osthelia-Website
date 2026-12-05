@@ -105,13 +105,7 @@ export function SettingsMenu() {
           </Section>
 
           <Section icon={Clock} title={t("timezone")}>
-            <SelectField
-              aria-label={t("timezone")}
-              value={timeZoneSetting}
-              onValueChange={setTimeZoneSetting}
-              searchable
-              options={timezoneOptions}
-            />
+            <SelectField aria-label={t("timezone")} value={timeZoneSetting} onValueChange={setTimeZoneSetting} searchable options={timezoneOptions} />
             <div className="flex flex-col gap-0.5 rounded-xl bg-muted px-3 py-2">
               <span className="text-xs text-muted-foreground">{t("timezoneNow")}</span>
               <ZoneClock timeZone={timeZone} locale={locale} />

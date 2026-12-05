@@ -14,5 +14,7 @@ export function ProjectPreview({ slug, initials, alt }: { slug: string; initials
     );
   }
   // eslint-disable-next-line @next/next/no-img-element -- served by our own cached route, no loader needed
-  return <img className="project-shot" src={`/api/project-preview/${slug}`} alt={alt} width={1280} height={800} loading="lazy" onError={() => setFailed(true)} />;
+  return (
+    <img className="project-shot" src={`/api/project-preview/${slug}`} alt={alt} width={1280} height={800} loading="lazy" onError={() => setFailed(true)} />
+  );
 }
