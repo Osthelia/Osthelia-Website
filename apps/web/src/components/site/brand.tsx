@@ -16,8 +16,8 @@ function FallbackMark({ className }: { className: string }) {
 export function BrandMark({ className = "brand-mark" }: { className?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <FallbackMark className={className} />;
-  // eslint-disable-next-line @next/next/no-img-element
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img className={className} src="https://cdn.osthelia.org/Osthelia/logo/black/250x250.webp" alt="" width={32} height={32} onError={() => setFailed(true)} />
   );
 }
