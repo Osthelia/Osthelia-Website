@@ -103,7 +103,7 @@ export function validatePosition(raw: Partial<PositionInput>): Validation<Positi
   checkText(errors, "description", description, POSITION_DESCRIPTION_MAX, true);
 
   if (Object.keys(errors).length > 0 || !oneOf(POSITION_AREAS, area)) return { ok: false, errors };
-  return { ok: true, value: { area, isOpen: raw.isOpen !== false, title, description } };
+  return { ok: true, value: { area, isOpen: typeof raw.isOpen === "boolean" ? raw.isOpen : true, title, description } };
 }
 
 // Finance entries

@@ -27,7 +27,11 @@ import {
 
 export type ActionResult = { ok: true } | { ok: false; reason: "disabled" | "notFound" | "failed"; errors?: FieldErrors };
 
-const disabled: ActionResult = { ok: false, reason: "disabled" };
+/** Every exported action goes through here, so none can forget the access check. */
+async function dashboardAction(run: () => Promise<ActionResult>): Promise<ActionResult> {
+  if (!isDashboardEnabled()) return { ok: false, reason: "disabled" };
+  return run();
+}
 
 function done(): ActionResult {
   // Layout level, so the overview figures refresh too.
@@ -51,41 +55,41 @@ async function guarded(write: () => Promise<boolean | void>, duplicateKey?: stri
 // Sponsors
 
 export async function saveSponsor(slug: string | null, input: Partial<SponsorInput>): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return disabled;
-  const result = validateSponsor(input);
-  if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
-  return slug ? guarded(() => updateSponsor(str(slug), result.value)) : guarded(() => createSponsor(result.value), "name");
+  return dashboardAction(async () => {
+    const result = validateSponsor(input);
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    return slug ? guarded(() => updateSponsor(str(slug), result.value)) : guarded(() => createSponsor(result.value), "name");
+  });
 }
 
 export async function removeSponsor(slug: string): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return disabled;
-  return guarded(() => deleteSponsor(str(slug)));
+  return dashboardAction(() => guarded(() => deleteSponsor(str(slug))));
 }
 
 // Positions
 
 export async function savePosition(id: string | null, input: Partial<PositionInput>): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return disabled;
-  const result = validatePosition(input);
-  if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
-  return id ? guarded(() => updatePosition(str(id), result.value)) : guarded(() => createPosition(result.value));
+  return dashboardAction(async () => {
+    const result = validatePosition(input);
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    return id ? guarded(() => updatePosition(str(id), result.value)) : guarded(() => createPosition(result.value));
+  });
 }
 
 export async function removePosition(id: string): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return disabled;
-  return guarded(() => deletePosition(str(id)));
+  return dashboardAction(() => guarded(() => deletePosition(str(id))));
 }
 
 // Finance entries
 
 export async function saveFinanceEntry(id: string | null, input: Partial<FinanceInput>): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return disabled;
-  const result = validateFinanceEntry(input);
-  if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
-  return id ? guarded(() => updateFinanceEntry(str(id), result.value)) : guarded(() => createFinanceEntry(result.value));
+  return dashboardAction(async () => {
+    const result = validateFinanceEntry(input);
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    return id ? guarded(() => updateFinanceEntry(str(id), result.value)) : guarded(() => createFinanceEntry(result.value));
+  });
 }
 
 export async function removeFinanceEntry(id: string): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return disabled;
-  return guarded(() => deleteFinanceEntry(str(id)));
+  return dashboardAction(() => guarded(() => deleteFinanceEntry(str(id))));
 }

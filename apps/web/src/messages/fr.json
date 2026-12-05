@@ -256,11 +256,15 @@
       "errorSummary": "{count, plural, one {# champ à corriger} other {# champs à corriger}} avant l'envoi.",
       "errors": {
         "name": "Veuillez indiquer votre nom.",
+        "nameTooLong": "Votre nom doit contenir 200 caractères maximum.",
         "emailRequired": "Veuillez indiquer votre adresse e-mail.",
         "emailInvalid": "Adresse e-mail invalide (ex. nom@domaine.fr).",
+        "emailTooLong": "Votre adresse e-mail doit contenir 320 caractères maximum.",
         "subject": "Veuillez choisir un sujet.",
-        "message": "Votre message doit contenir au moins 20 caractères."
+        "message": "Votre message doit contenir au moins 20 caractères.",
+        "messageTooLong": "Votre message doit contenir 1000 caractères maximum."
       },
+      "rateLimited": "Trop de messages envoyés en peu de temps. Réessayez dans quelques minutes.",
       "sendFailed": "Le message n'a pas pu être envoyé. Réessayez dans un instant, ou écrivez-nous directement par e-mail.",
       "successTitle": "Message envoyé",
       "successBody": "Merci ! Nous revenons vers vous rapidement.",

@@ -20,4 +20,12 @@ describe("validateContact", () => {
   it("rejects a malformed address and an unknown subject", () => {
     expect(validateContact({ ...valid, email: "ada@example", subject: "spam" })).toEqual({ email: "emailInvalid", subject: "subject" });
   });
+
+  it("flags values that are too long instead of truncating them", () => {
+    expect(validateContact({ ...valid, name: "a".repeat(201), message: "a".repeat(1001) })).toEqual({ name: "nameTooLong", message: "messageTooLong" });
+  });
+
+  it("rejects address delimiters in the email", () => {
+    expect(validateContact({ ...valid, email: "a<b>@example.org" })).toEqual({ email: "emailInvalid" });
+  });
 });

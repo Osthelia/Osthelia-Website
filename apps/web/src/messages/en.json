@@ -256,11 +256,15 @@
       "errorSummary": "{count, plural, one {# field to fix} other {# fields to fix}} before sending.",
       "errors": {
         "name": "Please enter your name.",
+        "nameTooLong": "Your name must be 200 characters or fewer.",
         "emailRequired": "Please enter your email address.",
         "emailInvalid": "Invalid email address (e.g. name@domain.com).",
+        "emailTooLong": "Your email address must be 320 characters or fewer.",
         "subject": "Please choose a subject.",
-        "message": "Your message must be at least 20 characters long."
+        "message": "Your message must be at least 20 characters long.",
+        "messageTooLong": "Your message must be 1000 characters or fewer."
       },
+      "rateLimited": "Too many messages sent in a short time. Please try again in a few minutes.",
       "sendFailed": "The message could not be sent. Try again in a moment, or email us directly.",
       "successTitle": "Message sent",
       "successBody": "Thank you! We will get back to you shortly.",

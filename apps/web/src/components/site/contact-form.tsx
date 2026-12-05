@@ -1,15 +1,16 @@
 "use client";
 
-import { ArrowRight, Check, ChevronDown, CircleAlert, CircleCheck } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ChangeEvent } from "react";
 import { submitContact } from "@/actions/contact";
 import { MESSAGE_MAX, SUBJECTS, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
+import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 const EMPTY: ContactInput = { name: "", email: "", subject: "", message: "" };
 
-type Status = "idle" | "sending" | "sent" | "failed";
+type Status = "idle" | "sending" | "sent" | "failed" | "rateLimited";
 
 export function ContactForm() {
   const t = useTranslations("contact.form");
@@ -21,7 +22,7 @@ export function ContactForm() {
   const errors: ContactErrors = tried ? { ...validateContact(values), ...serverErrors } : {};
   const errorCount = Object.keys(errors).length;
 
-  const set = (key: keyof ContactInput) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const set = (key: keyof ContactInput) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = key === "message" ? event.target.value.slice(0, MESSAGE_MAX) : event.target.value;
     setValues((current) => ({ ...current, [key]: value }));
     setServerErrors({});
@@ -40,7 +41,7 @@ export function ContactForm() {
         return;
       }
       setServerErrors(result.errors ?? {});
-      setStatus(result.errors ? "idle" : "failed");
+      setStatus(result.errors ? "idle" : result.rateLimited ? "rateLimited" : "failed");
     } catch {
       setStatus("failed");
     }
@@ -90,10 +91,10 @@ export function ContactForm() {
           <span>{t("errorSummary", { count: errorCount })}</span>
         </div>
       ) : null}
-      {status === "failed" ? (
+      {status === "failed" || status === "rateLimited" ? (
         <div className="form-alert" role="alert">
           <CircleAlert aria-hidden="true" strokeWidth={1.6} />
-          <span>{t("sendFailed")}</span>
+          <span>{status === "rateLimited" ? t("rateLimited") : t("sendFailed")}</span>
         </div>
       ) : null}
 
@@ -164,27 +165,19 @@ export function ContactForm() {
             *
           </span>
         </label>
-        <div className="input-wrap">
-          <select
-            id="f-subject"
-            className={fieldClass("subject", "input--select")}
-            name="subject"
-            value={values.subject}
-            onChange={set("subject")}
-            aria-invalid={!!errors.subject}
-            aria-describedby="f-subject-msg"
-          >
-            <option value="">{t("subjectPlaceholder")}</option>
-            {SUBJECTS.map((subject) => (
-              <option key={subject} value={subject}>
-                {t(`subjects.${subject}`)}
-              </option>
-            ))}
-          </select>
-          <span className="input-icon input-icon--muted">
-            <ChevronDown aria-hidden="true" strokeWidth={1.6} />
-          </span>
-        </div>
+        <Select
+          id="f-subject"
+          name="subject"
+          value={values.subject}
+          options={SUBJECTS.map((subject) => ({ value: subject, label: t(`subjects.${subject}`) }))}
+          placeholder={t("subjectPlaceholder")}
+          invalid={!!errors.subject}
+          describedBy="f-subject-msg"
+          onChange={(value) => {
+            setValues((current) => ({ ...current, subject: value }));
+            setServerErrors({});
+          }}
+        />
         {fieldError("subject")}
       </div>
 

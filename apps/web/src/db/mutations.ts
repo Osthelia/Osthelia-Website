@@ -1,4 +1,4 @@
-import { eq, max } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { FinanceValue, PositionValue, SponsorValue } from "@/lib/dashboard/validation";
 import { slugify } from "@/lib/dashboard/validation";
 import { financeEntries, getDb, positions, sponsors } from "@osthelia/db";
@@ -16,14 +16,13 @@ export function isUniqueViolation(error: unknown): boolean {
 // Sponsors
 
 export async function createSponsor(value: SponsorValue) {
-  const db = getDb();
-  const [{ last }] = await db
-    .select({ last: max(sponsors.position) })
-    .from(sponsors)
-    .then((rows) => rows as [{ last: number | null }]);
-  await db.insert(sponsors).values({ ...value, slug: slugify(value.name), position: (last ?? -1) + 1 });
+  // The next position is computed inside the insert, so two creations cannot read the same maximum.
+  await getDb()
+    .insert(sponsors)
+    .values({ ...value, slug: slugify(value.name), position: sql`(select coalesce(max(${sponsors.position}), -1) + 1 from ${sponsors})` });
 }
 
+// The slug is the key and is set at creation, so renaming a sponsor keeps it.
 export async function updateSponsor(slug: string, value: SponsorValue): Promise<boolean> {
   const rows = await getDb().update(sponsors).set(value).where(eq(sponsors.slug, slug)).returning({ slug: sponsors.slug });
   return rows.length > 0;
@@ -37,12 +36,9 @@ export async function deleteSponsor(slug: string): Promise<boolean> {
 // Positions
 
 export async function createPosition(value: PositionValue) {
-  const db = getDb();
-  const [{ last }] = await db
-    .select({ last: max(positions.position) })
-    .from(positions)
-    .then((rows) => rows as [{ last: number | null }]);
-  await db.insert(positions).values({ ...value, position: (last ?? -1) + 1 });
+  await getDb()
+    .insert(positions)
+    .values({ ...value, position: sql`(select coalesce(max(${positions.position}), -1) + 1 from ${positions})` });
 }
 
 export async function updatePosition(id: string, value: PositionValue): Promise<boolean> {

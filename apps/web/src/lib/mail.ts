@@ -14,13 +14,18 @@ export async function sendContactMail(input: ContactInput): Promise<void> {
     return;
   }
 
+  // The name ends up in headers: no line breaks or address delimiters.
+  const name = input.name
+    .replace(/[\r\n<>"]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from: process.env.RESEND_FROM ?? CONTACT_EMAIL,
     to: CONTACT_EMAIL,
-    replyTo: `${input.name} <${input.email}>`,
-    subject: `[Osthelia] ${input.subject} - ${input.name}`,
-    text: `${input.message}\n\n--\n${input.name} <${input.email}>`,
+    replyTo: `${name} <${input.email.trim()}>`,
+    subject: `[Osthelia] ${input.subject}: ${name}`,
+    text: `${input.message}\n\n--\n${name} <${input.email.trim()}>`,
   });
   if (error) throw new Error(`Resend error: ${error.message}`);
 }
