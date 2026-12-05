@@ -3,7 +3,7 @@ import { getProject } from "@/lib/projects";
 const DAY = 60 * 60 * 24;
 
 /** Screenshot of a project website, taken by Microlink and refreshed once a day. */
-export const revalidate = DAY;
+export const revalidate = 86400; // Must be a literal, Next cannot evaluate expressions here
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
