@@ -23,6 +23,7 @@ import { getFinanceEntry, getParty } from "@/db/queries";
 import { receiptFolderName } from "@/lib/finance";
 import { isDashboardEnabled } from "@/lib/dashboard/access";
 import { checkUpload, extensionFor, ORIGINAL_MIMES, PUBLIC_MIMES, sha256, type CheckedFile } from "@/lib/receipts/files";
+import { reportError } from "@/lib/monitoring/report-error";
 import { deleteReceiptFile, isStorageAvailable, storeReceiptFile } from "@/lib/receipts/storage";
 import {
   slugify,
@@ -59,7 +60,7 @@ async function guarded(write: () => Promise<boolean | void>, duplicateKey?: stri
     return done();
   } catch (error) {
     if (duplicateKey && isUniqueViolation(error)) return { ok: false, reason: "failed", errors: { [duplicateKey]: "duplicate" } };
-    console.error("[dashboard] write failed", error);
+    reportError("[dashboard] write failed", error);
     return { ok: false, reason: "failed" };
   }
 }
@@ -181,7 +182,7 @@ export async function saveFinanceEntry(id: string | null, formData: FormData): P
           receiptHash: await sha256(checkedOriginal.bytes),
         };
       } catch (error) {
-        console.error("[dashboard] receipt upload failed", error);
+        reportError("[dashboard] receipt upload failed", error);
         return { ok: false, reason: "failed", errors: { receipt: "uploadFailed" } };
       }
     }
@@ -210,7 +211,7 @@ export async function saveFinanceEntry(id: string | null, formData: FormData): P
         return { ok: false, reason: "failed", errors: { taxReceiptNumber: "duplicate" } };
       }
       if (isForeignKeyViolation(error)) return { ok: false, reason: "failed", errors: { partyId: "invalidChoice" } };
-      console.error("[dashboard] write failed", error);
+      reportError("[dashboard] write failed", error);
       return { ok: false, reason: "failed" };
     }
   });

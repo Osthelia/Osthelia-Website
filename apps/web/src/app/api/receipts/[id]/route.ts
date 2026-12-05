@@ -1,5 +1,6 @@
 import { getFinanceEntry } from "@/db/queries";
 import { readReceiptFile } from "@/lib/receipts/storage";
+import { reportError } from "@/lib/monitoring/report-error";
 
 /** Anonymized receipt of an entry, the only receipt ever served publicly. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -18,7 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       },
     });
   } catch (error) {
-    console.error("[api/receipts] could not load the receipt", error);
+    reportError("[api/receipts] could not load the receipt", error);
     return Response.json({ error: "Service unavailable" }, { status: 503 });
   }
 }

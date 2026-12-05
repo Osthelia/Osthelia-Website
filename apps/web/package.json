@@ -16,6 +16,7 @@
     "@fontsource-variable/geist-mono": "^5.2.7",
     "@osthelia/dashboard-ui": "*",
     "@osthelia/db": "*",
+    "@sentry/nextjs": "^11.23.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "country-flag-icons": "^1.6.20",

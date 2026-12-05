@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { reportError } from "@/lib/monitoring/report-error";
 
 /** "private" holds the full receipts, "public" the anonymized copies. */
 export type Visibility = "private" | "public";
@@ -115,7 +116,7 @@ export async function readReceiptFile(visibility: Visibility, id: string): Promi
     const response = await kdriveFetch(config, `/2/drive/${config.drive}/files/${encodeURIComponent(id)}/download`);
     return new Uint8Array(await response.arrayBuffer());
   } catch (error) {
-    console.error("[receipts] could not read a file", error);
+    reportError("[receipts] could not read a file", error);
     return null;
   }
 }
@@ -128,6 +129,6 @@ export async function deleteReceiptFile(visibility: Visibility, id: string | nul
     if (!config) await rm(localPath(visibility, id), { force: true });
     else await kdriveFetch(config, `/2/drive/${config.drive}/files/${encodeURIComponent(id)}`, { method: "DELETE" });
   } catch (error) {
-    console.error("[receipts] could not delete a file", error);
+    reportError("[receipts] could not delete a file", error);
   }
 }

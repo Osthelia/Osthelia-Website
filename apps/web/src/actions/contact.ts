@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { validateContact, type ContactErrors } from "@/lib/contact";
 import { sendContactMail } from "@/lib/mail";
 import { isRateLimited } from "@/lib/rate-limit";
+import { reportError } from "@/lib/monitoring/report-error";
 
 export type ContactResult = { ok: true } | { ok: false; errors?: ContactErrors; rateLimited?: true };
 
@@ -31,7 +32,7 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
   try {
     await sendContactMail(input);
   } catch (error) {
-    console.error("[contact] send failed", error);
+    reportError("[contact] send failed", error);
     return { ok: false };
   }
   return { ok: true };

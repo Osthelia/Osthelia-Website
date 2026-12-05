@@ -9,6 +9,7 @@ import { listPublicFinanceEntries } from "@/db/queries";
 import { type AppLocale } from "@/i18n/routing";
 import { getFinanceSummary } from "@/lib/finance";
 import { SOCIALS } from "@/lib/site";
+import { reportError } from "@/lib/monitoring/report-error";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,7 +24,7 @@ async function loadEntries() {
   try {
     return await listPublicFinanceEntries();
   } catch (error) {
-    console.error("[transparency] could not load the finance entries", error);
+    reportError("[transparency] could not load the finance entries", error);
     return null;
   }
 }

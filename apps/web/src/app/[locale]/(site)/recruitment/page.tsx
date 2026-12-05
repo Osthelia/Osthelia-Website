@@ -10,6 +10,7 @@ import { type AppLocale } from "@/i18n/routing";
 import { CONTACT_EMAIL, SOCIALS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { POSITION_AREAS } from "@osthelia/db/options";
+import { reportError } from "@/lib/monitoring/report-error";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -35,7 +36,7 @@ async function loadPositions() {
   try {
     return await listOpenPositions();
   } catch (error) {
-    console.error("[recruitment] could not load the positions", error);
+    reportError("[recruitment] could not load the positions", error);
     return null;
   }
 }

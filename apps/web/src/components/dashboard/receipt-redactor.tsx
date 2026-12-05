@@ -8,6 +8,7 @@ import { detectFields, type Detection, type DetectableField, type Rect, type Tex
 import { cn } from "@osthelia/dashboard-ui/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
 import { ReceiptDetectionPanel, type FormBinding } from "./receipt-detection-panel";
+import { reportError } from "@/lib/monitoring/report-error";
 
 /** A black box, as fractions (0 to 1) of the document width and height. */
 export type Mask = { x: number; y: number; w: number; h: number };
@@ -150,7 +151,7 @@ export function ReceiptRedactor({ file, open, masks, onMasksChange, onOpenChange
         setStatus("ready");
       })
       .catch((error) => {
-        console.error("[receipt] could not render the file", error);
+        reportError("[receipt] could not render the file", error);
         if (!cancelled) setStatus(error instanceof DocumentTooLongError ? "tooLong" : "failed");
       });
     return () => {

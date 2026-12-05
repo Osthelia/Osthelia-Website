@@ -1,6 +1,7 @@
 import { getFinanceEntry } from "@/db/queries";
 import { isDashboardEnabled } from "@/lib/dashboard/access";
 import { readReceiptFile } from "@/lib/receipts/storage";
+import { reportError } from "@/lib/monitoring/report-error";
 
 /** Inline disposition with an ASCII fallback and the real name in the RFC 5987 form. */
 function contentDisposition(name: string): string {
@@ -27,7 +28,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       },
     });
   } catch (error) {
-    console.error("[api/dashboard/receipts] could not load the receipt", error);
+    reportError("[api/dashboard/receipts] could not load the receipt", error);
     return Response.json({ error: "Service unavailable" }, { status: 503 });
   }
 }
