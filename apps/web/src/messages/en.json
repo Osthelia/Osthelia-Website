@@ -1,0 +1,866 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, the independent non-profit behind GC Stats and GC Scouting: a better esport, built with its community."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "brandHome": "Osthelia, back to home",
+    "support": "Support us",
+    "supportShort": "Support",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "language": "Language",
+    "languageSearch": "Search a language...",
+    "languageEmpty": "No language found."
+  },
+  "nav": {
+    "projects": "Projects",
+    "team": "Team",
+    "transparency": "Transparency",
+    "recruitment": "Recruitment"
+  },
+  "hero": {
+    "titleBefore": "For a better esport, ",
+    "titleAccent": "built with its community",
+    "titleAfter": ".",
+    "lead": "Osthelia is an independent initiative building fairer, more ethical and more inclusive alternatives for esport: free, easy to use and open to everyone.",
+    "ctaProjects": "Discover our projects",
+    "ctaSupport": "Support us"
+  },
+  "about": {
+    "eyebrow": "The association",
+    "title": "It all started with frustration.",
+    "lead": "Osthelia grew out of GC Stats, a project started out of frustration that became much bigger than planned.",
+    "p1": "It all began with an observation: existing platforms had stopped covering Game Changers tournaments at tier 2, tier 3 and below. No scores, no stats, and teams playing without leaving a trace.",
+    "p2": "GC Stats was born to fill that gap, with three commitments: public data, a project that evolves with the community, and no tournament left out, whatever its size or level.",
+    "teamLink": "Meet the team",
+    "stats": {
+      "projects": "Projects published",
+      "second": "Sponsors",
+      "third": "Members"
+    },
+    "p3": "Once GC Stats was live, one question stood out: if we could fix this, what else can we fix? We got into the habit of spotting what is wrong in esport, then proposing concrete solutions instead of just complaining about it.",
+    "p4": "GC Scouting is the natural next step: a platform that helps players find their team, and teams find their players, backed by GC Stats data. Each tool answers a real gap, observed and worked on with the people it concerns, not just by us. And it stays free and open to everyone."
+  },
+  "values": {
+    "eyebrow": "Our values",
+    "title": "Basic values, too often forgotten.",
+    "lead": "What guides every choice we make, from the first prototype to the last line of code.",
+    "items": {
+      "inclusion": {
+        "title": "Inclusion",
+        "body": "Your gender, ethnicity, sexual orientation or disability is nobody's business but yours. No one should have to wonder if they belong here."
+      },
+      "ethics": {
+        "title": "Ethics",
+        "body": "We won't pretend constant drama, betting platforms and communities built to extract money are just how it is. Not everything that works is worth building."
+      },
+      "equity": {
+        "title": "Equity",
+        "body": "Competing, learning and being part of a community shouldn't depend on your wallet. Not everything belongs behind a paywall."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "body": "Our team, our accounts and our choices are public. You know who builds Osthelia and where every euro goes."
+      },
+      "ecology": {
+        "title": "Ecology",
+        "body": "We keep our services lean: light pages and no gadgets that burn resources for nothing. We also host on a provider committed to reducing its climate impact, because digital has a cost for the planet too."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "body": "We collect only what is necessary, with no ad tracking and no reselling of data. Your information is used to run the service, nothing else."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Our projects",
+    "title": "Tools, one project at a time.",
+    "lead": "Osthelia isn't one project, it's everything gravitating around it: tools and spaces built one by one to become the esport we actually want to see.",
+    "tags": {
+      "gcstats": "Stats and coverage",
+      "gcscouting": "Scouting"
+    },
+    "previewAlt": "Preview of the {name} website",
+    "logoAlt": "{name} logo",
+    "linksLabel": "{name} links",
+    "discover": "Discover {name}",
+    "links": {
+      "website": "Website",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Covering Valorant Game Changers tournaments: scores, stats and stories that deserve more visibility.",
+      "gcscouting": "A scouting platform for Game Changers: post, search and check history, backed by GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "The platform that covers Valorant Game Changers in full, with data that stays open to everyone.",
+        "aboutEyebrow": "The project",
+        "aboutTitle": "Game Changers deserve to be followed, whatever the tier.",
+        "aboutBody": "GC Stats is a platform dedicated to Valorant Game Changers. It gathers results, stats and stories of the tournaments, from the biggest events to the smallest open qualifiers, in one place that anyone can consult for free.",
+        "aboutBody2": "It started from a simple frustration: Game Changers tournaments were too rarely covered, and the data that existed was scattered, late or incomplete. GC Stats was built to fix that, and it is the project Osthelia grew out of.",
+        "goalEyebrow": "Our goal",
+        "goalTitle": "Give the scene the visibility it has earned.",
+        "goalBody": "Our goal is to offer the best coverage of Game Changers there is. Every official tournament is tracked, from the biggest events to the smallest open qualifiers, so that no match, team or player falls through the cracks.",
+        "objectivesEyebrow": "Objectives",
+        "objectivesTitle": "What we work towards, tournament after tournament.",
+        "objectives": {
+          "coverage": {
+            "title": "Cover everything",
+            "body": "Every official tournament, from Tier 1 to Tier 3, with no event left out because of its size or level."
+          },
+          "reliable": {
+            "title": "Keep data reliable",
+            "body": "One clean database, actively verified, so that what you read is what happened."
+          },
+          "open": {
+            "title": "Stay open",
+            "body": "Public data, free to consult and reuse. The code is open to read, though its usage stays restricted."
+          },
+          "tools": {
+            "title": "Serve the community",
+            "body": "Widgets and overlays for broadcasts, and a project that keeps evolving with the feedback it receives."
+          }
+        },
+        "impactEyebrow": "Impact",
+        "impactTitle": "Already useful to the scene.",
+        "impactBody": "Used by those who make the scene run.",
+        "impact": {
+          "casters": {
+            "title": "Casters",
+            "body": "Casters use GC Stats to prepare their casts."
+          },
+          "prep": {
+            "title": "Match preparation",
+            "body": "IGLs and coaches use GC Stats to prepare their matches."
+          },
+          "teams": {
+            "title": "Teams and players",
+            "body": "Look at opponents, track progress and get noticed."
+          },
+          "fans": {
+            "title": "Fans",
+            "body": "Fans follow the tournaments through GC Stats."
+          }
+        },
+        "ctaTitle": "Check the data yourself.",
+        "ctaBody": "Spot something wrong or missing? Reach out.",
+        "visit": "Visit gc-stats.app",
+        "write": "Write to the team",
+        "goalBody2": "We want to cover more than anyone else, and to make all of it easy to reach. Results, stats, brackets and history sit in one place, organized so that you find what you are looking for in a few clicks, whether you are on your phone before a match or at a desk preparing a broadcast.",
+        "goalBody3": "Behind it, a team and a community keep the data accurate and the platform moving, tournament after tournament, so that the Game Changers scene always has a complete and reliable reference."
+      },
+      "gcscouting": {
+        "lead": "The scouting platform for Valorant Game Changers: players find their team, teams find their players.",
+        "aboutEyebrow": "The project",
+        "aboutTitle": "Finding a team shouldn't depend on luck.",
+        "aboutBody": "GC Scouting is a platform where Game Changers players and teams post what they are looking for: a team (LFT), a player (LFP), a staff member (LFS) or an organization (LFO). Everything lives in one place, instead of being scattered across Discord servers and social media.",
+        "aboutBody2": "It is the natural next step of GC Stats: the tournament data already gives a clear picture of who plays where, and GC Scouting turns it into a way to connect people. Nothing more than what is needed: two public pages and a post form.",
+        "goalEyebrow": "Our goal",
+        "goalTitle": "Make the scene easier to join.",
+        "goalBody": "Our goal is to give every Game Changers player and team a simple way to be found. A post takes a minute to write, and it can be read, sorted and filtered by anyone looking for the right profile.",
+        "goalBody2": "Posts show the details that matter: rank, roles, agents, languages, region and availability. Filters are fully customizable and remembered from one visit to the next, so you only look at what concerns you.",
+        "goalBody3": "Posts expire after 10 days, so the list always reflects people who are really looking, and not offers that were filled a long time ago.",
+        "objectivesEyebrow": "Objectives",
+        "objectivesTitle": "What we work towards, post after post.",
+        "objectives": {
+          "simple": {
+            "title": "Stay simple",
+            "body": "A few pages and one form. No account maze, no feature that gets in the way of finding someone."
+          },
+          "reliable": {
+            "title": "Trust the profiles",
+            "body": "Verified profiles and data coming from GC Stats, so that what you read about a player is real."
+          },
+          "free": {
+            "title": "Stay free",
+            "body": "Free for everyone, with no paid placement and no ranking of posts by money."
+          },
+          "community": {
+            "title": "Listen to the scene",
+            "body": "Built with the players and teams it concerns, and improved with their feedback."
+          }
+        },
+        "featuresEyebrow": "Features",
+        "featuresTitle": "Everything to find the right match.",
+        "featuresBody": "What the platform offers today and what is coming next.",
+        "features": {
+          "types": {
+            "title": "Four post types",
+            "body": "LFT, LFP, LFS and LFO, each with the fields that make sense for it."
+          },
+          "filters": {
+            "title": "Filters and sorting",
+            "body": "Region, language, rank, role and more. Your filters are saved on your device."
+          },
+          "tierlist": {
+            "title": "Agent tier list",
+            "body": "Players show their agents as a tier list, readable at a glance."
+          },
+          "bot": {
+            "title": "Discord notifications",
+            "body": "A bot posts new announcements in your server, based on the filters you choose."
+          }
+        },
+        "ctaTitle": "Looking for a team or a player?",
+        "ctaBody": "Head to the website to post or browse announcements.",
+        "visit": "Visit scouting.gc-stats.app",
+        "join": "Join the Discord",
+        "reworkTitle": "A complete rework of the project is underway.",
+        "reworkBody": "We are rebuilding GC Scouting from the ground up. What you see on the current website will change, and some features may be unavailable or behave differently in the meantime."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Our sponsors",
+    "title": "They believe in it.",
+    "lead": "Thanks to the people and organizations who help keep Osthelia free and independent.",
+    "tier": "Partner",
+    "logoAlt": "{name} logo",
+    "visit": "Visit the {name} website",
+    "bandTitle": "Want to help us stay independent?",
+    "bandBody": "A partnership or a donation, every bit of help keeps us from making communities pay.",
+    "becomePartner": "Become a partner",
+    "empty": "No sponsors yet. Be the first to support Osthelia.",
+    "support": "Support us"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's build something better.",
+    "lead": "Got an idea, want to help out, or just want to tell us we're wrong about something? We're still figuring a lot of this out, and that's kind of the point.",
+    "byEmail": "By email",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "Choose a subject",
+      "subjects": {
+        "projects": "Our projects",
+        "partnership": "Partnership",
+        "volunteering": "Volunteering",
+        "other": "Other request"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Tell us everything…",
+      "messageHint": "20 characters minimum.",
+      "required": "Fields marked <star>*</star> are required. Your data is only used to reply to you.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "errorSummary": "{count, plural, one {# field to fix} other {# fields to fix}} before sending.",
+      "errors": {
+        "name": "Please enter your name.",
+        "nameTooLong": "Your name must be 200 characters or fewer.",
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Invalid email address (e.g. name@domain.com).",
+        "emailTooLong": "Your email address must be 320 characters or fewer.",
+        "subject": "Please choose a subject.",
+        "message": "Your message must be at least 20 characters long.",
+        "messageTooLong": "Your message must be 1000 characters or fewer."
+      },
+      "rateLimited": "Too many messages sent in a short time. Please try again in a few minutes.",
+      "sendFailed": "The message could not be sent. Try again in a moment, or email us directly.",
+      "successTitle": "Message sent",
+      "successBody": "Thank you! We will get back to you shortly.",
+      "another": "Send another message",
+      "honeypot": "Leave empty"
+    },
+    "discord": "Discord",
+    "discordValue": "Join our server"
+  },
+  "footer": {
+    "title": "Footer",
+    "tagline": "An independent initiative, built with its community. For a better esport.",
+    "association": "Association",
+    "projects": "Projects",
+    "information": "Information",
+    "social": "Social",
+    "contact": "Contact",
+    "recruitment": "Recruitment / Contribution",
+    "legal": "Legal notice",
+    "aiUsage": "AI usage",
+    "privacy": "Privacy",
+    "copyright": "© {year} Osthelia. For a better esport.",
+    "support": "Support us",
+    "dashboard": "Dashboard"
+  },
+  "comingSoon": {
+    "eyebrow": "Soon",
+    "title": "This page is coming soon.",
+    "body": "We are building it as part of the website rework.",
+    "back": "Back to home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has been moved."
+  },
+  "support": {
+    "title": "Support Osthelia",
+    "lead": "Osthelia stays free and independent thanks to you. Pick the platform that suits you.",
+    "close": "Close",
+    "unavailable": "Coming soon",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "A donation to the non-profit, through a platform made for associations.",
+      "fee": "No fee"
+    },
+    "kofi": {
+      "name": "Ko-fi",
+      "body": "A one-off or monthly donation, no commitment.",
+      "fee": "Small fee"
+    }
+  },
+  "team": {
+    "eyebrow": "Association",
+    "title": "The team",
+    "lead": "The volunteers who keep Osthelia and its projects running, in their spare time and out of love for esport.",
+    "categories": {
+      "executive": "Executive board",
+      "communication": "Communication",
+      "editors": "Esport editors"
+    },
+    "roles": {
+      "president": "President",
+      "coPresident": "Co-president",
+      "communityManager": "Community manager",
+      "valorantEditor": "Valorant editor",
+      "lolEditor": "LoL editor"
+    },
+    "socialsOf": "{name}'s links",
+    "joinTitle": "Want to join us?",
+    "joinBody": "Osthelia is built by its community. If you want to lend a hand, there is probably a place for you.",
+    "joinCta": "Recruitment and contribution"
+  },
+  "recruitment": {
+    "eyebrow": "Association",
+    "title": "Recruitment",
+    "lead": "Osthelia is run by volunteers. If you want to help build the esport we believe in, there is probably a place for you.",
+    "expectations": {
+      "eyebrow": "What we expect",
+      "title": "No résumé needed, motivation is.",
+      "lead": "We look for people who recognise themselves in what we do, whatever their background.",
+      "items": {
+        "passion": {
+          "title": "Passion",
+          "body": "You love esport and want to make it better, not just watch it."
+        },
+        "scene": {
+          "title": "Part of the scene",
+          "body": "You follow the competitions and you know the community and its needs. You know what is missing because you have lived it."
+        },
+        "values": {
+          "title": "Our values",
+          "body": "Inclusion, ethics, equity, transparency, ecology and privacy: you share them, and they show in the way you work."
+        },
+        "pace": {
+          "title": "Commitment at your own pace",
+          "body": "Everyone is a volunteer with a life outside Osthelia. What we ask for is reliability and communication, not hours."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "How to apply",
+      "title": "A simple application, no form.",
+      "lead": "Write to us by email or on Discord, whichever you prefer. A spontaneous application is always welcome.",
+      "steps": {
+        "choose": {
+          "title": "Pick a position",
+          "body": "Find an open position in the list below, or suggest a role that is not listed."
+        },
+        "write": {
+          "title": "Introduce yourself",
+          "body": "Tell us who you are, what motivates you and what you would like to bring. A few lines are enough."
+        },
+        "talk": {
+          "title": "Let's talk",
+          "body": "We get back to you quickly to chat, then introduce you to the team and the projects."
+        }
+      },
+      "bandTitle": "Where to write",
+      "bandBody": "By email at {email}, or directly on our Discord server.",
+      "mail": "Send an email",
+      "discord": "Join the Discord",
+      "spontaneousSubject": "Spontaneous application"
+    },
+    "positions": {
+      "eyebrow": "Open positions",
+      "title": "What we are looking for right now.",
+      "lead": "The positions below are open today. None of them fits your profile? Write to us anyway.",
+      "empty": "No position is open at the moment, but spontaneous applications are welcome.",
+      "unavailable": "The list of positions could not be loaded. Try again in a moment, or write to us directly.",
+      "readMore": "Read more",
+      "close": "Close",
+      "apply": "Apply",
+      "applySubject": "Application: {title}",
+      "areas": {
+        "development": "Development",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Writing and coverage",
+        "community": "Community and moderation"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Association",
+    "title": "Transparency",
+    "lead": "How Osthelia is developed, hosted and funded. The code, the infrastructure and every euro are public.",
+    "dev": {
+      "title": "Development",
+      "body": "The source code of our projects is open and available on GitHub. Anyone can review it, report a bug or suggest an improvement.",
+      "body2": "Decisions about additions or new features are made by the team after discussion and a vote, taking community feedback into account.",
+      "link": "View the source code"
+    },
+    "funding": {
+      "title": "Funding",
+      "body": "Osthelia is a non-profit association. It lives on donations and the support of its partners, with no advertising and no resale of data.",
+      "body2": "Expenses only go to running the projects: servers, domain names and tools."
+    },
+    "data": {
+      "title": "Data collected",
+      "body": "We collect no data without a reason tied to running the site. The details of the personal data we store are given in our privacy policy."
+    },
+    "hosting": {
+      "eyebrow": "Infrastructure",
+      "title": "Hosting",
+      "lead": "A small set of providers runs our services. Here is exactly who hosts what, without ever reselling the data we collect.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, mail and domain",
+        "body": "A Swiss provider. It hosts our Public Cloud servers, our emails, our internal files and the management of our domain name."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Caches our static files and images on servers around the world to lighten the load on our own servers. The CDN is set up to collect no IP address."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Offsite backups",
+        "body": "Daily encrypted backup of our databases and files, stored in Switzerland. Each backup cannot be changed for 30 days, then it is deleted."
+      }
+    },
+    "finance": {
+      "eyebrow": "Finances",
+      "title": "Every euro, out in the open",
+      "lead": "Every income and expense is published in this public ledger, updated with every movement.",
+      "income": "Total income",
+      "expense": "Total expenses",
+      "balance": "Balance",
+      "ledger": "Ledger of movements",
+      "count": "{count, plural, =0 {No movements} one {# movement} other {# movements}}",
+      "period": {
+        "label": "Displayed period",
+        "months": "Last {count} months",
+        "all": "All"
+      },
+      "pagination": {
+        "label": "Ledger pagination",
+        "previous": "Previous page",
+        "next": "Next page",
+        "status": "Page {page} of {total}"
+      },
+      "receipt": "Receipt",
+      "incomeEntry": "Income:",
+      "expenseEntry": "Expense:",
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Software and licenses",
+        "donation": "Donation"
+      }
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Dashboard",
+      "manage": "Manage",
+      "overview": "Overview",
+      "sponsors": "Sponsors",
+      "positions": "Positions",
+      "finance": "Finances",
+      "backToSite": "Back to the site"
+    },
+    "settings": {
+      "title": "Settings",
+      "open": "Open settings",
+      "lead": "Applied to this browser only.",
+      "theme": "Theme",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "System",
+      "language": "Language",
+      "timezone": "Time zone",
+      "timezoneAuto": "Automatic ({zone})",
+      "timezoneNow": "Current time",
+      "density": "Display",
+      "sidebarDensity": "Sidebar",
+      "densityNormal": "Normal",
+      "densityCompact": "Compact",
+      "densityNormalHint": "Comfortable spacing, easy to read.",
+      "densityCompactHint": "Tighter spacing, more rows on screen."
+    },
+    "overview": {
+      "title": "Overview",
+      "lead": "The state of the association at a glance.",
+      "balance": "Balance",
+      "income": "Income",
+      "expenses": "Expenses",
+      "sponsors": "Sponsors",
+      "recent": "Latest entries",
+      "recentLead": "The five most recent movements.",
+      "sponsorsTitle": "Sponsors"
+    },
+    "error": {
+      "title": "Could not load the data",
+      "body": "The database is not responding. Check that it is running, then try again.",
+      "retry": "Try again"
+    },
+    "common": {
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editItem": "Edit {name}",
+      "deleteItem": "Delete {name}",
+      "moreInfo": "More information",
+      "search": "Search",
+      "choose": "Choose",
+      "add": "Add",
+      "save": "Save",
+      "saving": "Saving...",
+      "added": "Added.",
+      "saved": "Changes saved.",
+      "deleted": "Deleted.",
+      "deleteFailed": "Deletion failed.",
+      "requiredNote": "Fields marked with a red star are required."
+    },
+    "delete": {
+      "title": "Confirm deletion",
+      "body": "\"{name}\" will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "formAlert": {
+      "fields": "Some fields are invalid, fix them and try again.",
+      "disabled": "The dashboard is disabled on this server.",
+      "notFound": "This item no longer exists, reload the page.",
+      "failed": "Saving failed, try again in a moment."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "The text is too long.",
+      "invalidUrl": "Enter a full address starting with http:// or https://.",
+      "invalidChoice": "Pick a value from the list.",
+      "invalidAmount": "Enter a positive amount with at most two decimals, for example 12.50.",
+      "invalidDate": "Enter a valid date.",
+      "invalidSlug": "The name must contain at least one letter or digit.",
+      "duplicate": "An item with this name already exists."
+    },
+    "sponsors": {
+      "title": "Sponsors",
+      "lead": "The partners shown on the home page.",
+      "addTitle": "Add a sponsor",
+      "editTitle": "Edit the sponsor",
+      "empty": "No sponsors yet.",
+      "searchPlaceholder": "Search a sponsor",
+      "columns": {
+        "name": "Name",
+        "href": "Link",
+        "description": "Description"
+      },
+      "fields": {
+        "name": "Name",
+        "href": "Website link",
+        "logo": "Logo",
+        "description": "Description"
+      },
+      "hints": {
+        "logo": "Address of an image. Without a logo, the initials are shown."
+      }
+    },
+    "positions": {
+      "title": "Positions",
+      "lead": "The positions shown on the recruitment page. A closed position stays here but is no longer public.",
+      "addTitle": "Add a position",
+      "editTitle": "Edit the position",
+      "empty": "No position yet.",
+      "searchPlaceholder": "Search a position",
+      "allAreas": "All areas",
+      "allStatuses": "All statuses",
+      "columns": {
+        "title": "Title",
+        "area": "Area",
+        "status": "Status"
+      },
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "area": "Area",
+        "status": "Status"
+      },
+      "hints": {
+        "status": "Only open positions are visible on the site."
+      },
+      "statuses": {
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "areas": {
+        "development": "Development",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Writing and coverage",
+        "community": "Community and moderation"
+      }
+    },
+    "finance": {
+      "title": "Finances",
+      "lead": "The income and expenses shown on the transparency page.",
+      "addTitle": "Add an entry",
+      "editTitle": "Edit the entry",
+      "empty": "No entries yet.",
+      "searchPlaceholder": "Search an entry",
+      "allTypes": "All types",
+      "allCategories": "All categories",
+      "openSource": "Open the receipt of {name}",
+      "columns": {
+        "date": "Date",
+        "label": "Label",
+        "type": "Type",
+        "category": "Category",
+        "amount": "Amount",
+        "source": "Receipt"
+      },
+      "fields": {
+        "date": "Date",
+        "type": "Type",
+        "category": "Category",
+        "amount": "Amount in euros",
+        "label": "Label",
+        "sourceUrl": "Receipt link",
+        "description": "Description"
+      },
+      "hints": {
+        "amount": "Always positive, the type gives the direction."
+      },
+      "types": {
+        "income": "Income",
+        "expense": "Expense"
+      },
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Software and licenses",
+        "donation": "Donation"
+      }
+    },
+    "select": {
+      "placeholder": "Choose",
+      "search": "Search...",
+      "empty": "No result.",
+      "idle": "Type to search.",
+      "loading": "Loading...",
+      "custom": "Other...",
+      "customPlaceholder": "Type a value",
+      "backToList": "Back to the list",
+      "openLink": "Open the link"
+    },
+    "lastUpdated": {
+      "label": "Updated {time}",
+      "justNow": "just now",
+      "never": "Never updated"
+    },
+    "widgets": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "sponsors": {
+        "partner": "Partner",
+        "empty": "No sponsors yet."
+      }
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Information",
+    "title": "Legal notice",
+    "lead": "Who publishes this site, who hosts it and under which terms its content is used.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Publisher",
+        "paragraphs": [
+          "The website osthelia.org is published by Osthelia, a non-profit association governed by the French law of 1 July 1901.",
+          "Publication director: Alice Alleman."
+        ],
+        "mail": "contact"
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "The site, its database and its server logs are hosted by Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Switzerland.",
+          "Offsite backups are encrypted and stored at Exoscale, in Zurich and Geneva. Public files such as images and logos are delivered through the Bunny.net CDN, set up to collect no IP address."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Intellectual property",
+        "paragraphs": [
+          "The general structure of the site and its original content (texts, visuals, logos, brand identity) belong to Osthelia unless stated otherwise. Any reproduction or representation, in whole or in part, without prior authorization is prohibited.",
+          "Some Osthelia projects make part or all of their code or data available. Where it is explicitly stated, the terms of each project take precedence over this notice."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Third party content",
+        "paragraphs": [
+          "Logos, names and images of teams, tournaments, players and games shown on our projects belong to their respective authors or rights holders. They are used for information and illustration only, and Osthelia claims no right over them.",
+          "If you hold rights over content shown on one of our sites and want it removed or changed, write to us with the page concerned and we will handle your request."
+        ],
+        "mail": "contact"
+      },
+      {
+        "id": "data",
+        "title": "Personal data",
+        "paragraphs": [
+          "The data we process, why we process it and how long we keep it are described in our privacy policy. Under the GDPR you can access, correct and delete your data by writing to the address given there. You can also lodge a complaint with the CNIL, the French data protection authority."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "External links",
+        "paragraphs": [
+          "This site contains links to third party sites (social networks, partner projects). Osthelia has no control over them and declines any responsibility for their content or practices."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "paragraphs": ["For any question about this notice, write to us."],
+        "mail": "contact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Information",
+    "title": "Privacy policy",
+    "lead": "What we collect on this site, why, and for how long. We keep it to the strict minimum.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "The site, its database and its server logs are hosted by Infomaniak, in Switzerland. Offsite backups are encrypted and stored at Exoscale, in Zurich and Geneva. Public files (images, logos) go through the Bunny.net CDN, set up to collect no IP address."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Navigation and statistics",
+        "paragraphs": [
+          "We measure the audience of the site from our server logs only. There is no tracker in your browser, no tracking cookie and no fingerprinting.",
+          "To follow traffic and protect the site against bots and abuse, our servers log every request (IP address, requested page, browser, date) for 14 days, together with the country and network operator deduced from the IP address. The overall figures drawn from these logs contain no IP address."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Contact form",
+        "paragraphs": [
+          "When you use the contact form, we receive the name, the email address, the subject and the message you type. They are used only to answer you, are never shared or resold, and are kept no longer than needed to handle your request."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Fonts and third party services",
+        "paragraphs": [
+          "Fonts are served by our own site, so your browser contacts no font provider. The site loads no advertising, no analytics service and no social network widget. Links to Discord, X, GitHub and other platforms only leave the site when you click them, and their own privacy policy then applies."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Accounts",
+        "paragraphs": [
+          "This site has no public account system. Accounts for our projects, such as GC Stats, have their own privacy policy on the project site."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies",
+        "paragraphs": [
+          "This site does not use any advertising or profiling cookie. Only strictly necessary technical cookies, such as the one remembering your language, may be used."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Data retention",
+        "paragraphs": [
+          "Access logs are deleted after 14 days. Messages sent through the contact form are kept only as long as needed to answer them. You can ask for your data to be corrected or deleted at any time."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights (GDPR)",
+        "paragraphs": [
+          "In accordance with the GDPR, you have the right to access, correct and delete your personal data, and to object to its processing. You can also lodge a complaint with the CNIL, the French data protection authority.",
+          "For any request, write to us."
+        ],
+        "mail": "board"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Information",
+    "title": "AI usage",
+    "lead": "Transparency on how we use AI.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Our policy",
+        "paragraphs": [
+          "Osthelia exists to build a more ethical, human esport. We use AI as a tool to assist us in our work, never as a replacement for people or for their judgment."
+        ],
+        "items": [
+          "A person is always accountable: nothing AI assisted is published or merged without human review.",
+          "AI never makes a final decision about a person, a team or a roster. It only flags information for us to verify.",
+          "We say clearly where AI is used, on this page.",
+          "AI never replaces human work."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "Where we use AI today",
+        "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
+        "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
+      },
+      {
+        "id": "gcsRoster",
+        "title": "GC Stats: roster watch",
+        "paragraphs": [
+          "We fetch the public tweets of teams and have them analysed by AI to detect possible roster changes. This helps us keep rosters up to date, and our team verifies every change."
+        ]
+      },
+      {
+        "id": "gcsLft",
+        "title": "GC Scouting: LFT and LFP watch",
+        "paragraphs": [
+          "Coming soon. We plan to apply the same approach to the \"looking for team\" (LFT) and \"looking for player\" (LFP) posts of players, to add them to GC Scouting and make all LFT and LFP visible in one place. This is not live yet, and this page will be updated when it is."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Questions",
+        "paragraphs": ["If you have a question or a concern about how we use AI, write to us."],
+        "mail": "contact"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "writeUs": "Write to {email}",
+    "privacyLink": "Read our privacy policy"
+  }
+}

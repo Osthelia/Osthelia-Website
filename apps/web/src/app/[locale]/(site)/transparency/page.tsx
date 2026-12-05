@@ -1,0 +1,106 @@
+import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FinanceLedger, type LedgerEntry } from "@/components/site/finance-ledger";
+import { ButtonLink } from "@/components/ui/button";
+import { PageHead } from "@/components/ui/page-head";
+import { Eyebrow } from "@/components/ui/section-head";
+import { type AppLocale } from "@/i18n/routing";
+import { FINANCE_ENTRIES, getFinanceSummary } from "@/lib/finance";
+import { SOCIALS } from "@/lib/site";
+
+type Props = { params: Promise<{ locale: string }> };
+
+const PROVIDERS = ["infomaniak", "bunny", "exoscale"] as const;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as AppLocale, namespace: "transparency" });
+  return { title: t("title"), description: t("lead") };
+}
+
+export default async function TransparencyPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("transparency");
+
+  const summary = getFinanceSummary(FINANCE_ENTRIES);
+  const entries: LedgerEntry[] = FINANCE_ENTRIES.map(({ description, ...entry }) => ({
+    ...entry,
+    description: description?.[locale as AppLocale],
+  }));
+
+  return (
+    <>
+      <section className="section">
+        <div className="container">
+          <PageHead eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
+
+          <div className="grid-3">
+            <article className="card">
+              <h2 className="h3">{t("dev.title")}</h2>
+              <p className="muted mt-3">{t("dev.body")}</p>
+              <p className="muted mt-3">{t("dev.body2")}</p>
+              <div className="cta-row">
+                <ButtonLink href={SOCIALS.github} variant="secondary" small>
+                  {t("dev.link")}
+                  <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />
+                </ButtonLink>
+              </div>
+            </article>
+            <article className="card">
+              <h2 className="h3">{t("funding.title")}</h2>
+              <p className="muted mt-3">{t("funding.body")}</p>
+              <p className="muted mt-3">{t("funding.body2")}</p>
+            </article>
+            <article className="card">
+              <h2 className="h3">{t("data.title")}</h2>
+              <p className="muted mt-3">{t("data.body")}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--soft" aria-labelledby="hosting-title">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head-title">
+              <Eyebrow num="01">{t("hosting.eyebrow")}</Eyebrow>
+              <h2 id="hosting-title" className="h2">
+                {t("hosting.title")}
+              </h2>
+            </div>
+            <p className="lead">{t("hosting.lead")}</p>
+          </div>
+          <div className="grid-3">
+            {PROVIDERS.map((provider) => (
+              <article className="card" key={provider}>
+                <div className="meta">
+                  <h3 className="h3">{t(`hosting.${provider}.name`)}</h3>
+                  <span className="tag">{t(`hosting.${provider}.role`)}</span>
+                </div>
+                <p className="muted mt-3">{t(`hosting.${provider}.body`)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="finances" aria-labelledby="finance-title">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head-title">
+              <Eyebrow num="02">{t("finance.eyebrow")}</Eyebrow>
+              <h2 id="finance-title" className="h2">
+                {t("finance.title")}
+              </h2>
+            </div>
+            <p className="lead">{t("finance.lead")}</p>
+          </div>
+
+          <FinanceLedger entries={entries} balance={summary.balance} />
+        </div>
+      </section>
+    </>
+  );
+}

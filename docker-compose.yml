@@ -1,0 +1,15 @@
+# Local development database. Matches DATABASE_URL in .env.example.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: osthelia
+    ports:
+      - "5433:5432"
+    volumes:
+      - osthelia-db:/var/lib/postgresql
+
+volumes:
+  osthelia-db:

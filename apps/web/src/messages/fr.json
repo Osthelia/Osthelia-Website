@@ -1,0 +1,866 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, l'association indépendante derrière GC Stats et GC Scouting : un meilleur esport, construit avec sa communauté."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "brandHome": "Osthelia, retour à l'accueil",
+    "support": "Nous soutenir",
+    "supportShort": "Soutenir",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "language": "Langue",
+    "languageSearch": "Rechercher une langue...",
+    "languageEmpty": "Aucune langue trouvée."
+  },
+  "nav": {
+    "projects": "Projets",
+    "team": "Équipe",
+    "transparency": "Transparence",
+    "recruitment": "Recrutement"
+  },
+  "hero": {
+    "titleBefore": "Pour un meilleur esport, ",
+    "titleAccent": "construit avec sa communauté",
+    "titleAfter": ".",
+    "lead": "Osthelia est une initiative indépendante qui crée des alternatives plus justes, plus éthiques et plus inclusives pour l'esport : gratuites, simples à utiliser et ouvertes à tout le monde.",
+    "ctaProjects": "Découvrir nos projets",
+    "ctaSupport": "Nous soutenir"
+  },
+  "about": {
+    "eyebrow": "L'association",
+    "title": "Tout est parti d'une frustration.",
+    "lead": "Osthelia est née de GC Stats, un projet lancé par frustration et devenu bien plus grand que prévu.",
+    "p1": "Tout a commencé par un constat : les plateformes existantes avaient cessé de couvrir les tournois Game Changers de tier 2, de tier 3 et en dessous. Pas de scores, pas de statistiques, et des équipes qui jouent sans laisser de trace.",
+    "p2": "GC Stats est né pour combler ce vide, avec trois engagements : des données publiques, un projet qui évolue avec la communauté, et aucun tournoi exclu, quels que soient sa taille ou son niveau.",
+    "teamLink": "Rencontrer l'équipe",
+    "stats": {
+      "projects": "Projets édités",
+      "second": "Sponsors",
+      "third": "Membres"
+    },
+    "p3": "Une fois GC Stats lancé, une question s'est imposée : si nous avons pu réparer ça, que pouvons-nous réparer d'autre ? Nous avons pris l'habitude de repérer ce qui ne va pas dans l'esport, puis de proposer des solutions concrètes plutôt que de nous en plaindre.",
+    "p4": "GC Scouting en est la suite logique : une plateforme qui aide les joueur·euses à trouver leur équipe, et les équipes à trouver leurs joueur·euses, adossée aux données de GC Stats. Chaque outil répond à un manque réel, observé et travaillé avec les personnes concernées, pas seulement par nous. Et il reste gratuit et ouvert à tout le monde."
+  },
+  "values": {
+    "eyebrow": "Nos valeurs",
+    "title": "Des valeurs simples, trop souvent oubliées.",
+    "lead": "Ce qui guide chacun de nos choix, du premier prototype à la dernière ligne de code.",
+    "items": {
+      "inclusion": {
+        "title": "Inclusion",
+        "body": "Votre genre, votre origine, votre orientation ou votre handicap ne regardent que vous. Personne ne devrait se demander si sa place est ici."
+      },
+      "ethics": {
+        "title": "Éthique",
+        "body": "Nous refusons de faire passer le drame permanent, les paris et les communautés conçues pour extraire de l'argent pour une fatalité. Tout ce qui fonctionne ne mérite pas d'être construit."
+      },
+      "equity": {
+        "title": "Équité",
+        "body": "Jouer, apprendre et faire partie d'une communauté ne devrait pas dépendre de votre portefeuille. Tout n'a pas vocation à passer derrière un paywall."
+      },
+      "transparency": {
+        "title": "Transparence",
+        "body": "Notre équipe, nos comptes et nos choix sont publics. Vous savez qui construit Osthelia et où va chaque euro."
+      },
+      "ecology": {
+        "title": "Écologie",
+        "body": "Nous gardons nos services sobres : des pages légères et pas de gadgets qui consomment pour rien. Nous utilisons aussi un hébergeur qui travaille à réduire son impact climatique, car le numérique a lui aussi un coût pour la planète."
+      },
+      "privacy": {
+        "title": "Vie privée",
+        "body": "Nous collectons le strict nécessaire, sans pistage publicitaire ni revente de données. Vos informations servent à faire fonctionner le service, rien d'autre."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Nos projets",
+    "title": "Des outils, un projet à la fois.",
+    "lead": "Osthelia n'est pas un seul projet, c'est tout ce qui gravite autour : des outils et des espaces construits un à un pour devenir l'esport que nous voulons voir.",
+    "tags": {
+      "gcstats": "Stats et couverture",
+      "gcscouting": "Scouting"
+    },
+    "previewAlt": "Aperçu du site de {name}",
+    "logoAlt": "Logo {name}",
+    "linksLabel": "Liens {name}",
+    "discover": "Découvrir {name}",
+    "links": {
+      "website": "Site web",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "La couverture des tournois Valorant Game Changers : scores, statistiques et histoires qui méritent plus de visibilité.",
+      "gcscouting": "Une plateforme de scouting pour les Game Changers : publier, chercher et consulter l'historique, adossée à GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "La plateforme qui couvre Valorant Game Changers en entier, avec des données qui restent ouvertes à tout le monde.",
+        "aboutEyebrow": "Le projet",
+        "aboutTitle": "Les Game Changers méritent d'être suivis, quel que soit le tier.",
+        "aboutBody": "GC Stats est une plateforme dédiée à Valorant Game Changers. Elle rassemble résultats, statistiques et histoires des tournois, des plus grands événements aux plus petits open qualifiers, dans un seul endroit consultable gratuitement par tout le monde.",
+        "aboutBody2": "Tout part d'une frustration simple : les tournois Game Changers étaient trop rarement couverts, et les données existantes étaient dispersées, en retard ou incomplètes. GC Stats est né pour y remédier, et c'est le projet dont Osthelia est issue.",
+        "goalEyebrow": "Notre but",
+        "goalTitle": "Donner à la scène la visibilité qu'elle mérite.",
+        "goalBody": "Notre but est d'offrir la meilleure couverture des Game Changers qui existe. Chaque tournoi officiel est suivi, des plus grands événements aux plus petits open qualifiers, pour qu'aucun match, aucune équipe et aucun·e joueur·euse ne passe entre les mailles.",
+        "objectivesEyebrow": "Objectifs",
+        "objectivesTitle": "Ce vers quoi nous travaillons, tournoi après tournoi.",
+        "objectives": {
+          "coverage": {
+            "title": "Tout couvrir",
+            "body": "Chaque tournoi officiel, du Tier 1 au Tier 3, sans qu'aucun événement soit laissé de côté à cause de sa taille ou de son niveau."
+          },
+          "reliable": {
+            "title": "Garder des données fiables",
+            "body": "Une base propre, vérifiée activement, pour que ce que vous lisez soit ce qui s'est passé."
+          },
+          "open": {
+            "title": "Rester ouvert",
+            "body": "Des données publiques, libres à consulter et à réutiliser. Le code est lisible, mais son usage reste restreint."
+          },
+          "tools": {
+            "title": "Servir la communauté",
+            "body": "Des widgets et overlays pour les diffusions, et un projet qui évolue avec les retours qu'il reçoit."
+          }
+        },
+        "impactEyebrow": "Impact",
+        "impactTitle": "Déjà utile à la scène.",
+        "impactBody": "Utilisé par celleux qui font vivre la scène.",
+        "impact": {
+          "casters": {
+            "title": "Casters",
+            "body": "Des casters utilisent GC Stats pour préparer leurs casts."
+          },
+          "prep": {
+            "title": "Préparation de match",
+            "body": "Des IGL et des coachs utilisent GC Stats pour préparer leurs matchs."
+          },
+          "teams": {
+            "title": "Équipes et joueur·euses",
+            "body": "Étudier ses adversaires, suivre sa progression et se faire repérer."
+          },
+          "fans": {
+            "title": "Fans",
+            "body": "Des fans suivent les tournois grâce à GC Stats."
+          }
+        },
+        "ctaTitle": "Vérifiez les données vous-même.",
+        "ctaBody": "Une erreur ou un oubli ? Écrivez-nous.",
+        "visit": "Visiter gc-stats.app",
+        "write": "Écrire à l'équipe",
+        "goalBody2": "Nous voulons couvrir plus que quiconque, et rendre tout cela facile d'accès. Résultats, stats, brackets et historique sont réunis au même endroit, organisés pour trouver ce que l'on cherche en quelques clics, que l'on soit sur son téléphone avant un match ou à son bureau pour préparer une diffusion.",
+        "goalBody3": "Derrière, une équipe et une communauté gardent les données justes et la plateforme en mouvement, tournoi après tournoi, pour que la scène Game Changers ait toujours une référence complète et fiable."
+      },
+      "gcscouting": {
+        "lead": "La plateforme de scouting pour Valorant Game Changers : les joueur·ses trouvent leur équipe, les équipes trouvent leurs joueur·ses.",
+        "aboutEyebrow": "Le projet",
+        "aboutTitle": "Trouver une équipe ne devrait pas dépendre de la chance.",
+        "aboutBody": "GC Scouting est une plateforme où les joueur·ses et les équipes Game Changers publient ce qu'iels cherchent : une équipe (LFT), un·e joueur·se (LFP), un membre de staff (LFS) ou une organisation (LFO). Tout est au même endroit, au lieu d'être éparpillé entre des serveurs Discord et les réseaux sociaux.",
+        "aboutBody2": "C'est la suite logique de GC Stats : les données des tournois donnent déjà une vision claire de qui joue où, et GC Scouting en fait un moyen de mettre les gens en relation. Rien de plus que le nécessaire : deux pages publiques et un formulaire d'annonce.",
+        "goalEyebrow": "Notre but",
+        "goalTitle": "Rendre la scène plus facile à rejoindre.",
+        "goalBody": "Notre but est de donner à chaque joueur·se et à chaque équipe Game Changers un moyen simple d'être trouvé·e. Une annonce se rédige en une minute, et elle peut être lue, triée et filtrée par toute personne qui cherche le bon profil.",
+        "goalBody2": "Les annonces affichent les informations qui comptent : rang, rôles, agents, langues, région et disponibilités. Les filtres sont entièrement personnalisables et gardés d'une visite à l'autre, pour ne voir que ce qui vous concerne.",
+        "goalBody3": "Les annonces expirent au bout de 10 jours, pour que la liste reflète toujours des personnes qui cherchent vraiment, et pas des offres comblées depuis longtemps.",
+        "objectivesEyebrow": "Objectifs",
+        "objectivesTitle": "Ce vers quoi nous travaillons, annonce après annonce.",
+        "objectives": {
+          "simple": {
+            "title": "Rester simple",
+            "body": "Quelques pages et un formulaire. Pas de labyrinthe de comptes, pas de fonctionnalité qui gêne quand on cherche quelqu'un."
+          },
+          "reliable": {
+            "title": "Des profils de confiance",
+            "body": "Des profils vérifiés et des données issues de GC Stats, pour que ce que vous lisez sur un·e joueur·se soit réel."
+          },
+          "free": {
+            "title": "Rester gratuit",
+            "body": "Gratuit pour tout le monde, sans mise en avant payante ni classement des annonces selon l'argent."
+          },
+          "community": {
+            "title": "Écouter la scène",
+            "body": "Construit avec les joueur·ses et les équipes concerné·es, et amélioré grâce à leurs retours."
+          }
+        },
+        "featuresEyebrow": "Fonctionnalités",
+        "featuresTitle": "Tout pour trouver le bon match.",
+        "featuresBody": "Ce que la plateforme propose aujourd'hui et ce qui arrive ensuite.",
+        "features": {
+          "types": {
+            "title": "Quatre types d'annonces",
+            "body": "LFT, LFP, LFS et LFO, chacun avec les champs qui ont du sens pour lui."
+          },
+          "filters": {
+            "title": "Filtres et tri",
+            "body": "Région, langue, rang, rôle et plus encore. Vos filtres sont gardés sur votre appareil."
+          },
+          "tierlist": {
+            "title": "Tierlist d'agents",
+            "body": "Les joueur·ses présentent leurs agents sous forme de tierlist, lisible en un coup d'œil."
+          },
+          "bot": {
+            "title": "Notifications Discord",
+            "body": "Un bot publie les nouvelles annonces dans votre serveur, selon les filtres que vous choisissez."
+          }
+        },
+        "ctaTitle": "Vous cherchez une équipe ou un·e joueur·se ?",
+        "ctaBody": "Rendez-vous sur le site pour publier ou parcourir les annonces.",
+        "visit": "Visiter scouting.gc-stats.app",
+        "join": "Rejoindre le Discord",
+        "reworkTitle": "Un rework complet du projet est en cours.",
+        "reworkBody": "Nous reconstruisons GC Scouting de zéro. Ce que vous voyez sur le site actuel va changer, et certaines fonctionnalités peuvent être indisponibles ou différentes en attendant."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Nos sponsors",
+    "title": "Ils y croient.",
+    "lead": "Merci aux personnes et aux organisations qui aident Osthelia à rester libre et indépendante.",
+    "tier": "Partenaire",
+    "logoAlt": "Logo {name}",
+    "visit": "Visiter le site de {name}",
+    "bandTitle": "Envie de nous aider à garder notre indépendance ?",
+    "bandBody": "Un partenariat ou un don, chaque coup de main nous évite de faire payer les communautés.",
+    "becomePartner": "Devenir partenaire",
+    "empty": "Aucun sponsor pour l’instant. Soyez les premier·ères à nous soutenir.",
+    "support": "Nous soutenir"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Construisons quelque chose de mieux.",
+    "lead": "Une idée, l'envie d'aider, ou simplement quelque chose à nous reprocher ? Nous cherchons encore notre voie, et c'est justement le but.",
+    "byEmail": "Par e-mail",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail",
+      "emailPlaceholder": "nom@domaine.fr",
+      "subject": "Sujet",
+      "subjectPlaceholder": "Choisir un sujet",
+      "subjects": {
+        "projects": "Nos projets",
+        "partnership": "Partenariat",
+        "volunteering": "Bénévolat",
+        "other": "Autre demande"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Dites-nous tout…",
+      "messageHint": "20 caractères minimum.",
+      "required": "Champs marqués <star>*</star> obligatoires. Vos données servent uniquement à vous répondre.",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours…",
+      "errorSummary": "{count, plural, one {# champ à corriger} other {# champs à corriger}} avant l'envoi.",
+      "errors": {
+        "name": "Veuillez indiquer votre nom.",
+        "nameTooLong": "Votre nom doit contenir 200 caractères maximum.",
+        "emailRequired": "Veuillez indiquer votre adresse e-mail.",
+        "emailInvalid": "Adresse e-mail invalide (ex. nom@domaine.fr).",
+        "emailTooLong": "Votre adresse e-mail doit contenir 320 caractères maximum.",
+        "subject": "Veuillez choisir un sujet.",
+        "message": "Votre message doit contenir au moins 20 caractères.",
+        "messageTooLong": "Votre message doit contenir 1000 caractères maximum."
+      },
+      "rateLimited": "Trop de messages envoyés en peu de temps. Réessayez dans quelques minutes.",
+      "sendFailed": "Le message n'a pas pu être envoyé. Réessayez dans un instant, ou écrivez-nous directement par e-mail.",
+      "successTitle": "Message envoyé",
+      "successBody": "Merci ! Nous revenons vers vous rapidement.",
+      "another": "Envoyer un autre message",
+      "honeypot": "Ne pas remplir"
+    },
+    "discord": "Discord",
+    "discordValue": "Rejoindre notre serveur"
+  },
+  "footer": {
+    "title": "Pied de page",
+    "tagline": "Une initiative indépendante, construite avec sa communauté. Pour un meilleur esport.",
+    "association": "Association",
+    "projects": "Projets",
+    "information": "Informations",
+    "social": "Réseaux",
+    "contact": "Contact",
+    "recruitment": "Recrutement / Contribution",
+    "legal": "Mentions légales",
+    "aiUsage": "Usage de l'IA",
+    "privacy": "Confidentialité",
+    "copyright": "© {year} Osthelia. Pour un meilleur esport.",
+    "support": "Nous soutenir",
+    "dashboard": "Dashboard"
+  },
+  "comingSoon": {
+    "eyebrow": "Bientôt",
+    "title": "Cette page arrive bientôt.",
+    "body": "Nous la construisons dans le cadre de la refonte du site.",
+    "back": "Retour à l'accueil"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas ou a été déplacée."
+  },
+  "support": {
+    "title": "Soutenir Osthelia",
+    "lead": "Osthelia reste gratuite et indépendante grâce à vous. Choisissez la plateforme qui vous convient.",
+    "close": "Fermer",
+    "unavailable": "Bientôt disponible",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Un don à l'association, via une plateforme dédiée aux associations.",
+      "fee": "Sans frais"
+    },
+    "kofi": {
+      "name": "Ko-fi",
+      "body": "Un don ponctuel ou mensuel, sans engagement.",
+      "fee": "Petits frais"
+    }
+  },
+  "team": {
+    "eyebrow": "Association",
+    "title": "L'équipe",
+    "lead": "Les bénévoles qui font vivre Osthelia et ses projets, sur leur temps libre et par passion de l'esport.",
+    "categories": {
+      "executive": "Bureau",
+      "communication": "Communication",
+      "editors": "Éditeur·ices esport"
+    },
+    "roles": {
+      "president": "Président·e",
+      "coPresident": "Co-président·e",
+      "communityManager": "Community manager",
+      "valorantEditor": "Éditeur·ice Valorant",
+      "lolEditor": "Éditeur·ice LoL"
+    },
+    "socialsOf": "Réseaux de {name}",
+    "joinTitle": "Envie de nous rejoindre ?",
+    "joinBody": "Osthelia est faite par sa communauté. Si vous voulez donner un coup de main, il y a sûrement une place pour vous.",
+    "joinCta": "Recrutement et contribution"
+  },
+  "recruitment": {
+    "eyebrow": "Association",
+    "title": "Recrutement",
+    "lead": "Osthelia est portée par des bénévoles. Si vous avez envie de donner un coup de main à l'esport que nous construisons, il y a sûrement une place pour vous.",
+    "expectations": {
+      "eyebrow": "Ce que nous attendons",
+      "title": "Pas besoin d'un CV, besoin de motivation.",
+      "lead": "Nous cherchons des personnes qui se reconnaissent dans ce que nous faisons, quel que soit leur parcours.",
+      "items": {
+        "passion": {
+          "title": "De la passion",
+          "body": "Vous aimez l'esport et vous avez envie de le rendre meilleur, pas seulement de le regarder."
+        },
+        "scene": {
+          "title": "Faire partie de la scène",
+          "body": "Vous suivez les compétitions, vous connaissez la communauté et ses besoins. Vous savez ce qui manque, car vous l'avez vécu."
+        },
+        "values": {
+          "title": "Nos valeurs",
+          "body": "Inclusion, éthique, équité, transparence, écologie et vie privée : vous les partagez, et vous les appliquez dans votre manière de travailler."
+        },
+        "pace": {
+          "title": "Un engagement à votre rythme",
+          "body": "Tout le monde est bénévole et a une vie à côté. Ce que nous demandons, c'est de la fiabilité et de la communication, pas des heures."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Comment postuler",
+      "title": "Une candidature simple, sans formulaire.",
+      "lead": "Écrivez-nous par e-mail ou sur Discord, comme vous préférez. Une candidature spontanée est toujours la bienvenue.",
+      "steps": {
+        "choose": {
+          "title": "Choisissez un poste",
+          "body": "Repérez un poste ouvert dans la liste plus bas, ou proposez-nous un rôle qui n'y figure pas."
+        },
+        "write": {
+          "title": "Présentez-vous",
+          "body": "Dites-nous qui vous êtes, ce qui vous motive et ce que vous aimeriez apporter. Quelques lignes suffisent."
+        },
+        "talk": {
+          "title": "Discutons",
+          "body": "Nous revenons vers vous rapidement pour échanger, puis nous vous présentons l'équipe et les projets."
+        }
+      },
+      "bandTitle": "Où nous écrire",
+      "bandBody": "Par e-mail à {email}, ou directement sur notre serveur Discord.",
+      "mail": "Envoyer un e-mail",
+      "discord": "Rejoindre le Discord",
+      "spontaneousSubject": "Candidature spontanée"
+    },
+    "positions": {
+      "eyebrow": "Postes ouverts",
+      "title": "Ce que nous cherchons en ce moment.",
+      "lead": "Les postes ci-dessous sont ouverts aujourd'hui. Aucun ne correspond à votre profil ? Écrivez-nous quand même.",
+      "empty": "Aucun poste n'est ouvert pour le moment, mais les candidatures spontanées sont les bienvenues.",
+      "unavailable": "La liste des postes n'a pas pu être chargée. Réessayez dans un instant, ou écrivez-nous directement.",
+      "readMore": "Lire la suite",
+      "close": "Fermer",
+      "apply": "Postuler",
+      "applySubject": "Candidature : {title}",
+      "areas": {
+        "development": "Développement",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Rédaction et couverture",
+        "community": "Communauté et modération"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Association",
+    "title": "Transparence",
+    "lead": "Comment Osthelia est développée, hébergée et financée. Le code, l'infrastructure et chaque euro sont publics.",
+    "dev": {
+      "title": "Développement",
+      "body": "Le code source de nos projets est ouvert et disponible sur GitHub. Tout le monde peut le relire, signaler un bug ou proposer une amélioration.",
+      "body2": "Les décisions sur les ajouts ou les nouvelles fonctionnalités sont prises par l'équipe après discussion et vote, en tenant compte des retours de la communauté.",
+      "link": "Voir le code source"
+    },
+    "funding": {
+      "title": "Financement",
+      "body": "Osthelia est une association à but non lucratif. Elle vit grâce aux dons et au soutien de ses partenaires, sans publicité ni revente de données.",
+      "body2": "Les dépenses servent uniquement à faire tourner les projets : serveurs, noms de domaine et outils."
+    },
+    "data": {
+      "title": "Données collectées",
+      "body": "Nous ne collectons aucune donnée sans raison liée au fonctionnement du site. Le détail des données personnelles est précisé dans notre politique de confidentialité."
+    },
+    "hosting": {
+      "eyebrow": "Infrastructure",
+      "title": "Hébergement",
+      "lead": "Un petit nombre de prestataires fait tourner nos services. Voici qui héberge quoi, sans jamais revendre les données collectées.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, mail et domaine",
+        "body": "Prestataire suisse. Il héberge nos serveurs Public Cloud, nos emails, nos fichiers internes et la gestion de notre nom de domaine."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Met en cache nos fichiers statiques et nos images sur des serveurs répartis dans le monde, pour alléger nos propres serveurs. Le CDN est configuré pour ne collecter aucune adresse IP."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Sauvegardes externes",
+        "body": "Sauvegarde quotidienne chiffrée de nos bases et fichiers, stockée en Suisse. Chaque sauvegarde est verrouillée 30 jours, puis supprimée."
+      }
+    },
+    "finance": {
+      "eyebrow": "Finances",
+      "title": "Chaque euro, à découvert",
+      "lead": "Chaque entrée et chaque dépense est publiée dans ce registre public, mis à jour à chaque mouvement.",
+      "income": "Total des entrées",
+      "expense": "Total des dépenses",
+      "balance": "Solde",
+      "ledger": "Registre des mouvements",
+      "count": "{count, plural, =0 {Aucun mouvement} one {# mouvement} other {# mouvements}}",
+      "period": {
+        "label": "Période affichée",
+        "months": "{count} derniers mois",
+        "all": "Tout"
+      },
+      "pagination": {
+        "label": "Pagination du registre",
+        "previous": "Page précédente",
+        "next": "Page suivante",
+        "status": "Page {page} sur {total}"
+      },
+      "receipt": "Justificatif",
+      "incomeEntry": "Entrée :",
+      "expenseEntry": "Dépense :",
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Logiciels et licences",
+        "donation": "Don"
+      }
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Dashboard",
+      "manage": "Gestion",
+      "overview": "Vue d'ensemble",
+      "sponsors": "Sponsors",
+      "positions": "Postes",
+      "finance": "Finances",
+      "backToSite": "Retour au site"
+    },
+    "settings": {
+      "title": "Réglages",
+      "open": "Ouvrir les réglages",
+      "lead": "Appliqués à ce navigateur uniquement.",
+      "theme": "Thème",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Système",
+      "language": "Langue",
+      "timezone": "Fuseau horaire",
+      "timezoneAuto": "Automatique ({zone})",
+      "timezoneNow": "Heure actuelle",
+      "density": "Affichage",
+      "sidebarDensity": "Barre latérale",
+      "densityNormal": "Normal",
+      "densityCompact": "Compact",
+      "densityNormalHint": "Espacement confortable, facile à lire.",
+      "densityCompactHint": "Espacement réduit, plus de lignes à l'écran."
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "lead": "L'état de l'association en un coup d'œil.",
+      "balance": "Solde",
+      "income": "Entrées",
+      "expenses": "Dépenses",
+      "sponsors": "Sponsors",
+      "recent": "Dernières écritures",
+      "recentLead": "Les cinq mouvements les plus récents.",
+      "sponsorsTitle": "Sponsors"
+    },
+    "error": {
+      "title": "Impossible de charger les données",
+      "body": "La base de données ne répond pas. Vérifie qu'elle est démarrée, puis réessaie.",
+      "retry": "Réessayer"
+    },
+    "common": {
+      "actions": "Actions",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "editItem": "Modifier {name}",
+      "deleteItem": "Supprimer {name}",
+      "moreInfo": "Plus d'informations",
+      "search": "Rechercher",
+      "choose": "Choisir",
+      "add": "Ajouter",
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "added": "Ajouté.",
+      "saved": "Modifications enregistrées.",
+      "deleted": "Supprimé.",
+      "deleteFailed": "La suppression a échoué.",
+      "requiredNote": "Les champs marqués d'une étoile rouge sont obligatoires."
+    },
+    "delete": {
+      "title": "Confirmer la suppression",
+      "body": "« {name} » sera supprimé définitivement.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer",
+      "deleting": "Suppression..."
+    },
+    "formAlert": {
+      "fields": "Certains champs sont invalides, corrige-les puis réessaie.",
+      "disabled": "Le dashboard est désactivé sur ce serveur.",
+      "notFound": "Cet élément n'existe plus, recharge la page.",
+      "failed": "L'enregistrement a échoué, réessaie dans un instant."
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "tooLong": "Le texte est trop long.",
+      "invalidUrl": "Saisis une adresse complète qui commence par http:// ou https://.",
+      "invalidChoice": "Choisis une valeur dans la liste.",
+      "invalidAmount": "Saisis un montant positif avec au plus deux décimales, par exemple 12,50.",
+      "invalidDate": "Saisis une date valide.",
+      "invalidSlug": "Le nom doit contenir au moins une lettre ou un chiffre.",
+      "duplicate": "Un élément avec ce nom existe déjà."
+    },
+    "sponsors": {
+      "title": "Sponsors",
+      "lead": "Les partenaires affichés sur l'accueil.",
+      "addTitle": "Ajouter un sponsor",
+      "editTitle": "Modifier le sponsor",
+      "empty": "Aucun sponsor pour le moment.",
+      "searchPlaceholder": "Rechercher un sponsor",
+      "columns": {
+        "name": "Nom",
+        "href": "Lien",
+        "description": "Description"
+      },
+      "fields": {
+        "name": "Nom",
+        "href": "Lien du site",
+        "logo": "Logo",
+        "description": "Description"
+      },
+      "hints": {
+        "logo": "Adresse d'une image. Sans logo, les initiales sont affichées."
+      }
+    },
+    "positions": {
+      "title": "Postes",
+      "lead": "Les postes affichés sur la page recrutement. Un poste fermé reste ici mais n'est plus public.",
+      "addTitle": "Ajouter un poste",
+      "editTitle": "Modifier le poste",
+      "empty": "Aucun poste pour le moment.",
+      "searchPlaceholder": "Rechercher un poste",
+      "allAreas": "Tous les domaines",
+      "allStatuses": "Tous les statuts",
+      "columns": {
+        "title": "Intitulé",
+        "area": "Domaine",
+        "status": "Statut"
+      },
+      "fields": {
+        "title": "Intitulé (en anglais)",
+        "description": "Description (en anglais)",
+        "area": "Domaine",
+        "status": "Statut"
+      },
+      "hints": {
+        "status": "Seuls les postes ouverts sont visibles sur le site."
+      },
+      "statuses": {
+        "open": "Ouvert",
+        "closed": "Fermé"
+      },
+      "areas": {
+        "development": "Développement",
+        "design": "Design",
+        "communication": "Communication",
+        "editorial": "Rédaction et couverture",
+        "community": "Communauté et modération"
+      }
+    },
+    "finance": {
+      "title": "Finances",
+      "lead": "Les entrées et dépenses affichées sur la page transparence.",
+      "addTitle": "Ajouter une écriture",
+      "editTitle": "Modifier l'écriture",
+      "empty": "Aucune écriture pour le moment.",
+      "searchPlaceholder": "Rechercher une écriture",
+      "allTypes": "Tous les types",
+      "allCategories": "Toutes les catégories",
+      "openSource": "Ouvrir le justificatif de {name}",
+      "columns": {
+        "date": "Date",
+        "label": "Libellé",
+        "type": "Type",
+        "category": "Catégorie",
+        "amount": "Montant",
+        "source": "Justificatif"
+      },
+      "fields": {
+        "date": "Date",
+        "type": "Type",
+        "category": "Catégorie",
+        "amount": "Montant en euros",
+        "label": "Libellé",
+        "sourceUrl": "Lien du justificatif",
+        "description": "Description (en anglais)"
+      },
+      "hints": {
+        "amount": "Toujours positif, le type indique le sens."
+      },
+      "types": {
+        "income": "Entrée",
+        "expense": "Dépense"
+      },
+      "categories": {
+        "infrastructure": "Infrastructure",
+        "software": "Logiciels et licences",
+        "donation": "Don"
+      }
+    },
+    "select": {
+      "placeholder": "Choisir",
+      "search": "Rechercher...",
+      "empty": "Aucun résultat.",
+      "idle": "Tapez pour rechercher.",
+      "loading": "Chargement...",
+      "custom": "Autre...",
+      "customPlaceholder": "Saisissez une valeur",
+      "backToList": "Revenir à la liste",
+      "openLink": "Ouvrir le lien"
+    },
+    "lastUpdated": {
+      "label": "Mis à jour {time}",
+      "justNow": "à l'instant",
+      "never": "Jamais mis à jour"
+    },
+    "widgets": {
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "sponsors": {
+        "partner": "Partenaire",
+        "empty": "Aucun sponsor pour l'instant."
+      }
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Informations",
+    "title": "Mentions légales",
+    "lead": "Qui édite ce site, qui l'héberge et selon quelles conditions son contenu est utilisé.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Éditeur·ice",
+        "paragraphs": [
+          "Le site osthelia.org est édité par Osthelia, association à but non lucratif régie par la loi française du 1er juillet 1901.",
+          "Directeur·ice de la publication : Alice Alleman."
+        ],
+        "mail": "contact"
+      },
+      {
+        "id": "hosting",
+        "title": "Hébergement",
+        "paragraphs": [
+          "Le site, sa base de données et ses journaux serveur sont hébergés par Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Suisse.",
+          "Les sauvegardes hors site sont chiffrées et stockées chez Exoscale, à Zurich et à Genève. Les fichiers publics comme les images et les logos passent par le CDN Bunny.net, configuré pour ne collecter aucune adresse IP."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Propriété intellectuelle",
+        "paragraphs": [
+          "La structure générale du site et son contenu original (textes, visuels, logos, identité de marque) appartiennent à Osthelia, sauf mention contraire. Toute reproduction ou représentation, totale ou partielle, sans autorisation préalable est interdite.",
+          "Certains projets d'Osthelia mettent tout ou partie de leur code ou de leurs données à disposition. Lorsque c'est indiqué explicitement, les conditions propres à chaque projet priment sur cette notice."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Contenus tiers",
+        "paragraphs": [
+          "Les logos, noms et images d'équipes, de tournois, de joueur·euses et de jeux affichés sur nos projets appartiennent à leurs propriétaires respectifs. Ils sont utilisés à titre informatif et illustratif uniquement, et Osthelia ne revendique aucun droit dessus.",
+          "Si vous détenez des droits sur un contenu affiché sur l'un de nos sites et souhaitez son retrait ou sa modification, écrivez-nous en indiquant la page concernée, nous traiterons votre demande."
+        ],
+        "mail": "contact"
+      },
+      {
+        "id": "data",
+        "title": "Données personnelles",
+        "paragraphs": [
+          "Les données que nous traitons, la raison de ce traitement et leur durée de conservation sont décrites dans notre politique de confidentialité. Conformément au RGPD, vous pouvez accéder à vos données, les rectifier et les supprimer en écrivant à l'adresse indiquée dans cette politique. Vous pouvez aussi déposer une réclamation auprès de la CNIL, l'autorité française de protection des données."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "Liens externes",
+        "paragraphs": [
+          "Ce site contient des liens vers des sites tiers (réseaux sociaux, projets partenaires). Osthelia n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu ou à leurs pratiques."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "paragraphs": ["Pour toute question sur cette notice, écrivez-nous."],
+        "mail": "contact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Informations",
+    "title": "Politique de confidentialité",
+    "lead": "Ce que nous collectons sur ce site, pourquoi, et pendant combien de temps. Nous nous limitons au strict minimum.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Hébergement",
+        "paragraphs": [
+          "Le site, sa base de données et ses journaux serveur sont hébergés chez Infomaniak, en Suisse. Les sauvegardes hors site sont chiffrées et stockées chez Exoscale, à Zurich et à Genève. Les fichiers publics (images, logos) passent par le CDN Bunny.net, configuré pour ne collecter aucune adresse IP."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Navigation et statistiques",
+        "paragraphs": [
+          "Nous mesurons l'audience du site uniquement à partir de nos journaux serveur. Il n'y a aucun traceur dans votre navigateur, aucun cookie de suivi et aucun fingerprinting.",
+          "Pour suivre le trafic et protéger le site contre les robots et les abus, nos serveurs journalisent chaque requête (adresse IP, page demandée, navigateur, date) pendant 14 jours, avec le pays et l'opérateur réseau déduits de l'adresse IP. Les chiffres globaux tirés de ces journaux ne contiennent aucune adresse IP."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Formulaire de contact",
+        "paragraphs": [
+          "Quand vous utilisez le formulaire de contact, nous recevons le nom, l'adresse email, le sujet et le message que vous saisissez. Ils servent uniquement à vous répondre, ne sont jamais partagés ni revendus, et sont conservés le temps nécessaire au traitement de votre demande."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Polices et services tiers",
+        "paragraphs": [
+          "Les polices sont servies par notre propre site, votre navigateur ne contacte donc aucun fournisseur de polices. Le site ne charge aucune publicité, aucun service d'analyse et aucun widget de réseau social. Les liens vers Discord, X, GitHub et d'autres plateformes ne quittent le site que lorsque vous cliquez dessus, et leur propre politique de confidentialité s'applique alors."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Comptes",
+        "paragraphs": [
+          "Ce site n'a pas de système de comptes public. Les comptes de nos projets, comme GC Stats, ont leur propre politique de confidentialité sur le site du projet."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies",
+        "paragraphs": [
+          "Ce site n'utilise aucun cookie publicitaire ou de profilage. Seuls des cookies techniques strictement nécessaires, comme celui qui mémorise votre langue, peuvent être utilisés."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Conservation des données",
+        "paragraphs": [
+          "Les journaux d'accès sont supprimés après 14 jours. Les messages envoyés via le formulaire de contact ne sont conservés que le temps nécessaire pour y répondre. Vous pouvez demander la correction ou la suppression de vos données à tout moment."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Vos droits (RGPD)",
+        "paragraphs": [
+          "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données personnelles, ainsi que d'un droit d'opposition à leur traitement. Vous pouvez aussi déposer une réclamation auprès de la CNIL, l'autorité française de protection des données.",
+          "Pour toute demande, écrivez-nous."
+        ],
+        "mail": "board"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Informations",
+    "title": "Usage de l'IA",
+    "lead": "La transparence sur la façon dont nous utilisons l'IA.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Notre politique",
+        "paragraphs": [
+          "Osthelia existe pour construire un esport plus éthique et plus humain. Nous utilisons l'IA comme un outil pour nous assister dans notre travail, jamais comme un remplacement des personnes ni de leur jugement."
+        ],
+        "items": [
+          "Une personne reste toujours responsable : rien d'assisté par l'IA n'est publié ou fusionné sans relecture humaine.",
+          "L'IA ne prend jamais de décision finale sur une personne, une équipe ou un roster. Elle signale seulement des informations à vérifier.",
+          "Nous indiquons clairement où l'IA est utilisée, sur cette page.",
+          "L'IA ne remplace jamais le travail humain."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "Où nous utilisons l'IA aujourd'hui",
+        "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
+        "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
+      },
+      {
+        "id": "gcsRoster",
+        "title": "GC Stats : veille des rosters",
+        "paragraphs": [
+          "Nous récupérons les tweets publics des équipes et les faisons analyser par une IA pour détecter d'éventuels changements de roster. Cela nous aide à garder les rosters à jour, et notre équipe vérifie chaque changement."
+        ]
+      },
+      {
+        "id": "gcsLft",
+        "title": "GC Scouting : veille des LFT et LFP",
+        "paragraphs": [
+          "Bientôt. Nous prévoyons d'appliquer la même approche aux publications « looking for team » (LFT) et « looking for player » (LFP) des joueur·euses, pour les ajouter à GC Scouting et rendre tous les LFT et LFP visibles au même endroit. Ce n'est pas encore en place, et cette page sera mise à jour le moment venu."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Questions",
+        "paragraphs": ["Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."],
+        "mail": "contact"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Dernière mise à jour : {date}",
+    "writeUs": "Écrire à {email}",
+    "privacyLink": "Lire notre politique de confidentialité"
+  }
+}
