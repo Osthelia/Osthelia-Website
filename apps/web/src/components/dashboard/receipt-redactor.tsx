@@ -15,7 +15,7 @@ export type Mask = { x: number; y: number; w: number; h: number };
 
 const PAGE_WIDTH = 1400;
 const MAX_PAGES = 8;
-const MAX_HEIGHT = 12000;
+const MAX_HEIGHT = 18000;
 const MIN_MASK = 0.006;
 
 /** Thrown when the document is longer than what can be checked and published in full. */
