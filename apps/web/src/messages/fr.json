@@ -589,7 +589,9 @@
       "uploadFailed": "Le justificatif n'a pas pu être envoyé, réessaie dans un instant.",
       "invalidImage": "Format non accepté ou image illisible, utilise un PNG, un JPEG ou un WebP.",
       "invalidLogo": "Format non accepté ou image illisible, utilise un SVG, un PNG, un JPEG ou un WebP.",
-      "logoTooSmall": "Le plus grand côté de l'image doit faire au moins 1000 pixels."
+      "logoTooSmall": "Le plus grand côté de l'image doit faire au moins 1000 pixels.",
+      "logoUploadFailed": "Le logo n'a pas pu être envoyé, réessaie dans un instant.",
+      "cdnUnavailable": "Le CDN n'est pas configuré, le logo ne peut pas être envoyé."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -610,9 +612,11 @@
         "description": "Description"
       },
       "hints": {
-        "logo": "Adresse d'une image. Sans logo, les initiales sont affichées.",
+        "logo": "SVG, PNG, JPEG ou WebP, 10 Mo maximum. Sans logo, les initiales sont affichées.",
         "description": "Le Markdown est supporté (gras, listes, liens)."
-      }
+      },
+      "removeLogo": "Retirer le logo",
+      "keepLogo": "Garder le logo actuel"
     },
     "positions": {
       "title": "Postes",

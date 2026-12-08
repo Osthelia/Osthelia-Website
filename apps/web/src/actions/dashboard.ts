@@ -10,6 +10,7 @@ import {
   deleteParty,
   deletePosition,
   deleteSponsor,
+  setSponsorLogo,
   isForeignKeyViolation,
   isUniqueViolation,
   violatedConstraint,
@@ -20,6 +21,9 @@ import {
   type ReceiptRecord,
 } from "@/db/mutations";
 import { getFinanceEntry, getParty } from "@/db/queries";
+import { sponsorLogoKey } from "@/lib/cdn/catalog";
+import { checkImage, toSponsorLogo } from "@/lib/cdn/images";
+import { bucketUrl, deleteObject, isCdnConfigured, putWebp } from "@/lib/cdn/storage";
 import { receiptFolderName } from "@/lib/finance";
 import { isDashboardEnabled } from "@/lib/dashboard/access";
 import { checkUpload, extensionFor, ORIGINAL_MIMES, PUBLIC_MIMES, sha256, type CheckedFile } from "@/lib/receipts/files";
@@ -35,7 +39,7 @@ import {
   type FieldErrors,
   type PartyInput,
   type PositionInput,
-  type SponsorInput,
+  type ErrorCode,
 } from "@/lib/dashboard/validation";
 
 export type ActionResult = { ok: true } | { ok: false; reason: "disabled" | "notFound" | "failed"; errors?: FieldErrors };
@@ -67,16 +71,73 @@ async function guarded(write: () => Promise<boolean | void>, duplicateKey?: stri
 
 // Sponsors
 
-export async function saveSponsor(slug: string | null, input: Partial<SponsorInput>): Promise<ActionResult> {
+const logoError = (code: ErrorCode): ActionResult => ({ ok: false, reason: "failed", errors: { logo: code } });
+
+async function storeSponsorLogo(slug: string, image: Buffer): Promise<ActionResult> {
+  const key = sponsorLogoKey(slug);
+  try {
+    await putWebp(key, image);
+  } catch (error) {
+    reportError("[dashboard] sponsor logo upload failed", error);
+    return logoError("logoUploadFailed");
+  }
+  return guarded(() => setSponsorLogo(slug, bucketUrl(key, new Date().toISOString())));
+}
+
+/** A file left on the CDN is harmless, so a failure is only reported. */
+async function dropSponsorLogo(slug: string) {
+  if (!isCdnConfigured()) return;
+  try {
+    await deleteObject(sponsorLogoKey(slug));
+  } catch (error) {
+    reportError("[dashboard] sponsor logo delete failed", error);
+  }
+}
+
+/** The form data holds "slug" (edit only), "name", "href", "description", "logo" (file) and "removeLogo". */
+export async function saveSponsor(formData: FormData): Promise<ActionResult> {
   return dashboardAction(async () => {
-    const result = validateSponsor(input);
+    const slug = str(formData.get("slug"));
+    const file = formData.get("logo");
+    const logo = file instanceof File ? file : null;
+    const removeLogo = formData.get("removeLogo") === "true";
+    const result = validateSponsor({ name: str(formData.get("name")), href: str(formData.get("href")), description: str(formData.get("description")), logo });
     if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
-    return slug ? guarded(() => updateSponsor(str(slug), result.value)) : guarded(() => createSponsor(result.value), "name");
+
+    let image: Buffer | null = null;
+    if (logo) {
+      if (!isCdnConfigured()) return logoError("cdnUnavailable");
+      const checked = await checkImage(logo, { vector: true });
+      if (!checked.ok) return logoError(checked.error);
+      image = await toSponsorLogo(checked.bytes, checked.format, checked.side);
+    }
+
+    if (!slug) {
+      const newSlug = slugify(result.value.name);
+      const created = await guarded(() => createSponsor(result.value), "name");
+      if (!created.ok || !image) return created;
+      const stored = await storeSponsorLogo(newSlug, image);
+      // Undone so the form can be sent again.
+      if (!stored.ok) await guarded(() => deleteSponsor(newSlug));
+      return stored;
+    }
+
+    const updated = await guarded(() => updateSponsor(slug, result.value));
+    if (!updated.ok) return updated;
+    if (image) return storeSponsorLogo(slug, image);
+    if (!removeLogo) return updated;
+    const removed = await guarded(() => setSponsorLogo(slug, null));
+    if (removed.ok) await dropSponsorLogo(slug);
+    return removed;
   });
 }
 
 export async function removeSponsor(slug: string): Promise<ActionResult> {
-  return dashboardAction(() => guarded(() => deleteSponsor(str(slug))));
+  return dashboardAction(async () => {
+    const result = await guarded(() => deleteSponsor(str(slug)));
+    if (result.ok) await dropSponsorLogo(str(slug));
+    return result;
+  });
 }
 
 // Positions

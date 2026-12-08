@@ -50,8 +50,8 @@ export async function deleteObject(key: string): Promise<void> {
   await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
 }
 
-/** Preview address read straight from the bucket, versioned so a replaced file is not shown from the cache. */
-export function previewUrl(key: string, updatedAt: string): string {
+/** Address read straight from the bucket, versioned so a replaced file is not shown from the cache. */
+export function bucketUrl(key: string, updatedAt: string): string {
   const base = (process.env.S3_PUBLIC_URL || CDN_URL).replace(/\/+$/, "");
   return `${base}/${key}?v=${Date.parse(updatedAt) || 0}`;
 }

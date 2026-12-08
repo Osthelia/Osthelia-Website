@@ -1,11 +1,12 @@
 "use client";
 
-import { Loader2, Plus, Save } from "lucide-react";
+import { Loader2, Plus, Save, Trash2, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { removeSponsor, saveSponsor } from "@/actions/dashboard";
 import type { SponsorRow } from "@osthelia/db";
+import { LOGO_MIMES } from "@/lib/cdn/catalog";
 import { validateSponsor, type SponsorInput } from "@/lib/dashboard/validation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@osthelia/dashboard-ui/components/card";
@@ -15,6 +16,7 @@ import { FieldGroup } from "@osthelia/dashboard-ui/components/field";
 import { Input } from "@osthelia/dashboard-ui/components/input";
 import { Textarea } from "@osthelia/dashboard-ui/components/textarea";
 import { DeleteDialog } from "./delete-dialog";
+import { FileField } from "./file-field";
 import { SearchFilter } from "./filters";
 import { FormAlert } from "./form-alert";
 import { FormField } from "./form-field";
@@ -22,7 +24,7 @@ import { Logo } from "./logo";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
 
-const EMPTY: SponsorInput = { name: "", href: "", logo: "", description: "" };
+const EMPTY: SponsorInput = { name: "", href: "", logo: null, removeLogo: false, description: "" };
 
 const check = (values: SponsorInput) => {
   const result = validateSponsor(values);
@@ -34,9 +36,18 @@ function SponsorForm({ sponsor, onDone }: { sponsor?: SponsorRow; onDone: () => 
   const common = useTranslations("dashboard.common");
   const id = sponsor?.slug ?? "new";
   const form = useServerForm<SponsorInput>({
-    initial: sponsor ? { name: sponsor.name, href: sponsor.href, logo: sponsor.logo ?? "", description: sponsor.description } : EMPTY,
+    initial: sponsor ? { ...EMPTY, name: sponsor.name, href: sponsor.href, description: sponsor.description } : EMPTY,
     validate: check,
-    submit: (values) => saveSponsor(sponsor?.slug ?? null, values),
+    submit: (values) => {
+      const data = new FormData();
+      if (sponsor) data.set("slug", sponsor.slug);
+      data.set("name", values.name);
+      data.set("href", values.href);
+      data.set("description", values.description);
+      data.set("removeLogo", String(values.removeLogo));
+      if (values.logo) data.set("logo", values.logo);
+      return saveSponsor(data);
+    },
     onSuccess: () => {
       toast.success(sponsor ? common("saved") : common("added"));
       form.reset(sponsor ? undefined : EMPTY);
@@ -56,7 +67,20 @@ function SponsorForm({ sponsor, onDone }: { sponsor?: SponsorRow; onDone: () => 
           <Input id={`${id}-href`} value={values.href} onChange={(e) => set("href", e.target.value)} placeholder="https://" aria-invalid={!!errors.href} />
         </FormField>
         <FormField id={`${id}-logo`} label={t("fields.logo")} error={errors.logo} hint={t("hints.logo")}>
-          <Input id={`${id}-logo`} value={values.logo} onChange={(e) => set("logo", e.target.value)} placeholder="https://" aria-invalid={!!errors.logo} />
+          <div className="flex flex-col gap-3">
+            <FileField id={`${id}-logo`} value={values.logo} onChange={(file) => set("logo", file)} accept={LOGO_MIMES} invalid={!!errors.logo} />
+            {sponsor?.logo && !values.logo ? (
+              <div className="flex items-center gap-3">
+                {values.removeLogo ? null : (
+                  <Logo name={sponsor.name} src={sponsor.logo} square className="size-10 border border-border [&>img]:object-contain" />
+                )}
+                <Button type="button" variant="ghost" size="sm" onClick={() => set("removeLogo", !values.removeLogo)}>
+                  {values.removeLogo ? <Undo2 aria-hidden="true" /> : <Trash2 aria-hidden="true" />}
+                  {values.removeLogo ? t("keepLogo") : t("removeLogo")}
+                </Button>
+              </div>
+            ) : null}
+          </div>
         </FormField>
         <FormField
           id={`${id}-description`}
@@ -99,7 +123,7 @@ export function SponsorsManager({ sponsors }: { sponsors: SponsorRow[] }) {
         header: ({ column }) => <SortHeader column={column}>{t("columns.name")}</SortHeader>,
         cell: ({ row }) => (
           <div className="flex items-center gap-3">
-            <Logo name={row.original.name} src={row.original.logo} />
+            <Logo name={row.original.name} src={row.original.logo} square className="[&>img]:object-contain" />
             <span className="font-medium">{row.original.name}</span>
           </div>
         ),

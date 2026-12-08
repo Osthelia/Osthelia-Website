@@ -1,9 +1,9 @@
 import type { AssetRow } from "@/components/dashboard/asset-manager";
 import type { LogoRow } from "@/components/dashboard/logo-manager";
 import { assetKey, CATEGORIES, CDN_URL, foldersOf, LOGO_OWNERS, LOGO_SIZES, LOGO_VARIANTS, logoKey, type Category, type CategoryId } from "./catalog";
-import { previewUrl } from "./storage";
+import { bucketUrl } from "./storage";
 
-const fileOf = (key: string, updatedAt: string) => ({ preview: previewUrl(key, updatedAt), url: `${CDN_URL}/${key}`, updatedAt });
+const fileOf = (key: string, updatedAt: string) => ({ preview: bucketUrl(key, updatedAt), url: `${CDN_URL}/${key}`, updatedAt });
 
 const latest = (dates: (string | undefined)[]) => dates.reduce<string>((max, date) => (date && date > max ? date : max), "");
 

@@ -6,8 +6,8 @@ import { Projects } from "@/components/site/projects";
 import { Sponsors } from "@/components/site/sponsors";
 import { Values } from "@/components/site/values";
 
-// Sponsors come from the database, refreshed at most once a minute.
-export const revalidate = 60;
+// Sponsors come from the database, which is not available at build time.
+export const dynamic = "force-dynamic";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

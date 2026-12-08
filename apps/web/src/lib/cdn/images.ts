@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import type { ErrorCode } from "@/lib/dashboard/validation";
-import { LOGO_SIZES, MAX_IMAGE_BYTES } from "./catalog";
+import { LOGO_SIZES, MAX_IMAGE_BYTES, SPONSOR_LOGO_MAX } from "./catalog";
 
 const QUALITY = 90;
 const RASTER = ["png", "jpeg", "webp"];
@@ -32,11 +32,23 @@ export function toWebp(input: Buffer, max?: number): Promise<Buffer> {
   return image.webp({ quality: QUALITY }).toBuffer();
 }
 
+/** A vector picture is drawn big enough before being scaled down. */
+const densityFor = (format: string, side: number, target: number) =>
+  format === "svg" && side > 0 ? Math.min(Math.ceil((72 * target) / side), 100_000) : undefined;
+
+/** WebP keeping the proportions of the logo, which is often a wide wordmark. */
+export function toSponsorLogo(input: Buffer, format: string, side: number): Promise<Buffer> {
+  return sharp(input, { density: densityFor(format, side, SPONSOR_LOGO_MAX) })
+    .autoOrient()
+    .resize({ width: SPONSOR_LOGO_MAX, height: SPONSOR_LOGO_MAX, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: QUALITY })
+    .toBuffer();
+}
+
 /** One square WebP per logo size, with transparent margins around a picture that is not square. */
 export async function toLogoSizes(input: Buffer, format: string, side: number): Promise<{ size: number; body: Buffer }[]> {
   const largest = Math.max(...LOGO_SIZES);
-  // A vector picture is drawn big enough before being scaled down.
-  const density = format === "svg" && side > 0 ? Math.min(Math.ceil((72 * largest) / side), 100_000) : undefined;
+  const density = densityFor(format, side, largest);
   return Promise.all(
     LOGO_SIZES.map(async (size) => ({
       size,

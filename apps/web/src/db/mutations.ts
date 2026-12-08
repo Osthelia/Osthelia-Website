@@ -39,6 +39,11 @@ export async function updateSponsor(slug: string, value: SponsorValue): Promise<
   return rows.length > 0;
 }
 
+export async function setSponsorLogo(slug: string, logo: string | null): Promise<boolean> {
+  const rows = await getDb().update(sponsors).set({ logo }).where(eq(sponsors.slug, slug)).returning({ slug: sponsors.slug });
+  return rows.length > 0;
+}
+
 export async function deleteSponsor(slug: string): Promise<boolean> {
   const rows = await getDb().delete(sponsors).where(eq(sponsors.slug, slug)).returning({ slug: sponsors.slug });
   return rows.length > 0;

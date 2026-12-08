@@ -1,3 +1,4 @@
+import { checkImageFile, LOGO_MIMES } from "@/lib/cdn/catalog";
 import {
   DONOR_TYPES,
   FINANCE_CATEGORIES,
@@ -38,7 +39,9 @@ export type ErrorCode =
   | "uploadFailed"
   | "invalidImage"
   | "invalidLogo"
-  | "logoTooSmall";
+  | "logoTooSmall"
+  | "logoUploadFailed"
+  | "cdnUnavailable";
 
 export type FieldErrors<K extends string = string> = Partial<Record<K, ErrorCode>>;
 export type Validation<V, K extends string> = { ok: true; value: V } | { ok: false; errors: FieldErrors<K> };
@@ -96,25 +99,27 @@ export function oneOf<T extends string>(list: readonly T[], value: string): valu
 
 // Sponsors
 
-export type SponsorInput = { name: string; href: string; logo: string; description: string };
-export type SponsorValue = { name: string; href: string; logo: string | null; description: string };
+export type SponsorInput = { name: string; href: string; logo: File | null; removeLogo: boolean; description: string };
+export type SponsorValue = { name: string; href: string; description: string };
 export type SponsorErrorKey = "name" | "href" | "logo" | "description";
 
 export function validateSponsor(raw: Partial<SponsorInput>): Validation<SponsorValue, SponsorErrorKey> {
   const errors: FieldErrors<SponsorErrorKey> = {};
   const name = str(raw.name);
   const href = str(raw.href);
-  const logo = str(raw.logo);
   const description = str(raw.description);
 
   checkText(errors, "name", name, NAME_MAX, true);
   if (name && !slugify(name)) errors.name = "invalidSlug";
   checkUrl(errors, "href", href, true);
-  checkUrl(errors, "logo", logo, false);
+  if (raw.logo) {
+    const error = checkImageFile(raw.logo, LOGO_MIMES, "invalidLogo");
+    if (error) errors.logo = error;
+  }
   checkText(errors, "description", description, DESCRIPTION_MAX, true);
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
-  return { ok: true, value: { name, href, logo: logo || null, description } };
+  return { ok: true, value: { name, href, description } };
 }
 
 // Positions

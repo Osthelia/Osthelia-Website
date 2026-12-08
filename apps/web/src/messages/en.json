@@ -589,7 +589,9 @@
       "uploadFailed": "The receipt could not be uploaded, try again in a moment.",
       "invalidImage": "Unsupported format or unreadable picture, use a PNG, a JPEG or a WebP.",
       "invalidLogo": "Unsupported format or unreadable picture, use an SVG, a PNG, a JPEG or a WebP.",
-      "logoTooSmall": "The largest side of the picture must be at least 1000 pixels."
+      "logoTooSmall": "The largest side of the picture must be at least 1000 pixels.",
+      "logoUploadFailed": "The logo could not be uploaded, try again in a moment.",
+      "cdnUnavailable": "The CDN is not configured, the logo cannot be uploaded."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -610,9 +612,11 @@
         "description": "Description"
       },
       "hints": {
-        "logo": "Address of an image. Without a logo, the initials are shown.",
+        "logo": "SVG, PNG, JPEG or WebP, 10 MB at most. Without a logo, the initials are shown.",
         "description": "Markdown is supported (bold, lists, links)."
-      }
+      },
+      "removeLogo": "Remove the logo",
+      "keepLogo": "Keep the current logo"
     },
     "positions": {
       "title": "Positions",
