@@ -11,8 +11,9 @@ export const BOARD_EMAIL = "board@osthelia.org";
 /** Last edit of the legal pages (ISO date), shown as "last updated". Bump it when their content changes. */
 export const LEGAL_UPDATED_AT = "2026-12-04";
 
-/** Ko-fi page, overridable with NEXT_PUBLIC_KOFI_URL. */
-export const KOFI_URL = process.env.NEXT_PUBLIC_KOFI_URL || "https://ko-fi.com/osthelia";
+/** Asso Connect page, overridable with NEXT_PUBLIC_ASSO_CONNECT_URL. */
+export const ASSO_CONNECT_URL =
+  process.env.NEXT_PUBLIC_ASSO_CONNECT_URL || "https://osthelia.assoconnect.com/collect/donation/01M95JN1EXC7FYGQ9RFTTTDW5K/osthelia";
 
 export const SOCIALS = {
   discord: "https://discord.gg/kFHNN8cDXJ",

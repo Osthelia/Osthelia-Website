@@ -310,10 +310,10 @@
       "body": "A donation to the non-profit, through a platform made for associations.",
       "fee": "No fee"
     },
-    "kofi": {
-      "name": "Ko-fi",
+    "assoconnect": {
+      "name": "Asso Connect",
       "body": "A one-off or monthly donation, no commitment.",
-      "fee": "Small fee"
+      "fee": "No fee"
     }
   },
   "team": {
@@ -501,7 +501,8 @@
       "sponsors": "Sponsors",
       "positions": "Positions",
       "finance": "Finances",
-      "backToSite": "Back to the site"
+      "backToSite": "Back to the site",
+      "cdn": "CDN"
     },
     "settings": {
       "title": "Settings",
@@ -585,7 +586,10 @@
       "invalidFileType": "Unsupported format, use a PDF, PNG, JPEG or WebP.",
       "fileTooLarge": "The file is larger than 10 MB.",
       "notAnonymized": "Anonymize the receipt before saving.",
-      "uploadFailed": "The receipt could not be uploaded, try again in a moment."
+      "uploadFailed": "The receipt could not be uploaded, try again in a moment.",
+      "invalidImage": "Unsupported format or unreadable picture, use a PNG, a JPEG or a WebP.",
+      "invalidLogo": "Unsupported format or unreadable picture, use an SVG, a PNG, a JPEG or a WebP.",
+      "logoTooSmall": "The largest side of the picture must be at least 1000 pixels."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -839,6 +843,120 @@
       "alwaysPublic": "Always shown",
       "public": "Name shown",
       "anonymous": "Anonymous"
+    },
+    "file": {
+      "choose": "Choose a picture",
+      "change": "Change",
+      "remove": "Remove the file"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "Game pictures and project logos served by cdn.osthelia.org. Replaced files can stay cached for up to 30 days.",
+      "notConfigured": "Storage is not configured, set the S3 variables and restart the server.",
+      "unreachable": "Storage is not responding, check the S3 credentials and reload the page.",
+      "section": "Section",
+      "category": "Category",
+      "categories": {
+        "agents": "Agents",
+        "maps": "Maps",
+        "wins": "Round endings",
+        "champions": "Champions",
+        "roles": "Roles",
+        "scoreboard": "Scoreboard"
+      },
+      "addTitle": "Add or replace an element",
+      "editTitle": "Replace the pictures of {name}",
+      "editLead": "Only the chosen pictures are replaced.",
+      "replace": "Replace",
+      "confirmReplaceTitle": "Replace the pictures",
+      "confirmReplaceBody": "\"{name}\" already exists, the chosen pictures will overwrite the ones on the CDN.",
+      "fields": {
+        "name": "Name"
+      },
+      "hints": {
+        "name": "The file name comes from it, without spaces or accents."
+      },
+      "fileName": "File name: {name}",
+      "existing": "\"{name}\" already exists, its pictures will be replaced.",
+      "slots": {
+        "icon": "Icon",
+        "artwork": "Artwork",
+        "splash": "Map picture",
+        "minimap": "Minimap",
+        "image": "Picture"
+      },
+      "slotHints": {
+        "icon": "Converted to WebP, 256 pixels at most.",
+        "artwork": "Converted to WebP, 1600 pixels at most.",
+        "splash": "Generates the icon (640 pixels) and the artwork (1920 pixels).",
+        "minimap": "Top down view, 1024 pixels at most.",
+        "image": "Converted to WebP, at its original size."
+      },
+      "folders": {
+        "icon": "icon",
+        "artwork": "artwork",
+        "minimap": "minimap"
+      },
+      "openFile": "Open: {name}",
+      "missingFile": "Missing file: {name}",
+      "columns": {
+        "name": "Name",
+        "files": "Pictures",
+        "status": "Status",
+        "updatedAt": "Last update"
+      },
+      "status": {
+        "all": "All statuses",
+        "complete": "Complete",
+        "incomplete": "Incomplete"
+      },
+      "searchPlaceholder": "Search a name",
+      "empty": "No file yet.",
+      "sync": {
+        "title": "Automatic update",
+        "lead": "Imports the pictures from the public API of the game.",
+        "check": "Check for new content",
+        "checking": "Checking...",
+        "importMissing": "Import missing ({count})",
+        "updateAll": "Update everything",
+        "upToDate": "Nothing is missing among the {total} elements of the game.",
+        "missingList": "To import: {names}",
+        "progress": "{done} of {total}, working on: {name}",
+        "done": "{count, plural, one {# element updated.} other {# elements updated.}}",
+        "partial": "{count, plural, one {# element failed.} other {# elements failed.}}",
+        "checkFailed": "The check failed, the game API or the storage is not responding.",
+        "failedList": "Failed: {names}",
+        "confirmTitle": "Update everything",
+        "confirmBody": "The pictures of the {count} elements of the game will replace the ones on the CDN, including those added by hand."
+      },
+      "logos": {
+        "tab": "Logos",
+        "addTitle": "Update a logo",
+        "lead": "The picture is converted to WebP in 250, 500 and 1000 pixels. Fields marked with a red star are required.",
+        "fields": {
+          "owner": "Project",
+          "variant": "Version",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Black for light backgrounds, white for dark ones.",
+          "file": "SVG, or a picture of at least 1000 pixels. A picture that is not square gets transparent margins."
+        },
+        "variants": {
+          "black": "Black",
+          "white": "White"
+        },
+        "upload": "Publish",
+        "converting": "Converting...",
+        "confirmTitle": "Replace the logo",
+        "confirmBody": "The online logo of {name} ({variant} version) will be replaced everywhere it is used.",
+        "columns": {
+          "owner": "Project",
+          "variant": "Version",
+          "sizes": "Resolutions"
+        },
+        "searchPlaceholder": "Search a project"
+      }
     }
   },
   "legalNotice": {

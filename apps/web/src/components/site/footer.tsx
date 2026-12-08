@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { PROJECTS } from "@/lib/projects";
 import { isDashboardEnabled } from "@/lib/dashboard/access";
-import { KOFI_URL, SOCIALS } from "@/lib/site";
+import { SOCIALS } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Brand } from "./brand";
 import { SupportButton } from "./support-dialog";
@@ -18,7 +18,6 @@ export function Footer() {
     { name: "X", href: SOCIALS.x },
     { name: "GitHub", href: SOCIALS.github },
     ...(SOCIALS.bluesky ? [{ name: "Bluesky", href: SOCIALS.bluesky }] : []),
-    ...(KOFI_URL ? [{ name: "Ko-fi", href: KOFI_URL }] : []),
   ];
 
   return (

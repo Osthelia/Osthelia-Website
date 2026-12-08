@@ -12,6 +12,7 @@
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1186.0",
     "@fontsource-variable/geist": "^5.2.8",
     "@fontsource-variable/geist-mono": "^5.2.7",
     "@osthelia/dashboard-ui": "*",
@@ -30,6 +31,7 @@
     "react-dom": "^19.3.0",
     "react-markdown": "^10.1.0",
     "resend": "^6.42.0",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {

@@ -29,7 +29,7 @@ export function Logo({ name, src, className, icon: Icon, square }: LogoProps) {
     >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element -- external logos of changing hosts, not worth an image loader
-        <img src={src} alt="" className="aspect-square size-full object-cover" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        <img src={src} alt="" loading="lazy" className="aspect-square size-full object-cover" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       ) : Icon ? (
         <Icon className="size-1/2" aria-hidden="true" />
       ) : (

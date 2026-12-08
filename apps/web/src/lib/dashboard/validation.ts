@@ -35,7 +35,10 @@ export type ErrorCode =
   | "invalidFileType"
   | "fileTooLarge"
   | "notAnonymized"
-  | "uploadFailed";
+  | "uploadFailed"
+  | "invalidImage"
+  | "invalidLogo"
+  | "logoTooSmall";
 
 export type FieldErrors<K extends string = string> = Partial<Record<K, ErrorCode>>;
 export type Validation<V, K extends string> = { ok: true; value: V } | { ok: false; errors: FieldErrors<K> };

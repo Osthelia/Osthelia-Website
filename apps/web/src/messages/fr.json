@@ -310,10 +310,10 @@
       "body": "Un don à l'association, via une plateforme dédiée aux associations.",
       "fee": "Sans frais"
     },
-    "kofi": {
-      "name": "Ko-fi",
+    "assoconnect": {
+      "name": "Asso Connect",
       "body": "Un don ponctuel ou mensuel, sans engagement.",
-      "fee": "Petits frais"
+      "fee": "Sans frais"
     }
   },
   "team": {
@@ -501,7 +501,8 @@
       "sponsors": "Sponsors",
       "positions": "Postes",
       "finance": "Finances",
-      "backToSite": "Retour au site"
+      "backToSite": "Retour au site",
+      "cdn": "CDN"
     },
     "settings": {
       "title": "Réglages",
@@ -585,7 +586,10 @@
       "invalidFileType": "Format non accepté, utilise un PDF, un PNG, un JPEG ou un WebP.",
       "fileTooLarge": "Le fichier dépasse 10 Mo.",
       "notAnonymized": "Anonymise le justificatif avant d'enregistrer.",
-      "uploadFailed": "Le justificatif n'a pas pu être envoyé, réessaie dans un instant."
+      "uploadFailed": "Le justificatif n'a pas pu être envoyé, réessaie dans un instant.",
+      "invalidImage": "Format non accepté ou image illisible, utilise un PNG, un JPEG ou un WebP.",
+      "invalidLogo": "Format non accepté ou image illisible, utilise un SVG, un PNG, un JPEG ou un WebP.",
+      "logoTooSmall": "Le plus grand côté de l'image doit faire au moins 1000 pixels."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -839,6 +843,120 @@
       "alwaysPublic": "Toujours affiché",
       "public": "Nom affiché",
       "anonymous": "Anonyme"
+    },
+    "file": {
+      "choose": "Choisir une image",
+      "change": "Changer",
+      "remove": "Retirer le fichier"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "Les images du jeu et les logos des projets servis par cdn.osthelia.org. Les fichiers remplacés peuvent rester en cache jusqu'à 30 jours.",
+      "notConfigured": "Le stockage n'est pas configuré, renseigne les variables S3 puis redémarre le serveur.",
+      "unreachable": "Le stockage ne répond pas, vérifie les identifiants S3 puis recharge la page.",
+      "section": "Rubrique",
+      "category": "Catégorie",
+      "categories": {
+        "agents": "Agents",
+        "maps": "Maps",
+        "wins": "Fins de round",
+        "champions": "Champions",
+        "roles": "Rôles",
+        "scoreboard": "Scoreboard"
+      },
+      "addTitle": "Ajouter ou remplacer un élément",
+      "editTitle": "Remplacer les images de {name}",
+      "editLead": "Seules les images choisies sont remplacées.",
+      "replace": "Remplacer",
+      "confirmReplaceTitle": "Remplacer les images",
+      "confirmReplaceBody": "« {name} » existe déjà, les images choisies écraseront celles du CDN.",
+      "fields": {
+        "name": "Nom"
+      },
+      "hints": {
+        "name": "Le nom de fichier en est déduit, sans espaces ni accents."
+      },
+      "fileName": "Nom de fichier : {name}",
+      "existing": "« {name} » existe déjà, ses images seront remplacées.",
+      "slots": {
+        "icon": "Icône",
+        "artwork": "Illustration",
+        "splash": "Image de la map",
+        "minimap": "Minimap",
+        "image": "Image"
+      },
+      "slotHints": {
+        "icon": "Convertie en WebP, 256 pixels au maximum.",
+        "artwork": "Convertie en WebP, 1600 pixels au maximum.",
+        "splash": "Génère l'icône (640 pixels) et l'illustration (1920 pixels).",
+        "minimap": "Vue de dessus, 1024 pixels au maximum.",
+        "image": "Convertie en WebP, à sa taille d'origine."
+      },
+      "folders": {
+        "icon": "icône",
+        "artwork": "illustration",
+        "minimap": "minimap"
+      },
+      "openFile": "Ouvrir : {name}",
+      "missingFile": "Fichier absent : {name}",
+      "columns": {
+        "name": "Nom",
+        "files": "Images",
+        "status": "État",
+        "updatedAt": "Dernière mise à jour"
+      },
+      "status": {
+        "all": "Tous les états",
+        "complete": "Complet",
+        "incomplete": "Incomplet"
+      },
+      "searchPlaceholder": "Rechercher un nom",
+      "empty": "Aucun fichier pour le moment.",
+      "sync": {
+        "title": "Mise à jour automatique",
+        "lead": "Importe les images depuis l'API publique du jeu.",
+        "check": "Vérifier les nouveautés",
+        "checking": "Vérification...",
+        "importMissing": "Importer les manquants ({count})",
+        "updateAll": "Tout mettre à jour",
+        "upToDate": "Rien ne manque sur les {total} éléments du jeu.",
+        "missingList": "À importer : {names}",
+        "progress": "{done} sur {total}, en cours : {name}",
+        "done": "{count, plural, one {# élément mis à jour.} other {# éléments mis à jour.}}",
+        "partial": "{count, plural, one {# élément en échec.} other {# éléments en échec.}}",
+        "checkFailed": "La vérification a échoué, l'API du jeu ou le stockage ne répond pas.",
+        "failedList": "En échec : {names}",
+        "confirmTitle": "Tout mettre à jour",
+        "confirmBody": "Les images des {count} éléments du jeu remplaceront celles du CDN, y compris celles ajoutées à la main."
+      },
+      "logos": {
+        "tab": "Logos",
+        "addTitle": "Mettre à jour un logo",
+        "lead": "L'image est convertie en WebP en 250, 500 et 1000 pixels. Les champs marqués d'une étoile rouge sont obligatoires.",
+        "fields": {
+          "owner": "Projet",
+          "variant": "Version",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Noire pour les fonds clairs, blanche pour les fonds sombres.",
+          "file": "SVG, ou image d'au moins 1000 pixels. Une image non carrée est complétée par des marges transparentes."
+        },
+        "variants": {
+          "black": "Noire",
+          "white": "Blanche"
+        },
+        "upload": "Mettre en ligne",
+        "converting": "Conversion...",
+        "confirmTitle": "Remplacer le logo",
+        "confirmBody": "Le logo en ligne de {name} (version {variant}) sera remplacé partout où il est utilisé.",
+        "columns": {
+          "owner": "Projet",
+          "variant": "Version",
+          "sizes": "Résolutions"
+        },
+        "searchPlaceholder": "Rechercher un projet"
+      }
     }
   },
   "legalNotice": {
