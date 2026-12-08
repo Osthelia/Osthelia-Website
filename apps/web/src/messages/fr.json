@@ -99,61 +99,403 @@
     },
     "detail": {
       "gcstats": {
-        "lead": "La plateforme qui couvre Valorant Game Changers en entier, avec des données qui restent ouvertes à tout le monde.",
-        "aboutEyebrow": "Le projet",
-        "aboutTitle": "Les Game Changers méritent d'être suivis, quel que soit le tier.",
-        "aboutBody": "GC Stats est une plateforme dédiée à Valorant Game Changers. Elle rassemble résultats, statistiques et histoires des tournois, des plus grands événements aux plus petits open qualifiers, dans un seul endroit consultable gratuitement par tout le monde.",
-        "aboutBody2": "Tout part d'une frustration simple : les tournois Game Changers étaient trop rarement couverts, et les données existantes étaient dispersées, en retard ou incomplètes. GC Stats est né pour y remédier, et c'est le projet dont Osthelia est issue.",
-        "goalEyebrow": "Notre but",
-        "goalTitle": "Donner à la scène la visibilité qu'elle mérite.",
-        "goalBody": "Notre but est d'offrir la meilleure couverture des Game Changers qui existe. Chaque tournoi officiel est suivi, des plus grands événements aux plus petits open qualifiers, pour qu'aucun match, aucune équipe et aucun·e joueur·euse ne passe entre les mailles.",
-        "objectivesEyebrow": "Objectifs",
-        "objectivesTitle": "Ce vers quoi nous travaillons, tournoi après tournoi.",
-        "objectives": {
-          "coverage": {
-            "title": "Tout couvrir",
-            "body": "Chaque tournoi officiel, du Tier 1 au Tier 3, sans qu'aucun événement soit laissé de côté à cause de sa taille ou de son niveau."
+        "lead": "La plateforme qui couvre Valorant Game Changers en entier : les résultats, les statistiques, les outils pour les produire proprement, et des données ouvertes à tout le monde.",
+        "visit": "Visiter gc-stats.app",
+        "write": "Écrire à l'équipe",
+        "seeData": "Voir les données ouvertes",
+        "factsLabel": "GC Stats en quelques chiffres",
+        "facts": {
+          "coverage": "des tournois officiels suivis",
+          "languages": "langues sur le site",
+          "datasets": "jeux de données ouverts",
+          "widgets": "widgets pour les diffusions"
+        },
+        "tocLabel": "Sommaire de la page",
+        "toc": {
+          "mission": "Pourquoi",
+          "platform": "La plateforme",
+          "v2": "La V2",
+          "tools": "Nos outils internes",
+          "data": "Données ouvertes",
+          "impact": "À l'écoute",
+          "principles": "Nos engagements",
+          "next": "La suite",
+          "roadmap": "Roadmap 2027"
+        },
+        "missionEyebrow": "Pourquoi",
+        "missionTitle": "Les Game Changers méritent d'être suivis, quel que soit le tier.",
+        "missionLead": "GC Stats est né d'une frustration simple, et c'est le projet dont Osthelia est issue.",
+        "missionBody": "Les tournois Game Changers étaient trop rarement couverts. Les résultats arrivaient tard, les open qualifiers passaient souvent à la trappe, et ce qui existait était dispersé et incomplet. Pour préparer un cast ou étudier une adversaire, il fallait recoller les morceaux à la main.",
+        "missionBody2": "Notre réponse est de suivre chaque tournoi officiel, des plus grands événements aux plus petits open qualifiers, et de tout réunir au même endroit, gratuitement. Aucun match, aucune équipe et aucun·e joueur·se ne doit passer entre les mailles.",
+        "platformEyebrow": "La plateforme",
+        "platformTitle": "Ce qu'on trouve sur GC Stats.",
+        "platformLead": "Bien plus qu'un tableau de scores.",
+        "platform": {
+          "stats": {
+            "title": "Matchs et statistiques",
+            "body": "Scoreboards, rounds, clutchs, performances par map et un Rating GCS maison : 1.00 correspond au niveau moyen du même rôle."
           },
-          "reliable": {
-            "title": "Garder des données fiables",
-            "body": "Une base propre, vérifiée activement, pour que ce que vous lisez soit ce qui s'est passé."
+          "brackets": {
+            "title": "Brackets et classements",
+            "body": "Arbres, poules et rondes suisses avec règles de qualification et départages, générés par notre propre moteur."
           },
-          "open": {
-            "title": "Rester ouvert",
-            "body": "Des données publiques, libres à consulter et à réutiliser. Le code est lisible, mais son usage reste restreint."
+          "profiles": {
+            "title": "Équipes, joueur·ses et staff",
+            "body": "Rosters et leur historique, palmarès, organisations, et les crédits de production des personnes qui font les diffusions."
           },
-          "tools": {
-            "title": "Servir la communauté",
-            "body": "Des widgets et overlays pour les diffusions, et un projet qui évolue avec les retours qu'il reçoit."
+          "calendar": {
+            "title": "Calendrier et pick'em",
+            "body": "Un calendrier abonnable, par équipe ou par tournoi, et des pronostics à partager en groupe."
+          },
+          "news": {
+            "title": "Actualités et forum",
+            "body": "Des médias et auteur·rices indépendant·es publient chez nous avec une liberté éditoriale totale, dans leur langue."
+          },
+          "widgets": {
+            "title": "Widgets",
+            "body": "Face à face, heatmap des positions et bracket, prêts à poser dans OBS."
+          },
+          "bots": {
+            "title": "Discord et Twitch",
+            "body": "Un bot Discord suit les matchs dans votre serveur. Un bot Twitch arrive ensuite."
           }
         },
-        "impactEyebrow": "Impact",
-        "impactTitle": "Déjà utile à la scène.",
-        "impactBody": "Utilisé par celleux qui font vivre la scène.",
+        "v2Eyebrow": "La V2",
+        "v2Title": "On a tout reconstruit pour pouvoir aller plus loin.",
+        "v2Lead": "Plus claire, plus rapide, et pensée d'abord pour les personnes qui l'utilisent.",
+        "v2Body": "La V2 repart des fondations avec trois priorités : qu'on comprenne ce qu'on lit, que les pages s'affichent vite, et que chaque parcours soit agréable. Elle est aussi prête à accueillir d'autres jeux, à commencer par League of Legends.",
+        "compareCaption": "Ce qui a changé entre la V1 et la V2",
+        "compare": {
+          "topic": "Sujet",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "Site",
+              "before": "Laravel et une API Rust séparée",
+              "after": "Next.js et TypeScript, dans un seul projet"
+            },
+            "database": {
+              "topic": "Base de données",
+              "before": "MySQL et MariaDB",
+              "after": "PostgreSQL, avec un modèle repensé autour des participations aux tournois"
+            },
+            "api": {
+              "topic": "API",
+              "before": "Documentée, avec des clés délivrées par le staff",
+              "after": "Clés publiques en libre service, versions multiples et webhooks"
+            },
+            "brackets": {
+              "topic": "Brackets",
+              "before": "Intégrés au site",
+              "after": "Un moteur indépendant, publié et réutilisable"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "Un site séparé",
+              "after": "Intégré au site, avec recherche, filtres et export"
+            },
+            "clarity": {
+              "topic": "Clarté",
+              "before": "Des informations parfois difficiles à retrouver",
+              "after": "Des pages mieux hiérarchisées, où l'essentiel se voit tout de suite"
+            },
+            "speed": {
+              "topic": "Rapidité",
+              "before": "Des pages lourdes qui pouvaient se faire attendre",
+              "after": "Un site nettement plus rapide"
+            },
+            "ux": {
+              "topic": "Expérience",
+              "before": "L'affichage des données avant tout",
+              "after": "Une vraie attention portée à l'UX, sur téléphone comme sur ordinateur"
+            }
+          }
+        },
+        "timelineTitle": "Et on n'a pas arrêté depuis",
+        "timeline": {
+          "foundations": {
+            "date": "Octobre 2026",
+            "title": "Les fondations de la V2",
+            "body": "Import et export Liquipedia, quatre langues de plus et moteur de brackets sorti dans son propre paquet."
+          },
+          "open": {
+            "date": "Fin octobre 2026",
+            "title": "L'ouverture des données",
+            "body": "Retour du portail OpenData, cette fois intégré au site, clés publiques en libre service et webhooks pour les partenaires."
+          },
+          "tools": {
+            "date": "Novembre 2026",
+            "title": "Les outils de veille",
+            "body": "Rating GCS, bot Discord, veille des rosters et suivi des demandes aux équipes."
+          },
+          "broadcast": {
+            "date": "Décembre 2026",
+            "title": "La diffusion",
+            "body": "Widget de bracket et images du jeu servies par notre propre CDN."
+          }
+        },
+        "toolsEyebrow": "Nos outils internes",
+        "toolsTitle": "Ce qu'on a développé pour mieux travailler.",
+        "toolsLead": "Couvrir toute une scène avec une petite équipe n'est possible que si les tâches répétitives sont outillées. Les décisions, elles, restent humaines.",
+        "needLabel": "Le besoin",
+        "watch": {
+          "tag": "Veille des rosters",
+          "title": "Roster Watch : ne plus rater un changement d'équipe.",
+          "need": "Les arrivées et les départs s'annoncent sur X, dans des dizaines de comptes et plusieurs langues. Tout lire à la main n'est pas tenable.",
+          "note": "Rien n'est modifié automatiquement : l'IA signale, une personne vérifie et édite la fiche.",
+          "aiLink": "Notre usage de l'IA",
+          "steps": {
+            "collect": {
+              "title": "Collecte",
+              "body": "Une fois par jour, on récupère les nouveaux tweets des comptes d'équipes suivis."
+            },
+            "filter": {
+              "title": "Tri par règles",
+              "body": "Autres jeux, promos et bruit évident sont écartés sans appeler d'IA."
+            },
+            "classify": {
+              "title": "Classement par IA",
+              "body": "Le reste est rangé en trois piles : roster, à vérifier ou hors sujet, avec les personnes citées."
+            },
+            "translate": {
+              "title": "Traduction",
+              "body": "Les tweets à relire sont traduits en anglais quand il le faut."
+            },
+            "review": {
+              "title": "Validation humaine",
+              "body": "Le staff passe les cartes en revue, met la fiche à jour ou corrige le classement."
+            },
+            "publish": {
+              "title": "Diffusion",
+              "body": "Le changement validé part en webhook vers les partenaires et les salons Discord abonnés."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests : la communauté corrige, le staff vérifie.",
+          "need": "Les premières personnes à repérer une erreur sont les joueur·ses, les équipes et les fans. Il leur fallait mieux qu'un message perdu sur Discord.",
+          "note": "Chaque élément se juge séparément : une bonne correction n'est pas perdue parce qu'une autre est refusée.",
+          "steps": {
+            "suggest": {
+              "title": "Suggérer",
+              "body": "Depuis une fiche équipe ou joueur·se, une personne connectée propose ses changements : profil, réseaux, roster, logo ou photo."
+            },
+            "diff": {
+              "title": "Comparer",
+              "body": "La demande est enregistrée comme un avant et après. Rien ne bouge sur le site."
+            },
+            "review": {
+              "title": "Relire",
+              "body": "Le staff approuve ou rejette élément par élément, et peut échanger avec la personne dans un fil dédié."
+            },
+            "apply": {
+              "title": "Appliquer",
+              "body": "Ce qui est approuvé est appliqué, et la personne suit le statut de sa demande depuis son compte."
+            }
+          }
+        },
+        "requests": {
+          "tag": "Demandes aux équipes",
+          "title": "Team Requests : aller chercher l'info à la source.",
+          "need": "Un logo manquant ou un roster douteux se règle souvent avec un message à l'équipe, à condition de savoir à qui écrire et de ne pas le faire deux fois.",
+          "note": "Les demandes en cours et terminées sont partagées, pour que l'équipe ne soit pas sollicitée par plusieurs personnes.",
+          "steps": {
+            "suggest": {
+              "title": "Repérer",
+              "body": "L'outil propose les équipes qui ont joué récemment et qui n'ont pas encore été contactées."
+            },
+            "check": {
+              "title": "Vérifier",
+              "body": "Logo, réseaux, roster, et les personnes qui ont joué sans figurer dans l'effectif."
+            },
+            "message": {
+              "title": "Rédiger",
+              "body": "Le message est préparé à partir des points à confirmer, avec le roster actuel."
+            },
+            "track": {
+              "title": "Suivre",
+              "body": "La demande reste en cours jusqu'à ce qu'elle soit traitée."
+            }
+          }
+        },
+        "othersTitle": "Et aussi, dans l'atelier",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Riot ne garde les matchs que trois mois hors circuit esport. Notre relais les conserve, et recolle les matchs relancés."
+          },
+          "liquipedia": {
+            "title": "Passerelle Liquipedia",
+            "body": "Import de tournois et de profils, et export en wikicode, ouvert à tout le monde pour les transferts, tournois et matchs."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "Notre moteur de génération, de classement et d'affichage des brackets, publié sous licence MIT."
+          },
+          "duplicates": {
+            "title": "Doublons et fusions",
+            "body": "Repérer deux fiches pour une même personne ou équipe et les fusionner sans perdre l'historique."
+          }
+        },
+        "dataEyebrow": "Données ouvertes",
+        "dataTitle": "Les données de la scène appartiennent aussi à la scène.",
+        "dataLead": "On veut que n'importe qui puisse vérifier nos chiffres, les réutiliser et construire avec. Trois portes d'entrée, selon ce que vous voulez faire.",
+        "available": "Disponible",
+        "coming": "Bientôt",
+        "access": {
+          "portal": {
+            "title": "Portail OpenData",
+            "body": "Consulter, chercher, filtrer et trier dans le navigateur, puis télécharger en JSON. Aucune ligne de code.",
+            "link": "Ouvrir le portail"
+          },
+          "api": {
+            "title": "API publique",
+            "body": "Pour brancher un site, un bot ou une analyse. Tout compte GC Stats peut créer une clé gratuite en quelques secondes.",
+            "link": "Lire la documentation"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "Poser une question en langage courant, ou construire sa requête à la main, et obtenir le tableau ou le graphique. En cours de reconstruction."
+          }
+        },
+        "datasetsTitle": "Six jeux de données dans le portail",
+        "datasets": {
+          "tournaments": {
+            "title": "Tournois",
+            "body": "Dates, région, catégorie, cashprize, organisation."
+          },
+          "teams": {
+            "title": "Équipes",
+            "body": "Pays, effectif, matchs, réseaux."
+          },
+          "players": {
+            "title": "Joueur·ses et staff",
+            "body": "Pays, équipe et rôle actuels, réseaux."
+          },
+          "matches": {
+            "title": "Matchs",
+            "body": "Tournoi, phase, équipes, score, horaire."
+          },
+          "maps": {
+            "title": "Maps",
+            "body": "Score, victoire et rounds par côté."
+          },
+          "scoreboards": {
+            "title": "Scoreboards",
+            "body": "Agent, ACS, ADR, KAST, clutchs, multikills."
+          }
+        },
+        "codeTitle": "Une requête suffit",
+        "codeLabel": "Exemple de requête à l'API GC Stats",
+        "webhooksTitle": "Des webhooks pour les partenaires",
+        "webhooksBody": "Plutôt que d'interroger l'API en boucle, les clés partenaires reçoivent un appel signé quand un match, un tournoi, une équipe, un·e joueur·se ou un roster change. Les envois échoués sont retentés.",
+        "rulesTitle": "Ouvert, avec des limites claires",
+        "rulesBody": "Seules les données déjà publiques sont exposées : aucun compte, contact ou champ privé. Leur réutilisation sur des plateformes de paris, de désinformation, de haine ou illégales est strictement interdite, et le site reste prioritaire quand il est très chargé.",
+        "impactEyebrow": "La communauté",
+        "impactTitle": "Utile, et à l'écoute de la communauté.",
+        "impactLead": "GC Stats sert celles et ceux qui font vivre la scène, et se construit avec elleux.",
         "impact": {
           "casters": {
             "title": "Casters",
-            "body": "Des casters utilisent GC Stats pour préparer leurs casts."
+            "body": "Préparer leurs casts avec l'historique des équipes, et habiller la diffusion avec les widgets."
           },
           "prep": {
-            "title": "Préparation de match",
-            "body": "Des IGL et des coachs utilisent GC Stats pour préparer leurs matchs."
+            "title": "IGL et coachs",
+            "body": "Préparer les matchs : maps jouées, compositions et tendances adverses."
           },
           "teams": {
-            "title": "Équipes et joueur·euses",
-            "body": "Étudier ses adversaires, suivre sa progression et se faire repérer."
+            "title": "Équipes et joueur·ses",
+            "body": "Étudier leurs adversaires, suivre leur progression et se faire repérer."
           },
           "fans": {
             "title": "Fans",
-            "body": "Des fans suivent les tournois grâce à GC Stats."
+            "body": "Suivre les tournois, jouer au pick'em et recevoir les résultats sur Discord."
+          }
+        },
+        "principlesEyebrow": "Nos engagements",
+        "principlesTitle": "Un projet qu'on peut regarder de près.",
+        "principlesLead": "GC Stats est un projet communautaire à but non lucratif. La transparence fait partie du produit.",
+        "principles": {
+          "code": {
+            "title": "Code public",
+            "body": "Le code est lisible sur GitHub, où chacun·e peut signaler un bug ou proposer une amélioration. Son usage reste encadré par notre licence."
+          },
+          "hosting": {
+            "title": "Hébergé en Suisse",
+            "body": "Serveurs et base de données chez Infomaniak, sauvegardes chiffrées chez Exoscale."
+          },
+          "privacy": {
+            "title": "Ni pub, ni traceur",
+            "body": "Aucune vente de données, aucun cookie de suivi, et uniquement le nécessaire pour faire fonctionner le site."
+          },
+          "money": {
+            "title": "Comptes publiés",
+            "body": "Les dépenses et les recettes sont consultables sur la page Transparence."
+          }
+        },
+        "transparencyLink": "Voir la page Transparence de GC Stats",
+        "githubLink": "Voir le code sur GitHub",
+        "nextEyebrow": "La suite",
+        "nextTitle": "La V2 n'est pas une ligne d'arrivée.",
+        "nextLead": "On veut continuer à faire évoluer GC Stats, et l'améliorer avec celles et ceux qui l'utilisent.",
+        "nextBody": "Les ajouts sont discutés et votés par le staff, en tenant compte des retours reçus. Pour les décisions importantes ou quand on hésite, on sonde la communauté sur Discord ou sur X.",
+        "joinTitle": "Envie de participer ?",
+        "join": {
+          "fix": {
+            "title": "Corriger une fiche",
+            "body": "Le bouton « Suggérer une modification » est sur chaque page équipe et joueur·se."
+          },
+          "publish": {
+            "title": "Publier vos articles",
+            "body": "Médias et auteur·rices indépendant·es peuvent rejoindre la section actualités."
+          },
+          "build": {
+            "title": "Construire avec nos données",
+            "body": "Créez une clé publique, ou demandez une clé partenaire pour les webhooks."
+          },
+          "contribute": {
+            "title": "Contribuer au code",
+            "body": "Signalez, proposez, ouvrez une pull request sur nos dépôts."
           }
         },
         "ctaTitle": "Vérifiez les données vous-même.",
-        "ctaBody": "Une erreur ou un oubli ? Écrivez-nous.",
-        "visit": "Visiter gc-stats.app",
-        "write": "Écrire à l'équipe",
-        "goalBody2": "Nous voulons couvrir plus que quiconque, et rendre tout cela facile d'accès. Résultats, stats, brackets et historique sont réunis au même endroit, organisés pour trouver ce que l'on cherche en quelques clics, que l'on soit sur son téléphone avant un match ou à son bureau pour préparer une diffusion.",
-        "goalBody3": "Derrière, une équipe et une communauté gardent les données justes et la plateforme en mouvement, tournoi après tournoi, pour que la scène Game Changers ait toujours une référence complète et fiable."
+        "ctaBody": "Une erreur, un oubli ou une idée ? Écrivez-nous.",
+        "listenTitle": "Un besoin ? On est disponibles.",
+        "listenBody": "Des casters nous ont demandé des nouveautés, des organisations aussi, et on les a développées puis mises en ligne. Si quelque chose vous manque pour préparer un match, produire une diffusion ou gérer votre tournoi, dites le nous : on peut le construire.",
+        "listenLink": "En parler sur Discord",
+        "roadmapEyebrow": "Roadmap 2027",
+        "roadmapTitle": "Ce qu'on prépare pour 2027.",
+        "roadmapLead": "Nos chantiers pour l'année. L'ordre et le contenu peuvent évoluer avec vos retours.",
+        "planned": "Prévu",
+        "studying": "À l'étude",
+        "roadmap": {
+          "explorer": {
+            "title": "Retour du Data Explorer",
+            "body": "Une manière simple d'utiliser nos données."
+          },
+          "lol": {
+            "title": "Expansion à League of Legends",
+            "body": "Amener GC Stats sur un deuxième jeu."
+          },
+          "widgets": {
+            "title": "Plus de widgets",
+            "body": "Veto, résultat de match, overlay en jeu, et d'autres."
+          },
+          "twitch": {
+            "title": "Bot Twitch",
+            "body": "Afficher ses prochains matchs, son équipe actuelle et plus encore, directement dans le chat."
+          },
+          "vods": {
+            "title": "Hub de VODs",
+            "body": "Retrouver une VOD par map, équipe ou tournoi. Dépend d'accords avec les diffuseurs."
+          },
+          "livedata": {
+            "title": "Live Data",
+            "body": "Suivre un match pendant qu'il se joue : score, rounds, kills et économie en direct."
+          }
+        }
       },
       "gcscouting": {
         "lead": "La plateforme de scouting pour Valorant Game Changers : les joueur·ses trouvent leur équipe, les équipes trouvent leurs joueur·ses.",
