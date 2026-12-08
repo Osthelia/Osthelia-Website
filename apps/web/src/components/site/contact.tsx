@@ -1,7 +1,7 @@
 import { Mail, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Eyebrow } from "@/components/ui/section-head";
-import { CONTACT_EMAIL, SOCIALS } from "@/lib/site";
+import { EMAILS, SOCIALS } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
 export function Contact() {
@@ -22,7 +22,7 @@ export function Contact() {
               </span>
               <span>
                 <strong>{t("byEmail")}</strong>
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                <a href={`mailto:${EMAILS.contactSection}`}>{EMAILS.contactSection}</a>
               </span>
             </li>
             <li className="contact-item">

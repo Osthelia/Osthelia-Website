@@ -1,13 +1,14 @@
-import { Gamepad2, Heart, Mail, MessageCircle, Scale, Sprout, type LucideIcon } from "lucide-react";
+import { Heart, Mail, MessageCircle, Scale, Sprout, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ApplicationProvider, ApplyButton } from "@/components/site/application";
 import { ButtonLink } from "@/components/ui/button";
 import { PositionCard } from "@/components/site/position-card";
 import { PageHead } from "@/components/ui/page-head";
 import { SectionHead } from "@/components/ui/section-head";
 import { listOpenPositions } from "@/db/queries";
 import { type AppLocale } from "@/i18n/routing";
-import { CONTACT_EMAIL, SOCIALS } from "@/lib/site";
+import { EMAILS, SOCIALS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { POSITION_AREAS } from "@osthelia/db/options";
 import { reportError } from "@/lib/monitoring/report-error";
@@ -19,7 +20,6 @@ export const dynamic = "force-dynamic";
 
 const EXPECTATIONS: { key: string; icon: LucideIcon }[] = [
   { key: "passion", icon: Heart },
-  { key: "scene", icon: Gamepad2 },
   { key: "values", icon: Scale },
   { key: "pace", icon: Sprout },
 ];
@@ -47,19 +47,18 @@ export default async function RecruitmentPage({ params }: Props) {
   const t = await getTranslations("recruitment");
   const positions = await loadPositions();
 
-  const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
   const groups = POSITION_AREAS.map((area) => ({ area, items: (positions ?? []).filter((position) => position.area === area) })).filter(
     (group) => group.items.length > 0,
   );
 
   return (
-    <>
+    <ApplicationProvider positions={(positions ?? []).map(({ id, title }) => ({ id, title }))}>
       <section className="section">
         <div className="container">
           <PageHead eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
           <SectionHead id="expectations-title" num="01" eyebrow={t("expectations.eyebrow")} title={t("expectations.title")} lead={t("expectations.lead")} />
-          <div className="grid-4" role="list">
+          <div className="grid-3" role="list">
             {EXPECTATIONS.map(({ key, icon: Icon }, index) => (
               <article className="card value-card" key={key} role="listitem">
                 <span className={cn("value-icon", index % 2 === 1 && "value-icon--rose")}>
@@ -89,13 +88,13 @@ export default async function RecruitmentPage({ params }: Props) {
             <div className="band-grid" aria-hidden="true" />
             <div>
               <h3 className="h3">{t("apply.bandTitle")}</h3>
-              <p>{t("apply.bandBody", { email: CONTACT_EMAIL })}</p>
+              <p>{t("apply.bandBody", { email: EMAILS.recruitmentBand })}</p>
             </div>
             <div className="cta-row">
-              <ButtonLink href={mailto(t("apply.spontaneousSubject"))} variant="dark">
+              <ApplyButton variant="dark">
                 <Mail aria-hidden="true" strokeWidth={1.6} />
                 {t("apply.mail")}
-              </ButtonLink>
+              </ApplyButton>
               <ButtonLink href={SOCIALS.discord} variant="secondary">
                 <MessageCircle aria-hidden="true" strokeWidth={1.6} />
                 {t("apply.discord")}
@@ -124,18 +123,15 @@ export default async function RecruitmentPage({ params }: Props) {
                   {t(`positions.areas.${area}`)}
                 </h3>
                 <div className="grid-3">
-                  {items.map((position) => {
-                    const { title, description } = position;
-                    return (
-                      <PositionCard key={position.id} title={title} description={description} applyHref={mailto(t("positions.applySubject", { title }))} />
-                    );
-                  })}
+                  {items.map(({ id, title, description }) => (
+                    <PositionCard key={id} id={id} title={title} description={description} />
+                  ))}
                 </div>
               </div>
             ))
           )}
         </div>
       </section>
-    </>
+    </ApplicationProvider>
   );
 }

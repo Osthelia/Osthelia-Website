@@ -2,20 +2,18 @@ import { Mail } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { PageHead } from "@/components/ui/page-head";
 import { Link } from "@/i18n/navigation";
-import { BOARD_EMAIL, CONTACT_EMAIL, LEGAL_UPDATED_AT } from "@/lib/site";
+import { EMAILS, LEGAL_UPDATED_AT } from "@/lib/site";
 
 type Section = {
   id: string;
   title: string;
   paragraphs: string[];
   items?: string[];
-  mail?: "contact" | "board";
+  mail?: keyof typeof EMAILS;
   link?: "privacy";
 };
 
-type Namespace = "legalNotice" | "privacy" | "aiUsage";
-
-const MAILS = { contact: CONTACT_EMAIL, board: BOARD_EMAIL };
+type Namespace = keyof typeof LEGAL_UPDATED_AT;
 
 /** Text page (legal notice, privacy, AI usage) rendered from the `sections` array of a messages namespace. */
 export function LegalDocument({ namespace }: { namespace: Namespace }) {
@@ -23,7 +21,7 @@ export function LegalDocument({ namespace }: { namespace: Namespace }) {
   const legal = useTranslations("legal");
   const format = useFormatter();
   const sections = t.raw("sections") as Section[];
-  const updated = format.dateTime(new Date(LEGAL_UPDATED_AT), { dateStyle: "long", timeZone: "UTC" });
+  const updated = format.dateTime(new Date(LEGAL_UPDATED_AT[namespace]), { dateStyle: "long", timeZone: "UTC" });
 
   return (
     <section className="section">
@@ -53,9 +51,9 @@ export function LegalDocument({ namespace }: { namespace: Namespace }) {
                   </ul>
                 ) : null}
                 {section.mail ? (
-                  <a className="legal-mail" href={`mailto:${MAILS[section.mail]}`}>
+                  <a className="legal-mail" href={`mailto:${EMAILS[section.mail]}`}>
                     <Mail aria-hidden="true" strokeWidth={1.6} />
-                    {legal("writeUs", { email: MAILS[section.mail] })}
+                    {legal("writeUs", { email: EMAILS[section.mail] })}
                   </a>
                 ) : null}
                 {section.link ? (

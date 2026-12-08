@@ -68,7 +68,7 @@
       },
       "ecology": {
         "title": "Écologie",
-        "body": "Nous gardons nos services sobres : des pages légères et pas de gadgets qui consomment pour rien. Nous utilisons aussi un hébergeur qui travaille à réduire son impact climatique, car le numérique a lui aussi un coût pour la planète."
+        "body": "Le numérique a lui aussi un coût pour la planète. C'est pourquoi nous avons choisi un hébergeur qui travaille à réduire son impact climatique."
       },
       "privacy": {
         "title": "Vie privée",
@@ -690,11 +690,7 @@
       "items": {
         "passion": {
           "title": "De la passion",
-          "body": "Vous aimez l'esport et vous avez envie de le rendre meilleur, pas seulement de le regarder."
-        },
-        "scene": {
-          "title": "Faire partie de la scène",
-          "body": "Vous suivez les compétitions, vous connaissez la communauté et ses besoins. Vous savez ce qui manque, car vous l'avez vécu."
+          "body": "L'esport vous passionne et vous avez envie d'y contribuer."
         },
         "values": {
           "title": "Nos valeurs",
@@ -708,8 +704,8 @@
     },
     "apply": {
       "eyebrow": "Comment postuler",
-      "title": "Une candidature simple, sans formulaire.",
-      "lead": "Écrivez-nous par e-mail ou sur Discord, comme vous préférez. Une candidature spontanée est toujours la bienvenue.",
+      "title": "Une candidature simple, en quelques lignes.",
+      "lead": "Passez par le formulaire ou par Discord, comme vous préférez. Une candidature spontanée est toujours la bienvenue.",
       "steps": {
         "choose": {
           "title": "Choisissez un poste",
@@ -724,11 +720,26 @@
           "body": "Nous revenons vers vous rapidement pour échanger, puis nous vous présentons l'équipe et les projets."
         }
       },
-      "bandTitle": "Où nous écrire",
-      "bandBody": "Par e-mail à {email}, ou directement sur notre serveur Discord.",
-      "mail": "Envoyer un e-mail",
-      "discord": "Rejoindre le Discord",
-      "spontaneousSubject": "Candidature spontanée"
+      "bandTitle": "Où nous contacter",
+      "bandBody": "Avec le formulaire (envoyé à {email}), ou directement sur notre serveur Discord.",
+      "mail": "Postuler par e-mail",
+      "discord": "Rejoindre le Discord"
+    },
+    "form": {
+      "title": "Postuler",
+      "position": "Poste",
+      "spontaneous": "Candidature spontanée",
+      "message": "Présentez-vous",
+      "messagePlaceholder": "Qui vous êtes, ce qui vous motive, ce que vous aimeriez apporter…",
+      "submit": "Envoyer ma candidature",
+      "sendFailed": "La candidature n'a pas pu être envoyée. Réessayez dans un instant, ou écrivez-nous à {email}.",
+      "successTitle": "Candidature envoyée",
+      "successBody": "Merci ! Nous revenons vers vous rapidement.",
+      "done": "Fermer",
+      "errors": {
+        "position": "Ce poste n'est plus ouvert, veuillez en choisir un autre.",
+        "messageTooLong": "Votre message doit contenir {max} caractères maximum."
+      }
     },
     "positions": {
       "eyebrow": "Postes ouverts",
@@ -739,7 +750,8 @@
       "readMore": "Lire la suite",
       "close": "Fermer",
       "apply": "Postuler",
-      "applySubject": "Candidature : {title}",
+      "applyMail": "Postuler par e-mail",
+      "applyDiscord": "Postuler via Discord",
       "areas": {
         "development": "Développement",
         "design": "Design",
@@ -1317,7 +1329,7 @@
           "Le site osthelia.org est édité par Osthelia, association à but non lucratif régie par la loi française du 1er juillet 1901.",
           "Directeur·ice de la publication : Alice Alleman."
         ],
-        "mail": "contact"
+        "mail": "legalEditor"
       },
       {
         "id": "hosting",
@@ -1342,7 +1354,7 @@
           "Les logos, noms et images d'équipes, de tournois, de joueur·euses et de jeux affichés sur nos projets appartiennent à leurs propriétaires respectifs. Ils sont utilisés à titre informatif et illustratif uniquement, et Osthelia ne revendique aucun droit dessus.",
           "Si vous détenez des droits sur un contenu affiché sur l'un de nos sites et souhaitez son retrait ou sa modification, écrivez-nous en indiquant la page concernée, nous traiterons votre demande."
         ],
-        "mail": "contact"
+        "mail": "legalThirdParty"
       },
       {
         "id": "data",
@@ -1363,7 +1375,7 @@
         "id": "contact",
         "title": "Contact",
         "paragraphs": ["Pour toute question sur cette notice, écrivez-nous."],
-        "mail": "contact"
+        "mail": "legalContact"
       }
     ]
   },
@@ -1389,9 +1401,10 @@
       },
       {
         "id": "contactForm",
-        "title": "Formulaire de contact",
+        "title": "Formulaires de contact et de candidature",
         "paragraphs": [
-          "Quand vous utilisez le formulaire de contact, nous recevons le nom, l'adresse email, le sujet et le message que vous saisissez. Ils servent uniquement à vous répondre, ne sont jamais partagés ni revendus, et sont conservés le temps nécessaire au traitement de votre demande."
+          "Quand vous utilisez le formulaire de contact, nous recevons le nom, l'adresse email, le sujet et le message que vous saisissez. Ils servent uniquement à vous répondre, ne sont jamais partagés ni revendus, et sont conservés le temps nécessaire au traitement de votre demande.",
+          "Le formulaire de candidature transmet à notre bureau le nom, l'adresse email, le poste visé et le message que vous saisissez. Ils servent uniquement à étudier votre candidature."
         ]
       },
       {
@@ -1419,7 +1432,7 @@
         "id": "retention",
         "title": "Conservation des données",
         "paragraphs": [
-          "Les journaux d'accès sont supprimés après 14 jours. Les messages envoyés via le formulaire de contact ne sont conservés que le temps nécessaire pour y répondre. Vous pouvez demander la correction ou la suppression de vos données à tout moment."
+          "Les journaux d'accès sont supprimés après 14 jours. Les messages envoyés via les formulaires de contact et de candidature ne sont conservés que le temps nécessaire pour les traiter. Vous pouvez demander la correction ou la suppression de vos données à tout moment."
         ]
       },
       {
@@ -1429,7 +1442,7 @@
           "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données personnelles, ainsi que d'un droit d'opposition à leur traitement. Vous pouvez aussi déposer une réclamation auprès de la CNIL, l'autorité française de protection des données.",
           "Pour toute demande, écrivez-nous."
         ],
-        "mail": "board"
+        "mail": "privacyRights"
       }
     ]
   },
@@ -1442,40 +1455,42 @@
         "id": "policy",
         "title": "Notre politique",
         "paragraphs": [
-          "Osthelia existe pour construire un esport plus éthique et plus humain. Nous utilisons l'IA comme un outil pour nous assister dans notre travail, jamais comme un remplacement des personnes ni de leur jugement."
+          "Osthelia existe pour construire un esport plus éthique et plus humain. Nous utilisons l'IA comme un outil pour nous assister dans notre travail, jamais comme un remplacement des personnes."
         ],
         "items": [
-          "Une personne reste toujours responsable : rien d'assisté par l'IA n'est publié ou fusionné sans relecture humaine.",
-          "L'IA ne prend jamais de décision finale sur une personne, une équipe ou un roster. Elle signale seulement des informations à vérifier.",
+          "L'IA est un outil d'assistance : elle ne prend jamais de décision et n'accomplit jamais une tâche de façon 100 % automatique.",
+          "L'IA générative est proscrite.",
           "Nous indiquons clairement où l'IA est utilisée, sur cette page.",
           "L'IA ne remplace jamais le travail humain."
         ]
       },
       {
         "id": "today",
-        "title": "Où nous utilisons l'IA aujourd'hui",
+        "title": "L'IA dans le code",
         "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
         "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
       },
       {
-        "id": "gcsRoster",
-        "title": "GC Stats : veille des rosters",
+        "id": "watch",
+        "title": "GC Stats et GC Scouting : la veille",
         "paragraphs": [
-          "Nous récupérons les tweets publics des équipes et les faisons analyser par une IA pour détecter d'éventuels changements de roster. Cela nous aide à garder les rosters à jour, et notre équipe vérifie chaque changement."
-        ]
-      },
-      {
-        "id": "gcsLft",
-        "title": "GC Scouting : veille des LFT et LFP",
-        "paragraphs": [
-          "Bientôt. Nous prévoyons d'appliquer la même approche aux publications « looking for team » (LFT) et « looking for player » (LFP) des joueur·euses, pour les ajouter à GC Scouting et rendre tous les LFT et LFP visibles au même endroit. Ce n'est pas encore en place, et cette page sera mise à jour le moment venu."
+          "Sur GC Stats, une IA nous aide à repérer les changements de roster annoncés dans les tweets publics des équipes. Voici comment cela se passe.",
+          "Bientôt sur GC Scouting : nous prévoyons d'appliquer la même approche aux publications « looking for team » (LFT) et « looking for player » (LFP) des joueur·ses, pour les rendre visibles au même endroit. Ce n'est pas encore en place, et cette page sera mise à jour le moment venu."
+        ],
+        "items": [
+          "Collecte : une fois par jour, nous récupérons les nouveaux tweets des comptes d'équipes suivis.",
+          "Tri par règles : les autres jeux, les promos et le bruit évident sont écartés sans appeler d'IA.",
+          "Classement par IA : le reste est rangé en trois piles (roster, à vérifier ou hors sujet), avec les personnes citées.",
+          "Traduction : les tweets à relire sont traduits en anglais quand il le faut.",
+          "Validation humaine : le staff passe les cartes en revue, met la fiche à jour ou corrige le classement.",
+          "Diffusion : le changement validé est envoyé aux partenaires et aux salons Discord abonnés."
         ]
       },
       {
         "id": "questions",
         "title": "Questions",
         "paragraphs": ["Si vous avez une question ou une inquiétude sur notre usage de l'IA, écrivez-nous."],
-        "mail": "contact"
+        "mail": "aiQuestions"
       }
     ]
   },

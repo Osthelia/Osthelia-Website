@@ -1,20 +1,23 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Markdown } from "@/components/site/markdown";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { SOCIALS } from "@/lib/site";
+import { useApply } from "./application";
+import { Modal } from "./modal";
 
-type Props = { title: string; description: string; applyHref: string };
+type Props = { id: string; title: string; description: string };
 
-/** Position card: the description is clamped, and a modal shows it in full when it does not fit. */
-export function PositionCard({ title, description, applyHref }: Props) {
+/** Position card: the description is clamped, and a modal shows it in full with the ways to apply. */
+export function PositionCard({ id, title, description }: Props) {
   const t = useTranslations("recruitment.positions");
-  const titleId = useId();
+  const apply = useApply();
   const textRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [truncated, setTruncated] = useState(false);
+  const [open, setOpen] = useState(false);
 
   // The clamp depends on the card width, so it is measured again on resize.
   useEffect(() => {
@@ -27,7 +30,7 @@ export function PositionCard({ title, description, applyHref }: Props) {
     return () => observer.disconnect();
   }, [description]);
 
-  const close = () => dialogRef.current?.close();
+  const close = () => setOpen(false);
 
   return (
     <article className="card team-card">
@@ -37,41 +40,37 @@ export function PositionCard({ title, description, applyHref }: Props) {
       </div>
       <div className="cta-row">
         {truncated ? (
-          <Button variant="secondary" small aria-haspopup="dialog" onClick={() => dialogRef.current?.showModal()}>
+          <Button variant="secondary" small aria-haspopup="dialog" onClick={() => setOpen(true)}>
             {t("readMore")}
           </Button>
         ) : null}
-        <ButtonLink href={applyHref} variant="primary" small>
+        <Button small aria-haspopup="dialog" onClick={() => setOpen(true)}>
           {t("apply")}
-        </ButtonLink>
+        </Button>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        className="support-dialog position-dialog"
-        aria-labelledby={titleId}
-        // A click on the backdrop targets the dialog element itself, not its content.
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}
-      >
-        <div className="support-panel">
-          <button className="icon-btn support-close" type="button" aria-label={t("close")} onClick={close}>
-            <X aria-hidden="true" strokeWidth={1.6} />
-          </button>
-          <h3 id={titleId} className="h3">
-            {title}
-          </h3>
-          <div className="team-bio position-full">
-            <Markdown>{description}</Markdown>
-          </div>
-          <div className="cta-row">
-            <ButtonLink href={applyHref} variant="primary" small onClick={close}>
-              {t("apply")}
-            </ButtonLink>
-          </div>
+      <Modal open={open} onClose={close} title={title}>
+        <div className="team-bio position-full">
+          <Markdown>{description}</Markdown>
         </div>
-      </dialog>
+        <div className="cta-row mt-6">
+          <Button
+            small
+            aria-haspopup="dialog"
+            onClick={() => {
+              close();
+              apply(id);
+            }}
+          >
+            <Mail aria-hidden="true" strokeWidth={1.6} />
+            {t("applyMail")}
+          </Button>
+          <ButtonLink href={SOCIALS.discord} variant="secondary" small onClick={close}>
+            <MessageCircle aria-hidden="true" strokeWidth={1.6} />
+            {t("applyDiscord")}
+          </ButtonLink>
+        </div>
+      </Modal>
     </article>
   );
 }

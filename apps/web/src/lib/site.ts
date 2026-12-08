@@ -3,13 +3,30 @@ export const SITE_NAME = "Osthelia";
 /** Public origin of the site, without trailing slash. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://osthelia.org").replace(/\/$/, "");
 
-export const CONTACT_EMAIL = "contact@osthelia.org";
+/** One address per place that shows or uses it, so each can change on its own. */
+export const EMAILS = {
+  contactSection: "contact@osthelia.org",
+  recruitmentBand: "board@osthelia.org",
+  applicationError: "board@osthelia.org",
+  legalEditor: "board@osthelia.org",
+  legalThirdParty: "board@osthelia.org",
+  legalContact: "board@osthelia.org",
+  privacyRights: "gpdr@osthelia.org",
+  aiQuestions: "contact@osthelia.org",
+  /** Receives the contact form. */
+  contactInbox: "contact@osthelia.org",
+  /** Receives the applications. */
+  applicationInbox: "board@osthelia.org",
+  /** Sender of the form mails when RESEND_FROM is unset. */
+  sender: "contact@osthelia.org",
+} as const;
 
-/** Address for data protection (GDPR) requests. */
-export const BOARD_EMAIL = "board@osthelia.org";
-
-/** Last edit of the legal pages (ISO date), shown as "last updated". Bump it when their content changes. */
-export const LEGAL_UPDATED_AT = "2026-12-04";
+/** Last edit of each text page (ISO date), shown as "last updated". Bump a page's date when its content changes. */
+export const LEGAL_UPDATED_AT = {
+  legalNotice: "2026-12-04",
+  privacy: "2026-12-08",
+  aiUsage: "2026-12-08",
+} as const;
 
 /** Asso Connect page, overridable with NEXT_PUBLIC_ASSO_CONNECT_URL. */
 export const ASSO_CONNECT_URL =

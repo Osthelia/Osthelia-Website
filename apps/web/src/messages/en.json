@@ -68,7 +68,7 @@
       },
       "ecology": {
         "title": "Ecology",
-        "body": "We keep our services lean: light pages and no gadgets that burn resources for nothing. We also host on a provider committed to reducing its climate impact, because digital has a cost for the planet too."
+        "body": "Digital has a cost for the planet too. That is why we chose a host committed to reducing its climate impact."
       },
       "privacy": {
         "title": "Privacy",
@@ -690,11 +690,7 @@
       "items": {
         "passion": {
           "title": "Passion",
-          "body": "You love esport and want to make it better, not just watch it."
-        },
-        "scene": {
-          "title": "Part of the scene",
-          "body": "You follow the competitions and you know the community and its needs. You know what is missing because you have lived it."
+          "body": "You are passionate about esport and want to contribute to it."
         },
         "values": {
           "title": "Our values",
@@ -708,8 +704,8 @@
     },
     "apply": {
       "eyebrow": "How to apply",
-      "title": "A simple application, no form.",
-      "lead": "Write to us by email or on Discord, whichever you prefer. A spontaneous application is always welcome.",
+      "title": "A simple application, just a few lines.",
+      "lead": "Use the form or Discord, whichever you prefer. A spontaneous application is always welcome.",
       "steps": {
         "choose": {
           "title": "Pick a position",
@@ -724,11 +720,26 @@
           "body": "We get back to you quickly to chat, then introduce you to the team and the projects."
         }
       },
-      "bandTitle": "Where to write",
-      "bandBody": "By email at {email}, or directly on our Discord server.",
-      "mail": "Send an email",
-      "discord": "Join the Discord",
-      "spontaneousSubject": "Spontaneous application"
+      "bandTitle": "Where to reach us",
+      "bandBody": "With the form (sent to {email}), or directly on our Discord server.",
+      "mail": "Apply by email",
+      "discord": "Join the Discord"
+    },
+    "form": {
+      "title": "Apply",
+      "position": "Position",
+      "spontaneous": "Spontaneous application",
+      "message": "Introduce yourself",
+      "messagePlaceholder": "Who you are, what motivates you, what you would like to bring…",
+      "submit": "Send my application",
+      "sendFailed": "The application could not be sent. Try again in a moment, or write to us at {email}.",
+      "successTitle": "Application sent",
+      "successBody": "Thank you! We will get back to you shortly.",
+      "done": "Close",
+      "errors": {
+        "position": "This position is no longer open, please choose another one.",
+        "messageTooLong": "Your message must be {max} characters or fewer."
+      }
     },
     "positions": {
       "eyebrow": "Open positions",
@@ -739,7 +750,8 @@
       "readMore": "Read more",
       "close": "Close",
       "apply": "Apply",
-      "applySubject": "Application: {title}",
+      "applyMail": "Apply by email",
+      "applyDiscord": "Apply on Discord",
       "areas": {
         "development": "Development",
         "design": "Design",
@@ -1317,7 +1329,7 @@
           "The website osthelia.org is published by Osthelia, a non-profit association governed by the French law of 1 July 1901.",
           "Publication director: Alice Alleman."
         ],
-        "mail": "contact"
+        "mail": "legalEditor"
       },
       {
         "id": "hosting",
@@ -1342,7 +1354,7 @@
           "Logos, names and images of teams, tournaments, players and games shown on our projects belong to their respective authors or rights holders. They are used for information and illustration only, and Osthelia claims no right over them.",
           "If you hold rights over content shown on one of our sites and want it removed or changed, write to us with the page concerned and we will handle your request."
         ],
-        "mail": "contact"
+        "mail": "legalThirdParty"
       },
       {
         "id": "data",
@@ -1363,7 +1375,7 @@
         "id": "contact",
         "title": "Contact",
         "paragraphs": ["For any question about this notice, write to us."],
-        "mail": "contact"
+        "mail": "legalContact"
       }
     ]
   },
@@ -1389,9 +1401,10 @@
       },
       {
         "id": "contactForm",
-        "title": "Contact form",
+        "title": "Contact and application forms",
         "paragraphs": [
-          "When you use the contact form, we receive the name, the email address, the subject and the message you type. They are used only to answer you, are never shared or resold, and are kept no longer than needed to handle your request."
+          "When you use the contact form, we receive the name, the email address, the subject and the message you type. They are used only to answer you, are never shared or resold, and are kept no longer than needed to handle your request.",
+          "The application form sends our board the name, the email address, the position and the message you type. They are used only to review your application."
         ]
       },
       {
@@ -1419,7 +1432,7 @@
         "id": "retention",
         "title": "Data retention",
         "paragraphs": [
-          "Access logs are deleted after 14 days. Messages sent through the contact form are kept only as long as needed to answer them. You can ask for your data to be corrected or deleted at any time."
+          "Access logs are deleted after 14 days. Messages sent through the contact and application forms are kept only as long as needed to handle them. You can ask for your data to be corrected or deleted at any time."
         ]
       },
       {
@@ -1429,7 +1442,7 @@
           "In accordance with the GDPR, you have the right to access, correct and delete your personal data, and to object to its processing. You can also lodge a complaint with the CNIL, the French data protection authority.",
           "For any request, write to us."
         ],
-        "mail": "board"
+        "mail": "privacyRights"
       }
     ]
   },
@@ -1442,40 +1455,42 @@
         "id": "policy",
         "title": "Our policy",
         "paragraphs": [
-          "Osthelia exists to build a more ethical, human esport. We use AI as a tool to assist us in our work, never as a replacement for people or for their judgment."
+          "Osthelia exists to build a more ethical, human esport. We use AI as a tool to assist us in our work, never as a replacement for people."
         ],
         "items": [
-          "A person is always accountable: nothing AI assisted is published or merged without human review.",
-          "AI never makes a final decision about a person, a team or a roster. It only flags information for us to verify.",
+          "AI is an assistance tool: it never makes a decision and never carries out a task in a fully automatic way.",
+          "Generative AI is banned.",
           "We say clearly where AI is used, on this page.",
           "AI never replaces human work."
         ]
       },
       {
         "id": "today",
-        "title": "Where we use AI today",
+        "title": "AI in our code",
         "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
         "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
       },
       {
-        "id": "gcsRoster",
-        "title": "GC Stats: roster watch",
+        "id": "watch",
+        "title": "GC Stats and GC Scouting: the watch",
         "paragraphs": [
-          "We fetch the public tweets of teams and have them analysed by AI to detect possible roster changes. This helps us keep rosters up to date, and our team verifies every change."
-        ]
-      },
-      {
-        "id": "gcsLft",
-        "title": "GC Scouting: LFT and LFP watch",
-        "paragraphs": [
-          "Coming soon. We plan to apply the same approach to the \"looking for team\" (LFT) and \"looking for player\" (LFP) posts of players, to add them to GC Scouting and make all LFT and LFP visible in one place. This is not live yet, and this page will be updated when it is."
+          "On GC Stats, AI helps us spot the roster changes announced in the public tweets of teams. Here is how it works.",
+          "Coming soon on GC Scouting: we plan to apply the same approach to the \"looking for team\" (LFT) and \"looking for player\" (LFP) posts of players, to make them visible in one place. This is not live yet, and this page will be updated when it is."
+        ],
+        "items": [
+          "Collection: once a day, we fetch the new tweets of the team accounts we follow.",
+          "Rule based sorting: other games, promos and obvious noise are set aside without calling any AI.",
+          "AI sorting: the rest goes into three piles (roster, to check or off topic), with the people mentioned.",
+          "Translation: tweets to be reviewed are translated into English when needed.",
+          "Human validation: the staff goes through the cards, updates the page or corrects the sorting.",
+          "Distribution: the validated change is sent to partners and subscribed Discord channels."
         ]
       },
       {
         "id": "questions",
         "title": "Questions",
         "paragraphs": ["If you have a question or a concern about how we use AI, write to us."],
-        "mail": "contact"
+        "mail": "aiQuestions"
       }
     ]
   },

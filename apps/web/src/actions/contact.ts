@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { clientIp } from "@/lib/client-ip";
 import { validateContact, type ContactErrors } from "@/lib/contact";
 import { sendContactMail } from "@/lib/mail";
 import { isRateLimited } from "@/lib/rate-limit";
@@ -25,9 +25,7 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
   const errors = validateContact(input);
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
-  const forwarded = (await headers()).get("x-forwarded-for");
-  const client = forwarded?.split(",")[0]?.trim() || "unknown";
-  if (isRateLimited(`contact:${client}`, RATE_LIMIT, RATE_WINDOW_MS)) return { ok: false, rateLimited: true };
+  if (isRateLimited(`contact:${await clientIp()}`, RATE_LIMIT, RATE_WINDOW_MS)) return { ok: false, rateLimited: true };
 
   try {
     await sendContactMail(input);
