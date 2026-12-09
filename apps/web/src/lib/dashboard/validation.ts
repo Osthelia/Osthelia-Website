@@ -176,7 +176,19 @@ export type PartyValue = {
 
 export type PartyErrorKey = Exclude<keyof PartyInput, "showNamePublicly">;
 
-export const EMPTY_PARTY: PartyInput = { kind: "", name: "", firstName: "", lastName: "", nickname: "", donorType: "", website: "", email: "", address: "", taxId: "", showNamePublicly: false };
+export const EMPTY_PARTY: PartyInput = {
+  kind: "",
+  name: "",
+  firstName: "",
+  lastName: "",
+  nickname: "",
+  donorType: "",
+  website: "",
+  email: "",
+  address: "",
+  taxId: "",
+  showNamePublicly: false,
+};
 
 export function validateParty(raw: Partial<PartyInput>): Validation<PartyValue, PartyErrorKey> {
   const errors: FieldErrors<PartyErrorKey> = {};
