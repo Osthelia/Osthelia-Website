@@ -95,6 +95,18 @@ describe("validateParty", () => {
     });
   });
 
+  it("names an individual by first and last name, with an optional nickname", () => {
+    expect(validateParty({ kind: "donor", donorType: "individual", firstName: "Mira" })).toEqual({ ok: false, errors: { lastName: "required" } });
+    expect(validateParty({ kind: "donor", donorType: "individual", firstName: "Mira", lastName: "Stone", nickname: "Mimi" })).toMatchObject({
+      ok: true,
+      value: { name: "Mira Stone", firstName: "Mira", lastName: "Stone", nickname: "Mimi" },
+    });
+    expect(validateParty({ kind: "donor", donorType: "company", name: "Acme", nickname: "x" })).toMatchObject({
+      ok: true,
+      value: { name: "Acme", firstName: null, nickname: null },
+    });
+  });
+
   it("checks the email and the website", () => {
     expect(validateParty({ kind: "provider", name: "Bunny", email: "nope", website: "bunny" })).toEqual({
       ok: false,

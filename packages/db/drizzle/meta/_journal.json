@@ -43,6 +43,13 @@
       "when": 1796511330582,
       "tag": "0005_piece_counters",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796788909266,
+      "tag": "0006_party_names",
+      "breakpoints": true
     }
   ]
 }

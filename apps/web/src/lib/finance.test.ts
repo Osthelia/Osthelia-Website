@@ -78,6 +78,12 @@ describe("getPublicCounterparty", () => {
     expect(getPublicCounterparty({ type: "income", counterpartyName: null, party: { ...base, showNamePublicly: false } })).toBeUndefined();
   });
 
+  it("shows the nickname, else the first name and last initial", () => {
+    const base = { kind: "donor", name: "Mira Stone", firstName: "Mira", lastName: "stone", showNamePublicly: true } as const;
+    expect(getPublicCounterparty({ type: "income", counterpartyName: null, party: base })).toBe("Mira S.");
+    expect(getPublicCounterparty({ type: "income", counterpartyName: null, party: { ...base, nickname: "Mimi" } })).toBe("Mimi");
+  });
+
   it("shows a free text name for expenses but never for income", () => {
     expect(getPublicCounterparty({ type: "expense", counterpartyName: "Local shop", party: null })).toBe("Local shop");
     expect(getPublicCounterparty({ type: "income", counterpartyName: "Mira", party: null })).toBeUndefined();

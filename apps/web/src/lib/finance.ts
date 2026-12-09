@@ -39,12 +39,28 @@ type FinanceRowLike = {
   counterpartyName?: string | null;
   paymentMethod?: string | null;
   receiptPublicFileId?: string | null;
-  party?: { kind: "provider" | "donor"; name: string; showNamePublicly: boolean } | null;
+  party?: PublicParty | null;
 };
+
+type PublicParty = {
+  kind: "provider" | "donor";
+  name: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  nickname?: string | null;
+  showNamePublicly: boolean;
+};
+
+/** Public name of an individual: the nickname, else the first name and the initial of the last name. */
+export function getPartyPublicName(party: Pick<PublicParty, "name" | "firstName" | "lastName" | "nickname">): string {
+  if (party.nickname) return party.nickname;
+  if (party.firstName && party.lastName) return `${party.firstName} ${party.lastName.charAt(0).toUpperCase()}.`;
+  return party.name;
+}
 
 /** Providers are always named, donors only when they agreed to it, a free text name is public for expenses only. */
 export function getPublicCounterparty(row: Pick<FinanceRowLike, "type" | "counterpartyName" | "party">): string | undefined {
-  if (row.party) return row.party.kind === "provider" || row.party.showNamePublicly ? row.party.name : undefined;
+  if (row.party) return row.party.kind === "provider" ? row.party.name : row.party.showNamePublicly ? getPartyPublicName(row.party) : undefined;
   return row.type === "expense" ? row.counterpartyName || undefined : undefined;
 }
 

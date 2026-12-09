@@ -41,7 +41,13 @@ export const sponsors = pgTable("sponsors", {
 export const parties = pgTable("parties", {
   id: uuid("id").primaryKey().defaultRandom(),
   kind: partyKindEnum("kind").notNull(),
+  /** Full display name. Derived from first and last name for individuals. */
   name: text("name").notNull(),
+  /** Individual donors only. */
+  firstName: text("first_name"),
+  lastName: text("last_name"),
+  /** Individual donors only: shown publicly instead of the first name and last initial. */
+  nickname: text("nickname"),
   /** Donors only. */
   donorType: donorTypeEnum("donor_type"),
   website: text("website"),

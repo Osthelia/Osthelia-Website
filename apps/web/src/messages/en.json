@@ -1178,6 +1178,9 @@
       "fields": {
         "kind": "Type",
         "name": "Name",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "nickname": "Nickname",
         "donorType": "Profile",
         "website": "Website",
         "email": "Email",
@@ -1186,6 +1189,7 @@
         "showNamePublicly": "Show the name publicly"
       },
       "hints": {
+        "nickname": "Shown instead of the first name and last initial in the public ledger.",
         "taxId": "SIRET, VAT number or any legal identifier.",
         "address": "Needed for a tax receipt.",
         "showNamePublicly": "When off, gifts from this donor appear as anonymous in the public ledger."
@@ -1199,7 +1203,6 @@
         "company": "Company"
       },
       "alwaysPublic": "Always shown",
-      "public": "Name shown",
       "anonymous": "Anonymous"
     },
     "file": {

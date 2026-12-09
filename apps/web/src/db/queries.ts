@@ -32,6 +32,9 @@ export async function listPublicFinanceEntries() {
       ...getTableColumns(financeEntries),
       partyKind: parties.kind,
       partyName: parties.name,
+      partyFirstName: parties.firstName,
+      partyLastName: parties.lastName,
+      partyNickname: parties.nickname,
       partyPublic: parties.showNamePublicly,
     })
     .from(financeEntries)
@@ -40,7 +43,17 @@ export async function listPublicFinanceEntries() {
   return rows.map((row) =>
     toPublicFinanceEntry({
       ...row,
-      party: row.partyKind && row.partyName !== null ? { kind: row.partyKind, name: row.partyName, showNamePublicly: row.partyPublic ?? false } : null,
+      party:
+        row.partyKind && row.partyName !== null
+          ? {
+              kind: row.partyKind,
+              name: row.partyName,
+              firstName: row.partyFirstName,
+              lastName: row.partyLastName,
+              nickname: row.partyNickname,
+              showNamePublicly: row.partyPublic ?? false,
+            }
+          : null,
     }),
   );
 }

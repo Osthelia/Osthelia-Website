@@ -149,6 +149,9 @@ export function validatePosition(raw: Partial<PositionInput>): Validation<Positi
 export type PartyInput = {
   kind: string;
   name: string;
+  firstName: string;
+  lastName: string;
+  nickname: string;
   donorType: string;
   website: string;
   email: string;
@@ -160,6 +163,9 @@ export type PartyInput = {
 export type PartyValue = {
   kind: PartyKindValue;
   name: string;
+  firstName: string | null;
+  lastName: string | null;
+  nickname: string | null;
   donorType: DonorTypeValue | null;
   website: string | null;
   email: string | null;
@@ -170,22 +176,31 @@ export type PartyValue = {
 
 export type PartyErrorKey = Exclude<keyof PartyInput, "showNamePublicly">;
 
-export const EMPTY_PARTY: PartyInput = { kind: "", name: "", donorType: "", website: "", email: "", address: "", taxId: "", showNamePublicly: false };
+export const EMPTY_PARTY: PartyInput = { kind: "", name: "", firstName: "", lastName: "", nickname: "", donorType: "", website: "", email: "", address: "", taxId: "", showNamePublicly: false };
 
 export function validateParty(raw: Partial<PartyInput>): Validation<PartyValue, PartyErrorKey> {
   const errors: FieldErrors<PartyErrorKey> = {};
   const kind = str(raw.kind);
-  const name = str(raw.name);
   const donorType = str(raw.donorType);
+  const firstName = str(raw.firstName);
+  const lastName = str(raw.lastName);
+  const nickname = str(raw.nickname);
   const website = str(raw.website);
   const email = str(raw.email);
   const address = str(raw.address);
   const taxId = str(raw.taxId);
 
   if (!oneOf(PARTY_KINDS, kind)) errors.kind = kind ? "invalidChoice" : "required";
-  checkText(errors, "name", name, NAME_MAX, true);
   const isDonor = kind === "donor";
   if (isDonor && !oneOf(DONOR_TYPES, donorType)) errors.donorType = donorType ? "invalidChoice" : "required";
+  // Individuals are named by first and last name, everyone else by a single name.
+  const isIndividual = isDonor && donorType === "individual";
+  if (isIndividual) {
+    checkText(errors, "firstName", firstName, NAME_MAX, true);
+    checkText(errors, "lastName", lastName, NAME_MAX, true);
+    checkText(errors, "nickname", nickname, NAME_MAX, false);
+  } else checkText(errors, "name", str(raw.name), NAME_MAX, true);
+  const name = isIndividual ? `${firstName} ${lastName}` : str(raw.name);
   checkUrl(errors, "website", website, false);
   if (email && email.length > NAME_MAX) errors.email = "tooLong";
   else if (email && !EMAIL.test(email)) errors.email = "invalidEmail";
@@ -198,6 +213,9 @@ export function validateParty(raw: Partial<PartyInput>): Validation<PartyValue, 
     value: {
       kind,
       name,
+      firstName: isIndividual ? firstName : null,
+      lastName: isIndividual ? lastName : null,
+      nickname: isIndividual ? nickname || null : null,
       donorType: isDonor && oneOf(DONOR_TYPES, donorType) ? donorType : null,
       website: website || null,
       email: email || null,

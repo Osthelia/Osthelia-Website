@@ -1178,6 +1178,9 @@
       "fields": {
         "kind": "Type",
         "name": "Nom",
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "nickname": "Pseudo",
         "donorType": "Profil",
         "website": "Site web",
         "email": "E-mail",
@@ -1186,6 +1189,7 @@
         "showNamePublicly": "Afficher le nom publiquement"
       },
       "hints": {
+        "nickname": "Affiché à la place du prénom et de l'initiale du nom dans le registre public.",
         "taxId": "SIRET, numéro de TVA ou tout identifiant légal.",
         "address": "Nécessaire pour un reçu fiscal.",
         "showNamePublicly": "Désactivé, les dons de cette personne apparaissent comme anonymes dans le registre public."
@@ -1199,7 +1203,6 @@
         "company": "Entreprise"
       },
       "alwaysPublic": "Toujours affiché",
-      "public": "Nom affiché",
       "anonymous": "Anonyme"
     },
     "file": {

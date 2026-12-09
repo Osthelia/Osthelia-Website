@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { removeParty, saveParty } from "@/actions/dashboard";
 import type { PartyRow } from "@osthelia/db";
 import { DONOR_TYPES, PARTY_KINDS } from "@osthelia/db/options";
+import { getPartyPublicName } from "@/lib/finance";
 import { EMPTY_PARTY, validateParty, type PartyInput } from "@/lib/dashboard/validation";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Button } from "@osthelia/dashboard-ui/components/button";
@@ -35,6 +36,9 @@ function toInput(party: PartyRow): PartyInput {
   return {
     kind: party.kind,
     name: party.name,
+    firstName: party.firstName ?? "",
+    lastName: party.lastName ?? "",
+    nickname: party.nickname ?? "",
     donorType: party.donorType ?? "",
     website: party.website ?? "",
     email: party.email ?? "",
@@ -60,6 +64,7 @@ function PartyForm({ party, onDone }: { party?: PartyRow; onDone: () => void }) 
   });
   const { values, set, errors } = form;
   const isDonor = values.kind === "donor";
+  const isIndividual = isDonor && values.donorType === "individual";
 
   return (
     <form onSubmit={form.handleSubmit} noValidate className="flex flex-col gap-5">
@@ -74,9 +79,6 @@ function PartyForm({ party, onDone }: { party?: PartyRow; onDone: () => void }) 
             invalid={!!errors.kind}
           />
         </FormField>
-        <FormField id={`${id}-name`} label={t("fields.name")} required error={errors.name}>
-          <Input id={`${id}-name`} value={values.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} />
-        </FormField>
         {isDonor ? (
           <FormField id={`${id}-donorType`} label={t("fields.donorType")} required error={errors.donorType}>
             <EnumSelect
@@ -88,6 +90,23 @@ function PartyForm({ party, onDone }: { party?: PartyRow; onDone: () => void }) 
             />
           </FormField>
         ) : null}
+        {isIndividual ? (
+          <>
+            <FormField id={`${id}-firstName`} label={t("fields.firstName")} required error={errors.firstName}>
+              <Input id={`${id}-firstName`} value={values.firstName} onChange={(e) => set("firstName", e.target.value)} aria-invalid={!!errors.firstName} />
+            </FormField>
+            <FormField id={`${id}-lastName`} label={t("fields.lastName")} required error={errors.lastName}>
+              <Input id={`${id}-lastName`} value={values.lastName} onChange={(e) => set("lastName", e.target.value)} aria-invalid={!!errors.lastName} />
+            </FormField>
+            <FormField id={`${id}-nickname`} label={t("fields.nickname")} error={errors.nickname} hint={t("hints.nickname")}>
+              <Input id={`${id}-nickname`} value={values.nickname} onChange={(e) => set("nickname", e.target.value)} aria-invalid={!!errors.nickname} />
+            </FormField>
+          </>
+        ) : (
+          <FormField id={`${id}-name`} label={t("fields.name")} required error={errors.name}>
+            <Input id={`${id}-name`} value={values.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} />
+          </FormField>
+        )}
         <FormField id={`${id}-website`} label={t("fields.website")} error={errors.website}>
           <Input
             id={`${id}-website`}
@@ -167,7 +186,7 @@ export function PartiesManager({ parties }: { parties: PartyRow[] }) {
           return row.original.showNamePublicly ? (
             <Badge variant="info">
               <Eye aria-hidden="true" />
-              {t("public")}
+              {getPartyPublicName(row.original)}
             </Badge>
           ) : (
             <Badge variant="secondary">
