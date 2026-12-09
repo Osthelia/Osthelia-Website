@@ -1,10 +1,13 @@
 import { checkImageFile, LOGO_MIMES } from "@/lib/cdn/catalog";
+import { hasNewsContent } from "@/lib/news-content";
 import {
   DONOR_TYPES,
   FINANCE_CATEGORIES,
   FINANCE_PROJECTS,
   FINANCE_TYPES,
   FOREIGN_CURRENCIES,
+  NEWS_STATUSES,
+  NEWS_VISIBILITIES,
   PARTY_KINDS,
   PAYMENT_METHODS,
   POSITION_AREAS,
@@ -13,6 +16,8 @@ import {
   type FinanceCategoryValue,
   type FinanceProjectValue,
   type FinanceTypeValue,
+  type NewsStatusValue,
+  type NewsVisibilityValue,
   type PartyKindValue,
   type PaymentMethodValue,
   type PositionAreaValue,
@@ -41,6 +46,7 @@ export type ErrorCode =
   | "invalidLogo"
   | "logoTooSmall"
   | "logoUploadFailed"
+  | "imageUploadFailed"
   | "cdnUnavailable";
 
 export type FieldErrors<K extends string = string> = Partial<Record<K, ErrorCode>>;
@@ -142,6 +148,40 @@ export function validatePosition(raw: Partial<PositionInput>): Validation<Positi
 
   if (Object.keys(errors).length > 0 || !oneOf(POSITION_AREAS, area)) return { ok: false, errors };
   return { ok: true, value: { area, isOpen: typeof raw.isOpen === "boolean" ? raw.isOpen : true, title, description } };
+}
+
+// News
+
+const NEWS_TITLE_MAX = 150;
+const NEWS_EXCERPT_MAX = 300;
+const NEWS_CONTENT_MAX = 60000;
+
+/** Articles are written in English only. Content is HTML from the editor. */
+export type NewsInput = { status: string; visibility: string; showOnHome: boolean; title: string; excerpt: string; content: string };
+export type NewsValue = { status: NewsStatusValue; visibility: NewsVisibilityValue; showOnHome: boolean; title: string; excerpt: string; content: string };
+export type NewsErrorKey = "status" | "visibility" | "title" | "excerpt" | "content";
+
+export const EMPTY_NEWS: NewsInput = { status: "draft", visibility: "public", showOnHome: true, title: "", excerpt: "", content: "" };
+
+export function validateNews(raw: Partial<NewsInput>): Validation<NewsValue, NewsErrorKey> {
+  const errors: FieldErrors<NewsErrorKey> = {};
+  const status = str(raw.status);
+  const visibility = str(raw.visibility);
+  const title = str(raw.title);
+  const excerpt = str(raw.excerpt);
+  const content = str(raw.content);
+
+  if (!oneOf(NEWS_STATUSES, status)) errors.status = status ? "invalidChoice" : "required";
+  if (!oneOf(NEWS_VISIBILITIES, visibility)) errors.visibility = visibility ? "invalidChoice" : "required";
+  checkText(errors, "title", title, NEWS_TITLE_MAX, true);
+  if (title && !slugify(title)) errors.title = "invalidSlug";
+  checkText(errors, "excerpt", excerpt, NEWS_EXCERPT_MAX, true);
+  // The editor sends HTML, which is empty text or a bare paragraph when nothing is written.
+  checkText(errors, "content", hasNewsContent(content) ? content : "", NEWS_CONTENT_MAX, true);
+
+  if (Object.keys(errors).length > 0 || !oneOf(NEWS_STATUSES, status) || !oneOf(NEWS_VISIBILITIES, visibility)) return { ok: false, errors };
+  // An unlisted article is never listed, so it cannot be featured on the home page either.
+  return { ok: true, value: { status, visibility, showOnHome: visibility === "public" && raw.showOnHome === true, title, excerpt, content } };
 }
 
 // Parties (providers and donors)

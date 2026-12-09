@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Briefcase, HandCoins, Handshake, Images, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Briefcase, HandCoins, Handshake, Images, LayoutDashboard, Newspaper, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
@@ -18,9 +18,10 @@ import {
   useSidebar,
 } from "@osthelia/dashboard-ui/components/sidebar";
 
-const ITEMS: { href: string; key: "overview" | "sponsors" | "positions" | "finance" | "cdn"; icon: LucideIcon }[] = [
+const ITEMS: { href: string; key: "overview" | "sponsors" | "news" | "positions" | "finance" | "cdn"; icon: LucideIcon }[] = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard },
   { href: "/dashboard/sponsors", key: "sponsors", icon: Handshake },
+  { href: "/dashboard/news", key: "news", icon: Newspaper },
   { href: "/dashboard/positions", key: "positions", icon: Briefcase },
   { href: "/dashboard/finance", key: "finance", icon: HandCoins },
   { href: "/dashboard/cdn", key: "cdn", icon: Images },

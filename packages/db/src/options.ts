@@ -4,6 +4,10 @@ export const FINANCE_CATEGORIES = ["infrastructure", "software", "donation"] as 
 
 export const POSITION_AREAS = ["development", "design", "communication", "editorial", "community"] as const;
 
+/** A draft is only visible in the dashboard. An unlisted article is readable by its link but never listed. */
+export const NEWS_STATUSES = ["draft", "published"] as const;
+export const NEWS_VISIBILITIES = ["public", "unlisted"] as const;
+
 /** A party is someone the association pays (provider) or receives money from (donor). */
 export const PARTY_KINDS = ["provider", "donor"] as const;
 export const DONOR_TYPES = ["individual", "company"] as const;
@@ -22,6 +26,8 @@ export const REIMBURSEMENT_STATUSES = ["none", "pending", "reimbursed"] as const
 /** Foreign currencies an entry can be originally paid in (the ledger itself is in euros). */
 export const FOREIGN_CURRENCIES = ["USD", "GBP", "CHF", "CAD", "AUD", "SEK", "NOK", "DKK", "PLN", "CZK", "JPY"] as const;
 
+export type NewsStatusValue = (typeof NEWS_STATUSES)[number];
+export type NewsVisibilityValue = (typeof NEWS_VISIBILITIES)[number];
 export type PositionAreaValue = (typeof POSITION_AREAS)[number];
 export type FinanceTypeValue = (typeof FINANCE_TYPES)[number];
 export type FinanceCategoryValue = (typeof FINANCE_CATEGORIES)[number];

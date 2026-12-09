@@ -1,7 +1,45 @@
-import { asc, count, desc, eq, getTableColumns, max, ne, or, isNull, sum } from "drizzle-orm";
-import { financeEntries, getDb, parties, positions, sponsors } from "@osthelia/db";
+import { and, asc, count, desc, eq, getTableColumns, lte, max, ne, or, isNull, sum } from "drizzle-orm";
+import { financeEntries, getDb, news, parties, positions, sponsors } from "@osthelia/db";
 import { ACCOUNT_BALANCE_METHOD } from "@osthelia/db/options";
 import { toPublicFinanceEntry } from "@/lib/finance";
+
+export async function listNews() {
+  return getDb().select().from(news).orderBy(desc(news.createdAt));
+}
+
+/** An article is live once it is published and its date has passed. */
+const isLive = () => and(eq(news.status, "published"), lte(news.publishedAt, new Date()));
+
+/** Public articles for the news page, or only the ones featured on the home page. */
+export async function listPublicNews({ homeOnly = false, limit }: { homeOnly?: boolean; limit?: number } = {}) {
+  const query = getDb()
+    .select()
+    .from(news)
+    .where(and(isLive(), eq(news.visibility, "public"), homeOnly ? eq(news.showOnHome, true) : undefined))
+    .orderBy(desc(news.publishedAt));
+  return limit ? query.limit(limit) : query;
+}
+
+/** Any live article, listed or not, since an unlisted one is reached by its link. */
+export async function getLiveNewsBySlug(slug: string) {
+  const [row] = await getDb()
+    .select()
+    .from(news)
+    .where(and(isLive(), eq(news.slug, slug)))
+    .limit(1);
+  return row ?? null;
+}
+
+export async function getNewsContent(id: string): Promise<string | null> {
+  const [row] = await getDb().select({ content: news.content }).from(news).where(eq(news.id, id)).limit(1);
+  return row?.content ?? null;
+}
+
+/** Any article, draft or not, for the preview reserved to the dashboard. */
+export async function getNewsBySlug(slug: string) {
+  const [row] = await getDb().select().from(news).where(eq(news.slug, slug)).limit(1);
+  return row ?? null;
+}
 
 export async function listPositions() {
   return getDb().select().from(positions).orderBy(asc(positions.position), asc(positions.createdAt));

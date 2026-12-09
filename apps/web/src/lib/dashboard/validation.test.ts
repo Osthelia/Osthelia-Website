@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_POSITION, parseAmountToCents, slugify, validateFinanceEntry, validateParty, validatePosition, validateSponsor } from "./validation";
+import {
+  EMPTY_POSITION,
+  parseAmountToCents,
+  slugify,
+  validateFinanceEntry,
+  validateNews,
+  validateParty,
+  validatePosition,
+  validateSponsor,
+} from "./validation";
 
 describe("parseAmountToCents", () => {
   it("accepts comma and dot decimals", () => {
@@ -141,5 +150,26 @@ describe("validatePosition", () => {
   it("accepts a complete position, open by default", () => {
     const result = validatePosition(filled);
     expect(result.ok && result.value.isOpen).toBe(true);
+  });
+});
+
+describe("validateNews", () => {
+  const valid = { status: "published", visibility: "public", showOnHome: true, title: "Title", excerpt: "Summary", content: "<p>Body</p>" };
+
+  it("accepts a complete article", () => {
+    expect(validateNews(valid)).toMatchObject({ ok: true });
+  });
+
+  it("reports an empty editor on the content", () => {
+    expect(validateNews({ ...valid, content: "<p></p>" })).toEqual({ ok: false, errors: { content: "required" } });
+  });
+
+  it("rejects an unknown visibility", () => {
+    expect(validateNews({ ...valid, visibility: "secret" })).toEqual({ ok: false, errors: { visibility: "invalidChoice" } });
+  });
+
+  it("never features an unlisted article on the home page", () => {
+    const result = validateNews({ ...valid, visibility: "unlisted" });
+    expect(result.ok && result.value.showOnHome).toBe(false);
   });
 });

@@ -7,12 +7,12 @@ import { Markdown } from "./markdown";
 import { SponsorLogo } from "./sponsor-logo";
 import { SupportButton } from "./support-dialog";
 
-export async function Sponsors() {
+export async function Sponsors({ num }: { num: string }) {
   const [t, sponsors] = await Promise.all([getTranslations("sponsors"), getSponsors()]);
   return (
     <section className="section section--soft" id="sponsors" aria-labelledby="sponsors-title">
       <div className="container">
-        <SectionHead id="sponsors-title" num="04" eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
+        <SectionHead id="sponsors-title" num={num} eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
         {sponsors.length === 0 ? <p className="lead">{t("empty")}</p> : null}
         <div className="grid-3">
           {sponsors.map((sponsor) => (

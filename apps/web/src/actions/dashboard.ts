@@ -3,10 +3,12 @@
 import { revalidatePath } from "next/cache";
 import {
   createFinanceEntry,
+  createNews,
   createParty,
   createPosition,
   createSponsor,
   deleteFinanceEntry,
+  deleteNews,
   deleteParty,
   deletePosition,
   deleteSponsor,
@@ -15,28 +17,32 @@ import {
   isUniqueViolation,
   violatedConstraint,
   updateFinanceEntry,
+  updateNews,
   updateParty,
   updatePosition,
   updateSponsor,
   type ReceiptRecord,
 } from "@/db/mutations";
-import { getFinanceEntry, getParty } from "@/db/queries";
-import { sponsorLogoKey } from "@/lib/cdn/catalog";
-import { checkImage, toSponsorLogo } from "@/lib/cdn/images";
+import { getFinanceEntry, getNewsContent, getParty } from "@/db/queries";
+import { NEWS_IMAGE_MAX, newsImageKey, sponsorLogoKey } from "@/lib/cdn/catalog";
+import { checkImage, toSponsorLogo, toWebp } from "@/lib/cdn/images";
 import { bucketUrl, deleteObject, isCdnConfigured, putWebp } from "@/lib/cdn/storage";
 import { receiptFolderName } from "@/lib/finance";
 import { isDashboardEnabled } from "@/lib/dashboard/access";
 import { checkUpload, extensionFor, ORIGINAL_MIMES, PUBLIC_MIMES, sha256, type CheckedFile } from "@/lib/receipts/files";
+import { newsImageKeys, sanitizeNewsContent } from "@/lib/news-content";
 import { reportError } from "@/lib/monitoring/report-error";
 import { deleteReceiptFile, isStorageAvailable, storeReceiptFile } from "@/lib/receipts/storage";
 import {
   slugify,
   str,
   validateFinanceEntry,
+  validateNews,
   validateParty,
   validatePosition,
   validateSponsor,
   type FieldErrors,
+  type NewsInput,
   type PartyInput,
   type PositionInput,
   type ErrorCode,
@@ -136,6 +142,65 @@ export async function removeSponsor(slug: string): Promise<ActionResult> {
   return dashboardAction(async () => {
     const result = await guarded(() => deleteSponsor(str(slug)));
     if (result.ok) await dropSponsorLogo(str(slug));
+    return result;
+  });
+}
+
+// News
+
+/** Deletes the pictures of an article that its content no longer uses. A failure only leaves a harmless file. */
+async function dropNewsImages(before: string | null, after: string) {
+  if (!before || !isCdnConfigured()) return;
+  const kept = new Set(newsImageKeys(after));
+  for (const key of newsImageKeys(before).filter((candidate) => !kept.has(candidate))) {
+    try {
+      await deleteObject(key);
+    } catch (error) {
+      reportError("[dashboard] news image delete failed", error);
+    }
+  }
+}
+
+export async function saveNews(id: string | null, input: Partial<NewsInput>): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    // Sanitized first, so a content reduced to nothing by the cleaning is rejected as empty.
+    const result = validateNews({ ...input, content: sanitizeNewsContent(str(input.content)) });
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    // The slug comes from the title, so a clash is reported on it.
+    if (!id) return guarded(() => createNews(result.value), "title");
+    const before = await getNewsContent(str(id)).catch(() => null);
+    const updated = await guarded(() => updateNews(str(id), result.value));
+    if (updated.ok) await dropNewsImages(before, result.value.content);
+    return updated;
+  });
+}
+
+export type NewsImageResult = { ok: true; url: string } | { ok: false; error: ErrorCode };
+
+/** Uploads a picture inserted in an article. The form data holds "image" (file). */
+export async function uploadNewsImage(formData: FormData): Promise<NewsImageResult> {
+  // Same access check as dashboardAction, with its own result type.
+  if (!isDashboardEnabled()) return { ok: false, error: "imageUploadFailed" };
+  const file = formData.get("image");
+  if (!(file instanceof File)) return { ok: false, error: "required" };
+  if (!isCdnConfigured()) return { ok: false, error: "cdnUnavailable" };
+  const checked = await checkImage(file, { vector: false });
+  if (!checked.ok) return { ok: false, error: checked.error };
+  const key = newsImageKey(crypto.randomUUID());
+  try {
+    await putWebp(key, await toWebp(checked.bytes, NEWS_IMAGE_MAX));
+  } catch (error) {
+    reportError("[dashboard] news image upload failed", error);
+    return { ok: false, error: "imageUploadFailed" };
+  }
+  return { ok: true, url: bucketUrl(key, new Date().toISOString()) };
+}
+
+export async function removeNews(id: string): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    const before = await getNewsContent(str(id)).catch(() => null);
+    const result = await guarded(() => deleteNews(str(id)));
+    if (result.ok) await dropNewsImages(before, "");
     return result;
   });
 }

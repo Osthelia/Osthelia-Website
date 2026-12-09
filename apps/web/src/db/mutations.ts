@@ -1,8 +1,8 @@
 import { eq, sql } from "drizzle-orm";
-import type { FinanceValue, PartyValue, PositionValue, SponsorValue } from "@/lib/dashboard/validation";
+import type { FinanceValue, NewsValue, PartyValue, PositionValue, SponsorValue } from "@/lib/dashboard/validation";
 import { slugify } from "@/lib/dashboard/validation";
 import { pieceYearOf } from "@/lib/finance";
-import { financeEntries, getDb, parties, pieceCounters, positions, sponsors } from "@osthelia/db";
+import { financeEntries, getDb, news, parties, pieceCounters, positions, sponsors } from "@osthelia/db";
 
 /** Postgres unique violation, possibly wrapped by the driver or by Drizzle. */
 export function isUniqueViolation(error: unknown): boolean {
@@ -46,6 +46,29 @@ export async function setSponsorLogo(slug: string, logo: string | null): Promise
 
 export async function deleteSponsor(slug: string): Promise<boolean> {
   const rows = await getDb().delete(sponsors).where(eq(sponsors.slug, slug)).returning({ slug: sponsors.slug });
+  return rows.length > 0;
+}
+
+// News
+
+/** Publishing stamps the date once, later edits and unpublishing keep it. */
+export async function createNews(value: NewsValue) {
+  await getDb()
+    .insert(news)
+    .values({ ...value, slug: slugify(value.title), publishedAt: value.status === "published" ? new Date() : null });
+}
+
+export async function updateNews(id: string, value: NewsValue): Promise<boolean> {
+  const rows = await getDb()
+    .update(news)
+    .set({ ...value, ...(value.status === "published" ? { publishedAt: sql`coalesce(${news.publishedAt}, now())` } : {}) })
+    .where(eq(news.id, id))
+    .returning({ id: news.id });
+  return rows.length > 0;
+}
+
+export async function deleteNews(id: string): Promise<boolean> {
+  const rows = await getDb().delete(news).where(eq(news.id, id)).returning({ id: news.id });
   return rows.length > 0;
 }
 

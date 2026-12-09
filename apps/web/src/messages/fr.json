@@ -20,7 +20,8 @@
     "projects": "Projets",
     "team": "Équipe",
     "transparency": "Transparence",
-    "recruitment": "Recrutement"
+    "recruitment": "Recrutement",
+    "news": "Actualités"
   },
   "hero": {
     "titleBefore": "Pour un meilleur esport, ",
@@ -856,7 +857,8 @@
       "positions": "Postes",
       "finance": "Finances",
       "backToSite": "Retour au site",
-      "cdn": "CDN"
+      "cdn": "CDN",
+      "news": "Actualités"
     },
     "settings": {
       "title": "Réglages",
@@ -945,7 +947,8 @@
       "invalidLogo": "Format non accepté ou image illisible, utilise un SVG, un PNG, un JPEG ou un WebP.",
       "logoTooSmall": "Le plus grand côté de l'image doit faire au moins 1000 pixels.",
       "logoUploadFailed": "Le logo n'a pas pu être envoyé, réessaie dans un instant.",
-      "cdnUnavailable": "Le CDN n'est pas configuré, le logo ne peut pas être envoyé."
+      "cdnUnavailable": "Le CDN n'est pas configuré, le logo ne peut pas être envoyé.",
+      "imageUploadFailed": "L'image n'a pas pu être envoyée, réessayez dans un instant."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -1318,6 +1321,69 @@
         },
         "searchPlaceholder": "Rechercher un projet"
       }
+    },
+    "news": {
+      "title": "Actualités",
+      "lead": "Les articles rédigés par l'association, en anglais uniquement. Un brouillon n'est visible qu'ici, et un article non répertorié se lit avec son lien mais n'apparaît dans aucune liste.",
+      "addTitle": "Ajouter un article",
+      "editTitle": "Modifier l'article",
+      "empty": "Aucun article pour le moment.",
+      "searchPlaceholder": "Rechercher un article",
+      "allStatuses": "Tous les statuts",
+      "allVisibilities": "Toutes les visibilités",
+      "columns": {
+        "title": "Titre",
+        "status": "Statut",
+        "visibility": "Visibilité",
+        "home": "Accueil",
+        "publishedAt": "Publié le"
+      },
+      "fields": {
+        "status": "Statut",
+        "visibility": "Visibilité",
+        "showOnHome": "Page d'accueil",
+        "title": "Titre",
+        "excerpt": "Résumé",
+        "content": "Contenu"
+      },
+      "hints": {
+        "visibility": "Un article public apparaît dans la page des actualités. Un article non répertorié se lit uniquement avec son lien.",
+        "showOnHome": "Seuls les articles publics peuvent être montrés sur la page d'accueil. L'accueil affiche les 3 derniers articles cochés, les autres restent uniquement sur la page des actualités.",
+        "excerpt": "Texte court affiché sur les cartes et dans les résultats de recherche.",
+        "content": "Texte enrichi. La date de publication est fixée à la première publication de l'article."
+      },
+      "statuses": {
+        "draft": "Brouillon",
+        "published": "Publié"
+      },
+      "visibilities": {
+        "public": "Public",
+        "unlisted": "Non répertorié"
+      },
+      "home": {
+        "yes": "Affiché",
+        "no": "Masqué"
+      },
+      "editor": {
+        "bold": "Gras",
+        "italic": "Italique",
+        "underline": "Souligné",
+        "strike": "Barré",
+        "h2": "Titre",
+        "h3": "Sous-titre",
+        "bulletList": "Liste à puces",
+        "orderedList": "Liste numérotée",
+        "blockquote": "Citation",
+        "divider": "Séparateur",
+        "link": "Lien",
+        "image": "Insérer une image",
+        "code": "Bloc de code",
+        "linkHint": "Laissez vide pour retirer le lien. Utilisez une adresse commençant par http://, https:// ou mailto:.",
+        "cancel": "Annuler",
+        "apply": "Appliquer"
+      },
+      "preview": "Aperçu",
+      "previewItem": "Aperçu de {name}"
     }
   },
   "legalNotice": {
@@ -1501,5 +1567,19 @@
     "updated": "Dernière mise à jour : {date}",
     "writeUs": "Écrire à {email}",
     "privacyLink": "Lire notre politique de confidentialité"
+  },
+  "news": {
+    "eyebrow": "Actualités",
+    "title": "Les nouvelles de l'association.",
+    "lead": "Ce sur quoi nous travaillons, annonces et mises à jour. Les articles sont rédigés en anglais.",
+    "homeTitle": "Dernières actualités.",
+    "homeLead": "Les dernières nouvelles d'Osthelia et de ses projets.",
+    "all": "Toutes les actualités",
+    "read": "Lire l'article",
+    "readItem": "Lire l'article : {title}",
+    "back": "Retour aux actualités",
+    "empty": "Aucune actualité pour le moment, revenez bientôt.",
+    "unavailable": "Les actualités n'ont pas pu être chargées. Réessayez dans un instant.",
+    "previewNotice": "Aperçu : cet article n'est pas encore publié, seules les personnes ayant accès au dashboard peuvent le voir."
   }
 }

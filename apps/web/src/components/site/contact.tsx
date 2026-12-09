@@ -4,13 +4,13 @@ import { Eyebrow } from "@/components/ui/section-head";
 import { EMAILS, SOCIALS } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
-export function Contact() {
+export function Contact({ num }: { num: string }) {
   const t = useTranslations("contact");
   return (
     <section className="section" id="contact" aria-labelledby="contact-title">
       <div className="container contact-grid">
         <div className="contact-intro">
-          <Eyebrow num="05">{t("eyebrow")}</Eyebrow>
+          <Eyebrow num={num}>{t("eyebrow")}</Eyebrow>
           <h2 id="contact-title" className="h2">
             {t("title")}
           </h2>

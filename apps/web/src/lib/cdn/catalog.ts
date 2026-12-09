@@ -125,6 +125,11 @@ export function validateAsset(category: Category, rawName: string, files: AssetF
 export const SPONSOR_LOGO_MAX = 800;
 export const sponsorLogoKey = (slug: string) => `Osthelia/sponsors/${slug}.webp`;
 
+// News pictures
+
+export const NEWS_IMAGE_MAX = 1600;
+export const newsImageKey = (id: string) => `Osthelia/news/${id}.webp`;
+
 // Project logos
 
 export const LOGO_SIZES = [250, 500, 1000] as const;

@@ -10,6 +10,7 @@ import { SupportButton } from "./support-dialog";
 
 const NAV = [
   { href: "/#projets", key: "projects" },
+  { href: "/news", key: "news" },
   { href: "/team", key: "team" },
   { href: "/transparency", key: "transparency" },
   { href: "/recruitment", key: "recruitment" },

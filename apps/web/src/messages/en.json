@@ -20,7 +20,8 @@
     "projects": "Projects",
     "team": "Team",
     "transparency": "Transparency",
-    "recruitment": "Recruitment"
+    "recruitment": "Recruitment",
+    "news": "News"
   },
   "hero": {
     "titleBefore": "For a better esport, ",
@@ -856,7 +857,8 @@
       "positions": "Positions",
       "finance": "Finances",
       "backToSite": "Back to the site",
-      "cdn": "CDN"
+      "cdn": "CDN",
+      "news": "News"
     },
     "settings": {
       "title": "Settings",
@@ -945,7 +947,8 @@
       "invalidLogo": "Unsupported format or unreadable picture, use an SVG, a PNG, a JPEG or a WebP.",
       "logoTooSmall": "The largest side of the picture must be at least 1000 pixels.",
       "logoUploadFailed": "The logo could not be uploaded, try again in a moment.",
-      "cdnUnavailable": "The CDN is not configured, the logo cannot be uploaded."
+      "cdnUnavailable": "The CDN is not configured, the logo cannot be uploaded.",
+      "imageUploadFailed": "The picture could not be uploaded, try again in a moment."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -1318,6 +1321,69 @@
         },
         "searchPlaceholder": "Search a project"
       }
+    },
+    "news": {
+      "title": "News",
+      "lead": "The articles written by the association, in English only. A draft is only visible here, and an unlisted article can be read with its link but is never listed.",
+      "addTitle": "Add an article",
+      "editTitle": "Edit the article",
+      "empty": "No article yet.",
+      "searchPlaceholder": "Search an article",
+      "allStatuses": "All statuses",
+      "allVisibilities": "All visibilities",
+      "columns": {
+        "title": "Title",
+        "status": "Status",
+        "visibility": "Visibility",
+        "home": "Home page",
+        "publishedAt": "Published"
+      },
+      "fields": {
+        "status": "Status",
+        "visibility": "Visibility",
+        "showOnHome": "Home page",
+        "title": "Title",
+        "excerpt": "Summary",
+        "content": "Content"
+      },
+      "hints": {
+        "visibility": "A public article is listed on the news page. An unlisted one can only be read with its link.",
+        "showOnHome": "Only public articles can be shown on the home page. The home page shows the 3 latest ones marked this way, the others stay on the news page only.",
+        "excerpt": "Short text shown on the cards and in search results.",
+        "content": "Rich text. The publication date is set when the article is first published."
+      },
+      "statuses": {
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "visibilities": {
+        "public": "Public",
+        "unlisted": "Unlisted"
+      },
+      "home": {
+        "yes": "Shown",
+        "no": "Hidden"
+      },
+      "editor": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "h2": "Heading",
+        "h3": "Subheading",
+        "bulletList": "Bulleted list",
+        "orderedList": "Numbered list",
+        "blockquote": "Quote",
+        "divider": "Divider",
+        "link": "Link",
+        "image": "Insert a picture",
+        "code": "Code block",
+        "linkHint": "Leave empty to remove the link. Use an address starting with http://, https:// or mailto:.",
+        "cancel": "Cancel",
+        "apply": "Apply"
+      },
+      "preview": "Preview",
+      "previewItem": "Preview {name}"
     }
   },
   "legalNotice": {
@@ -1501,5 +1567,19 @@
     "updated": "Last updated: {date}",
     "writeUs": "Write to {email}",
     "privacyLink": "Read our privacy policy"
+  },
+  "news": {
+    "eyebrow": "News",
+    "title": "News from the association.",
+    "lead": "What we are working on, announcements and updates. Articles are written in English.",
+    "homeTitle": "Latest news.",
+    "homeLead": "The latest from Osthelia and its projects.",
+    "all": "All the news",
+    "read": "Read the article",
+    "readItem": "Read the article: {title}",
+    "back": "Back to the news",
+    "empty": "No news yet, come back soon.",
+    "unavailable": "The news could not be loaded. Try again in a moment.",
+    "previewNotice": "Preview: this article is not published yet, only people with access to the dashboard can see it."
   }
 }

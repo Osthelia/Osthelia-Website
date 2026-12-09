@@ -3,16 +3,20 @@ import {
   FINANCE_CATEGORIES,
   FINANCE_PROJECTS,
   FINANCE_TYPES,
+  NEWS_STATUSES,
+  NEWS_VISIBILITIES,
   PARTY_KINDS,
   PAYMENT_METHODS,
   POSITION_AREAS,
   REIMBURSEMENT_STATUSES,
 } from "./options";
-import { boolean, date, integer, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+import { boolean, date, index, integer, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 
 export const financeTypeEnum = pgEnum("finance_type", FINANCE_TYPES);
 export const financeCategoryEnum = pgEnum("finance_category", FINANCE_CATEGORIES);
 export const positionAreaEnum = pgEnum("position_area", POSITION_AREAS);
+export const newsStatusEnum = pgEnum("news_status", NEWS_STATUSES);
+export const newsVisibilityEnum = pgEnum("news_visibility", NEWS_VISIBILITIES);
 export const partyKindEnum = pgEnum("party_kind", PARTY_KINDS);
 export const donorTypeEnum = pgEnum("donor_type", DONOR_TYPES);
 export const paymentMethodEnum = pgEnum("payment_method", PAYMENT_METHODS);
@@ -135,7 +139,29 @@ export const positions = pgTable("positions", {
   ...timestamps,
 });
 
+/** News written by the association, in English only. `content` is HTML from the editor. */
+export const news = pgTable(
+  "news",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** Built from the title when the article is created, then kept so links never break. */
+    slug: text("slug").notNull().unique(),
+    status: newsStatusEnum("status").notNull().default("draft"),
+    visibility: newsVisibilityEnum("visibility").notNull().default("public"),
+    /** Only a public published article can be featured on the home page. */
+    showOnHome: boolean("show_on_home").notNull().default(false),
+    /** Set the first time the article is published. */
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    title: text("title").notNull(),
+    excerpt: text("excerpt").notNull(),
+    content: text("content").notNull(),
+    ...timestamps,
+  },
+  (table) => [index("news_listing_idx").on(table.status, table.visibility, table.publishedAt)],
+);
+
 export type SponsorRow = typeof sponsors.$inferSelect;
+export type NewsRow = typeof news.$inferSelect;
 export type PositionRow = typeof positions.$inferSelect;
 export type FinanceEntryRow = typeof financeEntries.$inferSelect;
 export type PartyRow = typeof parties.$inferSelect;
