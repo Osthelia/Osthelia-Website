@@ -19,7 +19,7 @@ export type SlotId = "icon" | "artwork" | "splash" | "minimap" | "image";
 /** One picture to provide, and every file generated from it. `max` is the largest side in pixels. */
 export type Slot = { id: SlotId; outputs: { folder: string; max?: number }[] };
 
-export type CategoryId = "agents" | "maps" | "wins" | "champions" | "roles" | "scoreboard";
+export type CategoryId = "agents" | "maps" | "utilities" | "weapons" | "wins" | "champions" | "roles" | "scoreboard";
 
 export type Category = {
   id: CategoryId;
@@ -56,6 +56,8 @@ export const CATEGORIES: Category[] = [
       { id: "minimap", outputs: [{ folder: "minimap", max: 1024 }] },
     ],
   },
+  { id: "utilities", game: "valorant", synced: true, slots: single },
+  { id: "weapons", game: "valorant", synced: true, slots: single },
   { id: "wins", game: "valorant", synced: false, slots: single },
   {
     id: "champions",

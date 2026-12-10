@@ -17,6 +17,9 @@ const getJson = async <T>(url: string) => (await (await fetchOk(url)).json()) as
 
 type ApiAgent = { displayName: string; displayIcon: string | null; fullPortrait: string | null };
 type ApiMap = { displayName: string; splash: string | null; displayIcon: string | null; tacticalDescription: string | null };
+type ApiAbility = { displayName: string; displayIcon: string | null };
+type ApiAgentAbilities = { displayName: string; abilities: ApiAbility[] };
+type ApiWeapon = { displayName: string; displayIcon: string | null };
 type ApiChampions = { data: Record<string, { id: string; name: string }> };
 
 const LOADERS: Partial<Record<CategoryId, () => Promise<Omit<SourceItem, "name">[]>>> = {
@@ -28,6 +31,17 @@ const LOADERS: Partial<Record<CategoryId, () => Promise<Omit<SourceItem, "name">
     const { data } = await getJson<{ data: ApiMap[] }>(`${VALORANT}/maps`);
     // Only the maps with bomb sites, the other modes are never vetoed.
     return data.filter((map) => map.tacticalDescription).map((map) => ({ label: map.displayName, art: { splash: map.splash, minimap: map.displayIcon } }));
+  },
+  utilities: async () => {
+    const { data } = await getJson<{ data: ApiAgentAbilities[] }>(`${VALORANT}/agents?isPlayableCharacter=true`);
+    // Passives and abilities without a picture are skipped.
+    return data.flatMap((agent) =>
+      agent.abilities.filter((ability) => ability.displayIcon).map((ability) => ({ label: `${agent.displayName} ${ability.displayName}`, art: { image: ability.displayIcon } })),
+    );
+  },
+  weapons: async () => {
+    const { data } = await getJson<{ data: ApiWeapon[] }>(`${VALORANT}/weapons`);
+    return data.map((weapon) => ({ label: weapon.displayName, art: { image: weapon.displayIcon } }));
   },
   champions: async () => {
     const [version] = await getJson<string[]>(`${DDRAGON}/api/versions.json`);

@@ -1223,6 +1223,8 @@
       "categories": {
         "agents": "Agents",
         "maps": "Maps",
+        "utilities": "Utilitaires d'agents",
+        "weapons": "Armes",
         "wins": "Fins de round",
         "champions": "Champions",
         "roles": "Rôles",
