@@ -36,7 +36,9 @@ const LOADERS: Partial<Record<CategoryId, () => Promise<Omit<SourceItem, "name">
     const { data } = await getJson<{ data: ApiAgentAbilities[] }>(`${VALORANT}/agents?isPlayableCharacter=true`);
     // Passives and abilities without a picture are skipped.
     return data.flatMap((agent) =>
-      agent.abilities.filter((ability) => ability.displayIcon).map((ability) => ({ label: `${agent.displayName} ${ability.displayName}`, art: { image: ability.displayIcon } })),
+      agent.abilities
+        .filter((ability) => ability.displayIcon)
+        .map((ability) => ({ label: `${agent.displayName} ${ability.displayName}`, art: { image: ability.displayIcon } })),
     );
   },
   weapons: async () => {
