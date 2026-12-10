@@ -27,6 +27,8 @@ export type Category = {
   slots: Slot[];
   /** Can be filled from the public API of the game. */
   synced: boolean;
+  /** Names are "folder/file" ("jett/ability1"), one folder per element of the parent. */
+  nested?: boolean;
 };
 
 const single: Slot[] = [{ id: "image", outputs: [{ folder: "" }] }];
@@ -56,7 +58,7 @@ export const CATEGORIES: Category[] = [
       { id: "minimap", outputs: [{ folder: "minimap", max: 1024 }] },
     ],
   },
-  { id: "utilities", game: "valorant", synced: true, slots: single },
+  { id: "utilities", game: "valorant", synced: true, nested: true, slots: single },
   { id: "weapons", game: "valorant", synced: true, slots: single },
   { id: "wins", game: "valorant", synced: false, slots: single },
   {
@@ -84,11 +86,16 @@ export function assetKey(category: Category, folder: string, name: string): stri
 
 /**
  * File name of an element. Agents, maps and champions only keep letters and digits ("KAY/O" is "kayo"),
- * the other categories also keep underscores ("bomb_defused").
+ * the other categories also keep underscores ("bomb_defused"). A nested name needs exactly two cleaned parts.
  */
 export function assetName(category: Category, text: string): string {
-  const lower = text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
-  return category.synced ? lower.replace(/[^a-z0-9]/g, "") : lower.replace(/[\s-]+/g, "_").replace(/[^a-z0-9_]/g, "");
+  const clean = (part: string) => {
+    const lower = part.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
+    return category.synced ? lower.replace(/[^a-z0-9]/g, "") : lower.replace(/[\s-]+/g, "_").replace(/[^a-z0-9_]/g, "");
+  };
+  if (!category.nested) return clean(text);
+  const parts = text.split("/").map(clean);
+  return parts.length === 2 && parts.every(Boolean) ? parts.join("/") : "";
 }
 
 export type AssetFiles = Partial<Record<SlotId, File | null>>;

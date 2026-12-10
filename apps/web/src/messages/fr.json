@@ -1240,7 +1240,8 @@
         "name": "Nom"
       },
       "hints": {
-        "name": "Le nom de fichier en est déduit, sans espaces ni accents."
+        "name": "Le nom de fichier en est déduit, sans espaces ni accents.",
+        "nameNested": "Dossier et fichier séparés par une barre oblique, comme jett/ability1."
       },
       "fileName": "Nom de fichier : {name}",
       "existing": "« {name} » existe déjà, ses images seront remplacées.",

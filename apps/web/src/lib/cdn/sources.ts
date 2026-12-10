@@ -17,9 +17,14 @@ const getJson = async <T>(url: string) => (await (await fetchOk(url)).json()) as
 
 type ApiAgent = { displayName: string; displayIcon: string | null; fullPortrait: string | null };
 type ApiMap = { displayName: string; splash: string | null; displayIcon: string | null; tacticalDescription: string | null };
-type ApiAbility = { displayName: string; displayIcon: string | null };
+type ApiAbility = { slot: string; displayIcon: string | null };
 type ApiAgentAbilities = { displayName: string; abilities: ApiAbility[] };
-type ApiWeapon = { displayName: string; displayIcon: string | null };
+type ApiWeapon = {
+  displayName: string;
+  displayIcon: string | null;
+  defaultSkinUuid: string;
+  skins: { uuid: string; displayIcon: string | null; chromas: { fullRender: string | null }[] }[];
+};
 type ApiChampions = { data: Record<string, { id: string; name: string }> };
 
 const LOADERS: Partial<Record<CategoryId, () => Promise<Omit<SourceItem, "name">[]>>> = {
@@ -34,16 +39,20 @@ const LOADERS: Partial<Record<CategoryId, () => Promise<Omit<SourceItem, "name">
   },
   utilities: async () => {
     const { data } = await getJson<{ data: ApiAgentAbilities[] }>(`${VALORANT}/agents?isPlayableCharacter=true`);
-    // Passives and abilities without a picture are skipped.
+    // Named "agent/slot" ("jett/ability1"), abilities without a picture are skipped. The slash of "KAY/O" is dropped.
     return data.flatMap((agent) =>
       agent.abilities
         .filter((ability) => ability.displayIcon)
-        .map((ability) => ({ label: `${agent.displayName} ${ability.displayName}`, art: { image: ability.displayIcon } })),
+        .map((ability) => ({ label: `${agent.displayName.replace("/", "")}/${ability.slot}`, art: { image: ability.displayIcon } })),
     );
   },
   weapons: async () => {
     const { data } = await getJson<{ data: ApiWeapon[] }>(`${VALORANT}/weapons`);
-    return data.map((weapon) => ({ label: weapon.displayName, art: { image: weapon.displayIcon } }));
+    // The picture of the weapon is the render of its default skin, the icon of the weapon itself is the shop one.
+    return data.map((weapon) => {
+      const skin = weapon.skins.find((entry) => entry.uuid === weapon.defaultSkinUuid);
+      return { label: weapon.displayName, art: { image: skin?.chromas[0]?.fullRender ?? skin?.displayIcon ?? weapon.displayIcon } };
+    });
   },
   champions: async () => {
     const [version] = await getJson<string[]>(`${DDRAGON}/api/versions.json`);

@@ -16,7 +16,7 @@ function assetsOf(category: Category, objects: Map<string, string>): AssetRow[] 
     const start = prefix.endsWith("/") ? prefix : `${prefix}/`;
     for (const key of objects.keys()) {
       const rest = key.startsWith(start) ? key.slice(start.length) : "";
-      if (rest.endsWith(".webp") && !rest.includes("/")) names.add(rest.slice(0, -".webp".length));
+      if (rest.endsWith(".webp") && rest.split("/").length === (category.nested ? 2 : 1)) names.add(rest.slice(0, -".webp".length));
     }
   }
   return [...names].map((name) => {

@@ -45,7 +45,7 @@ async function write(task: () => Promise<void>): Promise<ActionResult> {
 }
 
 const hasName = (objects: Map<string, string>, category: Category, name: string) =>
-  !name.includes("/") && foldersOf(category).some((folder) => objects.has(assetKey(category, folder, name)));
+  (!!category.nested || !name.includes("/")) && foldersOf(category).some((folder) => objects.has(assetKey(category, folder, name)));
 
 /**
  * Adds or updates one element. The form data holds "category", "name", "replace" and one file per slot.

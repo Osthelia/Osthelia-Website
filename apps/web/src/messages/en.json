@@ -1240,7 +1240,8 @@
         "name": "Name"
       },
       "hints": {
-        "name": "The file name comes from it, without spaces or accents."
+        "name": "The file name comes from it, without spaces or accents.",
+        "nameNested": "Folder and file separated by a slash, like jett/ability1."
       },
       "fileName": "File name: {name}",
       "existing": "\"{name}\" already exists, its pictures will be replaced.",
