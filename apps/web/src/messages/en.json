@@ -653,10 +653,10 @@
       "body": "A donation to the non-profit, through a platform made for associations.",
       "fee": "No fee"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "A one-off or monthly donation, no commitment.",
-      "fee": "No fee"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "team": {

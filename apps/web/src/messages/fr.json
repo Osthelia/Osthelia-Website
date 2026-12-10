@@ -653,10 +653,10 @@
       "body": "Un don à l'association, via une plateforme dédiée aux associations.",
       "fee": "Sans frais"
     },
-    "assoconnect": {
-      "name": "Asso Connect",
+    "paypal": {
+      "name": "PayPal",
       "body": "Un don ponctuel ou mensuel, sans engagement.",
-      "fee": "Sans frais"
+      "fee": "2,90 % + 0,35 €"
     }
   },
   "team": {

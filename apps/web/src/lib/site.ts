@@ -29,8 +29,7 @@ export const LEGAL_UPDATED_AT = {
 } as const;
 
 /** Asso Connect page, overridable with NEXT_PUBLIC_ASSO_CONNECT_URL. */
-export const ASSO_CONNECT_URL =
-  process.env.NEXT_PUBLIC_ASSO_CONNECT_URL || "https://osthelia.assoconnect.com/collect/donation/01M95JN1EXC7FYGQ9RFTTTDW5K/osthelia";
+export const PAYPAL_URL = process.env.NEXT_PUBLIC_PAYPAL_URL || "https://www.paypal.com/donate/?hosted_button_id=AGZ5M6NWP72RS";
 
 export const SOCIALS = {
   discord: "https://discord.gg/kFHNN8cDXJ",

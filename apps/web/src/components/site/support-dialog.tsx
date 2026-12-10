@@ -4,12 +4,12 @@ import { ArrowUpRight, Heart, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
-import { HELLOASSO_URL, ASSO_CONNECT_URL } from "@/lib/site";
+import { HELLOASSO_URL, PAYPAL_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const OPTIONS = [
   { key: "helloasso", href: HELLOASSO_URL },
-  { key: "assoconnect", href: ASSO_CONNECT_URL },
+  { key: "paypal", href: PAYPAL_URL },
 ] as const;
 
 const SupportContext = createContext<{ open: () => void } | null>(null);
