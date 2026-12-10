@@ -82,7 +82,14 @@ function AssetForm({ category, names, asset, onDone }: { category: Category; nam
       <FormAlert failure={form.failure} hasFieldErrors={Object.keys(errors).length > 0} />
       <FieldGroup className="grid gap-5 sm:grid-cols-2">
         {asset ? null : (
-          <FormField id={`${id}-name`} label={t("fields.name")} hint={t(category.nested ? "hints.nameNested" : "hints.name")} required error={errors.name} className="sm:col-span-2">
+          <FormField
+            id={`${id}-name`}
+            label={t("fields.name")}
+            hint={t(category.nested ? "hints.nameNested" : "hints.name")}
+            required
+            error={errors.name}
+            className="sm:col-span-2"
+          >
             <Input id={`${id}-name`} value={values.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} />
             {name ? <p className="text-xs text-muted-foreground">{replacing ? t("existing", { name }) : t("fileName", { name })}</p> : null}
           </FormField>
