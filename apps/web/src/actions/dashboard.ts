@@ -23,6 +23,20 @@ import {
   updateSponsor,
   type ReceiptRecord,
 } from "@/db/mutations";
+import {
+  createCarbonAction,
+  deleteCarbonAction,
+  updateCarbonAction,
+  createCarbonFactor,
+  createCarbonInvoice,
+  createCarbonMilestone,
+  deleteCarbonMilestone,
+  updateCarbonMilestone,
+  deleteCarbonFactor,
+  deleteCarbonInvoice,
+  updateCarbonFactor,
+  updateCarbonInvoice,
+} from "@/db/carbon";
 import { getFinanceEntry, getNewsContent, getParty } from "@/db/queries";
 import { NEWS_IMAGE_MAX, newsImageKey, sponsorLogoKey } from "@/lib/cdn/catalog";
 import { checkImage, toSponsorLogo, toWebp } from "@/lib/cdn/images";
@@ -36,6 +50,10 @@ import { deleteReceiptFile, isStorageAvailable, storeReceiptFile } from "@/lib/r
 import {
   slugify,
   str,
+  validateCarbonAction,
+  validateCarbonFactor,
+  validateCarbonInvoice,
+  validateCarbonMilestone,
   validateFinanceEntry,
   validateNews,
   validateParty,
@@ -46,6 +64,10 @@ import {
   type PartyInput,
   type PositionInput,
   type ErrorCode,
+  type CarbonActionInput,
+  type CarbonFactorInput,
+  type CarbonInvoiceInput,
+  type CarbonMilestoneInput,
 } from "@/lib/dashboard/validation";
 
 export type ActionResult = { ok: true } | { ok: false; reason: "disabled" | "notFound" | "failed"; errors?: FieldErrors };
@@ -351,4 +373,55 @@ export async function removeFinanceEntry(id: string): Promise<ActionResult> {
       await Promise.all([deleteReceiptFile("private", removed.receiptFileId), deleteReceiptFile("public", removed.receiptPublicFileId)]);
     }),
   );
+}
+
+// Carbon factors
+
+export async function saveCarbonFactor(id: string | null, input: CarbonFactorInput): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    const result = validateCarbonFactor(input ?? {});
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    // One factor per source, metric and start date.
+    return guarded(() => (id ? updateCarbonFactor(str(id), result.value) : createCarbonFactor(result.value)), "validFrom");
+  });
+}
+
+export async function removeCarbonFactor(id: string): Promise<ActionResult> {
+  return dashboardAction(() => guarded(() => deleteCarbonFactor(str(id))));
+}
+
+export async function saveCarbonInvoice(id: string | null, input: CarbonInvoiceInput): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    const result = validateCarbonInvoice(input ?? {});
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    return guarded(() => (id ? updateCarbonInvoice(str(id), result.value) : createCarbonInvoice(result.value)));
+  });
+}
+
+export async function removeCarbonInvoice(id: string): Promise<ActionResult> {
+  return dashboardAction(() => guarded(() => deleteCarbonInvoice(str(id))));
+}
+
+export async function saveCarbonAction(id: string | null, input: CarbonActionInput): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    const result = validateCarbonAction(input ?? {});
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    return guarded(() => (id ? updateCarbonAction(str(id), result.value) : createCarbonAction(result.value)));
+  });
+}
+
+export async function removeCarbonAction(id: string): Promise<ActionResult> {
+  return dashboardAction(() => guarded(() => deleteCarbonAction(str(id))));
+}
+
+export async function saveCarbonMilestone(id: string | null, input: CarbonMilestoneInput): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    const result = validateCarbonMilestone(input ?? {});
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    return guarded(() => (id ? updateCarbonMilestone(str(id), result.value) : createCarbonMilestone(result.value)));
+  });
+}
+
+export async function removeCarbonMilestone(id: string): Promise<ActionResult> {
+  return dashboardAction(() => guarded(() => deleteCarbonMilestone(str(id))));
 }

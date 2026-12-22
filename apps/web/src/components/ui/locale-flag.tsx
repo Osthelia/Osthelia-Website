@@ -2,6 +2,7 @@ import { Globe } from "lucide-react";
 import {
   AR,
   BG,
+  BR,
   CN,
   CZ,
   DE,
@@ -21,6 +22,7 @@ import {
   KR,
   NL,
   NO,
+  PH,
   PL,
   PT,
   RO,
@@ -29,13 +31,49 @@ import {
   SE,
   TH,
   TR,
+  TW,
   UA,
   VN,
 } from "country-flag-icons/react/3x2";
 import { localeInfo } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-const FLAGS = { AR, BG, CN, CZ, DE, DK, ES, FI, FR, GB, GR, HR, HU, ID, IL, IN, IT, JP, KR, NL, NO, PL, PT, RO, RU, SA, SE, TH, TR, UA, VN } as const;
+const FLAGS = {
+  AR,
+  BG,
+  BR,
+  CN,
+  CZ,
+  DE,
+  DK,
+  ES,
+  FI,
+  FR,
+  GB,
+  GR,
+  HR,
+  HU,
+  ID,
+  IL,
+  IN,
+  IT,
+  JP,
+  KR,
+  NL,
+  NO,
+  PH,
+  PL,
+  PT,
+  RO,
+  RU,
+  SA,
+  SE,
+  TH,
+  TR,
+  TW,
+  UA,
+  VN,
+} as const;
 
 type Props = { locale: string; className?: string };
 

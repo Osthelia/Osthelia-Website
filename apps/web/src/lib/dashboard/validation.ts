@@ -1,6 +1,11 @@
+import { routing } from "@/i18n/routing";
 import { checkImageFile, LOGO_MIMES } from "@/lib/cdn/catalog";
 import { hasNewsContent } from "@/lib/news-content";
 import {
+  CARBON_ACTION_KINDS,
+  CARBON_CATEGORIES,
+  CARBON_METRICS,
+  CARBON_SOURCES,
   DONOR_TYPES,
   FINANCE_CATEGORIES,
   FINANCE_PROJECTS,
@@ -12,6 +17,10 @@ import {
   PAYMENT_METHODS,
   POSITION_AREAS,
   REIMBURSEMENT_STATUSES,
+  type CarbonActionKindValue,
+  type CarbonCategoryValue,
+  type CarbonMetricValue,
+  type CarbonSourceValue,
   type DonorTypeValue,
   type FinanceCategoryValue,
   type FinanceProjectValue,
@@ -34,6 +43,9 @@ export type ErrorCode =
   | "invalidDate"
   | "invalidSlug"
   | "invalidEmail"
+  | "invalidFactor"
+  | "invalidPeriod"
+  | "invalidPercent"
   | "duplicate"
   | "vatTooHigh"
   | "currencyPair"
@@ -459,4 +471,194 @@ export function validateFinanceEntry(raw: Partial<FinanceInput>): Validation<Fin
       taxReceiptNumber: isIncome ? taxReceiptNumber || null : null,
     },
   };
+}
+
+// Carbon factors
+
+/** An empty source means the factor applies to every source. */
+export type CarbonFactorInput = { source: string; metric: string; grams: string; validFrom: string; reference: string };
+export type CarbonFactorValue = { source: CarbonSourceValue | null; metric: CarbonMetricValue; grams: number; validFrom: string; reference: string };
+export type CarbonFactorErrorKey = keyof CarbonFactorInput;
+
+export const EMPTY_CARBON_FACTOR: CarbonFactorInput = { source: "", metric: "", grams: "", validFrom: "", reference: "" };
+
+export function validateCarbonFactor(raw: Partial<CarbonFactorInput>): Validation<CarbonFactorValue, CarbonFactorErrorKey> {
+  const errors: FieldErrors<CarbonFactorErrorKey> = {};
+  const source = str(raw.source);
+  const metric = str(raw.metric);
+  const grams = str(raw.grams).replace(",", ".");
+  const validFrom = str(raw.validFrom);
+  const reference = str(raw.reference);
+
+  if (source && !oneOf(CARBON_SOURCES, source)) errors.source = "invalidChoice";
+  // A provider figure is already in grams, it takes no factor.
+  if (!oneOf(CARBON_METRICS, metric) || metric === "co2_g" || metric === "instance_hour") errors.metric = metric ? "invalidChoice" : "required";
+  if (!grams) errors.grams = "required";
+  else if (!/^\d{1,7}(\.\d{1,6})?$/.test(grams)) errors.grams = "invalidFactor";
+  if (!validFrom) errors.validFrom = "required";
+  else if (!isRealDate(validFrom)) errors.validFrom = "invalidDate";
+  checkText(errors, "reference", reference, DESCRIPTION_MAX, true);
+
+  if (Object.keys(errors).length > 0 || !oneOf(CARBON_METRICS, metric)) return { ok: false, errors };
+  return { ok: true, value: { source: source && oneOf(CARBON_SOURCES, source) ? source : null, metric, grams: Number(grams), validFrom, reference } };
+}
+
+// Carbon figures from invoices
+
+export type CarbonInvoiceInput = { source: string; category: string; label: string; periodFrom: string; periodTo: string; kilograms: string };
+export type CarbonInvoiceValue = {
+  source: CarbonSourceValue;
+  category: CarbonCategoryValue;
+  label: string;
+  periodFrom: string;
+  periodTo: string;
+  kilograms: number;
+};
+export type CarbonInvoiceErrorKey = keyof CarbonInvoiceInput;
+
+export const EMPTY_CARBON_INVOICE: CarbonInvoiceInput = { source: "", category: "", label: "", periodFrom: "", periodTo: "", kilograms: "" };
+
+const INVOICE_MAX_DAYS = 366 * 3;
+
+export function validateCarbonInvoice(raw: Partial<CarbonInvoiceInput>): Validation<CarbonInvoiceValue, CarbonInvoiceErrorKey> {
+  const errors: FieldErrors<CarbonInvoiceErrorKey> = {};
+  const source = str(raw.source);
+  const label = str(raw.label);
+  const periodFrom = str(raw.periodFrom);
+  const periodTo = str(raw.periodTo);
+  const kilograms = str(raw.kilograms).replace(",", ".");
+
+  if (!oneOf(CARBON_SOURCES, source)) errors.source = source ? "invalidChoice" : "required";
+  const category = str(raw.category);
+  if (!oneOf(CARBON_CATEGORIES, category)) errors.category = category ? "invalidChoice" : "required";
+  checkText(errors, "label", label, LABEL_MAX, true);
+  for (const [key, value] of [
+    ["periodFrom", periodFrom],
+    ["periodTo", periodTo],
+  ] as const) {
+    if (!value) errors[key] = "required";
+    else if (!isRealDate(value)) errors[key] = "invalidDate";
+  }
+  if (!errors.periodFrom && !errors.periodTo) {
+    const days = (Date.parse(periodTo) - Date.parse(periodFrom)) / 86_400_000 + 1;
+    if (days < 1 || days > INVOICE_MAX_DAYS) errors.periodTo = "invalidPeriod";
+  }
+  if (!kilograms) errors.kilograms = "required";
+  else if (!/^\d{1,7}(\.\d{1,6})?$/.test(kilograms)) errors.kilograms = "invalidFactor";
+
+  if (Object.keys(errors).length > 0 || !oneOf(CARBON_SOURCES, source) || !oneOf(CARBON_CATEGORIES, category)) return { ok: false, errors };
+  return { ok: true, value: { source, category, label, periodFrom, periodTo, kilograms: Number(kilograms) } };
+}
+
+// Titles of carbon entries, French and English are required, the other languages are not
+
+export const TRANSLATED_LOCALES = routing.locales.filter((locale) => locale !== "fr" && locale !== "en");
+
+function checkTranslations(errors: FieldErrors, raw: unknown): Record<string, string> {
+  const translations: Record<string, string> = {};
+  if (raw === undefined) return translations;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw) || !Object.keys(raw).every((key) => oneOf(TRANSLATED_LOCALES, key))) {
+    errors.translations = "invalidChoice";
+    return translations;
+  }
+  for (const [locale, value] of Object.entries(raw)) {
+    const title = str(value);
+    checkText(errors, `title_${locale}`, title, LABEL_MAX, false);
+    if (title) translations[locale] = title;
+  }
+  return translations;
+}
+
+// Carbon actions of providers
+
+export type CarbonActionInput = {
+  source: string;
+  kind: string;
+  percent: string;
+  validFrom: string;
+  validTo: string;
+  titleFr: string;
+  titleEn: string;
+  translations: Record<string, string>;
+  url: string;
+};
+export type CarbonActionValue = {
+  source: CarbonSourceValue;
+  kind: CarbonActionKindValue;
+  percent: number | null;
+  validFrom: string;
+  validTo: string | null;
+  titleFr: string;
+  titleEn: string;
+  titleTranslations: Record<string, string>;
+  url: string;
+};
+export type CarbonActionErrorKey = keyof CarbonActionInput | `title_${string}`;
+
+export const EMPTY_CARBON_ACTION: CarbonActionInput = {
+  source: "",
+  kind: "",
+  percent: "",
+  validFrom: "",
+  validTo: "",
+  titleFr: "",
+  titleEn: "",
+  translations: {},
+  url: "",
+};
+
+export function validateCarbonAction(raw: Partial<CarbonActionInput>): Validation<CarbonActionValue, CarbonActionErrorKey> {
+  const errors: FieldErrors<CarbonActionErrorKey> = {};
+  const source = str(raw.source);
+  const kind = str(raw.kind);
+  const percent = str(raw.percent).replace(",", ".");
+  const validFrom = str(raw.validFrom);
+  const validTo = str(raw.validTo);
+  const titleFr = str(raw.titleFr);
+  const titleEn = str(raw.titleEn);
+  const url = str(raw.url);
+
+  if (!oneOf(CARBON_SOURCES, source)) errors.source = source ? "invalidChoice" : "required";
+  if (!oneOf(CARBON_ACTION_KINDS, kind)) errors.kind = kind ? "invalidChoice" : "required";
+  const isOffset = kind === "offset";
+  if (isOffset && !percent) errors.percent = "required";
+  else if (isOffset && !(/^\d{1,4}(\.\d{1,2})?$/.test(percent) && Number(percent) > 0 && Number(percent) <= 1000)) errors.percent = "invalidPercent";
+  if (!validFrom) errors.validFrom = "required";
+  else if (!isRealDate(validFrom)) errors.validFrom = "invalidDate";
+  if (validTo && !isRealDate(validTo)) errors.validTo = "invalidDate";
+  else if (validTo && validTo < validFrom) errors.validTo = "invalidPeriod";
+  checkText(errors, "titleFr", titleFr, LABEL_MAX, true);
+  checkText(errors, "titleEn", titleEn, LABEL_MAX, true);
+  checkUrl(errors, "url", url, true);
+  const titleTranslations = checkTranslations(errors, raw.translations);
+
+  if (Object.keys(errors).length > 0 || !oneOf(CARBON_SOURCES, source) || !oneOf(CARBON_ACTION_KINDS, kind)) return { ok: false, errors };
+  return {
+    ok: true,
+    value: { source, kind, percent: isOffset ? Number(percent) : null, validFrom, validTo: validTo || null, titleFr, titleEn, titleTranslations, url },
+  };
+}
+
+// Dates marked on the carbon evolution chart
+
+export type CarbonMilestoneInput = { day: string; titleFr: string; titleEn: string; translations: Record<string, string> };
+export type CarbonMilestoneValue = { day: string; titleFr: string; titleEn: string; titleTranslations: Record<string, string> };
+export type CarbonMilestoneErrorKey = keyof CarbonMilestoneInput | `title_${string}`;
+
+export const EMPTY_CARBON_MILESTONE: CarbonMilestoneInput = { day: "", titleFr: "", titleEn: "", translations: {} };
+
+export function validateCarbonMilestone(raw: Partial<CarbonMilestoneInput>): Validation<CarbonMilestoneValue, CarbonMilestoneErrorKey> {
+  const errors: FieldErrors<CarbonMilestoneErrorKey> = {};
+  const day = str(raw.day);
+  const titleFr = str(raw.titleFr);
+  const titleEn = str(raw.titleEn);
+
+  if (!day) errors.day = "required";
+  else if (!isRealDate(day)) errors.day = "invalidDate";
+  checkText(errors, "titleFr", titleFr, LABEL_MAX, true);
+  checkText(errors, "titleEn", titleEn, LABEL_MAX, true);
+  const titleTranslations = checkTranslations(errors, raw.translations);
+
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
+  return { ok: true, value: { day, titleFr, titleEn, titleTranslations } };
 }

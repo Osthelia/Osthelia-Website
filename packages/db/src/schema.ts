@@ -1,4 +1,8 @@
 import {
+  CARBON_ACTION_KINDS,
+  CARBON_CATEGORIES,
+  CARBON_METRICS,
+  CARBON_SOURCES,
   DONOR_TYPES,
   FINANCE_CATEGORIES,
   FINANCE_PROJECTS,
@@ -10,8 +14,12 @@ import {
   POSITION_AREAS,
   REIMBURSEMENT_STATUSES,
 } from "./options";
-import { boolean, date, index, integer, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+import { boolean, date, doublePrecision, index, integer, jsonb, primaryKey, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 
+export const carbonSourceEnum = pgEnum("carbon_source", CARBON_SOURCES);
+export const carbonMetricEnum = pgEnum("carbon_metric", CARBON_METRICS);
+export const carbonActionKindEnum = pgEnum("carbon_action_kind", CARBON_ACTION_KINDS);
+export const carbonCategoryEnum = pgEnum("carbon_category", CARBON_CATEGORIES);
 export const financeTypeEnum = pgEnum("finance_type", FINANCE_TYPES);
 export const financeCategoryEnum = pgEnum("finance_category", FINANCE_CATEGORIES);
 export const positionAreaEnum = pgEnum("position_area", POSITION_AREAS);
@@ -160,6 +168,125 @@ export const news = pgTable(
   (table) => [index("news_listing_idx").on(table.status, table.visibility, table.publishedAt)],
 );
 
+/** Raw consumption per hour (per day for provider reports). Emissions are computed on read, so a factor can be corrected later. */
+export const carbonUsage = pgTable(
+  "carbon_usage",
+  {
+    source: carbonSourceEnum("source").notNull(),
+    metric: carbonMetricEnum("metric").notNull(),
+    /** Instance, volume, bucket or "service/model". */
+    resourceKey: text("resource_key").notNull(),
+    label: text("label").notNull(),
+    periodStart: timestamp("period_start", { withTimezone: true }).notNull(),
+    quantity: doublePrecision("quantity").notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    primaryKey({ columns: [table.source, table.metric, table.resourceKey, table.periodStart] }),
+    index("carbon_usage_period_idx").on(table.periodStart),
+  ],
+);
+
+/** Carbon figure printed by a provider on an invoice, spread evenly over the days it covers. */
+export const carbonInvoices = pgTable("carbon_invoices", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  source: carbonSourceEnum("source").notNull(),
+  category: carbonCategoryEnum("category").notNull().default("reported"),
+  label: text("label").notNull(),
+  periodFrom: date("period_from", { mode: "string" }).notNull(),
+  periodTo: date("period_to", { mode: "string" }).notNull(),
+  kilograms: doublePrecision("kilograms").notNull(),
+  ...timestamps,
+});
+
+/** Grams of CO2e per unit of a metric. A factor without a source applies to every source that has none of its own. */
+export const carbonFactors = pgTable(
+  "carbon_factors",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    source: carbonSourceEnum("source"),
+    metric: carbonMetricEnum("metric").notNull(),
+    grams: doublePrecision("grams").notNull(),
+    validFrom: date("valid_from", { mode: "string" }).notNull(),
+    reference: text("reference").notNull(),
+    ...timestamps,
+  },
+  (table) => [unique("carbon_factors_unique").on(table.source, table.metric, table.validFrom).nullsNotDistinct()],
+);
+
+/** What a provider does about its footprint. */
+export const carbonActions = pgTable("carbon_actions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  source: carbonSourceEnum("source").notNull(),
+  kind: carbonActionKindEnum("kind").notNull(),
+  /** Offsets only: share of the emissions compensated, 200 means twice over. */
+  percent: doublePrecision("percent"),
+  validFrom: date("valid_from", { mode: "string" }).notNull(),
+  /** Empty while the action is ongoing. */
+  validTo: date("valid_to", { mode: "string" }),
+  titleFr: text("title_fr").notNull(),
+  titleEn: text("title_en").notNull(),
+  /** The other languages, by locale. A missing one shows the English title. */
+  titleTranslations: jsonb("title_translations").$type<Record<string, string>>().notNull().default({}),
+  url: text("url").notNull(),
+  ...timestamps,
+});
+
+/** Anonymous daily totals sent by our sites. `visits` are real visitors, `bots` are counted apart. */
+export const carbonVisits = pgTable(
+  "carbon_visits",
+  {
+    service: text("service").notNull(),
+    day: date("day", { mode: "string" }).notNull(),
+    visits: integer("visits").notNull(),
+    bots: integer("bots").notNull().default(0),
+    ...timestamps,
+  },
+  (table) => [primaryKey({ columns: [table.service, table.day] })],
+);
+
+/** One row per visitor and day of this site, only kept until the day is counted. */
+export const visitHashes = pgTable(
+  "visit_hashes",
+  {
+    day: date("day", { mode: "string" }).notNull(),
+    /** Keyed hash of the day, address and browser, neither can be read back. */
+    hash: text("hash").notNull(),
+    bot: boolean("bot").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.day, table.hash] })],
+);
+
+/** A date marked on the public evolution chart, such as a project launch. */
+export const carbonMilestones = pgTable("carbon_milestones", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  day: date("day", { mode: "string" }).notNull(),
+  titleFr: text("title_fr").notNull(),
+  titleEn: text("title_en").notNull(),
+  /** The other languages, by locale. A missing one shows the English title. */
+  titleTranslations: jsonb("title_translations").$type<Record<string, string>>().notNull().default({}),
+  ...timestamps,
+});
+
+/** Last value of a counter that only grows, to measure what was added since. */
+export const carbonCounters = pgTable("carbon_counters", {
+  name: text("name").primaryKey(),
+  value: doublePrecision("value").notNull(),
+});
+
+/** State of each collector: how far it got, and why the last run failed. */
+export const carbonCollectors = pgTable("carbon_collectors", {
+  name: text("name").primaryKey(),
+  coveredUntil: timestamp("covered_until", { withTimezone: true }),
+  lastRunAt: timestamp("last_run_at", { withTimezone: true }).notNull(),
+  error: text("error"),
+});
+
+export type CarbonFactorRow = typeof carbonFactors.$inferSelect;
+export type CarbonInvoiceRow = typeof carbonInvoices.$inferSelect;
+export type CarbonMilestoneRow = typeof carbonMilestones.$inferSelect;
+export type CarbonActionRow = typeof carbonActions.$inferSelect;
+export type CarbonCollectorRow = typeof carbonCollectors.$inferSelect;
 export type SponsorRow = typeof sponsors.$inferSelect;
 export type NewsRow = typeof news.$inferSelect;
 export type PositionRow = typeof positions.$inferSelect;

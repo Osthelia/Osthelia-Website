@@ -14,7 +14,9 @@
     "mobileNav": "Mobile navigation",
     "language": "Language",
     "languageSearch": "Search a language...",
-    "languageEmpty": "No language found."
+    "languageEmpty": "No language found.",
+    "loading": "Loading",
+    "login": "Log in"
   },
   "nav": {
     "projects": "Projects",
@@ -631,7 +633,8 @@
     "privacy": "Privacy",
     "copyright": "© {year} Osthelia. For a better esport.",
     "support": "Support us",
-    "dashboard": "Dashboard"
+    "finance": "Finances",
+    "ecology": "Ecology"
   },
   "comingSoon": {
     "eyebrow": "Soon",
@@ -678,7 +681,12 @@
     "socialsOf": "{name}'s links",
     "joinTitle": "Want to join us?",
     "joinBody": "Osthelia is built by its community. If you want to lend a hand, there is probably a place for you.",
-    "joinCta": "Recruitment and contribution"
+    "joinCta": "Recruitment and contribution",
+    "bios": {
+      "lacy": "Unemployed as always.",
+      "miraeuw": "GC player on a break.\nValorant manager for TSK.",
+      "mamy-qoqo": "IGL for HellySport GC, and a mental performance coach in esport."
+    }
   },
   "recruitment": {
     "eyebrow": "Association",
@@ -814,7 +822,7 @@
     "finance": {
       "eyebrow": "Finances",
       "title": "Every euro, out in the open",
-      "lead": "Every income and expense is published in this public ledger, updated with every movement.",
+      "lead": "Every income and expense is published in a public ledger.",
       "income": "Total income",
       "expense": "Total expenses",
       "balance": "Balance",
@@ -845,7 +853,23 @@
       "balanceInfo": {
         "label": "Paid from the account balance, not counted in the totals",
         "text": "Paid from a balance already topped up with the provider. This line is shown for transparency, but it is not counted in the expenses or in the balance (the top up already was)."
-      }
+      },
+      "link": "See the finance details",
+      "monthIncome": "Income in {month}",
+      "monthExpense": "Expenses in {month}",
+      "latest": "Latest movements"
+    },
+    "ecology": {
+      "eyebrow": "Ecology",
+      "title": "Our carbon footprint",
+      "lead": "An estimate of what our servers and AI use emit.",
+      "none": "No estimate available yet.",
+      "link": "See the ecology details",
+      "unavailable": "The estimate is temporarily unavailable, please try again shortly.",
+      "yearGross": "{year}, without provider actions",
+      "yearNet": "{year}, with provider actions",
+      "lastMonth": "{month}, without actions",
+      "breakdown": "Where the {year} emissions come from"
     }
   },
   "dashboard": {
@@ -858,7 +882,8 @@
       "finance": "Finances",
       "backToSite": "Back to the site",
       "cdn": "CDN",
-      "news": "News"
+      "news": "News",
+      "carbon": "Carbon"
     },
     "settings": {
       "title": "Settings",
@@ -948,7 +973,10 @@
       "logoTooSmall": "The largest side of the picture must be at least 1000 pixels.",
       "logoUploadFailed": "The logo could not be uploaded, try again in a moment.",
       "cdnUnavailable": "The CDN is not configured, the logo cannot be uploaded.",
-      "imageUploadFailed": "The picture could not be uploaded, try again in a moment."
+      "imageUploadFailed": "The picture could not be uploaded, try again in a moment.",
+      "invalidFactor": "Enter a positive number, for example 0.6.",
+      "invalidPeriod": "The end date must follow the start date, within three years.",
+      "invalidPercent": "Enter a percentage between 0 and 1000."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -1387,6 +1415,140 @@
       },
       "preview": "Preview",
       "previewItem": "Preview {name}"
+    },
+    "carbon": {
+      "title": "Carbon footprint",
+      "lead": "CO₂e estimate of our infrastructure and LLM use, per month and per year (UTC dates).",
+      "annualTitle": "Yearly report",
+      "monthlyTitle": "Monthly report",
+      "collectorsTitle": "Collection status",
+      "addTitle": "Add an emission factor",
+      "editTitle": "Edit the factor",
+      "empty": "Nothing collected yet.",
+      "emptyFactors": "No factor saved.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "Some usage is not counted, a factor is missing for: {list}.",
+      "anySource": "Every source (default)",
+      "allSources": "All sources",
+      "allYears": "All years",
+      "allMetrics": "All metrics",
+      "columns": {
+        "year": "Year",
+        "month": "Month",
+        "source": "Source",
+        "total": "Total",
+        "provider": "Of which provider figure",
+        "collector": "Collector",
+        "state": "State",
+        "coveredUntil": "Data up to",
+        "lastRun": "Last run",
+        "metric": "Metric",
+        "grams": "gCO₂e",
+        "validFrom": "Valid from",
+        "reference": "Reference",
+        "label": "Label",
+        "periodFrom": "Start",
+        "periodTo": "End",
+        "kind": "Type",
+        "percent": "Share offset",
+        "category": "Kind of use",
+        "day": "Date"
+      },
+      "fields": {
+        "source": "Source",
+        "metric": "Metric",
+        "grams": "Grams of CO₂e",
+        "validFrom": "Valid from",
+        "reference": "Reference",
+        "label": "Label",
+        "periodFrom": "Period start",
+        "periodTo": "Period end",
+        "kilograms": "Kilograms of CO₂e",
+        "kind": "Type",
+        "percent": "Share offset (%)",
+        "validTo": "Valid until",
+        "titleFr": "Description in French",
+        "titleEn": "Description in English",
+        "url": "Source link",
+        "category": "Kind of use",
+        "day": "Date",
+        "titleTranslation": "Description ({language})"
+      },
+      "hints": {
+        "source": "A factor set for one source replaces the default one.",
+        "grams": "For the quantity named by the metric, for example per million tokens.",
+        "kind": "Only an offset is deducted from the total.",
+        "percent": "200 means the emissions are offset twice over.",
+        "validTo": "Leave empty while the action is ongoing.",
+        "titleTranslation": "A language left empty shows the English description."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "Per vCPU and hour",
+        "ram_gb_hour": "Per GB of RAM and hour",
+        "storage_gb_hour": "Storage, per 1000 GB and hour",
+        "llm_input_token": "Per million input tokens",
+        "llm_cached_token": "Per million cached tokens",
+        "llm_output_token": "Per million output tokens",
+        "co2_g": "Provider figure",
+        "instance_hour": "Instance hours",
+        "load_balancer_hour": "Per load balancer and hour",
+        "network_gb": "Network, per GB transferred",
+        "drive_gb_hour": "Drive, per 1000 GB and hour"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, instances",
+        "infomaniak-storage": "Infomaniak, storage",
+        "exoscale-report": "Exoscale, impact report",
+        "s3-buckets": "OVHcloud and Hetzner, storage",
+        "infomaniak-lb": "Infomaniak, load balancer and traffic",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, CDN traffic"
+      },
+      "states": {
+        "off": "Not configured",
+        "error": "Failing",
+        "ok": "Working",
+        "waiting": "Waiting"
+      },
+      "addInvoiceTitle": "Add an invoice figure",
+      "editInvoiceTitle": "Edit the invoice figure",
+      "invoiceLead": "For figures printed on an invoice and not collected automatically (web hosting, mail).",
+      "emptyInvoices": "No invoice figure entered.",
+      "kinds": {
+        "offset": "Offset",
+        "renewable": "Renewable power",
+        "heat": "Heat reuse",
+        "other": "Other"
+      },
+      "addActionTitle": "Add a provider action",
+      "editActionTitle": "Edit the action",
+      "emptyActions": "No action saved.",
+      "allKinds": "All kinds",
+      "categories": {
+        "compute": "Servers",
+        "storage": "Storage",
+        "network": "Network",
+        "ai": "Artificial intelligence",
+        "suite": "kSuite (mail, Drive)",
+        "reported": "Other provider figure"
+      },
+      "errors": {
+        "http": "The provider answered with status {status}.",
+        "timeout": "The provider did not answer in time.",
+        "unknown": "The collection failed, the detail is in error tracking."
+      },
+      "addMilestoneTitle": "Add a key date",
+      "editMilestoneTitle": "Edit the key date",
+      "emptyMilestones": "No key date yet.",
+      "translations": "Other languages"
     }
   },
   "legalNotice": {
@@ -1467,7 +1629,8 @@
         "id": "logs",
         "title": "Navigation and statistics",
         "paragraphs": [
-          "We measure the audience of the site from our server logs only. There is no tracker in your browser, no tracking cookie and no fingerprinting.",
+          "We measure the audience of the site from our servers only. There is no tracker in your browser and no tracking cookie.",
+          "To count visits, our servers turn the IP address and browser into an encrypted fingerprint that changes every day and is erased after 3 days. Only totals are kept, with people and bots counted apart.",
           "To follow traffic and protect the site against bots and abuse, our servers log every request (IP address, requested page, browser, date) for 14 days, together with the country and network operator deduced from the IP address. The overall figures drawn from these logs contain no IP address."
         ]
       },
@@ -1540,7 +1703,13 @@
         "id": "today",
         "title": "AI in our code",
         "paragraphs": ["AI assists us on the following tasks, and a person reviews the result every time."],
-        "items": ["Source code: occasional assistance on the code itself.", "Code review.", "Translation.", "Security review of our source code."]
+        "items": [
+          "Source code: occasional assistance on the code itself.",
+          "Code comments.",
+          "Code review.",
+          "Translation.",
+          "Security review of our source code."
+        ]
       },
       {
         "id": "watch",
@@ -1584,5 +1753,141 @@
     "empty": "No news yet, come back soon.",
     "unavailable": "The news could not be loaded. Try again in a moment.",
     "previewNotice": "Preview: this article is not published yet, only people with access to the dashboard can see it."
+  },
+  "financePage": {
+    "eyebrow": "Transparency",
+    "title": "Finances",
+    "lead": "Every euro in the open: all income and expenses of the association."
+  },
+  "ecology": {
+    "eyebrow": "Transparency",
+    "title": "Ecology",
+    "lead": "The estimated carbon footprint of our servers, network, kSuite and AI use, month by month.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "No data yet.",
+    "unavailable": "The report is temporarily unavailable, please try again shortly.",
+    "chart": {
+      "title": "Emissions over time",
+      "label": "Bar chart of emissions over the selected period.",
+      "view": "View",
+      "compare": "With and without actions",
+      "providers": "By provider",
+      "measure": "Displayed measure"
+    },
+    "table": {
+      "title": "Monthly history",
+      "month": "Month",
+      "total": "Total",
+      "provider": "Provider",
+      "compensated": "Offset",
+      "share": "Share of total",
+      "change": "Change from previous month",
+      "download": "Download as CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "How we calculate",
+        "body": "We record server and load balancer hours, storage, network traffic and AI tokens, then convert them with emission factors. When a provider gives its own figure (invoice, report), we use it."
+      },
+      "limits": {
+        "title": "An estimate",
+        "body": "Several factors are still provisional, especially for AI. The figures give an order of magnitude and will be refined."
+      },
+      "excluded": {
+        "title": "What is not counted",
+        "body": "The team's computers, Discord, GitHub and visitors' devices are not included."
+      },
+      "offsets": {
+        "title": "With or without actions",
+        "body": "Offsetting does not remove emissions: the figure without actions remains our footprint, and we do not claim to be carbon neutral. Renewable power and recovered heat are not deducted, to avoid counting them twice."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Without actions",
+      "net": "With actions"
+    },
+    "breakdown": {
+      "title": "{year} footprint at a glance",
+      "deducted": "Deducted through offsets",
+      "byCategory": "By kind of use",
+      "byProvider": "By provider",
+      "hours": "Instance hours in {year}: {value}",
+      "month": "Current month: {gross} without actions, {net} with them, {hours} instance hours."
+    },
+    "detail": {
+      "title": "One month in detail",
+      "emissions": "Emissions per provider",
+      "usage": "Usage per provider",
+      "categories": "Emissions per kind of use"
+    },
+    "usage": {
+      "instanceHours": "Instance hours",
+      "vcpuHours": "vCPU hours",
+      "ramGbHours": "GB of RAM × hours",
+      "storageTbMonths": "Storage (TB × months)",
+      "inputTokens": "Input tokens",
+      "cachedTokens": "Cached tokens",
+      "outputTokens": "Output tokens",
+      "loadBalancerHours": "Load balancer hours",
+      "driveTbMonths": "kSuite Drive (TB × months)",
+      "networkGb": "Network traffic (GB)"
+    },
+    "categories": {
+      "compute": "Servers",
+      "storage": "Storage",
+      "network": "Network",
+      "ai": "Artificial intelligence",
+      "suite": "kSuite (mail, Drive)",
+      "reported": "Other provider figure"
+    },
+    "compare": {
+      "title": "Compare two months",
+      "first": "First month",
+      "second": "Second month",
+      "measure": "Measure",
+      "change": "Change"
+    },
+    "actions": {
+      "title": "What our providers do",
+      "lead": "What they state, with the source. Only quantified offsets are deducted.",
+      "deducted": "{percent}% offset, deducted",
+      "notDeducted": "Not deducted",
+      "source": "View the source",
+      "since": "Since {from}",
+      "period": "From {from} to {to}",
+      "ended": "Ended",
+      "upcoming": "Upcoming"
+    },
+    "visits": {
+      "title": "Emissions and visits",
+      "view": "View",
+      "totals": "Total",
+      "intensity": "Per visit",
+      "emissions": "Emissions (kgCO₂e)",
+      "grams": "{value} gCO₂e per visit",
+      "label": "Emissions compared with the visits of our sites.",
+      "dates": "Key dates",
+      "empty": "No visit measured yet.",
+      "note": "A visitor counts once per day and per site. Counting happens on our servers, without any tracker. The per visit figure divides our whole footprint (AI and kSuite included) by the visits, it serves to follow a trend.",
+      "real": "Real visitors",
+      "all": "Real visitors and bots"
+    },
+    "period": {
+      "from": "From",
+      "to": "to",
+      "step": "Interval",
+      "week": "Week",
+      "month": "Month",
+      "weekOf": "Week of {date}",
+      "invalid": "The start date must come before the end date."
+    }
   }
 }

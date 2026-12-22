@@ -1,0 +1,2 @@
+ALTER TABLE "carbon_actions" ADD COLUMN "title_translations" jsonb DEFAULT '{}'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "carbon_milestones" ADD COLUMN "title_translations" jsonb DEFAULT '{}'::jsonb NOT NULL;

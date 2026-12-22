@@ -1,0 +1,1887 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "GC Stats ve GC Scouting'in arkasındaki bağımsız, kâr amacı gütmeyen dernek Osthelia: topluluğuyla birlikte kurulan daha iyi bir espor."
+  },
+  "common": {
+    "skipToContent": "İçeriğe geç",
+    "brandHome": "Osthelia, ana sayfaya dön",
+    "support": "Bizi destekle",
+    "supportShort": "Destekle",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "mainNav": "Ana gezinme",
+    "mobileNav": "Mobil gezinme",
+    "language": "Dil",
+    "languageSearch": "Dil ara...",
+    "languageEmpty": "Dil bulunamadı.",
+    "loading": "Yükleniyor",
+    "login": "Giriş yap"
+  },
+  "nav": {
+    "projects": "Projeler",
+    "team": "Ekip",
+    "transparency": "Şeffaflık",
+    "recruitment": "Ekibe katılım",
+    "news": "Haberler"
+  },
+  "hero": {
+    "titleBefore": "Daha iyi bir espor için, ",
+    "titleAccent": "topluluğuyla birlikte kuruldu",
+    "titleAfter": ".",
+    "lead": "Osthelia, espora daha adil, daha etik ve daha kapsayıcı alternatifler geliştiren bağımsız bir girişimdir: ücretsiz, kullanımı kolay ve herkese açık.",
+    "ctaProjects": "Projelerimizi keşfet",
+    "ctaSupport": "Bizi destekle"
+  },
+  "about": {
+    "eyebrow": "Dernek",
+    "title": "Her şey bir hayal kırıklığıyla başladı.",
+    "lead": "Osthelia, hayal kırıklığından doğan ve planlanandan çok daha büyük bir hâl alan GC Stats projesinden doğdu.",
+    "p1": "Her şey bir gözlemle başladı: mevcut platformlar 2. ve 3. seviye ile daha alt seviyelerdeki Game Changers turnuvalarını artık takip etmiyordu. Ne skor vardı ne istatistik, takımlar iz bırakmadan oynuyordu.",
+    "p2": "GC Stats bu boşluğu doldurmak için üç taahhütle doğdu: herkese açık veri, toplulukla birlikte gelişen bir proje ve büyüklüğü ya da seviyesi ne olursa olsun hiçbir turnuvanın dışarıda kalmaması.",
+    "teamLink": "Ekiple tanış",
+    "stats": {
+      "projects": "Yayımlanan proje",
+      "second": "Sponsor",
+      "third": "Üye"
+    },
+    "p3": "GC Stats yayına girdikten sonra tek bir soru öne çıktı: bunu düzeltebildiysek başka neleri düzeltebiliriz? Esporda yanlış giden şeyleri fark edip sadece şikâyet etmek yerine somut çözümler önermeyi alışkanlık hâline getirdik.",
+    "p4": "GC Scouting bunun doğal devamı: GC Stats verilerinden güç alarak oyuncuların takım, takımların da oyuncu bulmasına yardımcı olan bir platform. Her araç, gözlemlenen ve yalnızca bizim tarafımızdan değil, ilgili kişilerle birlikte üzerinde çalışılan gerçek bir ihtiyaca karşılık veriyor. Üstelik herkese açık ve ücretsiz kalıyor."
+  },
+  "values": {
+    "eyebrow": "Değerlerimiz",
+    "title": "Çoğu zaman unutulan temel değerler.",
+    "lead": "İlk prototipten son kod satırına kadar her seçimimize yön veren ilkeler.",
+    "items": {
+      "inclusion": {
+        "title": "Kapsayıcılık",
+        "body": "Cinsiyetin, etnik kökenin, cinsel yönelimin ya da engelin senden başka kimseyi ilgilendirmez. Kimse buraya ait olup olmadığını sorgulamak zorunda kalmamalı."
+      },
+      "ethics": {
+        "title": "Etik",
+        "body": "Bitmeyen dramaların, bahis platformlarının ve para koparmak için kurulan toplulukların işin doğası olduğunu kabul etmeyeceğiz. İşe yarayan her şey yapılmaya değer değildir."
+      },
+      "equity": {
+        "title": "Hakkaniyet",
+        "body": "Yarışmak, öğrenmek ve bir topluluğun parçası olmak cüzdanına bağlı olmamalı. Her şeyin yeri ücretli duvarın arkası değildir."
+      },
+      "transparency": {
+        "title": "Şeffaflık",
+        "body": "Ekibimiz, hesaplarımız ve tercihlerimiz herkese açık. Osthelia'yı kimin inşa ettiğini ve her avronun nereye gittiğini bilirsin."
+      },
+      "ecology": {
+        "title": "Ekoloji",
+        "body": "Dijitalin gezegene de bir bedeli var. Bu yüzden iklim etkisini azaltmayı taahhüt eden bir barındırma sağlayıcısı seçtik."
+      },
+      "privacy": {
+        "title": "Gizlilik",
+        "body": "Yalnızca gerekli olanı topluyoruz, reklam takibi ve veri satışı yok. Bilgilerin hizmeti yürütmek için kullanılır, başka hiçbir şey için değil."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Projelerimiz",
+    "title": "Araçlar, her seferinde bir proje.",
+    "lead": "Osthelia tek bir proje değil, çevresinde dönen her şey: görmek istediğimiz espora dönüşsün diye birer birer inşa edilen araçlar ve alanlar.",
+    "tags": {
+      "gcstats": "İstatistik ve yayın takibi",
+      "gcscouting": "Yetenek arama"
+    },
+    "previewAlt": "{name} web sitesi önizlemesi",
+    "logoAlt": "{name} logosu",
+    "linksLabel": "{name} bağlantıları",
+    "discover": "{name} projesini keşfet",
+    "links": {
+      "website": "Web sitesi",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Valorant Game Changers turnuvalarını takip ediyoruz: daha fazla görünürlüğü hak eden skorlar, istatistikler ve hikâyeler.",
+      "gcscouting": "Game Changers için bir yetenek arama platformu: ilan ver, ara ve geçmişi incele, GC Stats desteğiyle."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "Valorant Game Changers sahnesini eksiksiz takip eden platform: sonuçlar, istatistikler, bunları düzgünce üretecek araçlar ve herkese açık veriler.",
+        "visit": "gc-stats.app adresini ziyaret et",
+        "write": "Ekibe yaz",
+        "seeData": "Açık verileri gör",
+        "factsLabel": "Birkaç rakamla GC Stats",
+        "facts": {
+          "coverage": "resmî turnuva takip oranı",
+          "languages": "sitede sunulan dil",
+          "datasets": "açık veri seti",
+          "widgets": "canlı yayın widget'ı"
+        },
+        "tocLabel": "Sayfa içeriği",
+        "toc": {
+          "mission": "Neden",
+          "platform": "Platform",
+          "v2": "V2",
+          "tools": "İç araçlarımız",
+          "data": "Açık veri",
+          "impact": "Topluluğu dinlemek",
+          "principles": "Taahhütlerimiz",
+          "next": "Sırada ne var",
+          "roadmap": "Yol haritası 2027"
+        },
+        "missionEyebrow": "Neden",
+        "missionTitle": "Game Changers, seviyesi ne olursa olsun takip edilmeyi hak ediyor.",
+        "missionLead": "GC Stats basit bir hayal kırıklığından doğdu ve Osthelia da bu projeden filizlendi.",
+        "missionBody": "Game Changers turnuvaları çok nadiren takip ediliyordu. Sonuçlar geç geliyor, açık elemeler çoğu zaman atlanıyor, var olanlar da dağınık ve eksik kalıyordu. Bir yayına hazırlanmak ya da bir rakibi incelemek, her şeyi elle birleştirmek demekti.",
+        "missionBody2": "Bizim yanıtımız, en büyük etkinliklerden en küçük açık elemelere kadar her resmî turnuvayı takip etmek ve hepsini tek bir yerde ücretsiz olarak toplamak. Hiçbir maç, takım ya da oyuncu gözden kaçmamalı.",
+        "platformEyebrow": "Platform",
+        "platformTitle": "GC Stats'ta neler bulursun.",
+        "platformLead": "Bir skor tablosundan çok daha fazlası.",
+        "platform": {
+          "stats": {
+            "title": "Maçlar ve istatistikler",
+            "body": "Skor tabloları, rauntlar, clutch'lar, harita bazında performans ve kendi GCS Rating puanımız: 1,00 aynı rolün ortalama seviyesidir."
+          },
+          "brackets": {
+            "title": "Eşleşme ağaçları ve puan durumları",
+            "body": "Eleme ağaçları, gruplar ve İsviçre sistemi turları, tur atlama kuralları ve eşitlik bozma ölçütleriyle birlikte kendi motorumuz tarafından üretilir."
+          },
+          "profiles": {
+            "title": "Takımlar, oyuncular ve teknik kadro",
+            "body": "Kadrolar ve geçmişleri, başarılar, organizasyonlar ve yayınların arkasındaki kişiler için yapım kredileri."
+          },
+          "calendar": {
+            "title": "Takvim ve pick'em",
+            "body": "Takım ya da turnuva bazında abone olabileceğin bir takvim ve bir grupla paylaşabileceğin tahminler."
+          },
+          "news": {
+            "title": "Haberler ve forum",
+            "body": "Medya kuruluşları ve bağımsız yazarlar, tam editoryal özgürlükle ve kendi dillerinde bizimle yayın yapıyor."
+          },
+          "widgets": {
+            "title": "Widget'lar",
+            "body": "Karşılıklı rekor, pozisyon ısı haritası ve eşleşme ağacı, OBS'ye eklenmeye hazır."
+          },
+          "bots": {
+            "title": "Discord ve Twitch",
+            "body": "Bir Discord botu maçları sunucunda takip eder. Sırada bir Twitch botu var."
+          }
+        },
+        "v2Eyebrow": "V2",
+        "v2Title": "Daha ileri gidebilmek için her şeyi yeniden kurduk.",
+        "v2Lead": "Daha anlaşılır, daha hızlı ve öncelikle onu kullananlar düşünülerek tasarlandı.",
+        "v2Body": "V2 üç öncelikle temelden yeniden başlıyor: okuduğunu anlarsın, sayfalar hızlı yüklenir ve her adım keyiflidir. Ayrıca League of Legends ile başlayarak başka oyunları ağırlamaya da hazır.",
+        "compareCaption": "V1 ile V2 arasında neler değişti",
+        "compare": {
+          "topic": "Alan",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "Web sitesi",
+              "before": "Laravel ve ayrı bir Rust API",
+              "after": "Tek bir projede Next.js ve TypeScript"
+            },
+            "database": {
+              "topic": "Veritabanı",
+              "before": "MySQL ve MariaDB",
+              "after": "PostgreSQL, turnuva katılımları etrafında yeniden kurulan bir modelle"
+            },
+            "api": {
+              "topic": "API",
+              "before": "Belgelenmiş, anahtarlar yetkili ekip tarafından veriliyordu",
+              "after": "Self servis herkese açık anahtarlar, birden fazla sürüm ve webhook'lar"
+            },
+            "brackets": {
+              "topic": "Eşleşme ağaçları",
+              "before": "Siteye gömülü",
+              "after": "Bağımsız, yayımlanmış ve yeniden kullanılabilir bir motor"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "Ayrı bir web sitesi",
+              "after": "Arama, filtre ve dışa aktarma ile siteye entegre"
+            },
+            "clarity": {
+              "topic": "Anlaşılırlık",
+              "before": "Bazen bulması zor olan bilgiler",
+              "after": "Önemli olanın hemen göründüğü, daha iyi yapılandırılmış sayfalar"
+            },
+            "speed": {
+              "topic": "Hız",
+              "before": "Seni bekletebilen ağır sayfalar",
+              "after": "Gözle görülür biçimde daha hızlı bir site"
+            },
+            "ux": {
+              "topic": "Deneyim",
+              "before": "Öncelik veriyi göstermekti",
+              "after": "Telefonda da bilgisayarda da kullanıcı deneyimine gerçek özen"
+            }
+          }
+        },
+        "timelineTitle": "O günden beri hiç durmadık",
+        "timeline": {
+          "foundations": {
+            "date": "Ekim 2026",
+            "title": "V2'nin temelleri",
+            "body": "Liquipedia içe ve dışa aktarma, dört yeni dil ve kendi paketine taşınan eşleşme ağacı motoru."
+          },
+          "open": {
+            "date": "Ekim 2026 sonu",
+            "title": "Verilerin açılması",
+            "body": "OpenData portalı geri döndü, artık siteye entegre, self servis herkese açık anahtarlar ve iş ortakları için webhook'larla."
+          },
+          "tools": {
+            "date": "Kasım 2026",
+            "title": "İzleme araçları",
+            "body": "GCS Rating, Discord botu, kadro takibi ve takımlara gönderilen taleplerin izlenmesi."
+          },
+          "broadcast": {
+            "date": "Aralık 2026",
+            "title": "Canlı yayın",
+            "body": "Eşleşme ağacı widget'ı ve kendi CDN'imizden sunulan oyun görselleri."
+          }
+        },
+        "toolsEyebrow": "İç araçlarımız",
+        "toolsTitle": "Daha iyi çalışmak için geliştirdiklerimiz.",
+        "toolsLead": "Küçük bir ekiple koca bir sahneyi takip etmek ancak tekrarlayan işler için düzgün araçlar varsa mümkün. Kararlar ise insanlarda kalıyor.",
+        "needLabel": "İhtiyaç",
+        "watch": {
+          "tag": "Kadro takibi",
+          "title": "Roster Watch: hiçbir takım değişikliğini kaçırma.",
+          "need": "Gelenler ve gidenler X üzerinde onlarca hesaptan ve birçok dilde duyuruluyor. Hepsini elle okumak sürdürülebilir değil.",
+          "note": "Hiçbir şey otomatik olarak değiştirilmez: yapay zekâ işaretler, bir kişi kontrol edip sayfayı düzenler.",
+          "aiLink": "Yapay zekâyı nasıl kullanıyoruz",
+          "steps": {
+            "collect": {
+              "title": "Toplama",
+              "body": "Günde bir kez, takip edilen takım hesaplarının yeni tweetlerini çekiyoruz."
+            },
+            "filter": {
+              "title": "Kurala dayalı ayıklama",
+              "body": "Diğer oyunlar, promosyonlar ve bariz gürültü, hiçbir yapay zekâ çağrılmadan ayrılır."
+            },
+            "classify": {
+              "title": "Yapay zekâ ile ayıklama",
+              "body": "Geri kalanlar, adı geçen kişilerle birlikte üç gruba ayrılır: kadro, kontrol edilecek ya da konu dışı."
+            },
+            "translate": {
+              "title": "Çeviri",
+              "body": "İncelenecek tweetler gerektiğinde İngilizceye çevrilir."
+            },
+            "review": {
+              "title": "İnsan onayı",
+              "body": "Yetkili ekip kartları inceler, sayfayı günceller ya da sınıflandırmayı düzeltir."
+            },
+            "publish": {
+              "title": "Duyurma",
+              "body": "Onaylanan değişiklik webhook ile iş ortaklarına ve abone Discord kanallarına gönderilir."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests: topluluk düzeltir, ekip kontrol eder.",
+          "need": "Bir hatayı ilk fark edenler oyuncular, takımlar ve taraftarlar. Discord'da kaybolan bir mesajdan daha iyisini hak ediyorlardı.",
+          "note": "Her madde kendi başına değerlendirilir: iyi bir düzeltme, başka biri reddedildi diye kaybolmaz.",
+          "steps": {
+            "suggest": {
+              "title": "Öner",
+              "body": "Giriş yapmış bir kişi, takım ya da oyuncu sayfasından değişiklik önerir: profil, sosyal medya, kadro, logo ya da fotoğraf."
+            },
+            "diff": {
+              "title": "Karşılaştır",
+              "body": "Talep, önceki ve sonraki hâliyle saklanır. Sitede henüz hiçbir şey değişmez."
+            },
+            "review": {
+              "title": "İncele",
+              "body": "Ekip maddeleri tek tek onaylar ya da reddeder ve kişiyle özel bir konu üzerinden konuşabilir."
+            },
+            "apply": {
+              "title": "Uygula",
+              "body": "Onaylananlar uygulanır ve kişi talebin durumunu hesabından takip eder."
+            }
+          }
+        },
+        "requests": {
+          "tag": "Takımlara talepler",
+          "title": "Team Requests: bilgiyi kaynağından al.",
+          "need": "Eksik bir logo ya da şüpheli bir kadro çoğu zaman takıma yazarak çözülür, yeter ki kime yazacağını bil ve aynı şeyi iki kez yapma.",
+          "note": "Bekleyen ve tamamlanan talepler paylaşılır, böylece bir takıma birden fazla kişi ulaşmaz.",
+          "steps": {
+            "suggest": {
+              "title": "Tespit et",
+              "body": "Araç, yakın zamanda oynamış ve henüz iletişime geçilmemiş takımları önerir."
+            },
+            "check": {
+              "title": "Kontrol et",
+              "body": "Logo, sosyal medya, kadro ve kadroda yer almadan oynayan kişiler."
+            },
+            "message": {
+              "title": "Yaz",
+              "body": "Mesaj, doğrulanacak noktalar ve güncel kadro ile hazırlanır."
+            },
+            "track": {
+              "title": "Takip et",
+              "body": "Talep ele alınana kadar beklemede kalır."
+            }
+          }
+        },
+        "othersTitle": "Atölyede ayrıca",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Riot, espor devresi dışındaki maçları yalnızca üç ay saklıyor. Relay sistemimiz bunları depolar ve yeniden oynanan maçları birleştirir."
+          },
+          "liquipedia": {
+            "title": "Liquipedia köprüsü",
+            "body": "Turnuva ve profillerin içe aktarımı ile transferler, turnuvalar ve maçlar için herkese açık wikicode dışa aktarımı."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "Eşleşme ağaçlarını üreten, sıralayan ve görüntüleyen, MIT lisansıyla yayımlanan motorumuz."
+          },
+          "duplicates": {
+            "title": "Yinelenen kayıtlar ve birleştirme",
+            "body": "Aynı kişiye ya da takıma ait iki sayfayı tespit edip geçmişi kaybetmeden birleştir."
+          }
+        },
+        "dataEyebrow": "Açık veri",
+        "dataTitle": "Sahnenin verisi sahneye de aittir.",
+        "dataLead": "Herkesin rakamlarımızı kontrol edebilmesini, yeniden kullanabilmesini ve onlarla bir şeyler inşa edebilmesini istiyoruz. Ne yapmak istediğine göre üç giriş yolu var.",
+        "available": "Kullanımda",
+        "coming": "Yakında",
+        "access": {
+          "portal": {
+            "title": "OpenData portalı",
+            "body": "Tarayıcında gez, ara, filtrele ve sırala, ardından JSON olarak indir. Tek satır kod gerekmez.",
+            "link": "Portalı aç"
+          },
+          "api": {
+            "title": "Herkese açık API",
+            "body": "Bir web sitesi, bot ya da analiz bağlamak için. Her GC Stats hesabı birkaç saniyede ücretsiz bir anahtar oluşturabilir.",
+            "link": "Belgeleri oku"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "Gündelik dille bir soru sor ya da sorgunu elle oluştur, tabloyu veya grafiği al. Yeniden geliştiriliyor."
+          }
+        },
+        "datasetsTitle": "Portalda altı veri seti",
+        "datasets": {
+          "tournaments": {
+            "title": "Turnuvalar",
+            "body": "Tarihler, bölge, kategori, ödül havuzu, organizasyon."
+          },
+          "teams": {
+            "title": "Takımlar",
+            "body": "Ülke, kadro büyüklüğü, maçlar, sosyal medya."
+          },
+          "players": {
+            "title": "Oyuncular ve teknik kadro",
+            "body": "Ülke, güncel takım ve rol, sosyal medya."
+          },
+          "matches": {
+            "title": "Maçlar",
+            "body": "Turnuva, aşama, takımlar, skor, program."
+          },
+          "maps": {
+            "title": "Haritalar",
+            "body": "Skor, kazanan ve taraf bazında rauntlar."
+          },
+          "scoreboards": {
+            "title": "Skor tabloları",
+            "body": "Ajan, ACS, ADR, KAST, clutch'lar, çoklu öldürmeler."
+          }
+        },
+        "codeTitle": "Tek bir istek yeterli",
+        "codeLabel": "GC Stats API'sine örnek istek",
+        "webhooksTitle": "İş ortakları için webhook'lar",
+        "webhooksBody": "API'yi sürekli sorgulamak yerine iş ortağı anahtarları, bir maç, turnuva, takım, oyuncu ya da kadro değiştiğinde imzalı bir çağrı alır. Başarısız teslimatlar yeniden denenir.",
+        "rulesTitle": "Açık, ama net sınırlarla",
+        "rulesBody": "Yalnızca zaten herkese açık veriler sunulur: hesap, iletişim bilgisi ya da özel alan yoktur. Verilerin kumar, dezenformasyon, nefret içerikli veya yasa dışı platformlarda kullanılması kesinlikle yasaktır ve yoğunluk olduğunda öncelik web sitesindedir.",
+        "impactEyebrow": "Topluluk",
+        "impactTitle": "Faydalı ve topluluğa kulak veren.",
+        "impactLead": "GC Stats sahneyi ayakta tutan insanlara hizmet eder ve onlarla birlikte inşa edilir.",
+        "impact": {
+          "casters": {
+            "title": "Spikerler",
+            "body": "Yayınlarını takım geçmişiyle hazırlar ve widget'larla görsel olarak zenginleştirir."
+          },
+          "prep": {
+            "title": "IGL'ler ve koçlar",
+            "body": "Maçlara hazırlanır: oynanan haritalar, kompozisyonlar ve rakip eğilimleri."
+          },
+          "teams": {
+            "title": "Takımlar ve oyuncular",
+            "body": "Rakipleri inceler, gelişimlerini takip eder ve fark edilir."
+          },
+          "fans": {
+            "title": "Taraftarlar",
+            "body": "Turnuvaları takip eder, pick'em oynar ve sonuçları Discord'da alır."
+          }
+        },
+        "principlesEyebrow": "Taahhütlerimiz",
+        "principlesTitle": "Yakından inceleyebileceğin bir proje.",
+        "principlesLead": "GC Stats kâr amacı gütmeyen bir topluluk projesidir. Şeffaflık ürünün bir parçasıdır.",
+        "principles": {
+          "code": {
+            "title": "Herkese açık kod",
+            "body": "Kod GitHub'da okunabilir, herkes hata bildirebilir ya da iyileştirme önerebilir. Kullanımı lisansımıza tabidir."
+          },
+          "hosting": {
+            "title": "İsviçre'de barındırılıyor",
+            "body": "Sunucular ve veritabanı Infomaniak'ta, şifreli yedekler Exoscale'de."
+          },
+          "privacy": {
+            "title": "Reklam yok, izleyici yok",
+            "body": "Veri satışı yok, takip çerezi yok, yalnızca sitenin çalışması için gerekli olanlar var."
+          },
+          "money": {
+            "title": "Yayımlanan hesaplar",
+            "body": "Gelir ve giderler Şeffaflık sayfasından incelenebilir."
+          }
+        },
+        "transparencyLink": "GC Stats Şeffaflık sayfasını gör",
+        "githubLink": "Kodu GitHub'da gör",
+        "nextEyebrow": "Sırada ne var",
+        "nextTitle": "V2 bir varış noktası değil.",
+        "nextLead": "GC Stats'ı geliştirmeye devam etmek ve onu kullananlarla birlikte iyileştirmek istiyoruz.",
+        "nextBody": "Yeni özellikler, aldığımız geri bildirimler dikkate alınarak ekip tarafından tartışılır ve oylanır. Büyük kararlarda ya da tereddüt ettiğimizde Discord veya X üzerinden topluluğun görüşünü alırız.",
+        "joinTitle": "Sen de katılmak ister misin?",
+        "join": {
+          "fix": {
+            "title": "Bir sayfayı düzelt",
+            "body": "“Düzenleme öner” düğmesi her takım ve oyuncu sayfasında bulunur."
+          },
+          "publish": {
+            "title": "Yazılarını yayımla",
+            "body": "Medya kuruluşları ve bağımsız yazarlar haber bölümüne katılabilir."
+          },
+          "build": {
+            "title": "Verilerimizle bir şeyler yap",
+            "body": "Herkese açık bir anahtar oluştur ya da webhook almak için iş ortağı anahtarı iste."
+          },
+          "contribute": {
+            "title": "Koda katkıda bulun",
+            "body": "Hata bildir, öneri sun, depolarımıza pull request aç."
+          }
+        },
+        "ctaTitle": "Verileri kendin kontrol et.",
+        "ctaBody": "Yanlış ya da eksik bir şey mi var, yoksa bir fikrin mi? Bize yaz.",
+        "listenTitle": "Bir şeye mi ihtiyacın var? Buradayız.",
+        "listenBody": "Spikerler de organizasyonlar da bizden yeni özellikler istedi, biz de geliştirip yayına aldık. Bir maça hazırlanmak, bir yayın üretmek ya da turnuvanı yürütmek için eksik bir şey varsa bize söyle: onu geliştirebiliriz.",
+        "listenLink": "Discord'da konuşalım",
+        "roadmapEyebrow": "Yol haritası 2027",
+        "roadmapTitle": "2027 için hazırladıklarımız.",
+        "roadmapLead": "Bu yılki çalışmalarımız. Sıra ve içerik geri bildirimlerine göre değişebilir.",
+        "planned": "Planlandı",
+        "studying": "İnceleniyor",
+        "roadmap": {
+          "explorer": {
+            "title": "Data Explorer geri dönüyor",
+            "body": "Verilerimizi kullanmanın basit bir yolu."
+          },
+          "lol": {
+            "title": "League of Legends'a genişleme",
+            "body": "GC Stats'ı ikinci bir oyuna taşıyoruz."
+          },
+          "widgets": {
+            "title": "Daha fazla widget",
+            "body": "Veto, maç sonucu, oyun içi katman ve diğerleri."
+          },
+          "twitch": {
+            "title": "Twitch botu",
+            "body": "Sıradaki maçlarını, güncel takımını ve daha fazlasını doğrudan sohbette göster."
+          },
+          "vods": {
+            "title": "VOD merkezi",
+            "body": "Haritaya, takıma ya da turnuvaya göre VOD bul. Yayıncılarla yapılacak anlaşmalara bağlı."
+          },
+          "livedata": {
+            "title": "Live Data",
+            "body": "Bir maçı oynanırken takip et: skor, rauntlar, öldürmeler ve ekonomi, canlı olarak."
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "Valorant Game Changers için yetenek arama platformu: oyuncular takımını, takımlar oyuncusunu bulur.",
+        "aboutEyebrow": "Proje",
+        "aboutTitle": "Takım bulmak şansa bağlı olmamalı.",
+        "aboutBody": "GC Scouting, Game Changers oyuncularının ve takımlarının aradıklarını paylaştığı bir platform: takım (LFT), oyuncu (LFP), teknik kadro üyesi (LFS) ya da organizasyon (LFO). Her şey Discord sunucularına ve sosyal medyaya dağılmak yerine tek bir yerde durur.",
+        "aboutBody2": "GC Stats'ın doğal devamı: turnuva verileri kimin nerede oynadığını zaten net biçimde gösteriyor, GC Scouting de bunu insanları buluşturmanın bir yoluna dönüştürüyor. Gerekenden fazlası yok: iki herkese açık sayfa ve bir ilan formu.",
+        "goalEyebrow": "Hedefimiz",
+        "goalTitle": "Sahneye katılmayı kolaylaştırmak.",
+        "goalBody": "Hedefimiz, her Game Changers oyuncusuna ve takımına bulunabilmenin basit bir yolunu sunmak. Bir ilan yazmak bir dakika sürer ve doğru profili arayan herkes onu okuyabilir, sıralayabilir ve filtreleyebilir.",
+        "goalBody2": "İlanlarda önemli ayrıntılar yer alır: rank, roller, ajanlar, diller, bölge ve müsaitlik. Filtreler tamamen özelleştirilebilir ve sonraki ziyaretlerde hatırlanır, böylece yalnızca seni ilgilendirenlere bakarsın.",
+        "goalBody3": "İlanların süresi 10 gün sonra dolar, böylece liste her zaman gerçekten arayışta olanları yansıtır, çoktan doldurulmuş teklifleri değil.",
+        "objectivesEyebrow": "Amaçlar",
+        "objectivesTitle": "İlan ilan peşinden gittiğimiz şeyler.",
+        "objectives": {
+          "simple": {
+            "title": "Sade kalmak",
+            "body": "Birkaç sayfa ve tek bir form. Hesap labirenti yok, birini bulmanın önüne geçen özellik yok."
+          },
+          "reliable": {
+            "title": "Profillere güvenmek",
+            "body": "Doğrulanmış profiller ve GC Stats'tan gelen veriler, böylece bir oyuncu hakkında okuduğun şey gerçek olur."
+          },
+          "free": {
+            "title": "Ücretsiz kalmak",
+            "body": "Herkes için ücretsiz, paralı öne çıkarma yok, ilanlar paraya göre sıralanmaz."
+          },
+          "community": {
+            "title": "Sahneyi dinlemek",
+            "body": "İlgili oyuncu ve takımlarla birlikte geliştirilir ve onların geri bildirimleriyle iyileştirilir."
+          }
+        },
+        "featuresEyebrow": "Özellikler",
+        "featuresTitle": "Doğru eşleşmeyi bulmak için her şey.",
+        "featuresBody": "Platformun bugün sundukları ve sırada gelenler.",
+        "features": {
+          "types": {
+            "title": "Dört ilan türü",
+            "body": "LFT, LFP, LFS ve LFO, her biri kendine uygun alanlarla."
+          },
+          "filters": {
+            "title": "Filtreler ve sıralama",
+            "body": "Bölge, dil, rank, rol ve daha fazlası. Filtrelerin cihazında saklanır."
+          },
+          "tierlist": {
+            "title": "Ajan tier listesi",
+            "body": "Oyuncular ajanlarını bir bakışta okunabilen bir tier listesi olarak gösterir."
+          },
+          "bot": {
+            "title": "Discord bildirimleri",
+            "body": "Bir bot, seçtiğin filtrelere göre yeni ilanları sunucunda paylaşır."
+          }
+        },
+        "ctaTitle": "Takım ya da oyuncu mu arıyorsun?",
+        "ctaBody": "İlan vermek ya da ilanlara göz atmak için siteye git.",
+        "visit": "scouting.gc-stats.app adresini ziyaret et",
+        "join": "Discord'a katıl",
+        "reworkTitle": "Proje baştan sona yenileniyor.",
+        "reworkBody": "GC Scouting'i sıfırdan yeniden geliştiriyoruz. Mevcut sitede gördüklerin değişecek, bu süreçte bazı özellikler kullanılamayabilir ya da farklı çalışabilir."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Sponsorlarımız",
+    "title": "Onlar buna inanıyor.",
+    "lead": "Osthelia'nın ücretsiz ve bağımsız kalmasına yardımcı olan kişi ve kuruluşlara teşekkürler.",
+    "tier": "İş ortağı",
+    "logoAlt": "{name} logosu",
+    "visit": "{name} web sitesini ziyaret et",
+    "bandTitle": "Bağımsız kalmamıza yardım etmek ister misin?",
+    "bandBody": "İster iş ortaklığı ister bağış olsun, her destek toplulukları ödeme yapmaya zorlamamamızı sağlar.",
+    "becomePartner": "İş ortağı ol",
+    "empty": "Henüz sponsor yok. Osthelia'yı destekleyen ilk kişi sen ol.",
+    "support": "Bizi destekle"
+  },
+  "contact": {
+    "eyebrow": "İletişim",
+    "title": "Daha iyi bir şeyler inşa edelim.",
+    "lead": "Bir fikrin mi var, yardım etmek mi istiyorsun, yoksa bir konuda yanıldığımızı mı söylemek istiyorsun? Birçok şeyi hâlâ keşfediyoruz, zaten işin özü de bu.",
+    "byEmail": "E-posta ile",
+    "form": {
+      "name": "Ad",
+      "namePlaceholder": "Adın",
+      "email": "E-posta",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Konu",
+      "subjectPlaceholder": "Bir konu seç",
+      "subjects": {
+        "projects": "Projelerimiz",
+        "partnership": "İş ortaklığı",
+        "volunteering": "Gönüllülük",
+        "other": "Diğer talep"
+      },
+      "message": "Mesaj",
+      "messagePlaceholder": "Bize her şeyi anlat…",
+      "messageHint": "En az 20 karakter.",
+      "required": "<star>*</star> ile işaretli alanlar zorunludur. Verilerin yalnızca sana yanıt vermek için kullanılır.",
+      "submit": "Mesajı gönder",
+      "sending": "Gönderiliyor…",
+      "errorSummary": "Göndermeden önce {count, plural, one {# alanı düzelt} other {# alanı düzelt}}.",
+      "errors": {
+        "name": "Lütfen adını gir.",
+        "nameTooLong": "Adın en fazla 200 karakter olabilir.",
+        "emailRequired": "Lütfen e-posta adresini gir.",
+        "emailInvalid": "Geçersiz e-posta adresi (ör. name@domain.com).",
+        "emailTooLong": "E-posta adresin en fazla 320 karakter olabilir.",
+        "subject": "Lütfen bir konu seç.",
+        "message": "Mesajın en az 20 karakter olmalı.",
+        "messageTooLong": "Mesajın en fazla 1000 karakter olabilir."
+      },
+      "rateLimited": "Kısa sürede çok fazla mesaj gönderildi. Lütfen birkaç dakika sonra tekrar dene.",
+      "sendFailed": "Mesaj gönderilemedi. Birazdan tekrar dene ya da bize doğrudan e-posta gönder.",
+      "successTitle": "Mesaj gönderildi",
+      "successBody": "Teşekkürler! En kısa sürede sana dönüş yapacağız.",
+      "another": "Başka bir mesaj gönder",
+      "honeypot": "Boş bırak"
+    },
+    "discord": "Discord",
+    "discordValue": "Sunucumuza katıl"
+  },
+  "footer": {
+    "title": "Alt bilgi",
+    "tagline": "Topluluğuyla birlikte kurulan bağımsız bir girişim. Daha iyi bir espor için.",
+    "association": "Dernek",
+    "projects": "Projeler",
+    "information": "Bilgi",
+    "social": "Sosyal medya",
+    "contact": "İletişim",
+    "recruitment": "Ekibe katılım / Katkı",
+    "legal": "Yasal bildirim",
+    "aiUsage": "Yapay zekâ kullanımı",
+    "privacy": "Gizlilik",
+    "copyright": "© {year} Osthelia. Daha iyi bir espor için.",
+    "support": "Bizi destekle",
+    "finance": "Mali durum",
+    "ecology": "Ekoloji"
+  },
+  "comingSoon": {
+    "eyebrow": "Yakında",
+    "title": "Bu sayfa yakında geliyor.",
+    "body": "Sayfayı sitenin yenilenmesi kapsamında hazırlıyoruz.",
+    "back": "Ana sayfaya dön"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Bu sayfa mevcut değil ya da taşınmış."
+  },
+  "support": {
+    "title": "Osthelia'yı destekle",
+    "lead": "Osthelia sayende ücretsiz ve bağımsız kalıyor. Sana uygun platformu seç.",
+    "close": "Kapat",
+    "unavailable": "Yakında",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Dernekler için tasarlanmış bir platform üzerinden kâr amacı gütmeyen derneğimize bağış.",
+      "fee": "Komisyon yok"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "Taahhüt gerektirmeyen, tek seferlik ya da aylık bağış.",
+      "fee": "%2,90 + 0,35 €"
+    }
+  },
+  "team": {
+    "eyebrow": "Dernek",
+    "title": "Ekip",
+    "lead": "Boş zamanlarında ve espor sevgisiyle Osthelia'yı ve projelerini ayakta tutan gönüllüler.",
+    "categories": {
+      "executive": "Yönetim kurulu",
+      "communication": "İletişim",
+      "editors": "Espor editörleri"
+    },
+    "roles": {
+      "president": "Başkan",
+      "coPresident": "Eş başkan",
+      "communityManager": "Topluluk yöneticisi",
+      "valorantEditor": "Valorant editörü",
+      "lolEditor": "LoL editörü"
+    },
+    "socialsOf": "{name} bağlantıları",
+    "joinTitle": "Bize katılmak ister misin?",
+    "joinBody": "Osthelia topluluğu tarafından inşa ediliyor. El atmak istersen büyük ihtimalle sana da bir yer vardır.",
+    "joinCta": "Ekibe katılım ve katkı",
+    "bios": {
+      "lacy": "Her zamanki gibi işsiz.",
+      "miraeuw": "Ara vermiş GC oyuncusu.\nTSK'nın Valorant menajeri.",
+      "mamy-qoqo": "HellySport GC'nin IGL'i ve espor alanında zihinsel performans koçu."
+    }
+  },
+  "recruitment": {
+    "eyebrow": "Dernek",
+    "title": "Ekibe katılım",
+    "lead": "Osthelia gönüllüler tarafından yürütülüyor. İnandığımız esporu inşa etmeye yardım etmek istersen büyük ihtimalle sana da bir yer vardır.",
+    "expectations": {
+      "eyebrow": "Beklentilerimiz",
+      "title": "Özgeçmişe gerek yok, motivasyona var.",
+      "lead": "Geçmişi ne olursa olsun, yaptığımız işte kendini bulan insanlar arıyoruz.",
+      "items": {
+        "passion": {
+          "title": "Tutku",
+          "body": "Espora tutkuyla bağlısın ve ona katkıda bulunmak istiyorsun."
+        },
+        "values": {
+          "title": "Değerlerimiz",
+          "body": "Kapsayıcılık, etik, hakkaniyet, şeffaflık, ekoloji ve gizlilik: bunları paylaşıyorsun ve çalışma biçiminde de görülüyor."
+        },
+        "pace": {
+          "title": "Kendi hızında katılım",
+          "body": "Herkes gönüllü ve Osthelia dışında bir hayatı var. Beklediğimiz saat sayısı değil, güvenilirlik ve iletişim."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Nasıl başvurulur",
+      "title": "Basit bir başvuru, birkaç satır yeter.",
+      "lead": "Hangisini tercih edersen formu ya da Discord'u kullan. Açık başvurular her zaman memnuniyetle karşılanır.",
+      "steps": {
+        "choose": {
+          "title": "Bir pozisyon seç",
+          "body": "Aşağıdaki listeden açık bir pozisyon bul ya da listede olmayan bir rol öner."
+        },
+        "write": {
+          "title": "Kendini tanıt",
+          "body": "Kim olduğunu, seni neyin motive ettiğini ve ne katmak istediğini anlat. Birkaç satır yeterli."
+        },
+        "talk": {
+          "title": "Konuşalım",
+          "body": "Sohbet etmek için kısa sürede sana döneriz, ardından seni ekiple ve projelerle tanıştırırız."
+        }
+      },
+      "bandTitle": "Bize nereden ulaşabilirsin",
+      "bandBody": "Formla ({email} adresine gönderilir) ya da doğrudan Discord sunucumuzdan.",
+      "mail": "E-posta ile başvur",
+      "discord": "Discord'a katıl"
+    },
+    "form": {
+      "title": "Başvur",
+      "position": "Pozisyon",
+      "spontaneous": "Açık başvuru",
+      "message": "Kendini tanıt",
+      "messagePlaceholder": "Kim olduğun, seni neyin motive ettiği, ne katmak istediğin…",
+      "submit": "Başvurumu gönder",
+      "sendFailed": "Başvuru gönderilemedi. Birazdan tekrar dene ya da bize {email} adresinden yaz.",
+      "successTitle": "Başvuru gönderildi",
+      "successBody": "Teşekkürler! En kısa sürede sana dönüş yapacağız.",
+      "done": "Kapat",
+      "errors": {
+        "position": "Bu pozisyon artık açık değil, lütfen başka birini seç.",
+        "messageTooLong": "Mesajın en fazla {max} karakter olabilir."
+      }
+    },
+    "positions": {
+      "eyebrow": "Açık pozisyonlar",
+      "title": "Şu anda aradıklarımız.",
+      "lead": "Aşağıdaki pozisyonlar bugün açık. Hiçbiri profiline uymuyor mu? Yine de bize yaz.",
+      "empty": "Şu anda açık pozisyon yok, ama açık başvurular memnuniyetle karşılanır.",
+      "unavailable": "Pozisyon listesi yüklenemedi. Birazdan tekrar dene ya da bize doğrudan yaz.",
+      "readMore": "Devamını oku",
+      "close": "Kapat",
+      "apply": "Başvur",
+      "applyMail": "E-posta ile başvur",
+      "applyDiscord": "Discord üzerinden başvur",
+      "areas": {
+        "development": "Geliştirme",
+        "design": "Tasarım",
+        "communication": "İletişim",
+        "editorial": "Yazı ve haber takibi",
+        "community": "Topluluk ve moderasyon"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Dernek",
+    "title": "Şeffaflık",
+    "lead": "Osthelia nasıl geliştiriliyor, barındırılıyor ve finanse ediliyor. Kod, altyapı ve her avro herkese açık.",
+    "dev": {
+      "title": "Geliştirme",
+      "body": "Projelerimizin kaynak kodu açık ve GitHub'da erişilebilir. Herkes inceleyebilir, hata bildirebilir ya da iyileştirme önerebilir.",
+      "body2": "Eklemeler ya da yeni özellikler hakkındaki kararlar, topluluk geri bildirimleri dikkate alınarak, tartışma ve oylamanın ardından ekip tarafından verilir.",
+      "link": "Kaynak kodu görüntüle"
+    },
+    "funding": {
+      "title": "Finansman",
+      "body": "Osthelia kâr amacı gütmeyen bir dernektir. Reklam ve veri satışı olmadan, bağışlarla ve iş ortaklarının desteğiyle ayakta durur.",
+      "body2": "Harcamalar yalnızca projeleri yürütmeye gider: sunucular, alan adları ve araçlar."
+    },
+    "data": {
+      "title": "Toplanan veriler",
+      "body": "Sitenin işleyişiyle ilgili bir nedeni olmayan hiçbir veriyi toplamıyoruz. Sakladığımız kişisel verilerin ayrıntıları gizlilik politikamızda yer alır."
+    },
+    "hosting": {
+      "eyebrow": "Altyapı",
+      "title": "Barındırma",
+      "lead": "Hizmetlerimizi az sayıda sağlayıcı yürütüyor. Topladığımız verileri asla satmadan, kimin neyi barındırdığı tam olarak burada.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Bulut, e-posta ve alan adı",
+        "body": "İsviçreli bir sağlayıcı. Public Cloud sunucularımızı, e-postalarımızı, iç dosyalarımızı ve alan adımızın yönetimini barındırıyor."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Kendi sunucularımızın yükünü hafifletmek için statik dosyalarımızı ve görsellerimizi dünya genelindeki sunucularda önbelleğe alır. CDN hiçbir IP adresi toplamayacak şekilde ayarlanmıştır."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Harici yedekler",
+        "body": "Veritabanlarımızın ve dosyalarımızın İsviçre'de saklanan günlük şifreli yedeği. Her yedek 30 gün boyunca değiştirilemez, ardından silinir."
+      },
+      "why": {
+        "title": "Neden Infomaniak ve İsviçre",
+        "p1": "Gizlilik açısından İsviçre koruyucu bir yasal çerçeve sunuyor: federal veri koruma yasası kişisel verilerin nasıl toplanıp kullanılacağını sıkı biçimde düzenliyor ve ülke ne ABD hukukuna ne de Avrupa Birliği gözetim yasalarına tabi. Sunucularımızı, e-postalarımızı ve dosyalarımızı Infomaniak'ta barındırmak, topluluğun verilerini reklamsız ve satışsız biçimde bu koruma altında tutuyor.",
+        "p2": "Ekoloji açısından Infomaniak, veri merkezlerini yenilenebilir elektrikle çalıştırıyor ve sunucuların ısısını binaları ısıtmak için yeniden kullanıyor. Ayak izini azaltan ve bunu açıkça söyleyen bir barındırma sağlayıcısı, desteklemek istediğimiz şeyin ta kendisi.",
+        "noteTitle": "Lacy, Osthelia başkanı",
+        "n1": "Infomaniak, bazı değerlerimi paylaşan İsviçreli bir barındırma sağlayıcısı: gizlilik, ekoloji ve müşterilerine saygı.",
+        "n2": "kDrive ve VPS hizmetlerini zaten kullanıyorum, geçmişte NAS hizmetlerini de kullandım. Osthelia'nın da onlarla çalışması benim için önemliydi. Mümkün olduğunca çok hizmeti orada kurmaya çalışıyorum ve bazıları biraz daha pahalıya gelse de buna değdiğini düşünüyorum.",
+        "n3": "Bunu söylemem için kesinlikle para almıyorum, tam tersine: Google ya da Microsoft'ta Drive ve e-postamız ücretsiz olurdu, oysa Infomaniak'ta kullanıcı başına ayda 1,90 € ödüyorum.",
+        "n4": "Bu tercihi açıklamayı ve özellikle Infomaniak'tan söz etmeyi önemli buldum: az bilinen ama bilinmeyi hak eden bir sağlayıcı. Üstelik ücretsiz bir e-posta kutusu ya da bir OneDrive aboneliği, gerçekte daha fazla ödemeden onlara taşınabilir, hizmet en az o kadar iyidir ve sana, gizliliğine ve gezegenimize asgari bir saygı da gelir."
+      }
+    },
+    "finance": {
+      "eyebrow": "Mali durum",
+      "title": "Her avro ortada",
+      "lead": "Her gelir ve gider herkese açık bir defterde yayımlanır.",
+      "income": "Toplam gelir",
+      "expense": "Toplam gider",
+      "balance": "Bakiye",
+      "ledger": "Hareket defteri",
+      "unavailable": "Defter geçici olarak kullanılamıyor, lütfen birazdan tekrar dene.",
+      "count": "{count, plural, =0 {Hareket yok} one {# hareket} other {# hareket}}",
+      "period": {
+        "label": "Gösterilen dönem",
+        "months": "Son {count} ay",
+        "all": "Tümü"
+      },
+      "pagination": {
+        "label": "Defter sayfaları",
+        "previous": "Önceki sayfa",
+        "next": "Sonraki sayfa",
+        "status": "Sayfa {page} / {total}"
+      },
+      "receipt": "Makbuz",
+      "incomeEntry": "Gelir:",
+      "expenseEntry": "Gider:",
+      "categories": {
+        "infrastructure": "Altyapı",
+        "software": "Yazılım ve lisanslar",
+        "donation": "Bağış"
+      },
+      "from": "Gönderen: {name}",
+      "to": "Alıcı: {name}",
+      "balanceInfo": {
+        "label": "Hesap bakiyesinden ödendi, toplamlara dahil değil",
+        "text": "Sağlayıcıda önceden yüklenmiş bir bakiyeden ödendi. Bu satır şeffaflık için gösteriliyor, ancak giderlere ve bakiyeye dahil edilmiyor (yükleme zaten dahil edilmişti)."
+      },
+      "link": "Mali ayrıntıları gör",
+      "monthIncome": "{month} geliri",
+      "monthExpense": "{month} gideri",
+      "latest": "Son hareketler"
+    },
+    "ecology": {
+      "eyebrow": "Ekoloji",
+      "title": "Karbon ayak izimiz",
+      "lead": "Sunucularımızın ve yapay zekâ kullanımımızın saldığı emisyonların tahmini.",
+      "none": "Henüz tahmin yok.",
+      "link": "Ekoloji ayrıntılarını gör",
+      "unavailable": "Tahmin geçici olarak kullanılamıyor, lütfen kısa süre sonra tekrar dene.",
+      "yearGross": "{year}, sağlayıcı önlemleri hariç",
+      "yearNet": "{year}, sağlayıcı önlemleri dahil",
+      "lastMonth": "{month}, önlemler hariç",
+      "breakdown": "{year} emisyonlarının kaynağı"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Yönetim paneli",
+      "manage": "Yönetim",
+      "overview": "Genel bakış",
+      "sponsors": "Sponsorlar",
+      "positions": "Pozisyonlar",
+      "finance": "Mali durum",
+      "backToSite": "Siteye dön",
+      "cdn": "CDN",
+      "news": "Haberler",
+      "carbon": "Karbon"
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "open": "Ayarları aç",
+      "lead": "Yalnızca bu tarayıcıda geçerlidir.",
+      "theme": "Tema",
+      "themeLight": "Açık",
+      "themeDark": "Koyu",
+      "themeSystem": "Sistem",
+      "language": "Dil",
+      "timezone": "Saat dilimi",
+      "timezoneAuto": "Otomatik ({zone})",
+      "timezoneNow": "Şu anki saat",
+      "density": "Görünüm",
+      "sidebarDensity": "Kenar çubuğu",
+      "densityNormal": "Normal",
+      "densityCompact": "Sıkışık",
+      "densityNormalHint": "Rahat boşluklar, kolay okunur.",
+      "densityCompactHint": "Daha dar boşluklar, ekranda daha fazla satır."
+    },
+    "overview": {
+      "title": "Genel bakış",
+      "lead": "Derneğin durumu bir bakışta.",
+      "balance": "Bakiye",
+      "income": "Gelir",
+      "expenses": "Giderler",
+      "sponsors": "Sponsorlar",
+      "recent": "Son kayıtlar",
+      "recentLead": "En son beş hareket.",
+      "sponsorsTitle": "Sponsorlar"
+    },
+    "error": {
+      "title": "Veriler yüklenemedi",
+      "body": "Veritabanı yanıt vermiyor. Çalıştığını kontrol et, sonra tekrar dene.",
+      "retry": "Tekrar dene"
+    },
+    "common": {
+      "actions": "İşlemler",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "editItem": "Düzenle: {name}",
+      "deleteItem": "Sil: {name}",
+      "moreInfo": "Daha fazla bilgi",
+      "search": "Ara",
+      "choose": "Seç",
+      "add": "Ekle",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor...",
+      "added": "Eklendi.",
+      "saved": "Değişiklikler kaydedildi.",
+      "deleted": "Silindi.",
+      "deleteFailed": "Silme başarısız oldu.",
+      "requiredNote": "Kırmızı yıldızla işaretli alanlar zorunludur."
+    },
+    "delete": {
+      "title": "Silmeyi onayla",
+      "body": "\"{name}\" kalıcı olarak silinecek.",
+      "cancel": "Vazgeç",
+      "confirm": "Sil",
+      "deleting": "Siliniyor..."
+    },
+    "formAlert": {
+      "fields": "Bazı alanlar geçersiz, düzeltip tekrar dene.",
+      "disabled": "Yönetim paneli bu sunucuda devre dışı.",
+      "notFound": "Bu öğe artık mevcut değil, sayfayı yenile.",
+      "failed": "Kaydetme başarısız oldu, birazdan tekrar dene."
+    },
+    "errors": {
+      "required": "Bu alan zorunludur.",
+      "tooLong": "Metin çok uzun.",
+      "invalidUrl": "http:// ya da https:// ile başlayan tam bir adres gir.",
+      "invalidChoice": "Listeden bir değer seç.",
+      "invalidAmount": "En fazla iki ondalık basamaklı pozitif bir tutar gir, örneğin 12,50.",
+      "invalidDate": "Geçerli bir tarih gir.",
+      "invalidSlug": "Ad en az bir harf ya da rakam içermeli.",
+      "duplicate": "Bu değer zaten mevcut.",
+      "invalidEmail": "Geçerli bir e-posta adresi gir, örneğin name@domain.com.",
+      "vatTooHigh": "KDV tutardan yüksek olamaz.",
+      "currencyPair": "Orijinal para birimini ve tutarı birlikte doldur.",
+      "needsAdvancer": "Parayı kimin önden ödediğini belirt.",
+      "invalidFileType": "Desteklenmeyen biçim, PDF, PNG, JPEG ya da WebP kullan.",
+      "fileTooLarge": "Dosya 10 MB'tan büyük.",
+      "notAnonymized": "Kaydetmeden önce makbuzu anonimleştir.",
+      "uploadFailed": "Makbuz yüklenemedi, birazdan tekrar dene.",
+      "invalidImage": "Desteklenmeyen biçim ya da okunamayan görsel, PNG, JPEG ya da WebP kullan.",
+      "invalidLogo": "Desteklenmeyen biçim ya da okunamayan görsel, SVG, PNG, JPEG ya da WebP kullan.",
+      "logoTooSmall": "Görselin en uzun kenarı en az 1000 piksel olmalı.",
+      "logoUploadFailed": "Logo yüklenemedi, birazdan tekrar dene.",
+      "cdnUnavailable": "CDN yapılandırılmamış, logo yüklenemiyor.",
+      "imageUploadFailed": "Görsel yüklenemedi, birazdan tekrar dene.",
+      "invalidFactor": "Pozitif bir sayı gir, örneğin 0,6.",
+      "invalidPeriod": "Bitiş tarihi başlangıç tarihinden sonra ve en fazla üç yıl içinde olmalı.",
+      "invalidPercent": "0 ile 1000 arasında bir yüzde gir."
+    },
+    "sponsors": {
+      "title": "Sponsorlar",
+      "lead": "Ana sayfada gösterilen iş ortakları.",
+      "addTitle": "Sponsor ekle",
+      "editTitle": "Sponsoru düzenle",
+      "empty": "Henüz sponsor yok.",
+      "searchPlaceholder": "Sponsor ara",
+      "columns": {
+        "name": "Ad",
+        "href": "Bağlantı",
+        "description": "Açıklama"
+      },
+      "fields": {
+        "name": "Ad",
+        "href": "Web sitesi bağlantısı",
+        "logo": "Logo",
+        "description": "Açıklama"
+      },
+      "hints": {
+        "logo": "SVG, PNG, JPEG ya da WebP, en fazla 10 MB. Logo yoksa baş harfler gösterilir.",
+        "description": "Markdown desteklenir (kalın yazı, listeler, bağlantılar)."
+      },
+      "removeLogo": "Logoyu kaldır",
+      "keepLogo": "Mevcut logoyu koru"
+    },
+    "positions": {
+      "title": "Pozisyonlar",
+      "lead": "Ekibe katılım sayfasında gösterilen pozisyonlar. Kapalı bir pozisyon burada kalır ama artık herkese görünmez.",
+      "addTitle": "Pozisyon ekle",
+      "editTitle": "Pozisyonu düzenle",
+      "empty": "Henüz pozisyon yok.",
+      "searchPlaceholder": "Pozisyon ara",
+      "allAreas": "Tüm alanlar",
+      "allStatuses": "Tüm durumlar",
+      "columns": {
+        "title": "Başlık",
+        "area": "Alan",
+        "status": "Durum"
+      },
+      "fields": {
+        "title": "Başlık",
+        "description": "Açıklama",
+        "area": "Alan",
+        "status": "Durum"
+      },
+      "hints": {
+        "status": "Sitede yalnızca açık pozisyonlar görünür.",
+        "description": "Markdown desteklenir (kalın yazı, listeler, bağlantılar)."
+      },
+      "statuses": {
+        "open": "Açık",
+        "closed": "Kapalı"
+      },
+      "areas": {
+        "development": "Geliştirme",
+        "design": "Tasarım",
+        "communication": "İletişim",
+        "editorial": "Yazı ve haber takibi",
+        "community": "Topluluk ve moderasyon"
+      }
+    },
+    "finance": {
+      "title": "Mali durum",
+      "lead": "Şeffaflık sayfasında gösterilen gelir ve giderler.",
+      "addTitle": "Kayıt ekle",
+      "editTitle": "Kaydı düzenle",
+      "empty": "Henüz kayıt yok.",
+      "searchPlaceholder": "Kayıt ara",
+      "allTypes": "Tüm türler",
+      "allCategories": "Tüm kategoriler",
+      "columns": {
+        "date": "Tarih",
+        "label": "Başlık",
+        "type": "Tür",
+        "category": "Kategori",
+        "amount": "Tutar",
+        "counterparty": "Sağlayıcı ya da bağışçı",
+        "paymentMethod": "Ödeme",
+        "receipt": "Makbuz",
+        "pieceNumber": "Belge no."
+      },
+      "fields": {
+        "date": "Tarih",
+        "type": "Tür",
+        "category": "Kategori",
+        "amount": "Avro cinsinden tutar, vergi dahil",
+        "label": "Başlık",
+        "description": "Açıklama",
+        "donor": "Bağışçı",
+        "provider": "Sağlayıcı",
+        "party": "Sağlayıcı ya da bağışçı",
+        "paymentMethod": "Ödeme yöntemi",
+        "project": "Proje",
+        "receipt": "Makbuz",
+        "documentNumber": "Sağlayıcının fatura numarası",
+        "documentDate": "Belge tarihi",
+        "vat": "İçindeki KDV",
+        "originalCurrency": "Orijinal para birimi",
+        "originalAmount": "Orijinal tutar",
+        "advancedBy": "Önden ödeyen",
+        "reimbursementStatus": "Geri ödeme",
+        "taxReceiptNumber": "Vergi makbuzu numarası"
+      },
+      "hints": {
+        "amount": "Her zaman pozitif, yönü tür belirler. Tutarı tüm vergiler dahil gir.",
+        "date": "Herkese açık defterde gösterilen ödeme tarihi.",
+        "party": "Listeden seç ya da kişi veya şirket listede yoksa serbest bir ad yaz.",
+        "receipt": "Dosyanın tamamı gizli kalır. Herkese açık defterde yalnızca anonimleştirilmiş sürüm gösterilir.",
+        "documentDate": "Ödeme tarihinden farklıysa faturada yazan tarih.",
+        "vat": "Toplama dahil KDV tutarı, bilinmiyorsa ya da KDV yoksa boş bırak.",
+        "originalCurrency": "Avro dışında bir para birimiyle yapılan ödemeler için.",
+        "advancedBy": "Kendi cebinden ödeyen üyenin adı.",
+        "taxReceiptNumber": "Bağışçıya verilen vergi makbuzunun (Cerfa) sıra numarası.",
+        "documentNumber": "Alınan faturada yazan numara. İç belge numarası (örneğin 2026-0001), belge tarihinin yılına göre otomatik atanır.",
+        "paymentMethod": "Önceden ödenmiş krediden (yükleme) düşülen gider. Herkese açık defterde görünür, ancak ne giderlere ne de bakiyeye dahil edilir."
+      },
+      "types": {
+        "income": "Gelir",
+        "expense": "Gider"
+      },
+      "categories": {
+        "infrastructure": "Altyapı",
+        "software": "Yazılım ve lisanslar",
+        "donation": "Bağış"
+      },
+      "sections": {
+        "entry": "Kayıt",
+        "payment": "Ödeme",
+        "receipt": "Makbuz",
+        "accounting": "Muhasebe ayrıntıları"
+      },
+      "paymentMethods": {
+        "card": "Banka kartı",
+        "transfer": "Havale",
+        "direct_debit": "Otomatik ödeme",
+        "cash": "Nakit",
+        "cheque": "Çek",
+        "paypal": "PayPal",
+        "other": "Diğer",
+        "account_balance": "Hesap bakiyesi"
+      },
+      "projects": {
+        "association": "Dernek",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "Yok",
+        "pending": "Geri ödenecek",
+        "reimbursed": "Geri ödendi"
+      },
+      "allPaymentMethods": "Tüm ödeme yöntemleri",
+      "noCurrency": "Yalnızca avro",
+      "openReceipt": "Makbuzu aç: {name}",
+      "receipt": {
+        "choose": "Dosya seç",
+        "replace": "Dosyayı değiştir",
+        "stored": "Kayıtlı makbuz",
+        "missing": "Eksik",
+        "anonymize": "Anonimleştir",
+        "review": "İncele",
+        "remove": "Dosyayı kaldır",
+        "anonymized": "{count, plural, =0 {Anonimleştirildi, maske yok} one {Anonimleştirildi, # maske} other {Anonimleştirildi, # maske}}",
+        "toAnonymize": "Anonimleştirilecek",
+        "rules": "PDF, PNG, JPEG ya da WebP, en fazla 10 MB.",
+        "invalidFileType": "Desteklenmeyen biçim, PDF, PNG, JPEG ya da WebP kullan.",
+        "fileTooLarge": "Dosya 10 MB'tan büyük."
+      },
+      "redactor": {
+        "title": "Makbuzu kontrol et",
+        "lead": "Belgeden okunan bilgiler vurgulanıp sağda listelenir, gerekirse düzelt, form doğrudan güncellenir. Ardından gizlenecek her bilginin (ad, adres, IBAN, kart numarası) üzerine bir kutu çiz. Kaldırmak için kutuya tıkla. Gizlenen alanlar herkese açık sürümden kalıcı olarak silinir.",
+        "failed": "Bu dosya okunamadı. Korumalı ya da hasarlı olmadığını kontrol et.",
+        "tooLong": "Bu belge tamamen kontrol edilemeyecek kadar uzun (en fazla 8 sayfa). Böl ya da daha kısa bir sürümünü gönder.",
+        "removeMask": "Bu maskeyi kaldır",
+        "undo": "Geri al",
+        "clear": "Tümünü temizle",
+        "count": "{count, plural, =0 {Maske yok} one {# maske} other {# maske}}",
+        "apply": "Herkese açık sürümü onayla",
+        "applying": "Oluşturuluyor...",
+        "scanningFile": "Belge okunuyor ve inceleniyor...",
+        "detected": "Algılandı",
+        "panelTitle": "Makbuz bilgileri",
+        "panelLead": "Nereden okunduğunu görmek için bir alanın üzerine gel. Yalnızca formun boş alanları dolduruldu.",
+        "scanning": "İnceleniyor...",
+        "found": "{count, plural, one {# öğe algılandı} other {# öğe algılandı}}",
+        "nothingFound": "Hiçbir şey algılanmadı. Okuma metin içeren PDF'lerde çalışır, fotoğraf ya da taramalarda çalışmaz, alanları burada doldur."
+      },
+      "manageParties": "Sağlayıcılar ve bağışçılar"
+    },
+    "select": {
+      "placeholder": "Seç",
+      "search": "Ara...",
+      "empty": "Sonuç yok.",
+      "idle": "Aramak için yaz.",
+      "loading": "Yükleniyor...",
+      "custom": "Diğer...",
+      "customPlaceholder": "Bir değer yaz",
+      "backToList": "Listeye dön",
+      "openLink": "Bağlantıyı aç"
+    },
+    "lastUpdated": {
+      "label": "Güncellendi: {time}",
+      "justNow": "az önce",
+      "never": "Hiç güncellenmedi"
+    },
+    "widgets": {
+      "previous": "Önceki sayfa",
+      "next": "Sonraki sayfa",
+      "sponsors": {
+        "partner": "İş ortağı",
+        "empty": "Henüz sponsor yok."
+      }
+    },
+    "parties": {
+      "title": "Sağlayıcılar ve bağışçılar",
+      "lead": "Derneğin ödeme yaptığı ya da ödeme aldığı kişi ve şirketler, her kayıtta yeniden kullanılır.",
+      "addTitle": "Sağlayıcı ya da bağışçı ekle",
+      "editTitle": "Kaydı düzenle",
+      "empty": "Henüz kayıt yok.",
+      "searchPlaceholder": "Kayıt ara",
+      "allKinds": "Tüm türler",
+      "columns": {
+        "name": "Ad",
+        "kind": "Tür",
+        "publicName": "Herkese açık ad",
+        "contact": "İletişim"
+      },
+      "fields": {
+        "kind": "Tür",
+        "name": "Ad",
+        "firstName": "Ad",
+        "lastName": "Soyad",
+        "nickname": "Takma ad",
+        "donorType": "Profil",
+        "website": "Web sitesi",
+        "email": "E-posta",
+        "address": "Posta adresi",
+        "taxId": "Yasal kimlik numarası",
+        "showNamePublicly": "Adı herkese açık göster"
+      },
+      "hints": {
+        "nickname": "Herkese açık defterde ad ve soyadın baş harfi yerine gösterilir.",
+        "taxId": "SIRET, KDV numarası ya da herhangi bir yasal kimlik numarası.",
+        "address": "Vergi makbuzu için gereklidir.",
+        "showNamePublicly": "Kapalıyken bu bağışçının bağışları herkese açık defterde anonim görünür."
+      },
+      "kinds": {
+        "provider": "Sağlayıcı",
+        "donor": "Bağışçı"
+      },
+      "donorTypes": {
+        "individual": "Bireysel",
+        "company": "Şirket"
+      },
+      "alwaysPublic": "Her zaman gösterilir",
+      "anonymous": "Anonim"
+    },
+    "file": {
+      "choose": "Görsel seç",
+      "change": "Değiştir",
+      "remove": "Dosyayı kaldır"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "cdn.osthelia.org üzerinden sunulan oyun görselleri ve proje logoları. Değiştirilen dosyalar 30 güne kadar önbellekte kalabilir.",
+      "notConfigured": "Depolama yapılandırılmamış, S3 değişkenlerini ayarla ve sunucuyu yeniden başlat.",
+      "unreachable": "Depolama yanıt vermiyor, S3 kimlik bilgilerini kontrol et ve sayfayı yenile.",
+      "section": "Bölüm",
+      "category": "Kategori",
+      "categories": {
+        "agents": "Ajanlar",
+        "maps": "Haritalar",
+        "utilities": "Ajan yetenekleri",
+        "weapons": "Silahlar",
+        "wins": "Raunt sonları",
+        "champions": "Şampiyonlar",
+        "roles": "Roller",
+        "scoreboard": "Skor tablosu"
+      },
+      "addTitle": "Öğe ekle ya da değiştir",
+      "editTitle": "{name} görsellerini değiştir",
+      "editLead": "Yalnızca seçilen görseller değiştirilir.",
+      "replace": "Değiştir",
+      "confirmReplaceTitle": "Görselleri değiştir",
+      "confirmReplaceBody": "\"{name}\" zaten mevcut, seçilen görseller CDN'dekilerin üzerine yazılacak.",
+      "fields": {
+        "name": "Ad"
+      },
+      "hints": {
+        "name": "Dosya adı bundan oluşturulur, boşluk ve aksan içermez.",
+        "nameNested": "Eğik çizgiyle ayrılmış klasör ve dosya, örneğin jett/ability1."
+      },
+      "fileName": "Dosya adı: {name}",
+      "existing": "\"{name}\" zaten mevcut, görselleri değiştirilecek.",
+      "slots": {
+        "icon": "Simge",
+        "artwork": "İllüstrasyon",
+        "splash": "Harita görseli",
+        "minimap": "Mini harita",
+        "image": "Görsel"
+      },
+      "slotHints": {
+        "icon": "WebP'ye dönüştürülür, en fazla 256 piksel.",
+        "artwork": "WebP'ye dönüştürülür, en fazla 1600 piksel.",
+        "splash": "Simgeyi (640 piksel) ve illüstrasyonu (1920 piksel) oluşturur.",
+        "minimap": "Kuşbakışı görünüm, en fazla 1024 piksel.",
+        "image": "Orijinal boyutunda WebP'ye dönüştürülür."
+      },
+      "folders": {
+        "icon": "simge",
+        "artwork": "illüstrasyon",
+        "minimap": "mini harita"
+      },
+      "openFile": "Aç: {name}",
+      "missingFile": "Eksik dosya: {name}",
+      "columns": {
+        "name": "Ad",
+        "files": "Görseller",
+        "status": "Durum",
+        "updatedAt": "Son güncelleme"
+      },
+      "status": {
+        "all": "Tüm durumlar",
+        "complete": "Tamam",
+        "incomplete": "Eksik"
+      },
+      "searchPlaceholder": "Ad ara",
+      "empty": "Henüz dosya yok.",
+      "sync": {
+        "title": "Otomatik güncelleme",
+        "lead": "Görselleri oyunun herkese açık API'sinden içe aktarır.",
+        "check": "Yeni içerik denetle",
+        "checking": "Denetleniyor...",
+        "importMissing": "Eksikleri içe aktar ({count})",
+        "updateAll": "Tümünü güncelle",
+        "upToDate": "Oyunun {total} öğesi arasında eksik yok.",
+        "missingList": "İçe aktarılacak: {names}",
+        "progress": "{done} / {total}, işlenen: {name}",
+        "done": "{count, plural, one {# öğe güncellendi.} other {# öğe güncellendi.}}",
+        "partial": "{count, plural, one {# öğe başarısız oldu.} other {# öğe başarısız oldu.}}",
+        "checkFailed": "Denetim başarısız oldu, oyun API'si ya da depolama yanıt vermiyor.",
+        "failedList": "Başarısız: {names}",
+        "confirmTitle": "Tümünü güncelle",
+        "confirmBody": "Oyunun {count} öğesinin görselleri, elle eklenenler dahil, CDN'dekilerin yerini alacak."
+      },
+      "logos": {
+        "tab": "Logolar",
+        "addTitle": "Logo güncelle",
+        "lead": "Görsel 250, 500 ve 1000 piksel WebP'ye dönüştürülür. Kırmızı yıldızla işaretli alanlar zorunludur.",
+        "fields": {
+          "owner": "Proje",
+          "variant": "Sürüm",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Açık arka planlar için siyah, koyu arka planlar için beyaz.",
+          "file": "SVG ya da en az 1000 piksellik bir görsel. Kare olmayan görsellere şeffaf kenar boşlukları eklenir."
+        },
+        "variants": {
+          "black": "Siyah",
+          "white": "Beyaz"
+        },
+        "upload": "Yayımla",
+        "converting": "Dönüştürülüyor...",
+        "confirmTitle": "Logoyu değiştir",
+        "confirmBody": "{name} için yayındaki logo ({variant} sürümü) kullanıldığı her yerde değiştirilecek.",
+        "columns": {
+          "owner": "Proje",
+          "variant": "Sürüm",
+          "sizes": "Çözünürlükler"
+        },
+        "searchPlaceholder": "Proje ara"
+      }
+    },
+    "news": {
+      "title": "Haberler",
+      "lead": "Derneğin yazdığı makaleler, yalnızca İngilizce. Taslak yalnızca burada görünür, liste dışı bir makale bağlantısıyla okunabilir ama hiçbir zaman listelenmez.",
+      "addTitle": "Makale ekle",
+      "editTitle": "Makaleyi düzenle",
+      "empty": "Henüz makale yok.",
+      "searchPlaceholder": "Makale ara",
+      "allStatuses": "Tüm durumlar",
+      "allVisibilities": "Tüm görünürlükler",
+      "columns": {
+        "title": "Başlık",
+        "status": "Durum",
+        "visibility": "Görünürlük",
+        "home": "Ana sayfa",
+        "publishedAt": "Yayımlanma"
+      },
+      "fields": {
+        "status": "Durum",
+        "visibility": "Görünürlük",
+        "showOnHome": "Ana sayfa",
+        "title": "Başlık",
+        "excerpt": "Özet",
+        "content": "İçerik"
+      },
+      "hints": {
+        "visibility": "Herkese açık makale haberler sayfasında listelenir. Liste dışı makale yalnızca bağlantısıyla okunabilir.",
+        "showOnHome": "Ana sayfada yalnızca herkese açık makaleler gösterilebilir. Ana sayfa bu şekilde işaretlenen en son 3 makaleyi gösterir, diğerleri yalnızca haberler sayfasında kalır.",
+        "excerpt": "Kartlarda ve arama sonuçlarında gösterilen kısa metin.",
+        "content": "Zengin metin. Yayım tarihi, makale ilk kez yayımlandığında belirlenir."
+      },
+      "statuses": {
+        "draft": "Taslak",
+        "published": "Yayımlandı"
+      },
+      "visibilities": {
+        "public": "Herkese açık",
+        "unlisted": "Liste dışı"
+      },
+      "home": {
+        "yes": "Gösteriliyor",
+        "no": "Gizli"
+      },
+      "editor": {
+        "bold": "Kalın",
+        "italic": "İtalik",
+        "underline": "Altı çizili",
+        "strike": "Üstü çizili",
+        "h2": "Başlık",
+        "h3": "Alt başlık",
+        "bulletList": "Madde işaretli liste",
+        "orderedList": "Numaralı liste",
+        "blockquote": "Alıntı",
+        "divider": "Ayırıcı",
+        "link": "Bağlantı",
+        "image": "Görsel ekle",
+        "code": "Kod bloğu",
+        "linkHint": "Bağlantıyı kaldırmak için boş bırak. http://, https:// ya da mailto: ile başlayan bir adres kullan.",
+        "cancel": "Vazgeç",
+        "apply": "Uygula"
+      },
+      "preview": "Önizleme",
+      "previewItem": "Önizle: {name}"
+    },
+    "carbon": {
+      "title": "Karbon ayak izi",
+      "lead": "Altyapımızın ve LLM kullanımımızın aylık ve yıllık CO₂e tahmini (UTC tarihleri).",
+      "annualTitle": "Yıllık rapor",
+      "monthlyTitle": "Aylık rapor",
+      "collectorsTitle": "Veri toplama durumu",
+      "addTitle": "Emisyon faktörü ekle",
+      "editTitle": "Faktörü düzenle",
+      "empty": "Henüz veri toplanmadı.",
+      "emptyFactors": "Kayıtlı faktör yok.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "Bazı kullanımlar hesaba katılmadı, şunlar için faktör eksik: {list}.",
+      "anySource": "Her kaynak (varsayılan)",
+      "allSources": "Tüm kaynaklar",
+      "allYears": "Tüm yıllar",
+      "allMetrics": "Tüm ölçütler",
+      "columns": {
+        "year": "Yıl",
+        "month": "Ay",
+        "source": "Kaynak",
+        "total": "Toplam",
+        "provider": "Sağlayıcı verisinden gelen",
+        "collector": "Toplayıcı",
+        "state": "Durum",
+        "coveredUntil": "Veri kapsamı sonu",
+        "lastRun": "Son çalıştırma",
+        "metric": "Ölçüt",
+        "grams": "gCO₂e",
+        "validFrom": "Geçerlilik başlangıcı",
+        "reference": "Referans",
+        "label": "Başlık",
+        "periodFrom": "Başlangıç",
+        "periodTo": "Bitiş",
+        "kind": "Tür",
+        "percent": "Telafi oranı",
+        "category": "Kullanım türü",
+        "day": "Tarih"
+      },
+      "fields": {
+        "source": "Kaynak",
+        "metric": "Ölçüt",
+        "grams": "CO₂e gramı",
+        "validFrom": "Geçerlilik başlangıcı",
+        "reference": "Referans",
+        "label": "Başlık",
+        "periodFrom": "Dönem başlangıcı",
+        "periodTo": "Dönem sonu",
+        "kilograms": "CO₂e kilogramı",
+        "kind": "Tür",
+        "percent": "Telafi oranı (%)",
+        "validTo": "Geçerlilik sonu",
+        "titleFr": "Fransızca açıklama",
+        "titleEn": "İngilizce açıklama",
+        "url": "Kaynak bağlantısı",
+        "category": "Kullanım türü",
+        "day": "Tarih",
+        "titleTranslation": "Açıklama ({language})"
+      },
+      "hints": {
+        "source": "Tek bir kaynak için belirlenen faktör varsayılanın yerini alır.",
+        "grams": "Ölçütte belirtilen miktar için, örneğin milyon token başına.",
+        "kind": "Toplamdan yalnızca telafi düşülür.",
+        "percent": "200, emisyonların iki katıyla telafi edildiği anlamına gelir.",
+        "validTo": "Önlem devam ettiği sürece boş bırak.",
+        "titleTranslation": "Boş bırakılan dilde İngilizce açıklama gösterilir."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "vCPU ve saat başına",
+        "ram_gb_hour": "GB RAM ve saat başına",
+        "storage_gb_hour": "Depolama, 1000 GB ve saat başına",
+        "llm_input_token": "Milyon girdi token'ı başına",
+        "llm_cached_token": "Milyon önbellekli token başına",
+        "llm_output_token": "Milyon çıktı token'ı başına",
+        "co2_g": "Sağlayıcı verisi",
+        "instance_hour": "Instance saatleri",
+        "load_balancer_hour": "Yük dengeleyici ve saat başına",
+        "network_gb": "Ağ, aktarılan GB başına",
+        "drive_gb_hour": "Drive, 1000 GB ve saat başına"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, instance'lar",
+        "infomaniak-storage": "Infomaniak, depolama",
+        "exoscale-report": "Exoscale, etki raporu",
+        "s3-buckets": "OVHcloud ve Hetzner, depolama",
+        "infomaniak-lb": "Infomaniak, yük dengeleyici ve trafik",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, CDN trafiği"
+      },
+      "states": {
+        "off": "Yapılandırılmamış",
+        "error": "Hata veriyor",
+        "ok": "Çalışıyor",
+        "waiting": "Bekliyor"
+      },
+      "addInvoiceTitle": "Fatura verisi ekle",
+      "editInvoiceTitle": "Fatura verisini düzenle",
+      "invoiceLead": "Faturada yazan ve otomatik toplanmayan veriler için (web barındırma, e-posta).",
+      "emptyInvoices": "Girilmiş fatura verisi yok.",
+      "kinds": {
+        "offset": "Telafi",
+        "renewable": "Yenilenebilir enerji",
+        "heat": "Isının yeniden kullanımı",
+        "other": "Diğer"
+      },
+      "addActionTitle": "Sağlayıcı önlemi ekle",
+      "editActionTitle": "Önlemi düzenle",
+      "emptyActions": "Kayıtlı önlem yok.",
+      "allKinds": "Tüm türler",
+      "categories": {
+        "compute": "Sunucular",
+        "storage": "Depolama",
+        "network": "Ağ",
+        "ai": "Yapay zekâ",
+        "suite": "kSuite (e-posta, Drive)",
+        "reported": "Diğer sağlayıcı verisi"
+      },
+      "errors": {
+        "http": "Sağlayıcı {status} durum koduyla yanıt verdi.",
+        "timeout": "Sağlayıcı zamanında yanıt vermedi.",
+        "unknown": "Veri toplama başarısız oldu, ayrıntı hata takip sisteminde."
+      },
+      "addMilestoneTitle": "Önemli tarih ekle",
+      "editMilestoneTitle": "Önemli tarihi düzenle",
+      "emptyMilestones": "Henüz önemli tarih yok.",
+      "translations": "Diğer diller"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Bilgi",
+    "title": "Yasal bildirim",
+    "lead": "Bu siteyi kimin yayımladığı, kimin barındırdığı ve içeriğinin hangi koşullarda kullanılabileceği.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Yayımcı",
+        "paragraphs": [
+          "osthelia.org web sitesi, 1 Temmuz 1901 tarihli Fransız yasasına tabi, kâr amacı gütmeyen bir dernek olan Osthelia tarafından yayımlanmaktadır.",
+          "Yayın sorumlusu: Alice Alleman."
+        ],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "Barındırma",
+        "paragraphs": [
+          "Site, veritabanı ve sunucu günlükleri Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), İsviçre tarafından barındırılmaktadır.",
+          "Harici yedekler şifrelenerek Exoscale'de, Zürih ve Cenevre'de saklanır. Görsel ve logo gibi herkese açık dosyalar, hiçbir IP adresi toplamayacak şekilde ayarlanmış Bunny.net CDN'i üzerinden sunulur."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Fikri mülkiyet",
+        "paragraphs": [
+          "Sitenin genel yapısı ve özgün içeriği (metinler, görseller, logolar, marka kimliği), aksi belirtilmedikçe Osthelia'ya aittir. Önceden izin alınmadan tamamen ya da kısmen çoğaltılması veya sunulması yasaktır.",
+          "Bazı Osthelia projeleri kodlarının veya verilerinin bir kısmını ya da tamamını erişime açar. Açıkça belirtildiği yerlerde her projenin koşulları bu bildirimden önce gelir."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Üçüncü taraf içerikleri",
+        "paragraphs": [
+          "Projelerimizde gösterilen takım, turnuva, oyuncu ve oyun logoları, adları ve görselleri ilgili yaratıcılarına ya da hak sahiplerine aittir. Yalnızca bilgilendirme ve görselleştirme amacıyla kullanılır, Osthelia bunlar üzerinde hiçbir hak iddia etmez.",
+          "Sitelerimizden birinde gösterilen bir içerik üzerinde hak sahibiysen ve kaldırılmasını ya da değiştirilmesini istiyorsan, ilgili sayfayı belirterek bize yaz, talebini ele alalım."
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "Kişisel veriler",
+        "paragraphs": [
+          "İşlediğimiz veriler, neden işlediğimiz ve ne kadar süre sakladığımız gizlilik politikamızda açıklanmaktadır. GDPR uyarınca, orada belirtilen adrese yazarak verilerine erişebilir, onları düzeltebilir ve silebilirsin. Ayrıca Fransız veri koruma kurumu CNIL'e şikâyette bulunabilirsin."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "Dış bağlantılar",
+        "paragraphs": [
+          "Bu site üçüncü taraf sitelere (sosyal ağlar, iş ortağı projeler) bağlantılar içerir. Osthelia'nın bunlar üzerinde hiçbir denetimi yoktur ve içerikleri ya da uygulamaları için sorumluluk kabul etmez."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "İletişim",
+        "paragraphs": ["Bu bildirimle ilgili her türlü soru için bize yaz."],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Bilgi",
+    "title": "Gizlilik politikası",
+    "lead": "Bu sitede neyi, neden ve ne kadar süreyle topladığımız. Her şeyi en azda tutuyoruz.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Barındırma",
+        "paragraphs": [
+          "Site, veritabanı ve sunucu günlükleri İsviçre'de Infomaniak tarafından barındırılmaktadır. Harici yedekler şifrelenerek Exoscale'de, Zürih ve Cenevre'de saklanır. Herkese açık dosyalar (görseller, logolar), hiçbir IP adresi toplamayacak şekilde ayarlanmış Bunny.net CDN'inden geçer."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Gezinme ve istatistikler",
+        "paragraphs": [
+          "Sitenin ziyaretçi sayısını yalnızca sunucularımızdan ölçüyoruz. Tarayıcında izleyici ya da takip çerezi yoktur.",
+          "Ziyaretleri saymak için sunucularımız IP adresini ve tarayıcı bilgisini her gün değişen ve 3 gün sonra silinen şifreli bir parmak izine dönüştürür. Yalnızca toplamlar saklanır, insanlar ve botlar ayrı sayılır.",
+          "Trafiği izlemek ve siteyi botlara ve kötüye kullanıma karşı korumak için sunucularımız her isteği (IP adresi, istenen sayfa, tarayıcı, tarih), IP adresinden çıkarılan ülke ve ağ operatörüyle birlikte 14 gün boyunca kaydeder. Bu kayıtlardan çıkarılan genel rakamlar IP adresi içermez."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "İletişim ve başvuru formları",
+        "paragraphs": [
+          "İletişim formunu kullandığında yazdığın adı, e-posta adresini, konuyu ve mesajı alırız. Bunlar yalnızca sana yanıt vermek için kullanılır, asla paylaşılmaz ya da satılmaz ve talebini ele almak için gerekenden uzun süre saklanmaz.",
+          "Başvuru formu yönetim kurulumuza yazdığın adı, e-posta adresini, pozisyonu ve mesajı gönderir. Bunlar yalnızca başvurunu değerlendirmek için kullanılır."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Yazı tipleri ve üçüncü taraf hizmetleri",
+        "paragraphs": [
+          "Yazı tipleri kendi sitemizden sunulur, böylece tarayıcın hiçbir yazı tipi sağlayıcısına bağlanmaz. Site reklam, analiz hizmeti ya da sosyal ağ widget'ı yüklemez. Discord, X, GitHub ve diğer platformlara giden bağlantılar yalnızca tıkladığında siteden ayrılır ve o zaman ilgili platformun gizlilik politikası geçerli olur."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Hesaplar",
+        "paragraphs": [
+          "Bu sitede herkese açık bir hesap sistemi yoktur. GC Stats gibi projelerimizin hesapları için proje sitesinde ayrı bir gizlilik politikası bulunur."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Çerezler",
+        "paragraphs": [
+          "Bu site hiçbir reklam ya da profil çıkarma çerezi kullanmaz. Yalnızca dil tercihini hatırlayan çerez gibi kesinlikle gerekli teknik çerezler kullanılabilir."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Veri saklama süresi",
+        "paragraphs": [
+          "Erişim günlükleri 14 gün sonra silinir. İletişim ve başvuru formlarıyla gönderilen mesajlar yalnızca ele alınmaları için gerektiği süre boyunca saklanır. Verilerinin düzeltilmesini ya da silinmesini istediğin zaman talep edebilirsin."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Hakların (GDPR)",
+        "paragraphs": [
+          "GDPR uyarınca kişisel verilerine erişme, onları düzeltme ve silme ile işlenmesine itiraz etme hakkına sahipsin. Ayrıca Fransız veri koruma kurumu CNIL'e şikâyette bulunabilirsin.",
+          "Her türlü talep için bize yaz."
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Bilgi",
+    "title": "Yapay zekâ kullanımı",
+    "lead": "Yapay zekâyı nasıl kullandığımız konusunda şeffaflık.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Politikamız",
+        "paragraphs": [
+          "Osthelia daha etik ve insani bir espor inşa etmek için var. Yapay zekâyı işimizde bize yardımcı olan bir araç olarak kullanıyoruz, asla insanların yerine koymuyoruz."
+        ],
+        "items": [
+          "Yapay zekâ bir yardım aracıdır: asla karar vermez ve hiçbir görevi tam otomatik biçimde yerine getirmez.",
+          "Üretken yapay zekâ yasaktır.",
+          "Yapay zekânın nerede kullanıldığını bu sayfada açıkça söylüyoruz.",
+          "Yapay zekâ asla insan emeğinin yerini almaz."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "Kodumuzda yapay zekâ",
+        "paragraphs": ["Yapay zekâ aşağıdaki işlerde bize yardımcı olur ve sonucu her seferinde bir kişi gözden geçirir."],
+        "items": ["Kaynak kod: kodun kendisinde ara sıra yardım.", "Kod yorumları.", "Kod incelemesi.", "Çeviri.", "Kaynak kodumuzun güvenlik incelemesi."]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats ve GC Scouting: takip sistemi",
+        "paragraphs": [
+          "GC Stats'ta yapay zekâ, takımların herkese açık tweetlerinde duyurulan kadro değişikliklerini tespit etmemize yardımcı olur. İşleyişi şöyle.",
+          "Yakında GC Scouting'de: aynı yaklaşımı, oyuncuların \"takım arıyorum\" (LFT) ve \"oyuncu arıyorum\" (LFP) paylaşımlarına da uygulamayı ve bunları tek bir yerde görünür kılmayı planlıyoruz. Bu henüz yayında değil, yayına girdiğinde bu sayfa güncellenecek."
+        ],
+        "items": [
+          "Toplama: günde bir kez, takip ettiğimiz takım hesaplarının yeni tweetlerini çekiyoruz.",
+          "Kurala dayalı ayıklama: diğer oyunlar, promosyonlar ve bariz gürültü, hiçbir yapay zekâ çağrılmadan ayrılır.",
+          "Yapay zekâ ile ayıklama: geri kalanlar, adı geçen kişilerle birlikte üç gruba ayrılır (kadro, kontrol edilecek ya da konu dışı).",
+          "Çeviri: incelenecek tweetler gerektiğinde İngilizceye çevrilir.",
+          "İnsan onayı: yetkili ekip kartları inceler, sayfayı günceller ya da sınıflandırmayı düzeltir.",
+          "Dağıtım: onaylanan değişiklik iş ortaklarına ve abone Discord kanallarına gönderilir."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Sorular",
+        "paragraphs": ["Yapay zekâyı kullanma biçimimizle ilgili bir sorun ya da endişen varsa bize yaz."],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Son güncelleme: {date}",
+    "writeUs": "{email} adresine yaz",
+    "privacyLink": "Gizlilik politikamızı oku"
+  },
+  "news": {
+    "eyebrow": "Haberler",
+    "title": "Dernekten haberler.",
+    "lead": "Üzerinde çalıştıklarımız, duyurular ve güncellemeler. Makaleler İngilizce yazılır.",
+    "homeTitle": "Son haberler.",
+    "homeLead": "Osthelia ve projelerinden en son gelişmeler.",
+    "all": "Tüm haberler",
+    "read": "Makaleyi oku",
+    "readItem": "Makaleyi oku: {title}",
+    "back": "Haberlere dön",
+    "empty": "Henüz haber yok, yakında tekrar uğra.",
+    "unavailable": "Haberler yüklenemedi. Birazdan tekrar dene.",
+    "previewNotice": "Önizleme: bu makale henüz yayımlanmadı, yalnızca yönetim paneline erişimi olanlar görebilir."
+  },
+  "financePage": {
+    "eyebrow": "Şeffaflık",
+    "title": "Mali durum",
+    "lead": "Her avro ortada: derneğin tüm gelir ve giderleri."
+  },
+  "ecology": {
+    "eyebrow": "Şeffaflık",
+    "title": "Ekoloji",
+    "lead": "Sunucularımızın, ağımızın, kSuite ve yapay zekâ kullanımımızın ay ay tahmini karbon ayak izi.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "Henüz veri yok.",
+    "unavailable": "Rapor geçici olarak kullanılamıyor, lütfen kısa süre sonra tekrar dene.",
+    "chart": {
+      "title": "Zaman içinde emisyonlar",
+      "label": "Seçilen dönemdeki emisyonların sütun grafiği.",
+      "view": "Görünüm",
+      "compare": "Önlemlerle ve önlemsiz",
+      "providers": "Sağlayıcıya göre",
+      "measure": "Gösterilen ölçü"
+    },
+    "table": {
+      "title": "Aylık geçmiş",
+      "month": "Ay",
+      "total": "Toplam",
+      "provider": "Sağlayıcı",
+      "compensated": "Telafi",
+      "share": "Toplamdaki pay",
+      "change": "Önceki aya göre değişim",
+      "download": "CSV olarak indir"
+    },
+    "notes": {
+      "method": {
+        "title": "Nasıl hesaplıyoruz",
+        "body": "Sunucu ve yük dengeleyici saatlerini, depolamayı, ağ trafiğini ve yapay zekâ token'larını kaydediyor, ardından emisyon faktörleriyle dönüştürüyoruz. Bir sağlayıcı kendi rakamını (fatura, rapor) verdiğinde onu kullanıyoruz."
+      },
+      "limits": {
+        "title": "Bir tahmin",
+        "body": "Özellikle yapay zekâ için bazı faktörler hâlâ geçici. Rakamlar büyüklük mertebesi verir ve zamanla netleştirilecek."
+      },
+      "excluded": {
+        "title": "Hesaba katılmayanlar",
+        "body": "Ekibin bilgisayarları, Discord, GitHub ve ziyaretçilerin cihazları dahil değildir."
+      },
+      "offsets": {
+        "title": "Önlemlerle ya da önlemsiz",
+        "body": "Telafi emisyonları ortadan kaldırmaz: önlemsiz rakam ayak izimiz olmaya devam eder ve karbon nötr olduğumuzu iddia etmiyoruz. Yenilenebilir enerji ve geri kazanılan ısı, iki kez sayılmaması için düşülmez."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Önlemler hariç",
+      "net": "Önlemler dahil"
+    },
+    "breakdown": {
+      "title": "Bir bakışta {year} ayak izi",
+      "deducted": "Telafiyle düşülen",
+      "byCategory": "Kullanım türüne göre",
+      "byProvider": "Sağlayıcıya göre",
+      "hours": "{year} yılındaki instance saatleri: {value}",
+      "month": "Bu ay: önlemler hariç {gross}, önlemler dahil {net}, {hours} instance saati."
+    },
+    "detail": {
+      "title": "Bir ayın ayrıntıları",
+      "emissions": "Sağlayıcı başına emisyon",
+      "usage": "Sağlayıcı başına kullanım",
+      "categories": "Kullanım türü başına emisyon"
+    },
+    "usage": {
+      "instanceHours": "Instance saatleri",
+      "vcpuHours": "vCPU saatleri",
+      "ramGbHours": "GB RAM × saat",
+      "storageTbMonths": "Depolama (TB × ay)",
+      "inputTokens": "Girdi token'ları",
+      "cachedTokens": "Önbellekli token'lar",
+      "outputTokens": "Çıktı token'ları",
+      "loadBalancerHours": "Yük dengeleyici saatleri",
+      "driveTbMonths": "kSuite Drive (TB × ay)",
+      "networkGb": "Ağ trafiği (GB)"
+    },
+    "categories": {
+      "compute": "Sunucular",
+      "storage": "Depolama",
+      "network": "Ağ",
+      "ai": "Yapay zekâ",
+      "suite": "kSuite (e-posta, Drive)",
+      "reported": "Diğer sağlayıcı verisi"
+    },
+    "compare": {
+      "title": "İki ayı karşılaştır",
+      "first": "Birinci ay",
+      "second": "İkinci ay",
+      "measure": "Ölçü",
+      "change": "Değişim"
+    },
+    "actions": {
+      "title": "Sağlayıcılarımız ne yapıyor",
+      "lead": "Kaynağıyla birlikte onların beyanları. Yalnızca sayısal olarak belirtilen telafiler düşülür.",
+      "deducted": "%{percent} telafi, düşülüyor",
+      "notDeducted": "Düşülmüyor",
+      "source": "Kaynağı görüntüle",
+      "since": "Başlangıç: {from}",
+      "period": "Dönem: {from} - {to}",
+      "ended": "Sona erdi",
+      "upcoming": "Yaklaşan"
+    },
+    "visits": {
+      "title": "Emisyonlar ve ziyaretler",
+      "view": "Görünüm",
+      "totals": "Toplam",
+      "intensity": "Ziyaret başına",
+      "emissions": "Emisyonlar (kgCO₂e)",
+      "grams": "Ziyaret başına {value} gCO₂e",
+      "label": "Sitelerimizin ziyaretleriyle karşılaştırılan emisyonlar.",
+      "dates": "Önemli tarihler",
+      "empty": "Henüz ölçülen ziyaret yok.",
+      "note": "Bir ziyaretçi her site için günde bir kez sayılır. Sayım, hiçbir izleyici olmadan sunucularımızda yapılır. Ziyaret başına değer, toplam ayak izimizi (yapay zekâ ve kSuite dahil) ziyaretlere böler ve bir eğilimi izlemeye yarar.",
+      "real": "Gerçek ziyaretçiler",
+      "all": "Gerçek ziyaretçiler ve botlar"
+    },
+    "period": {
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "step": "Aralık",
+      "week": "Hafta",
+      "month": "Ay",
+      "weekOf": "{date} haftası",
+      "invalid": "Başlangıç tarihi bitiş tarihinden önce olmalı."
+    }
+  }
+}

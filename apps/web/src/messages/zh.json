@@ -1,0 +1,1874 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia 是 GC Stats 和 GC Scouting 背后的独立非营利组织：与社区携手，打造更好的电竞。"
+  },
+  "common": {
+    "skipToContent": "跳到正文",
+    "brandHome": "Osthelia，返回首页",
+    "support": "支持我们",
+    "supportShort": "支持",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "mainNav": "主导航",
+    "mobileNav": "移动端导航",
+    "language": "语言",
+    "languageSearch": "搜索语言...",
+    "languageEmpty": "未找到语言。",
+    "loading": "加载中",
+    "login": "登录"
+  },
+  "nav": {
+    "projects": "项目",
+    "team": "团队",
+    "transparency": "透明公开",
+    "recruitment": "招募",
+    "news": "动态"
+  },
+  "hero": {
+    "titleBefore": "为了更好的电竞，",
+    "titleAccent": "与社区携手打造",
+    "titleAfter": "。",
+    "lead": "Osthelia 是一个独立项目，致力于为电竞打造更公平、更有道德、更包容的替代方案：免费、易用，向所有人开放。",
+    "ctaProjects": "了解我们的项目",
+    "ctaSupport": "支持我们"
+  },
+  "about": {
+    "eyebrow": "关于协会",
+    "title": "一切始于不满。",
+    "lead": "Osthelia 源自 GC Stats，一个因不满而启动、后来远超预期的项目。",
+    "p1": "一切始于一个发现：现有平台已经不再报道二级、三级及更低级别的 Game Changers 赛事。没有比分，没有数据，参赛战队打完比赛不留任何痕迹。",
+    "p2": "GC Stats 正是为填补这一空白而诞生，并作出三项承诺：数据公开，项目与社区共同成长，无论规模和级别，不遗漏任何一项赛事。",
+    "teamLink": "认识团队",
+    "stats": {
+      "projects": "已发布项目",
+      "second": "赞助方",
+      "third": "成员"
+    },
+    "p3": "GC Stats 上线后，一个问题随之浮现：既然这个问题能解决，还有什么可以解决？我们养成了习惯：发现电竞中的问题，然后提出具体的解决方案，而不是只停留在抱怨上。",
+    "p4": "GC Scouting 是顺理成章的下一步：这个平台依托 GC Stats 的数据，帮助选手找到战队，帮助战队找到选手。每个工具都回应一个真实存在的缺口，由我们与相关人群一起观察、一起打磨，而非闭门造车。而且它始终免费，向所有人开放。"
+  },
+  "values": {
+    "eyebrow": "我们的价值观",
+    "title": "本该基本，却常被遗忘的价值。",
+    "lead": "从第一个原型到最后一行代码，这些价值指引着我们的每一个选择。",
+    "items": {
+      "inclusion": {
+        "title": "包容",
+        "body": "你的性别、族裔、性取向或身心障碍状况，只与你自己有关。任何人都不该怀疑自己是否属于这里。"
+      },
+      "ethics": {
+        "title": "道德",
+        "body": "我们不会假装没完没了的纷争、博彩平台和专为榨取钱财而建的社区是理所当然的。并非所有能赚钱的东西都值得去做。"
+      },
+      "equity": {
+        "title": "公平",
+        "body": "参赛、学习和融入社区，不应取决于你的钱包。并非一切都该设在付费墙后面。"
+      },
+      "transparency": {
+        "title": "透明",
+        "body": "我们的团队、账目和决定全部公开。你知道是谁在建设 Osthelia，也知道每一欧元花在哪里。"
+      },
+      "ecology": {
+        "title": "环保",
+        "body": "数字技术也会让地球付出代价。因此我们选择了一家致力于减少气候影响的托管服务商。"
+      },
+      "privacy": {
+        "title": "隐私",
+        "body": "我们只收集必要的信息，不做广告追踪，也不转售数据。你的信息仅用于提供服务，别无他用。"
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "我们的项目",
+    "title": "工具，一个项目一个项目地来。",
+    "lead": "Osthelia 不只是一个项目，而是围绕它的一切：我们逐一打造工具和空间，让电竞成为我们真正想看到的样子。",
+    "tags": {
+      "gcstats": "数据与报道",
+      "gcscouting": "人才招募"
+    },
+    "previewAlt": "{name} 网站预览",
+    "logoAlt": "{name} 标志",
+    "linksLabel": "{name} 相关链接",
+    "discover": "了解 {name}",
+    "links": {
+      "website": "网站",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "报道 Valorant Game Changers 赛事：比分、数据，以及值得被更多人看见的故事。",
+      "gcscouting": "面向 Game Changers 的招募平台：发布、搜索和查看履历，由 GC Stats 提供数据支持。"
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "全面报道 Valorant Game Changers 的平台：赛果、统计数据、规范制作这些内容的工具，以及向所有人开放的数据。",
+        "visit": "访问 gc-stats.app",
+        "write": "给团队写信",
+        "seeData": "查看开放数据",
+        "factsLabel": "几组数字看懂 GC Stats",
+        "facts": {
+          "coverage": "的官方赛事已收录",
+          "languages": "种网站语言",
+          "datasets": "个开放数据集",
+          "widgets": "个转播组件"
+        },
+        "tocLabel": "页面目录",
+        "toc": {
+          "mission": "缘由",
+          "platform": "平台",
+          "v2": "V2 版本",
+          "tools": "内部工具",
+          "data": "开放数据",
+          "impact": "倾听反馈",
+          "principles": "我们的承诺",
+          "next": "未来计划",
+          "roadmap": "2027 路线图"
+        },
+        "missionEyebrow": "缘由",
+        "missionTitle": "无论级别高低，Game Changers 都值得被关注。",
+        "missionLead": "GC Stats 源于一个简单的不满，Osthelia 也正是由这个项目发展而来。",
+        "missionBody": "Game Changers 赛事的报道实在太少。赛果发布迟缓，公开预选赛常常无人问津，已有的信息零散且不完整。准备一场解说或研究一个对手，都得靠手工一点点拼凑。",
+        "missionBody2": "我们的答案是追踪每一项官方赛事，从最盛大的比赛到最小的公开预选赛，并免费汇集在一处。任何比赛、战队或选手都不应被遗漏。",
+        "platformEyebrow": "平台",
+        "platformTitle": "你能在 GC Stats 上找到什么。",
+        "platformLead": "远不只是一块记分板。",
+        "platform": {
+          "stats": {
+            "title": "比赛与统计",
+            "body": "记分板、回合、残局、各地图表现，以及我们自己的 GCS Rating：1.00 代表同一角色的平均水平。"
+          },
+          "brackets": {
+            "title": "对阵图与排名",
+            "body": "淘汰赛树、小组赛和瑞士轮，附晋级规则与决胜规则，由我们自研的引擎生成。"
+          },
+          "profiles": {
+            "title": "战队、选手与工作人员",
+            "body": "阵容及其历史、荣誉成就、所属组织，以及转播幕后人员的制作署名。"
+          },
+          "calendar": {
+            "title": "赛程与竞猜",
+            "body": "可按战队或赛事订阅的日历，还能与小伙伴分享胜负预测。"
+          },
+          "news": {
+            "title": "资讯与论坛",
+            "body": "媒体和独立撰稿人与我们一起发布内容，享有完全的编辑自由，并使用自己的语言。"
+          },
+          "widgets": {
+            "title": "组件",
+            "body": "交手记录、站位热力图和对阵图，可直接放进 OBS。"
+          },
+          "bots": {
+            "title": "Discord 与 Twitch",
+            "body": "Discord 机器人在你的服务器中跟踪比赛，Twitch 机器人即将推出。"
+          }
+        },
+        "v2Eyebrow": "V2 版本",
+        "v2Title": "为了走得更远，我们重建了一切。",
+        "v2Lead": "更清晰、更快速，并且首先为使用它的人而设计。",
+        "v2Body": "V2 从地基重新开始，聚焦三个重点：看得懂、加载快、每一步操作都顺手。它也已准备好接纳其他游戏，首先是英雄联盟。",
+        "compareCaption": "V1 与 V2 之间的变化",
+        "compare": {
+          "topic": "方面",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "网站",
+              "before": "Laravel 加一套独立的 Rust API",
+              "after": "Next.js 与 TypeScript，整合为单一项目"
+            },
+            "database": {
+              "topic": "数据库",
+              "before": "MySQL 与 MariaDB",
+              "after": "PostgreSQL，围绕赛事参赛记录重建数据模型"
+            },
+            "api": {
+              "topic": "API",
+              "before": "有文档，密钥由工作人员发放",
+              "after": "自助申请公开密钥，支持多版本和 webhook"
+            },
+            "brackets": {
+              "topic": "对阵图",
+              "before": "内置于网站",
+              "after": "独立引擎，已发布且可复用"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "独立的网站",
+              "after": "并入主站，支持搜索、筛选和导出"
+            },
+            "clarity": {
+              "topic": "清晰度",
+              "before": "有些信息不容易找到",
+              "after": "页面结构更合理，重点一目了然"
+            },
+            "speed": {
+              "topic": "速度",
+              "before": "页面臃肿，有时需要等待",
+              "after": "网站速度明显提升"
+            },
+            "ux": {
+              "topic": "体验",
+              "before": "以展示数据为先",
+              "after": "认真打磨用户体验，手机和电脑皆然"
+            }
+          }
+        },
+        "timelineTitle": "此后我们从未停步",
+        "timeline": {
+          "foundations": {
+            "date": "2026 年 10 月",
+            "title": "V2 的基石",
+            "body": "支持 Liquipedia 导入导出，新增四种语言，对阵图引擎拆分为独立软件包。"
+          },
+          "open": {
+            "date": "2026 年 10 月下旬",
+            "title": "开放数据",
+            "body": "OpenData 门户回归，现已并入主站，支持自助申请公开密钥，并为合作伙伴提供 webhook。"
+          },
+          "tools": {
+            "date": "2026 年 11 月",
+            "title": "监测工具",
+            "body": "GCS Rating、Discord 机器人、阵容监测，以及对战队请求的跟踪。"
+          },
+          "broadcast": {
+            "date": "2026 年 12 月",
+            "title": "转播",
+            "body": "对阵图组件，以及由我们自有 CDN 提供的游戏图片。"
+          }
+        },
+        "toolsEyebrow": "内部工具",
+        "toolsTitle": "为了做得更好，我们造了这些。",
+        "toolsLead": "小团队要覆盖整个赛事圈，重复性工作就必须有得力的工具。决定权始终在人。",
+        "needLabel": "需求",
+        "watch": {
+          "tag": "阵容监测",
+          "title": "Roster Watch：不再错过任何阵容变动。",
+          "need": "加入和离队消息发布在 X 上，分散于几十个账号、多种语言。全靠人工阅读根本撑不住。",
+          "note": "任何内容都不会自动修改：AI 负责提示，由人核实并编辑页面。",
+          "aiLink": "我们如何使用 AI",
+          "steps": {
+            "collect": {
+              "title": "收集",
+              "body": "每天一次，抓取所关注战队账号的新推文。"
+            },
+            "filter": {
+              "title": "规则筛选",
+              "body": "其他游戏、推广和明显的无关内容直接排除，不调用任何 AI。"
+            },
+            "classify": {
+              "title": "AI 分类",
+              "body": "其余内容分为三类：阵容、待核实或无关，并标出提及的人员。"
+            },
+            "translate": {
+              "title": "翻译",
+              "body": "需要时，将待审核的推文翻译成英语。"
+            },
+            "review": {
+              "title": "人工确认",
+              "body": "工作人员逐一查看卡片，更新页面或修正分类。"
+            },
+            "publish": {
+              "title": "推送",
+              "body": "确认后的变动通过 webhook 发送给合作伙伴和订阅的 Discord 频道。"
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests：社区纠错，工作人员核实。",
+          "need": "最先发现错误的往往是选手、战队和粉丝。他们需要的渠道，应该好过一条淹没在 Discord 里的消息。",
+          "note": "每一项单独评判：不会因为另一项被驳回而丢掉一个正确的修改。",
+          "steps": {
+            "suggest": {
+              "title": "提议",
+              "body": "已登录的用户可在战队或选手页面提议修改：简介、社交账号、阵容、标志或照片。"
+            },
+            "diff": {
+              "title": "对比",
+              "body": "请求以修改前后对照的形式保存，网站上暂不做任何改动。"
+            },
+            "review": {
+              "title": "审核",
+              "body": "工作人员逐项批准或驳回，并可在专属对话中与提议者沟通。"
+            },
+            "apply": {
+              "title": "生效",
+              "body": "获批内容随即生效，提议者可在自己的账号中查看请求状态。"
+            }
+          }
+        },
+        "requests": {
+          "tag": "向战队求证",
+          "title": "Team Requests：从源头获取信息。",
+          "need": "缺失的标志或存疑的阵容，往往给战队发条消息就能解决，前提是知道该联系谁，且不要重复联系。",
+          "note": "待处理和已完成的请求全员共享，避免多人重复联系同一战队。",
+          "steps": {
+            "suggest": {
+              "title": "发现",
+              "body": "工具会推荐近期有比赛但尚未联系过的战队。"
+            },
+            "check": {
+              "title": "核对",
+              "body": "标志、社交账号、阵容，以及上场比赛却未列入名单的人员。"
+            },
+            "message": {
+              "title": "撰写",
+              "body": "根据待确认事项和当前阵容生成消息。"
+            },
+            "track": {
+              "title": "跟进",
+              "body": "请求在处理完毕前一直保持待处理状态。"
+            }
+          }
+        },
+        "othersTitle": "工作坊里还有",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "对于电竞赛事体系之外的比赛，Riot 仅保留三个月。我们的中继服务将其存档，并把重赛的对局拼接完整。"
+          },
+          "liquipedia": {
+            "title": "Liquipedia 桥接",
+            "body": "导入赛事和资料页，并导出 wikicode，转会、赛事和比赛内容向所有人开放。"
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "用于生成、排名和展示对阵图的自研引擎，以 MIT 许可证发布。"
+          },
+          "duplicates": {
+            "title": "重复项与合并",
+            "body": "找出同一人或同一战队的两个页面并合并，历史记录完整保留。"
+          }
+        },
+        "dataEyebrow": "开放数据",
+        "dataTitle": "赛事圈的数据，也属于赛事圈。",
+        "dataLead": "我们希望任何人都能核对我们的数字、加以复用并在此基础上创作。按你的需求，有三种途径。",
+        "available": "已上线",
+        "coming": "即将推出",
+        "access": {
+          "portal": {
+            "title": "OpenData 门户",
+            "body": "在浏览器中浏览、搜索、筛选和排序，然后下载为 JSON。无需编写任何代码。",
+            "link": "打开门户"
+          },
+          "api": {
+            "title": "公开 API",
+            "body": "用于接入网站、机器人或分析工具。任何 GC Stats 账号都能在几秒内创建免费密钥。",
+            "link": "阅读文档"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "用日常语言提问，或手动构建查询，即可获得表格或图表。正在重建中。"
+          }
+        },
+        "datasetsTitle": "门户中的六个数据集",
+        "datasets": {
+          "tournaments": {
+            "title": "赛事",
+            "body": "日期、地区、类别、奖金池、主办组织。"
+          },
+          "teams": {
+            "title": "战队",
+            "body": "国家或地区、阵容人数、比赛、社交账号。"
+          },
+          "players": {
+            "title": "选手与工作人员",
+            "body": "国家或地区、当前战队与职位、社交账号。"
+          },
+          "matches": {
+            "title": "比赛",
+            "body": "赛事、阶段、战队、比分、赛程。"
+          },
+          "maps": {
+            "title": "地图",
+            "body": "比分、胜方以及攻防各方的回合数。"
+          },
+          "scoreboards": {
+            "title": "记分板",
+            "body": "特工、ACS、ADR、KAST、残局、多杀。"
+          }
+        },
+        "codeTitle": "一个请求就够了",
+        "codeLabel": "GC Stats API 请求示例",
+        "webhooksTitle": "面向合作伙伴的 Webhook",
+        "webhooksBody": "无需轮询 API：当比赛、赛事、战队、选手或阵容发生变化时，合作伙伴密钥会收到带签名的调用。投递失败会自动重试。",
+        "rulesTitle": "开放，但边界清晰",
+        "rulesBody": "仅开放本已公开的数据：不含任何账号、联系方式或私密字段。严禁在博彩、虚假信息、仇恨或非法平台上复用，网站繁忙时以网站自身的访问为优先。",
+        "impactEyebrow": "社区",
+        "impactTitle": "实用，并倾听社区。",
+        "impactLead": "GC Stats 服务于让赛事圈运转起来的人，并与他们一起建设。",
+        "impact": {
+          "casters": {
+            "title": "解说员",
+            "body": "借助战队历史准备解说，并用组件丰富转播画面。"
+          },
+          "prep": {
+            "title": "指挥与教练",
+            "body": "备战比赛：打过的地图、阵容搭配和对手习惯。"
+          },
+          "teams": {
+            "title": "战队与选手",
+            "body": "研究对手，跟踪自身进步，让更多人看到自己。"
+          },
+          "fans": {
+            "title": "粉丝",
+            "body": "关注赛事、参与竞猜，并在 Discord 上获取赛果。"
+          }
+        },
+        "principlesEyebrow": "我们的承诺",
+        "principlesTitle": "经得起细看的项目。",
+        "principlesLead": "GC Stats 是一个非营利社区项目。透明是产品的一部分。",
+        "principles": {
+          "code": {
+            "title": "代码公开",
+            "body": "代码可在 GitHub 上查阅，任何人都可以报告错误或提出改进建议。代码的使用仍受我们的许可证约束。"
+          },
+          "hosting": {
+            "title": "托管于瑞士",
+            "body": "服务器和数据库位于 Infomaniak，加密备份存放在 Exoscale。"
+          },
+          "privacy": {
+            "title": "无广告，无追踪器",
+            "body": "不出售数据，不使用追踪 Cookie，只保留网站运行所需的内容。"
+          },
+          "money": {
+            "title": "账目公开",
+            "body": "支出和收入均可在透明公开页面查阅。"
+          }
+        },
+        "transparencyLink": "查看 GC Stats 透明公开页面",
+        "githubLink": "在 GitHub 上查看代码",
+        "nextEyebrow": "未来计划",
+        "nextTitle": "V2 不是终点。",
+        "nextLead": "我们希望让 GC Stats 持续发展，并与使用者一起改进它。",
+        "nextBody": "新功能由工作人员参考收到的反馈讨论并投票决定。遇到重大决策或拿不准时，我们会在 Discord 或 X 上征询社区意见。",
+        "joinTitle": "想参与吗？",
+        "join": {
+          "fix": {
+            "title": "修正页面",
+            "body": "每个战队和选手页面都有“建议修改”按钮。"
+          },
+          "publish": {
+            "title": "发布你的文章",
+            "body": "媒体和独立撰稿人可以加入资讯板块。"
+          },
+          "build": {
+            "title": "用我们的数据创作",
+            "body": "创建公开密钥，或申请合作伙伴密钥以接收 webhook。"
+          },
+          "contribute": {
+            "title": "贡献代码",
+            "body": "在我们的代码仓库中报告问题、提出建议、发起 pull request。"
+          }
+        },
+        "ctaTitle": "亲自核对数据。",
+        "ctaBody": "发现错误、缺漏，或有想法？给我们写信。",
+        "listenTitle": "有需求？我们随时在。",
+        "listenBody": "解说员向我们提过新功能，组织也提过，我们都做出来并上线了。如果你在备战比赛、制作转播或举办赛事时还缺点什么，告诉我们：我们可以做。",
+        "listenLink": "到 Discord 上聊聊",
+        "roadmapEyebrow": "2027 路线图",
+        "roadmapTitle": "我们为 2027 年准备的内容。",
+        "roadmapLead": "这是我们今年的工作。顺序和内容可能根据你的反馈调整。",
+        "planned": "已计划",
+        "studying": "研究中",
+        "roadmap": {
+          "explorer": {
+            "title": "Data Explorer 回归",
+            "body": "一种使用我们数据的简便方式。"
+          },
+          "lol": {
+            "title": "扩展至英雄联盟",
+            "body": "将 GC Stats 带到第二款游戏。"
+          },
+          "widgets": {
+            "title": "更多组件",
+            "body": "禁选地图、比赛结果、游戏内叠加层等。"
+          },
+          "twitch": {
+            "title": "Twitch 机器人",
+            "body": "直接在聊天框中展示你的下一场比赛、当前战队等信息。"
+          },
+          "vods": {
+            "title": "录像中心",
+            "body": "按地图、战队或赛事查找比赛录像。能否实现取决于与转播方的协议。"
+          },
+          "livedata": {
+            "title": "实时数据",
+            "body": "在比赛进行时实时跟进：比分、回合、击杀和经济。"
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "面向 Valorant Game Changers 的招募平台：选手找到战队，战队找到选手。",
+        "aboutEyebrow": "项目介绍",
+        "aboutTitle": "找到战队不该靠运气。",
+        "aboutBody": "在 GC Scouting 上，Game Changers 的选手和战队可以发布自己的需求：寻找战队 (LFT)、寻找选手 (LFP)、寻找工作人员 (LFS) 或寻找组织 (LFO)。一切集中在一处，不再分散于各个 Discord 服务器和社交媒体。",
+        "aboutBody2": "它是 GC Stats 顺理成章的下一步：赛事数据已经清楚呈现谁在哪里打比赛，GC Scouting 则把这些数据变成连接彼此的途径。只做必要的部分：两个公开页面和一个发布表单。",
+        "goalEyebrow": "我们的目标",
+        "goalTitle": "让加入赛事圈更容易。",
+        "goalBody": "我们的目标是让每一位 Game Changers 选手和每一支战队都有一个简单的方式被发现。写一条招募信息只需一分钟，任何寻找合适人选的人都能阅读、排序和筛选。",
+        "goalBody2": "招募信息展示关键内容：段位、定位、特工、语言、地区和可参与时间。筛选条件可完全自定义，并会保留到下次访问，让你只看与自己相关的内容。",
+        "goalBody3": "招募信息 10 天后过期，因此列表始终反映真正正在寻找的人，而不是早已招满的旧信息。",
+        "objectivesEyebrow": "宗旨",
+        "objectivesTitle": "一条又一条招募信息背后，我们的追求。",
+        "objectives": {
+          "simple": {
+            "title": "保持简单",
+            "body": "几个页面和一个表单。没有繁琐的账号流程，没有妨碍你找人的功能。"
+          },
+          "reliable": {
+            "title": "资料可信",
+            "body": "经过验证的资料和来自 GC Stats 的数据，让你读到的选手信息真实可靠。"
+          },
+          "free": {
+            "title": "保持免费",
+            "body": "对所有人免费，没有付费推广位，也不按金钱给招募信息排序。"
+          },
+          "community": {
+            "title": "倾听赛事圈",
+            "body": "与相关的选手和战队一起打造，并根据他们的反馈不断改进。"
+          }
+        },
+        "featuresEyebrow": "功能",
+        "featuresTitle": "找到合适对象所需的一切。",
+        "featuresBody": "平台目前提供的功能和即将推出的内容。",
+        "features": {
+          "types": {
+            "title": "四种招募类型",
+            "body": "LFT、LFP、LFS 和 LFO，每种都有相应的专属字段。"
+          },
+          "filters": {
+            "title": "筛选与排序",
+            "body": "地区、语言、段位、定位等。你的筛选条件保存在本设备上。"
+          },
+          "tierlist": {
+            "title": "特工梯队表",
+            "body": "选手以梯队表展示自己的特工，一眼就能看懂。"
+          },
+          "bot": {
+            "title": "Discord 通知",
+            "body": "机器人按照你选择的筛选条件，在你的服务器中发布新招募信息。"
+          }
+        },
+        "ctaTitle": "正在寻找战队或选手？",
+        "ctaBody": "前往网站发布或浏览招募信息。",
+        "visit": "访问 scouting.gc-stats.app",
+        "join": "加入 Discord",
+        "reworkTitle": "项目正在全面重做。",
+        "reworkBody": "我们正在从零重建 GC Scouting。你在现有网站上看到的内容将会改变，在此期间部分功能可能无法使用或表现不同。"
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "我们的赞助方",
+    "title": "他们相信这件事。",
+    "lead": "感谢帮助 Osthelia 保持免费和独立的个人与组织。",
+    "tier": "合作伙伴",
+    "logoAlt": "{name} 标志",
+    "visit": "访问 {name} 网站",
+    "bandTitle": "想帮助我们保持独立吗？",
+    "bandBody": "无论是合作还是捐款，每一份帮助都让我们不必向社区收费。",
+    "becomePartner": "成为合作伙伴",
+    "empty": "暂无赞助方。成为第一个支持 Osthelia 的人吧。",
+    "support": "支持我们"
+  },
+  "contact": {
+    "eyebrow": "联系我们",
+    "title": "一起打造更好的东西。",
+    "lead": "有想法、想帮忙，或者只是想告诉我们哪里做错了？很多事情我们还在摸索，这正是意义所在。",
+    "byEmail": "电子邮件",
+    "form": {
+      "name": "姓名",
+      "namePlaceholder": "你的姓名",
+      "email": "电子邮箱",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "主题",
+      "subjectPlaceholder": "请选择主题",
+      "subjects": {
+        "projects": "我们的项目",
+        "partnership": "合作",
+        "volunteering": "志愿服务",
+        "other": "其他事宜"
+      },
+      "message": "留言",
+      "messagePlaceholder": "把一切都告诉我们…",
+      "messageHint": "至少 20 个字符。",
+      "required": "标有 <star>*</star> 的字段为必填项。你的数据仅用于回复你。",
+      "submit": "发送留言",
+      "sending": "发送中…",
+      "errorSummary": "发送前还有 {count, plural, other {# 个字段}}需要修改。",
+      "errors": {
+        "name": "请输入你的姓名。",
+        "nameTooLong": "姓名不能超过 200 个字符。",
+        "emailRequired": "请输入你的电子邮箱。",
+        "emailInvalid": "电子邮箱格式无效（例如 name@domain.com）。",
+        "emailTooLong": "电子邮箱不能超过 320 个字符。",
+        "subject": "请选择一个主题。",
+        "message": "留言至少需要 20 个字符。",
+        "messageTooLong": "留言不能超过 1000 个字符。"
+      },
+      "rateLimited": "短时间内发送的消息过多。请几分钟后再试。",
+      "sendFailed": "消息发送失败。请稍后重试，或直接给我们发邮件。",
+      "successTitle": "消息已发送",
+      "successBody": "谢谢！我们会尽快回复你。",
+      "another": "再发一条消息",
+      "honeypot": "请留空"
+    },
+    "discord": "Discord",
+    "discordValue": "加入我们的服务器"
+  },
+  "footer": {
+    "title": "页脚",
+    "tagline": "一个与社区携手打造的独立项目。为了更好的电竞。",
+    "association": "协会",
+    "projects": "项目",
+    "information": "信息",
+    "social": "社交媒体",
+    "contact": "联系我们",
+    "recruitment": "招募 / 参与贡献",
+    "legal": "法律声明",
+    "aiUsage": "AI 使用说明",
+    "privacy": "隐私",
+    "copyright": "© {year} Osthelia。为了更好的电竞。",
+    "support": "支持我们",
+    "finance": "财务",
+    "ecology": "环保"
+  },
+  "comingSoon": {
+    "eyebrow": "敬请期待",
+    "title": "本页面即将上线。",
+    "body": "我们正在网站改版中制作它。",
+    "back": "返回首页"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "body": "该页面不存在或已被移动。"
+  },
+  "support": {
+    "title": "支持 Osthelia",
+    "lead": "Osthelia 能保持免费和独立，全靠你。请选择适合你的平台。",
+    "close": "关闭",
+    "unavailable": "即将推出",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "通过专为社团打造的平台向本非营利组织捐款。",
+      "fee": "无手续费"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "单次或每月捐款，无任何绑定。",
+      "fee": "2.90% + 0.35 €"
+    }
+  },
+  "team": {
+    "eyebrow": "协会",
+    "title": "团队",
+    "lead": "这些志愿者出于对电竞的热爱，利用业余时间维持着 Osthelia 及其项目的运转。",
+    "categories": {
+      "executive": "执行委员会",
+      "communication": "宣传传播",
+      "editors": "电竞编辑"
+    },
+    "roles": {
+      "president": "会长",
+      "coPresident": "联席会长",
+      "communityManager": "社区经理",
+      "valorantEditor": "Valorant 编辑",
+      "lolEditor": "英雄联盟编辑"
+    },
+    "socialsOf": "{name} 的链接",
+    "joinTitle": "想加入我们吗？",
+    "joinBody": "Osthelia 由社区共同建设。如果你想出一份力，这里很可能有适合你的位置。",
+    "joinCta": "招募与贡献",
+    "bios": {
+      "lacy": "一如既往地待业中。",
+      "miraeuw": "暂时休整的 GC 选手。\nTSK 的 Valorant 经理。",
+      "mamy-qoqo": "HellySport GC 的 IGL，电竞心理表现教练。"
+    }
+  },
+  "recruitment": {
+    "eyebrow": "协会",
+    "title": "招募",
+    "lead": "Osthelia 由志愿者运营。如果你想一起打造我们所相信的电竞，这里很可能有适合你的位置。",
+    "expectations": {
+      "eyebrow": "我们的期望",
+      "title": "无需简历，有热情就行。",
+      "lead": "我们寻找认同我们所做之事的人，无论背景如何。",
+      "items": {
+        "passion": {
+          "title": "热情",
+          "body": "你热爱电竞，并希望为它出力。"
+        },
+        "values": {
+          "title": "我们的价值观",
+          "body": "包容、道德、公平、透明、环保和隐私：你认同这些价值，并体现在做事方式上。"
+        },
+        "pace": {
+          "title": "按自己的节奏投入",
+          "body": "大家都是志愿者，在 Osthelia 之外都有自己的生活。我们看重的是靠谱和沟通，而不是时长。"
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "如何申请",
+      "title": "申请很简单，几句话就行。",
+      "lead": "使用表单或 Discord 均可，随你喜欢。也随时欢迎自荐。",
+      "steps": {
+        "choose": {
+          "title": "选择职位",
+          "body": "在下方列表中找一个开放职位，或提出一个未列出的角色。"
+        },
+        "write": {
+          "title": "自我介绍",
+          "body": "告诉我们你是谁、动力何在、想带来什么。几句话就够了。"
+        },
+        "talk": {
+          "title": "聊一聊",
+          "body": "我们会很快回复并与你交流，然后向你介绍团队和项目。"
+        }
+      },
+      "bandTitle": "联系方式",
+      "bandBody": "通过表单（发送至 {email}），或直接在我们的 Discord 服务器上联系。",
+      "mail": "邮件申请",
+      "discord": "加入 Discord"
+    },
+    "form": {
+      "title": "申请",
+      "position": "职位",
+      "spontaneous": "自荐申请",
+      "message": "自我介绍",
+      "messagePlaceholder": "你是谁、动力何在、想带来什么…",
+      "submit": "提交我的申请",
+      "sendFailed": "申请发送失败。请稍后重试，或发邮件至 {email}。",
+      "successTitle": "申请已发送",
+      "successBody": "谢谢！我们会尽快回复你。",
+      "done": "关闭",
+      "errors": {
+        "position": "该职位已停止招募，请选择其他职位。",
+        "messageTooLong": "留言不能超过 {max} 个字符。"
+      }
+    },
+    "positions": {
+      "eyebrow": "开放职位",
+      "title": "我们目前正在寻找的人。",
+      "lead": "以下职位目前开放。没有一个适合你？照样给我们写信吧。",
+      "empty": "目前没有开放职位，但欢迎自荐。",
+      "unavailable": "职位列表加载失败。请稍后重试，或直接给我们写信。",
+      "readMore": "阅读更多",
+      "close": "关闭",
+      "apply": "申请",
+      "applyMail": "邮件申请",
+      "applyDiscord": "在 Discord 上申请",
+      "areas": {
+        "development": "开发",
+        "design": "设计",
+        "communication": "宣传传播",
+        "editorial": "撰稿与报道",
+        "community": "社区与内容管理"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "协会",
+    "title": "透明公开",
+    "lead": "Osthelia 如何开发、托管和获得资金。代码、基础设施和每一欧元全部公开。",
+    "dev": {
+      "title": "开发",
+      "body": "我们项目的源代码是开放的，可在 GitHub 上获取。任何人都可以审阅代码、报告错误或提出改进建议。",
+      "body2": "新增内容或新功能由团队参考社区反馈，经讨论和投票后决定。",
+      "link": "查看源代码"
+    },
+    "funding": {
+      "title": "资金",
+      "body": "Osthelia 是一个非营利协会，依靠捐款和合作伙伴的支持运转，没有广告，也不转售数据。",
+      "body2": "支出仅用于项目运营：服务器、域名和工具。"
+    },
+    "data": {
+      "title": "收集的数据",
+      "body": "凡与网站运行无关的数据，我们一概不收集。我们所存储个人数据的详情见隐私政策。"
+    },
+    "hosting": {
+      "eyebrow": "基础设施",
+      "title": "托管",
+      "lead": "我们的服务由少数几家服务商运行。以下如实列出各家托管的内容，我们收集的数据绝不转售。",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "云服务、邮件和域名",
+        "body": "一家瑞士服务商，托管我们的 Public Cloud 服务器、电子邮件、内部文件，并负责域名管理。"
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "将我们的静态文件和图片缓存到世界各地的服务器上，以减轻自有服务器的负载。该 CDN 设置为不收集任何 IP 地址。"
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "异地备份",
+        "body": "数据库和文件每日加密备份，存储于瑞士。每份备份在 30 天内不可更改，之后删除。"
+      },
+      "why": {
+        "title": "为什么选择 Infomaniak 和瑞士",
+        "p1": "在隐私方面，瑞士提供了有保护力的法律框架：联邦数据保护法严格规范个人数据的收集和使用，而且该国既不受美国法律约束，也不受欧盟监控法律约束。将服务器、邮件和文件托管在 Infomaniak，可让社区数据处于这一保护之下，没有广告，也没有转售。",
+        "p2": "在环保方面，Infomaniak 的数据中心使用可再生电力供电，并回收服务器余热为建筑供暖。减少自身足迹并公开说明的托管商，正是我们愿意支持的。",
+        "noteTitle": "Lacy，Osthelia 会长",
+        "n1": "Infomaniak 是一家瑞士托管商，与我有一些共同的价值观：隐私、环保和尊重客户。",
+        "n2": "我本来就在用 kDrive 和他们的 VPS，过去也用过他们的 NAS。让 Osthelia 也在他们那里运行，对我来说很重要。我尽量把服务都部署在那里，即使有些费用略高一点，我也认为值得。",
+        "n3": "我说这些绝对没有收任何报酬，恰恰相反：我们的网盘和邮件在 Google 或 Microsoft 那里本可免费，而在 Infomaniak，我要为每位用户每月支付 €1.90。",
+        "n4": "我觉得有必要解释这个选择，尤其要说说 Infomaniak：这家托管商知名度不高，却值得被了解。更何况，免费邮箱或 OneDrive 订阅都可以迁移到他们那里，而花费并不会真正增加，服务同样出色，还多了对你、你的隐私和我们星球的基本尊重。"
+      }
+    },
+    "finance": {
+      "eyebrow": "财务",
+      "title": "每一欧元，公开透明",
+      "lead": "每一笔收入和支出都公布在公开账本中。",
+      "income": "总收入",
+      "expense": "总支出",
+      "balance": "结余",
+      "ledger": "收支明细账",
+      "unavailable": "账本暂时无法访问，请稍后重试。",
+      "count": "{count, plural, =0 {暂无收支记录} other {# 笔收支记录}}",
+      "period": {
+        "label": "显示时段",
+        "months": "最近 {count} 个月",
+        "all": "全部"
+      },
+      "pagination": {
+        "label": "账本分页",
+        "previous": "上一页",
+        "next": "下一页",
+        "status": "第 {page} 页，共 {total} 页"
+      },
+      "receipt": "凭证",
+      "incomeEntry": "收入：",
+      "expenseEntry": "支出：",
+      "categories": {
+        "infrastructure": "基础设施",
+        "software": "软件与许可证",
+        "donation": "捐款"
+      },
+      "from": "来自 {name}",
+      "to": "支付给 {name}",
+      "balanceInfo": {
+        "label": "从账户余额支付，不计入合计",
+        "text": "从事先充值到服务商的余额中支付。此行仅为透明起见列出，不计入支出或结余（充值时已计入）。"
+      },
+      "link": "查看财务详情",
+      "monthIncome": "{month}收入",
+      "monthExpense": "{month}支出",
+      "latest": "最新收支"
+    },
+    "ecology": {
+      "eyebrow": "环保",
+      "title": "我们的碳足迹",
+      "lead": "对我们服务器和 AI 使用所产生排放的估算。",
+      "none": "暂无估算数据。",
+      "link": "查看环保详情",
+      "unavailable": "估算数据暂时无法访问，请稍后重试。",
+      "yearGross": "{year}，不计服务商举措",
+      "yearNet": "{year}，计入服务商举措",
+      "lastMonth": "{month}，不计举措",
+      "breakdown": "{year} 年排放来自哪里"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "控制台",
+      "manage": "管理",
+      "overview": "概览",
+      "sponsors": "赞助方",
+      "positions": "职位",
+      "finance": "财务",
+      "backToSite": "返回网站",
+      "cdn": "CDN",
+      "news": "动态",
+      "carbon": "碳排放"
+    },
+    "settings": {
+      "title": "设置",
+      "open": "打开设置",
+      "lead": "仅应用于本浏览器。",
+      "theme": "主题",
+      "themeLight": "浅色",
+      "themeDark": "深色",
+      "themeSystem": "跟随系统",
+      "language": "语言",
+      "timezone": "时区",
+      "timezoneAuto": "自动（{zone}）",
+      "timezoneNow": "当前时间",
+      "density": "显示",
+      "sidebarDensity": "侧边栏",
+      "densityNormal": "标准",
+      "densityCompact": "紧凑",
+      "densityNormalHint": "间距舒适，便于阅读。",
+      "densityCompactHint": "间距更紧，屏幕显示更多行。"
+    },
+    "overview": {
+      "title": "概览",
+      "lead": "协会现状一览。",
+      "balance": "结余",
+      "income": "收入",
+      "expenses": "支出",
+      "sponsors": "赞助方",
+      "recent": "最新条目",
+      "recentLead": "最近的五笔收支。",
+      "sponsorsTitle": "赞助方"
+    },
+    "error": {
+      "title": "数据加载失败",
+      "body": "数据库没有响应。请确认它正在运行，然后重试。",
+      "retry": "重试"
+    },
+    "common": {
+      "actions": "操作",
+      "edit": "编辑",
+      "delete": "删除",
+      "editItem": "编辑 {name}",
+      "deleteItem": "删除 {name}",
+      "moreInfo": "更多信息",
+      "search": "搜索",
+      "choose": "选择",
+      "add": "添加",
+      "save": "保存",
+      "saving": "保存中...",
+      "added": "已添加。",
+      "saved": "更改已保存。",
+      "deleted": "已删除。",
+      "deleteFailed": "删除失败。",
+      "requiredNote": "标有红色星号的字段为必填项。"
+    },
+    "delete": {
+      "title": "确认删除",
+      "body": "“{name}”将被永久删除。",
+      "cancel": "取消",
+      "confirm": "删除",
+      "deleting": "删除中..."
+    },
+    "formAlert": {
+      "fields": "部分字段无效，请修改后重试。",
+      "disabled": "本服务器已停用控制台。",
+      "notFound": "该项目已不存在，请刷新页面。",
+      "failed": "保存失败，请稍后重试。"
+    },
+    "errors": {
+      "required": "此字段为必填项。",
+      "tooLong": "文本过长。",
+      "invalidUrl": "请输入以 http:// 或 https:// 开头的完整地址。",
+      "invalidChoice": "请从列表中选择一个值。",
+      "invalidAmount": "请输入最多两位小数的正数金额，例如 12.50。",
+      "invalidDate": "请输入有效日期。",
+      "invalidSlug": "名称必须包含至少一个字母或数字。",
+      "duplicate": "该值已存在。",
+      "invalidEmail": "请输入有效的电子邮箱，例如 name@domain.com。",
+      "vatTooHigh": "增值税额不能高于总金额。",
+      "currencyPair": "原币种和原金额需同时填写。",
+      "needsAdvancer": "请说明由谁垫付。",
+      "invalidFileType": "格式不支持，请使用 PDF、PNG、JPEG 或 WebP。",
+      "fileTooLarge": "文件超过 10 MB。",
+      "notAnonymized": "保存前请先对凭证做匿名处理。",
+      "uploadFailed": "凭证上传失败，请稍后重试。",
+      "invalidImage": "格式不支持或图片无法读取，请使用 PNG、JPEG 或 WebP。",
+      "invalidLogo": "格式不支持或图片无法读取，请使用 SVG、PNG、JPEG 或 WebP。",
+      "logoTooSmall": "图片最长边至少需要 1000 像素。",
+      "logoUploadFailed": "标志上传失败，请稍后重试。",
+      "cdnUnavailable": "CDN 未配置，无法上传标志。",
+      "imageUploadFailed": "图片上传失败，请稍后重试。",
+      "invalidFactor": "请输入正数，例如 0.6。",
+      "invalidPeriod": "结束日期必须晚于开始日期，且相隔不超过三年。",
+      "invalidPercent": "请输入 0 到 1000 之间的百分比。"
+    },
+    "sponsors": {
+      "title": "赞助方",
+      "lead": "首页展示的合作伙伴。",
+      "addTitle": "添加赞助方",
+      "editTitle": "编辑赞助方",
+      "empty": "暂无赞助方。",
+      "searchPlaceholder": "搜索赞助方",
+      "columns": {
+        "name": "名称",
+        "href": "链接",
+        "description": "描述"
+      },
+      "fields": {
+        "name": "名称",
+        "href": "网站链接",
+        "logo": "标志",
+        "description": "描述"
+      },
+      "hints": {
+        "logo": "SVG、PNG、JPEG 或 WebP，最大 10 MB。未设置标志时显示首字母。",
+        "description": "支持 Markdown（粗体、列表、链接）。"
+      },
+      "removeLogo": "移除标志",
+      "keepLogo": "保留当前标志"
+    },
+    "positions": {
+      "title": "职位",
+      "lead": "招募页面展示的职位。已关闭的职位仍保留在此，但不再公开。",
+      "addTitle": "添加职位",
+      "editTitle": "编辑职位",
+      "empty": "暂无职位。",
+      "searchPlaceholder": "搜索职位",
+      "allAreas": "全部领域",
+      "allStatuses": "全部状态",
+      "columns": {
+        "title": "标题",
+        "area": "领域",
+        "status": "状态"
+      },
+      "fields": {
+        "title": "标题",
+        "description": "描述",
+        "area": "领域",
+        "status": "状态"
+      },
+      "hints": {
+        "status": "只有开放中的职位会在网站上显示。",
+        "description": "支持 Markdown（粗体、列表、链接）。"
+      },
+      "statuses": {
+        "open": "开放中",
+        "closed": "已关闭"
+      },
+      "areas": {
+        "development": "开发",
+        "design": "设计",
+        "communication": "宣传传播",
+        "editorial": "撰稿与报道",
+        "community": "社区与内容管理"
+      }
+    },
+    "finance": {
+      "title": "财务",
+      "lead": "透明公开页面展示的收入和支出。",
+      "addTitle": "添加条目",
+      "editTitle": "编辑条目",
+      "empty": "暂无条目。",
+      "searchPlaceholder": "搜索条目",
+      "allTypes": "全部类型",
+      "allCategories": "全部类别",
+      "columns": {
+        "date": "日期",
+        "label": "摘要",
+        "type": "类型",
+        "category": "类别",
+        "amount": "金额",
+        "counterparty": "服务商或捐赠方",
+        "paymentMethod": "支付方式",
+        "receipt": "凭证",
+        "pieceNumber": "凭证号"
+      },
+      "fields": {
+        "date": "日期",
+        "type": "类型",
+        "category": "类别",
+        "amount": "金额（欧元，含税）",
+        "label": "摘要",
+        "description": "描述",
+        "donor": "捐赠方",
+        "provider": "服务商",
+        "party": "服务商或捐赠方",
+        "paymentMethod": "支付方式",
+        "project": "项目",
+        "receipt": "凭证",
+        "documentNumber": "服务商发票号",
+        "documentDate": "单据日期",
+        "vat": "其中增值税",
+        "originalCurrency": "原币种",
+        "originalAmount": "原金额",
+        "advancedBy": "垫付人",
+        "reimbursementStatus": "报销",
+        "taxReceiptNumber": "税务收据编号"
+      },
+      "hints": {
+        "amount": "始终填正数，收支方向由类型决定。请输入含全部税费的金额。",
+        "date": "付款日期，即公开账本中显示的日期。",
+        "party": "从列表中选择；如果个人或公司不在列表中，可直接输入名称。",
+        "receipt": "完整文件保持私密。公开账本只显示匿名版本。",
+        "documentDate": "发票上注明的日期（如与付款日期不同）。",
+        "vat": "总额中包含的增值税额；未知或无增值税时请留空。",
+        "originalCurrency": "适用于以欧元以外货币支付的款项。",
+        "advancedBy": "自掏腰包付款的成员姓名。",
+        "taxReceiptNumber": "发给捐赠方的税务收据 (Cerfa) 顺序编号。",
+        "documentNumber": "所收发票上注明的编号。内部凭证号（例如 2026-0001）按单据日期所在年份自动分配。",
+        "paymentMethod": "从已付费的预存额度（充值）中扣除的支出。它会显示在公开账本中，但不计入支出和结余。"
+      },
+      "types": {
+        "income": "收入",
+        "expense": "支出"
+      },
+      "categories": {
+        "infrastructure": "基础设施",
+        "software": "软件与许可证",
+        "donation": "捐款"
+      },
+      "sections": {
+        "entry": "条目",
+        "payment": "付款",
+        "receipt": "凭证",
+        "accounting": "会计明细"
+      },
+      "paymentMethods": {
+        "card": "银行卡",
+        "transfer": "银行转账",
+        "direct_debit": "自动扣款",
+        "cash": "现金",
+        "cheque": "支票",
+        "paypal": "PayPal",
+        "other": "其他",
+        "account_balance": "账户余额"
+      },
+      "projects": {
+        "association": "协会",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "无",
+        "pending": "待报销",
+        "reimbursed": "已报销"
+      },
+      "allPaymentMethods": "全部支付方式",
+      "noCurrency": "仅欧元",
+      "openReceipt": "打开 {name} 的凭证",
+      "receipt": {
+        "choose": "选择文件",
+        "replace": "替换文件",
+        "stored": "已存凭证",
+        "missing": "缺失",
+        "anonymize": "匿名处理",
+        "review": "复查",
+        "remove": "移除文件",
+        "anonymized": "{count, plural, =0 {已匿名处理，无遮盖} other {已匿名处理，# 处遮盖}}",
+        "toAnonymize": "待匿名处理",
+        "rules": "PDF、PNG、JPEG 或 WebP，最大 10 MB。",
+        "invalidFileType": "格式不支持，请使用 PDF、PNG、JPEG 或 WebP。",
+        "fileTooLarge": "文件超过 10 MB。"
+      },
+      "redactor": {
+        "title": "检查凭证",
+        "lead": "从文件中读取的信息会高亮显示并列在右侧，如有需要可修改，表单会直接更新。然后在每处需要隐藏的信息（姓名、地址、IBAN、卡号）上画框。点击方框可将其移除。被遮盖的区域会从公开版本中永久抹除。",
+        "failed": "无法读取该文件。请确认它没有加密保护或损坏。",
+        "tooLong": "文件过长，无法完整检查（最多 8 页）。请拆分文件或发送较短的版本。",
+        "removeMask": "移除此遮盖",
+        "undo": "撤销",
+        "clear": "全部清除",
+        "count": "{count, plural, =0 {无遮盖} other {# 处遮盖}}",
+        "apply": "确认公开版本",
+        "applying": "生成中...",
+        "scanningFile": "正在读取并分析文件...",
+        "detected": "已识别",
+        "panelTitle": "凭证信息",
+        "panelLead": "将鼠标悬停在字段上，可查看读取位置。仅填写了表单中的空白字段。",
+        "scanning": "分析中...",
+        "found": "{count, plural, other {识别到 # 项}}",
+        "nothingFound": "未识别到任何内容。读取功能适用于含文本的 PDF，不适用于照片或扫描件，请在此手动填写字段。"
+      },
+      "manageParties": "服务商与捐赠方"
+    },
+    "select": {
+      "placeholder": "请选择",
+      "search": "搜索...",
+      "empty": "无结果。",
+      "idle": "输入以搜索。",
+      "loading": "加载中...",
+      "custom": "其他...",
+      "customPlaceholder": "输入一个值",
+      "backToList": "返回列表",
+      "openLink": "打开链接"
+    },
+    "lastUpdated": {
+      "label": "更新于 {time}",
+      "justNow": "刚刚",
+      "never": "从未更新"
+    },
+    "widgets": {
+      "previous": "上一页",
+      "next": "下一页",
+      "sponsors": {
+        "partner": "合作伙伴",
+        "empty": "暂无赞助方。"
+      }
+    },
+    "parties": {
+      "title": "服务商与捐赠方",
+      "lead": "协会向其付款或从其收款的个人和公司，可在各条目中复用。",
+      "addTitle": "添加服务商或捐赠方",
+      "editTitle": "编辑记录",
+      "empty": "暂无记录。",
+      "searchPlaceholder": "搜索记录",
+      "allKinds": "全部类型",
+      "columns": {
+        "name": "名称",
+        "kind": "类型",
+        "publicName": "公开名称",
+        "contact": "联系方式"
+      },
+      "fields": {
+        "kind": "类型",
+        "name": "名称",
+        "firstName": "名",
+        "lastName": "姓",
+        "nickname": "昵称",
+        "donorType": "身份",
+        "website": "网站",
+        "email": "电子邮箱",
+        "address": "邮寄地址",
+        "taxId": "法定识别号",
+        "showNamePublicly": "公开显示名称"
+      },
+      "hints": {
+        "nickname": "在公开账本中代替名字和姓氏首字母显示。",
+        "taxId": "SIRET、增值税号或任何法定识别号。",
+        "address": "开具税务收据时需要。",
+        "showNamePublicly": "关闭后，该捐赠方的捐款在公开账本中显示为匿名。"
+      },
+      "kinds": {
+        "provider": "服务商",
+        "donor": "捐赠方"
+      },
+      "donorTypes": {
+        "individual": "个人",
+        "company": "公司"
+      },
+      "alwaysPublic": "始终显示",
+      "anonymous": "匿名"
+    },
+    "file": {
+      "choose": "选择图片",
+      "change": "更换",
+      "remove": "移除文件"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "由 cdn.osthelia.org 提供的游戏图片和项目标志。被替换的文件最长可能继续缓存 30 天。",
+      "notConfigured": "存储未配置，请设置 S3 变量并重启服务器。",
+      "unreachable": "存储没有响应，请检查 S3 凭据并刷新页面。",
+      "section": "版块",
+      "category": "类别",
+      "categories": {
+        "agents": "特工",
+        "maps": "地图",
+        "utilities": "特工技能",
+        "weapons": "武器",
+        "wins": "回合结束方式",
+        "champions": "英雄",
+        "roles": "定位",
+        "scoreboard": "记分板"
+      },
+      "addTitle": "添加或替换元素",
+      "editTitle": "替换 {name} 的图片",
+      "editLead": "仅替换所选图片。",
+      "replace": "替换",
+      "confirmReplaceTitle": "替换图片",
+      "confirmReplaceBody": "“{name}”已存在，所选图片将覆盖 CDN 上的现有图片。",
+      "fields": {
+        "name": "名称"
+      },
+      "hints": {
+        "name": "文件名由此生成，不含空格和变音符号。",
+        "nameNested": "文件夹与文件名用斜杠分隔，例如 jett/ability1。"
+      },
+      "fileName": "文件名：{name}",
+      "existing": "“{name}”已存在，其图片将被替换。",
+      "slots": {
+        "icon": "图标",
+        "artwork": "立绘",
+        "splash": "地图图片",
+        "minimap": "小地图",
+        "image": "图片"
+      },
+      "slotHints": {
+        "icon": "转换为 WebP，最大 256 像素。",
+        "artwork": "转换为 WebP，最大 1600 像素。",
+        "splash": "生成图标（640 像素）和立绘（1920 像素）。",
+        "minimap": "俯视图，最大 1024 像素。",
+        "image": "转换为 WebP，保持原始尺寸。"
+      },
+      "folders": {
+        "icon": "图标",
+        "artwork": "立绘",
+        "minimap": "小地图"
+      },
+      "openFile": "打开：{name}",
+      "missingFile": "缺少文件：{name}",
+      "columns": {
+        "name": "名称",
+        "files": "图片",
+        "status": "状态",
+        "updatedAt": "最后更新"
+      },
+      "status": {
+        "all": "全部状态",
+        "complete": "完整",
+        "incomplete": "不完整"
+      },
+      "searchPlaceholder": "搜索名称",
+      "empty": "暂无文件。",
+      "sync": {
+        "title": "自动更新",
+        "lead": "从游戏的公开 API 导入图片。",
+        "check": "检查新内容",
+        "checking": "检查中...",
+        "importMissing": "导入缺失项（{count}）",
+        "updateAll": "全部更新",
+        "upToDate": "游戏的 {total} 个元素均无缺失。",
+        "missingList": "待导入：{names}",
+        "progress": "第 {done} 个，共 {total} 个，正在处理：{name}",
+        "done": "{count, plural, other {已更新 # 个元素。}}",
+        "partial": "{count, plural, other {# 个元素失败。}}",
+        "checkFailed": "检查失败，游戏 API 或存储没有响应。",
+        "failedList": "失败项：{names}",
+        "confirmTitle": "全部更新",
+        "confirmBody": "游戏的 {count} 个元素的图片将替换 CDN 上的图片，包括手动添加的图片。"
+      },
+      "logos": {
+        "tab": "标志",
+        "addTitle": "更新标志",
+        "lead": "图片会转换为 250、500 和 1000 像素的 WebP。标有红色星号的字段为必填项。",
+        "fields": {
+          "owner": "项目",
+          "variant": "版本",
+          "file": "标志"
+        },
+        "hints": {
+          "variant": "黑色版用于浅色背景，白色版用于深色背景。",
+          "file": "SVG，或至少 1000 像素的图片。非正方形图片会补充透明边距。"
+        },
+        "variants": {
+          "black": "黑色",
+          "white": "白色"
+        },
+        "upload": "发布",
+        "converting": "转换中...",
+        "confirmTitle": "替换标志",
+        "confirmBody": "{name} 的线上标志（{variant}版本）将在所有使用处被替换。",
+        "columns": {
+          "owner": "项目",
+          "variant": "版本",
+          "sizes": "分辨率"
+        },
+        "searchPlaceholder": "搜索项目"
+      }
+    },
+    "news": {
+      "title": "动态",
+      "lead": "协会撰写的文章，仅限英语。草稿仅在此处可见；不公开列出的文章可凭链接阅读，但绝不会出现在列表中。",
+      "addTitle": "添加文章",
+      "editTitle": "编辑文章",
+      "empty": "暂无文章。",
+      "searchPlaceholder": "搜索文章",
+      "allStatuses": "全部状态",
+      "allVisibilities": "全部可见性",
+      "columns": {
+        "title": "标题",
+        "status": "状态",
+        "visibility": "可见性",
+        "home": "首页",
+        "publishedAt": "发布时间"
+      },
+      "fields": {
+        "status": "状态",
+        "visibility": "可见性",
+        "showOnHome": "首页",
+        "title": "标题",
+        "excerpt": "摘要",
+        "content": "正文"
+      },
+      "hints": {
+        "visibility": "公开文章会列在动态页面。不公开列出的文章只能凭链接阅读。",
+        "showOnHome": "只有公开文章可以在首页展示。首页显示标记展示的最新 3 篇，其余仅保留在动态页面。",
+        "excerpt": "显示在卡片和搜索结果中的简短文字。",
+        "content": "富文本。发布日期在文章首次发布时确定。"
+      },
+      "statuses": {
+        "draft": "草稿",
+        "published": "已发布"
+      },
+      "visibilities": {
+        "public": "公开",
+        "unlisted": "不公开列出"
+      },
+      "home": {
+        "yes": "展示",
+        "no": "隐藏"
+      },
+      "editor": {
+        "bold": "粗体",
+        "italic": "斜体",
+        "underline": "下划线",
+        "strike": "删除线",
+        "h2": "标题",
+        "h3": "副标题",
+        "bulletList": "无序列表",
+        "orderedList": "有序列表",
+        "blockquote": "引用",
+        "divider": "分隔线",
+        "link": "链接",
+        "image": "插入图片",
+        "code": "代码块",
+        "linkHint": "留空可移除链接。请使用以 http://、https:// 或 mailto: 开头的地址。",
+        "cancel": "取消",
+        "apply": "应用"
+      },
+      "preview": "预览",
+      "previewItem": "预览 {name}"
+    },
+    "carbon": {
+      "title": "碳足迹",
+      "lead": "按月和按年估算我们基础设施和大语言模型使用的 CO₂e（UTC 日期）。",
+      "annualTitle": "年度报告",
+      "monthlyTitle": "月度报告",
+      "collectorsTitle": "采集状态",
+      "addTitle": "添加排放因子",
+      "editTitle": "编辑因子",
+      "empty": "尚未采集到数据。",
+      "emptyFactors": "尚未保存任何因子。",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "部分用量未计入，以下项目缺少因子：{list}。",
+      "anySource": "所有来源（默认）",
+      "allSources": "全部来源",
+      "allYears": "全部年份",
+      "allMetrics": "全部指标",
+      "columns": {
+        "year": "年份",
+        "month": "月份",
+        "source": "来源",
+        "total": "合计",
+        "provider": "其中服务商数据",
+        "collector": "采集器",
+        "state": "状态",
+        "coveredUntil": "数据截至",
+        "lastRun": "上次运行",
+        "metric": "指标",
+        "grams": "gCO₂e",
+        "validFrom": "生效日期",
+        "reference": "参考资料",
+        "label": "名称",
+        "periodFrom": "开始",
+        "periodTo": "结束",
+        "kind": "类型",
+        "percent": "抵消比例",
+        "category": "使用类型",
+        "day": "日期"
+      },
+      "fields": {
+        "source": "来源",
+        "metric": "指标",
+        "grams": "CO₂e 克数",
+        "validFrom": "生效日期",
+        "reference": "参考资料",
+        "label": "名称",
+        "periodFrom": "时段开始",
+        "periodTo": "时段结束",
+        "kilograms": "CO₂e 千克数",
+        "kind": "类型",
+        "percent": "抵消比例 (%)",
+        "validTo": "失效日期",
+        "titleFr": "法语描述",
+        "titleEn": "英语描述",
+        "url": "来源链接",
+        "category": "使用类型",
+        "day": "日期",
+        "titleTranslation": "说明（{language}）"
+      },
+      "hints": {
+        "source": "为某一来源设置的因子会取代默认因子。",
+        "grams": "对应指标所指的数量，例如每百万 token。",
+        "kind": "只有抵消会从合计中扣除。",
+        "percent": "200 表示排放量被双倍抵消。",
+        "validTo": "举措仍在进行时请留空。",
+        "titleTranslation": "留空的语言将显示英文说明。"
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "每 vCPU 每小时",
+        "ram_gb_hour": "每 GB 内存每小时",
+        "storage_gb_hour": "存储，每 1000 GB 每小时",
+        "llm_input_token": "每百万输入 token",
+        "llm_cached_token": "每百万缓存 token",
+        "llm_output_token": "每百万输出 token",
+        "co2_g": "服务商数据",
+        "instance_hour": "实例运行小时",
+        "load_balancer_hour": "每负载均衡器每小时",
+        "network_gb": "网络，每传输 1 GB",
+        "drive_gb_hour": "网盘，每 1000 GB 每小时"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak，实例",
+        "infomaniak-storage": "Infomaniak，存储",
+        "exoscale-report": "Exoscale，环境影响报告",
+        "s3-buckets": "OVHcloud 与 Hetzner，存储",
+        "infomaniak-lb": "Infomaniak，负载均衡器与流量",
+        "infomaniak-kdrive": "Infomaniak，kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net，CDN 流量"
+      },
+      "states": {
+        "off": "未配置",
+        "error": "运行失败",
+        "ok": "运行正常",
+        "waiting": "等待中"
+      },
+      "addInvoiceTitle": "添加发票数据",
+      "editInvoiceTitle": "编辑发票数据",
+      "invoiceLead": "用于发票上载明但无法自动采集的数据（网站托管、邮件）。",
+      "emptyInvoices": "尚未录入发票数据。",
+      "kinds": {
+        "offset": "抵消",
+        "renewable": "可再生电力",
+        "heat": "余热回收",
+        "other": "其他"
+      },
+      "addActionTitle": "添加服务商举措",
+      "editActionTitle": "编辑举措",
+      "emptyActions": "尚未保存任何举措。",
+      "allKinds": "全部种类",
+      "categories": {
+        "compute": "服务器",
+        "storage": "存储",
+        "network": "网络",
+        "ai": "人工智能",
+        "suite": "kSuite（邮件、网盘）",
+        "reported": "其他服务商数据"
+      },
+      "errors": {
+        "http": "服务商返回状态码 {status}。",
+        "timeout": "服务商未在限定时间内响应。",
+        "unknown": "采集失败，详情见错误追踪系统。"
+      },
+      "addMilestoneTitle": "添加关键日期",
+      "editMilestoneTitle": "编辑关键日期",
+      "emptyMilestones": "暂无关键日期。",
+      "translations": "其他语言"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "信息",
+    "title": "法律声明",
+    "lead": "本网站由谁发布、由谁托管，以及内容的使用条款。",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "发布方",
+        "paragraphs": ["网站 osthelia.org 由 Osthelia 发布，Osthelia 是一个受法国 1901 年 7 月 1 日法律管辖的非营利协会。", "出版负责人：Alice Alleman。"],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "托管",
+        "paragraphs": [
+          "本网站、数据库和服务器日志由 Infomaniak Network SA (Public Cloud) 托管，地址：Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Switzerland。",
+          "异地备份经加密后存储于 Exoscale 的苏黎世和日内瓦节点。图片和标志等公开文件通过 Bunny.net CDN 分发，该 CDN 设置为不收集任何 IP 地址。"
+        ]
+      },
+      {
+        "id": "property",
+        "title": "知识产权",
+        "paragraphs": [
+          "除另有说明外，本网站的整体结构及原创内容（文字、视觉素材、标志、品牌形象）归 Osthelia 所有。未经事先授权，禁止全部或部分复制或再现。",
+          "部分 Osthelia 项目会公开其部分或全部代码或数据。凡有明确说明的，各项目的条款优先于本声明。"
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "第三方内容",
+        "paragraphs": [
+          "我们项目中展示的战队、赛事、选手和游戏的标志、名称和图片归其各自的作者或权利人所有，仅用于信息说明和展示，Osthelia 不主张任何相关权利。",
+          "如果你对我们某个网站上展示的内容享有权利，并希望将其删除或修改，请写信给我们并注明相关页面，我们会处理你的请求。"
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "个人数据",
+        "paragraphs": [
+          "我们处理哪些数据、处理原因和保存期限，均在隐私政策中说明。根据 GDPR，你可以向其中给出的地址写信，访问、更正和删除你的数据。你还可以向法国数据保护机构 CNIL 提出投诉。"
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "外部链接",
+        "paragraphs": ["本网站包含指向第三方网站（社交网络、合作项目）的链接。Osthelia 无法控制这些网站，对其内容或做法不承担任何责任。"]
+      },
+      {
+        "id": "contact",
+        "title": "联系我们",
+        "paragraphs": ["如对本声明有任何疑问，请写信给我们。"],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "信息",
+    "title": "隐私政策",
+    "lead": "我们在本网站收集什么、为什么收集、保存多久。我们将其控制在最低限度。",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "托管",
+        "paragraphs": [
+          "本网站、数据库和服务器日志由 Infomaniak 在瑞士托管。异地备份经加密后存储于 Exoscale 的苏黎世和日内瓦节点。公开文件（图片、标志）经由 Bunny.net CDN 分发，该 CDN 设置为不收集任何 IP 地址。"
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "浏览与统计",
+        "paragraphs": [
+          "我们仅通过自己的服务器统计网站访问量。你的浏览器中没有追踪器，也没有追踪 Cookie。",
+          "为统计访问次数，我们的服务器将 IP 地址和浏览器信息转换为加密指纹，该指纹每天更换，3 天后删除。仅保留汇总数字，真人访客与机器人分开计数。",
+          "为监控流量并保护网站免受机器人和滥用侵害，我们的服务器会记录每个请求（IP 地址、请求页面、浏览器、日期）以及根据 IP 地址推断的国家或地区和网络运营商，保存 14 天。从这些日志得出的总体数据不含任何 IP 地址。"
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "联系表单与申请表单",
+        "paragraphs": [
+          "当你使用联系表单时，我们会收到你输入的姓名、电子邮箱、主题和留言。它们仅用于回复你，绝不分享或转售，保存时间不超过处理你请求所需的时间。",
+          "申请表单会将你输入的姓名、电子邮箱、职位和留言发送给我们的理事会。它们仅用于审核你的申请。"
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "字体与第三方服务",
+        "paragraphs": [
+          "字体由本网站自行提供，因此你的浏览器不会连接任何字体服务商。本网站不加载任何广告、分析服务或社交网络组件。指向 Discord、X、GitHub 及其他平台的链接，只有在你点击时才会离开本站，届时适用这些平台各自的隐私政策。"
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "账号",
+        "paragraphs": ["本网站没有公开账号系统。我们各项目（例如 GC Stats）的账号适用相应项目网站上的隐私政策。"]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookie",
+        "paragraphs": ["本网站不使用任何广告或用户画像 Cookie。仅可能使用绝对必要的技术性 Cookie，例如记住你所选语言的 Cookie。"]
+      },
+      {
+        "id": "retention",
+        "title": "数据保存期限",
+        "paragraphs": ["访问日志在 14 天后删除。通过联系表单和申请表单发送的消息仅在处理所需期间保存。你可以随时要求更正或删除你的数据。"]
+      },
+      {
+        "id": "rights",
+        "title": "你的权利 (GDPR)",
+        "paragraphs": [
+          "根据 GDPR，你有权访问、更正和删除你的个人数据，并反对对其进行处理。你还可以向法国数据保护机构 CNIL 提出投诉。",
+          "如有任何请求，请写信给我们。"
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "信息",
+    "title": "AI 使用说明",
+    "lead": "公开说明我们如何使用 AI。",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "我们的政策",
+        "paragraphs": ["Osthelia 的宗旨是打造更有道德、更具人情味的电竞。我们把 AI 当作辅助工作的工具，绝不用它取代人。"],
+        "items": [
+          "AI 是辅助工具：它从不做决定，也从不以完全自动的方式执行任务。",
+          "禁止使用生成式 AI。",
+          "我们在本页面明确说明哪些地方使用了 AI。",
+          "AI 绝不取代人的劳动。"
+        ]
+      },
+      {
+        "id": "today",
+        "title": "代码中的 AI",
+        "paragraphs": ["AI 协助我们完成以下任务，每次结果都由人审核。"],
+        "items": ["源代码：偶尔对代码本身提供辅助。", "代码注释。", "代码审查。", "翻译。", "源代码安全审查。"]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats 与 GC Scouting：动态监测",
+        "paragraphs": [
+          "在 GC Stats 上，AI 帮助我们发现战队公开推文中宣布的阵容变动。运作方式如下。",
+          "GC Scouting 即将推出：我们计划用同样的方法处理选手发布的“寻找战队”(LFT) 和“寻找选手”(LFP) 帖子，让它们集中呈现。该功能尚未上线，上线后本页面会相应更新。"
+        ],
+        "items": [
+          "收集：每天一次，抓取我们所关注战队账号的新推文。",
+          "规则筛选：其他游戏、推广和明显的无关内容直接排除，不调用任何 AI。",
+          "AI 分类：其余内容分为三类（阵容、待核实或无关），并标出提及的人员。",
+          "翻译：需要时，将待审核的推文翻译成英语。",
+          "人工确认：工作人员逐一查看卡片，更新页面或修正分类。",
+          "分发：确认后的变动发送给合作伙伴和订阅的 Discord 频道。"
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "疑问",
+        "paragraphs": ["如果你对我们使用 AI 的方式有疑问或顾虑，请写信给我们。"],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "最后更新：{date}",
+    "writeUs": "发邮件至 {email}",
+    "privacyLink": "阅读我们的隐私政策"
+  },
+  "news": {
+    "eyebrow": "动态",
+    "title": "协会动态。",
+    "lead": "我们正在做的事、公告和更新。文章以英语撰写。",
+    "homeTitle": "最新动态。",
+    "homeLead": "Osthelia 及其项目的最新消息。",
+    "all": "全部动态",
+    "read": "阅读文章",
+    "readItem": "阅读文章：{title}",
+    "back": "返回动态列表",
+    "empty": "暂无动态，敬请期待。",
+    "unavailable": "动态加载失败。请稍后重试。",
+    "previewNotice": "预览：本文尚未发布，只有拥有控制台访问权限的人可以看到。"
+  },
+  "financePage": {
+    "eyebrow": "透明公开",
+    "title": "财务",
+    "lead": "每一欧元都公开：协会的全部收入和支出。"
+  },
+  "ecology": {
+    "eyebrow": "透明公开",
+    "title": "环保",
+    "lead": "按月估算我们服务器、网络、kSuite 和 AI 使用的碳足迹。",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "暂无数据。",
+    "unavailable": "报告暂时无法访问，请稍后重试。",
+    "chart": {
+      "title": "排放量变化",
+      "label": "所选时段排放量柱状图。",
+      "view": "视图",
+      "compare": "计入与不计举措",
+      "providers": "按服务商",
+      "measure": "显示指标"
+    },
+    "table": {
+      "title": "月度历史",
+      "month": "月份",
+      "total": "合计",
+      "provider": "服务商",
+      "compensated": "抵消量",
+      "share": "占总量比例",
+      "change": "较上月变化",
+      "download": "下载 CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "计算方法",
+        "body": "我们记录服务器和负载均衡器运行小时、存储、网络流量和 AI token，再用排放因子换算。如果服务商提供了自己的数据（发票、报告），则采用该数据。"
+      },
+      "limits": {
+        "title": "仅为估算",
+        "body": "有几项因子仍是暂定值，尤其是 AI 方面。这些数字反映数量级，日后会进一步完善。"
+      },
+      "excluded": {
+        "title": "未计入的部分",
+        "body": "团队成员的电脑、Discord、GitHub 和访客的设备不计算在内。"
+      },
+      "offsets": {
+        "title": "计入或不计举措",
+        "body": "碳抵消并不能消除排放：不计举措的数字仍是我们的足迹，我们也不自称碳中和。可再生电力和回收热量不予扣除，以免重复计算。"
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "不计举措",
+      "net": "计入举措"
+    },
+    "breakdown": {
+      "title": "{year} 年足迹一览",
+      "deducted": "通过抵消扣除",
+      "byCategory": "按使用类型",
+      "byProvider": "按服务商",
+      "hours": "{year} 年实例运行小时：{value}",
+      "month": "本月：不计举措 {gross}，计入举措 {net}，实例运行 {hours} 小时。"
+    },
+    "detail": {
+      "title": "单月详情",
+      "emissions": "各服务商排放量",
+      "usage": "各服务商用量",
+      "categories": "各使用类型排放量"
+    },
+    "usage": {
+      "instanceHours": "实例运行小时",
+      "vcpuHours": "vCPU 小时",
+      "ramGbHours": "内存 GB × 小时",
+      "storageTbMonths": "存储（TB × 月）",
+      "inputTokens": "输入 token",
+      "cachedTokens": "缓存 token",
+      "outputTokens": "输出 token",
+      "loadBalancerHours": "负载均衡器小时",
+      "driveTbMonths": "kSuite 网盘（TB × 月）",
+      "networkGb": "网络流量 (GB)"
+    },
+    "categories": {
+      "compute": "服务器",
+      "storage": "存储",
+      "network": "网络",
+      "ai": "人工智能",
+      "suite": "kSuite（邮件、网盘）",
+      "reported": "其他服务商数据"
+    },
+    "compare": {
+      "title": "比较两个月份",
+      "first": "第一个月份",
+      "second": "第二个月份",
+      "measure": "指标",
+      "change": "变化"
+    },
+    "actions": {
+      "title": "我们的服务商在做什么",
+      "lead": "服务商的声明及其来源。只有量化的抵消会被扣除。",
+      "deducted": "抵消 {percent}%，已扣除",
+      "notDeducted": "未扣除",
+      "source": "查看来源",
+      "since": "自 {from} 起",
+      "period": "从 {from} 到 {to}",
+      "ended": "已结束",
+      "upcoming": "即将开始"
+    },
+    "visits": {
+      "title": "排放量与访问量",
+      "view": "视图",
+      "totals": "总量",
+      "intensity": "每次访问",
+      "emissions": "排放量 (kgCO₂e)",
+      "grams": "每次访问 {value} gCO₂e",
+      "label": "排放量与我们各网站访问量的对比。",
+      "dates": "关键日期",
+      "empty": "尚未统计到访问量。",
+      "note": "每位访客在每个网站每天只计一次。统计在我们的服务器上完成，不使用任何追踪器。每次访问的数值是用全部足迹（含 AI 和 kSuite）除以访问量，用于观察趋势。",
+      "real": "真人访客",
+      "all": "真人访客与机器人"
+    },
+    "period": {
+      "from": "从",
+      "to": "到",
+      "step": "间隔",
+      "week": "周",
+      "month": "月",
+      "weekOf": "{date} 当周",
+      "invalid": "开始日期必须早于结束日期。"
+    }
+  }
+}

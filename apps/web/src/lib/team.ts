@@ -2,6 +2,7 @@ export type TeamCategory = "executive" | "communication" | "editors";
 export type TeamRole = "president" | "coPresident" | "communityManager" | "valorantEditor" | "lolEditor";
 export type SocialKey = "twitch" | "twitter" | "discord" | "tiktok" | "youtube" | "instagram";
 
+/** Bios are translated in the messages, under `team.bios.<id>`. */
 export type TeamMember = {
   id: string;
   name: string;
@@ -9,7 +10,6 @@ export type TeamMember = {
   image: string | null;
   role: TeamRole;
   category: TeamCategory;
-  bio: { fr: string; en: string } | null;
   socials: Partial<Record<SocialKey, string>>;
 };
 
@@ -23,7 +23,6 @@ export const TEAM: TeamMember[] = [
     image: "https://cdn.discordapp.com/avatars/268708317306683392/820509521f2adf4a4c67d836386c7997.png",
     role: "president",
     category: "executive",
-    bio: { fr: "Toujours au chômage.", en: "Unemployed as always." },
     socials: { twitch: "https://twitch.tv/imlacy_", discord: "https://discord.com/users/268708317306683392", twitter: "https://x.com/ImLacy_" },
   },
   {
@@ -32,7 +31,6 @@ export const TEAM: TeamMember[] = [
     image: "https://cdn.discordapp.com/avatars/469252200678424596/a_a3a6fbbf0c54b7c730c4543bd6a7404a.gif",
     role: "coPresident",
     category: "executive",
-    bio: { fr: "Joueuse GC en pause.\nManager Valorant pour TSK.", en: "GC player on a break.\nValorant manager for TSK." },
     socials: { tiktok: "https://tiktok.com/miraeuwvlr", twitch: "https://www.twitch.tv/miraeuw", twitter: "https://x.com/miraeuwfr" },
   },
   {
@@ -41,7 +39,6 @@ export const TEAM: TeamMember[] = [
     image: "https://cdn.discordapp.com/avatars/424895261891100681/f1001e4d1c233486112437a222b4e06c.png",
     role: "communityManager",
     category: "communication",
-    bio: null,
     socials: { twitter: "https://x.com/beforedino" },
   },
   {
@@ -50,10 +47,6 @@ export const TEAM: TeamMember[] = [
     image: "https://cdn.discordapp.com/avatars/1511333185081049109/a_e51ee4e19ed047003c078f5010a827d1.gif",
     role: "communityManager",
     category: "communication",
-    bio: {
-      fr: "IGL de HellySport GC, et coach en performance mentale dans l'esport.",
-      en: "IGL for HellySport GC, and a mental performance coach in esport.",
-    },
     socials: {
       tiktok: "https://www.tiktok.com/@qoyllorr",
       twitch: "https://www.twitch.tv/qoyllorr",
@@ -68,7 +61,6 @@ export const TEAM: TeamMember[] = [
     image: "https://static-cdn.jtvnw.net/jtv_user_pictures/71d0a37b-3a73-48b0-9596-18003087fc3b-profile_image-150x150.png",
     role: "valorantEditor",
     category: "editors",
-    bio: null,
     socials: {},
   },
   {
@@ -77,7 +69,6 @@ export const TEAM: TeamMember[] = [
     image: null,
     role: "lolEditor",
     category: "editors",
-    bio: null,
     socials: { discord: "https://discord.com/users/884847831632986202", twitter: "https://x.com/honje99" },
   },
 ];

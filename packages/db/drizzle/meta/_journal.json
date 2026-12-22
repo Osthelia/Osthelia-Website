@@ -64,6 +64,48 @@
       "when": 1796900000000,
       "tag": "0008_news_english_only",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797711873860,
+      "tag": "0009_carbon",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797713482935,
+      "tag": "0010_carbon_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797714017601,
+      "tag": "0011_carbon_usage_kinds",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797730790179,
+      "tag": "0012_carbon_visits",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797731413626,
+      "tag": "0013_visit_hashes",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797745334989,
+      "tag": "0014_carbon_title_translations",
+      "breakpoints": true
     }
   ]
 }

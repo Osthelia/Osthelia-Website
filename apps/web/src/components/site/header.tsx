@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Heart, Menu, X } from "lucide-react";
+import { ArrowRight, Heart, LogIn, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +16,7 @@ const NAV = [
   { href: "/recruitment", key: "recruitment" },
 ] as const;
 
-export function Header() {
+export function Header({ showLogin }: { showLogin: boolean }) {
   const t = useTranslations("common");
   const nav = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -39,6 +39,12 @@ export function Header() {
             <span className="hide-xs">{t("support")}</span>
             <span className="show-xs">{t("supportShort")}</span>
           </SupportButton>
+          {showLogin ? (
+            // Temporary: points to the dashboard until sign in exists.
+            <Link className="icon-btn" href="/dashboard" aria-label={t("login")} title={t("login")}>
+              <LogIn aria-hidden="true" strokeWidth={1.6} />
+            </Link>
+          ) : null}
           <button
             className="icon-btn nav-burger"
             type="button"

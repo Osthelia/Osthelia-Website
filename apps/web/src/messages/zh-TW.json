@@ -1,0 +1,1874 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia 是 GC Stats 與 GC Scouting 背後的獨立非營利組織：與社群一起打造更好的電競。"
+  },
+  "common": {
+    "skipToContent": "跳至主要內容",
+    "brandHome": "Osthelia，返回首頁",
+    "support": "支持我們",
+    "supportShort": "支持",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "mainNav": "主要導覽",
+    "mobileNav": "行動版導覽",
+    "language": "語言",
+    "languageSearch": "搜尋語言...",
+    "languageEmpty": "找不到任何語言。",
+    "loading": "載入中",
+    "login": "登入"
+  },
+  "nav": {
+    "projects": "專案",
+    "team": "團隊",
+    "transparency": "透明公開",
+    "recruitment": "招募",
+    "news": "最新消息"
+  },
+  "hero": {
+    "titleBefore": "為了更好的電競，",
+    "titleAccent": "與社群一起打造",
+    "titleAfter": "。",
+    "lead": "Osthelia 是一個獨立行動，致力為電競打造更公平、更有道德、更包容的替代方案：免費、易用，並向所有人開放。",
+    "ctaProjects": "探索我們的專案",
+    "ctaSupport": "支持我們"
+  },
+  "about": {
+    "eyebrow": "協會",
+    "title": "一切始於一股挫折感。",
+    "lead": "Osthelia 源自 GC Stats，一個因挫折而啟動、後來遠超出預期規模的專案。",
+    "p1": "一切始於一個觀察：現有平台不再報導第二級、第三級及更低級別的 Game Changers 賽事。沒有比分，沒有數據，隊伍打完比賽卻不留任何痕跡。",
+    "p2": "GC Stats 為填補這個缺口而誕生，並立下三項承諾：資料公開、專案與社群一起成長，以及無論規模或級別，任何賽事都不遺漏。",
+    "teamLink": "認識團隊",
+    "stats": {
+      "projects": "已發布專案",
+      "second": "贊助夥伴",
+      "third": "成員"
+    },
+    "p3": "GC Stats 上線後，一個問題浮現：既然能解決這件事，我們還能解決什麼？我們養成了習慣，找出電競中不對勁的地方，再提出具體解方，而不只是抱怨。",
+    "p4": "GC Scouting 是順理成章的下一步：一個幫助選手找到隊伍、幫助隊伍找到選手的平台，以 GC Stats 的資料為後盾。每項工具都回應一個實際存在的缺口，並與相關當事人一起觀察、一起改進，而不是只憑我們自己。而且它持續免費，向所有人開放。"
+  },
+  "values": {
+    "eyebrow": "我們的價值",
+    "title": "基本的價值，卻太常被遺忘。",
+    "lead": "從第一個原型到最後一行程式碼，指引我們每個選擇的原則。",
+    "items": {
+      "inclusion": {
+        "title": "包容",
+        "body": "你的性別、族裔、性傾向或身心障礙，只屬於你自己。任何人都不該懷疑自己是否屬於這裡。"
+      },
+      "ethics": {
+        "title": "道德",
+        "body": "我們不會假裝無止盡的紛爭、博弈平台和只為榨取金錢而建立的社群是理所當然。能賺錢的東西，未必值得打造。"
+      },
+      "equity": {
+        "title": "公平",
+        "body": "參賽、學習與加入社群，不該取決於你的錢包。不是每樣東西都該鎖在付費牆後面。"
+      },
+      "transparency": {
+        "title": "透明",
+        "body": "我們的團隊、帳目和選擇全部公開。你知道是誰在打造 Osthelia，也知道每一歐元花到哪裡。"
+      },
+      "ecology": {
+        "title": "環保",
+        "body": "數位服務對地球同樣有代價。因此我們選擇了致力降低氣候衝擊的主機服務商。"
+      },
+      "privacy": {
+        "title": "隱私",
+        "body": "我們只蒐集必要的資料，不做廣告追蹤，也不轉售資料。你的資訊只用於讓服務運作，別無他用。"
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "我們的專案",
+    "title": "一個專案接一個專案，打造工具。",
+    "lead": "Osthelia 不只是單一專案，而是圍繞著它的一切：逐一打造工具與空間，成為我們真正想看到的電競樣貌。",
+    "tags": {
+      "gcstats": "數據與賽事報導",
+      "gcscouting": "人才媒合"
+    },
+    "previewAlt": "{name} 網站預覽",
+    "logoAlt": "{name} 標誌",
+    "linksLabel": "{name} 連結",
+    "discover": "探索 {name}",
+    "links": {
+      "website": "網站",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "報導 Valorant Game Changers 賽事：值得被更多人看見的比分、數據與故事。",
+      "gcscouting": "專為 Game Changers 打造的人才媒合平台：發布、搜尋並查看經歷，以 GC Stats 為後盾。"
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "完整涵蓋 Valorant Game Changers 的平台：賽果、數據、用於嚴謹產出這些內容的工具，以及向所有人開放的資料。",
+        "visit": "前往 gc-stats.app",
+        "write": "寫信給團隊",
+        "seeData": "查看開放資料",
+        "factsLabel": "GC Stats 的幾個數字",
+        "facts": {
+          "coverage": "官方賽事追蹤涵蓋率",
+          "languages": "網站支援語言",
+          "datasets": "開放資料集",
+          "widgets": "轉播小工具"
+        },
+        "tocLabel": "本頁內容",
+        "toc": {
+          "mission": "緣起",
+          "platform": "平台",
+          "v2": "V2 版本",
+          "tools": "內部工具",
+          "data": "開放資料",
+          "impact": "傾聽社群",
+          "principles": "我們的承諾",
+          "next": "接下來",
+          "roadmap": "2027 年路線圖"
+        },
+        "missionEyebrow": "緣起",
+        "missionTitle": "無論哪個級別，Game Changers 都值得被關注。",
+        "missionLead": "GC Stats 源自一個單純的挫折感，而 Osthelia 正是從這個專案發展而來。",
+        "missionBody": "Game Changers 賽事太少被報導。賽果很晚才出爐，公開資格賽常常直接被忽略，現有的資料既零散又不完整。要準備轉播或研究對手，只能靠人工把資訊一點一點拼湊起來。",
+        "missionBody2": "我們的答案是追蹤每一場官方賽事，從最大型的盛事到最小的公開資格賽，並免費匯集在同一個地方。任何比賽、隊伍或選手都不該被遺漏。",
+        "platformEyebrow": "平台",
+        "platformTitle": "你在 GC Stats 能找到什麼。",
+        "platformLead": "遠不只是一塊計分板。",
+        "platform": {
+          "stats": {
+            "title": "比賽與數據",
+            "body": "數據板、回合、殘局、各地圖表現，以及我們自有的 GCS Rating：1.00 代表同一角色定位的平均水準。"
+          },
+          "brackets": {
+            "title": "對戰表與排名",
+            "body": "淘汰樹、分組賽與瑞士制輪次，附晉級規則與同分判定，全由我們自己的引擎產生。"
+          },
+          "profiles": {
+            "title": "隊伍、選手與工作人員",
+            "body": "陣容及其歷史、戰績、組織，以及轉播幕後人員的製作名單。"
+          },
+          "calendar": {
+            "title": "賽程行事曆與勝負預測",
+            "body": "可依隊伍或賽事訂閱的行事曆，以及可與群組分享的勝負預測。"
+          },
+          "news": {
+            "title": "新聞與論壇",
+            "body": "媒體與獨立寫作者在此以自己的語言發表文章，享有完整的編輯自主權。"
+          },
+          "widgets": {
+            "title": "小工具",
+            "body": "對戰比較、站位熱區圖與對戰表，可直接放進 OBS。"
+          },
+          "bots": {
+            "title": "Discord 與 Twitch",
+            "body": "Discord 機器人在你的伺服器中追蹤比賽。Twitch 機器人接著推出。"
+          }
+        },
+        "v2Eyebrow": "V2 版本",
+        "v2Title": "我們把一切重新打造，才能走得更遠。",
+        "v2Lead": "更清楚、更快速，並且優先為使用者設計。",
+        "v2Body": "V2 從地基重新出發，聚焦三項重點：看得懂內容、頁面載入快、每段操作流程都順暢。它也已準備好迎接其他遊戲，從 League of Legends 開始。",
+        "compareCaption": "V1 與 V2 的差異",
+        "compare": {
+          "topic": "項目",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "網站",
+              "before": "Laravel 搭配獨立的 Rust API",
+              "after": "Next.js 與 TypeScript，整合於單一專案"
+            },
+            "database": {
+              "topic": "資料庫",
+              "before": "MySQL 與 MariaDB",
+              "after": "PostgreSQL，資料模型以賽事參賽紀錄為核心重新設計"
+            },
+            "api": {
+              "topic": "API",
+              "before": "有文件，金鑰由工作人員核發",
+              "after": "自助申請公開金鑰、多版本與 Webhook"
+            },
+            "brackets": {
+              "topic": "對戰表",
+              "before": "內建於網站",
+              "after": "獨立引擎，公開發布且可重複使用"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "獨立網站",
+              "after": "整合進網站，支援搜尋、篩選與匯出"
+            },
+            "clarity": {
+              "topic": "清晰度",
+              "before": "有時不容易找到資訊",
+              "after": "頁面層次更分明，重點一眼可見"
+            },
+            "speed": {
+              "topic": "速度",
+              "before": "頁面笨重，有時得久候",
+              "after": "網站明顯變快"
+            },
+            "ux": {
+              "topic": "體驗",
+              "before": "以呈現資料為優先",
+              "after": "手機與電腦上都用心經營使用體驗"
+            }
+          }
+        },
+        "timelineTitle": "從那之後我們從未停下",
+        "timeline": {
+          "foundations": {
+            "date": "2026 年 10 月",
+            "title": "V2 的地基",
+            "body": "Liquipedia 匯入與匯出、新增四種語言，對戰表引擎獨立為專屬套件。"
+          },
+          "open": {
+            "date": "2026 年 10 月下旬",
+            "title": "開放資料",
+            "body": "OpenData 入口回歸，現已整合進網站，提供自助申請的公開金鑰與合作夥伴 Webhook。"
+          },
+          "tools": {
+            "date": "2026 年 11 月",
+            "title": "監測工具",
+            "body": "GCS Rating、Discord 機器人、陣容監測，以及向隊伍提出請求的追蹤功能。"
+          },
+          "broadcast": {
+            "date": "2026 年 12 月",
+            "title": "轉播",
+            "body": "對戰表小工具，以及由我們自有 CDN 提供的遊戲圖片。"
+          }
+        },
+        "toolsEyebrow": "內部工具",
+        "toolsTitle": "為了把工作做得更好，我們打造了這些。",
+        "toolsLead": "小團隊要涵蓋整個賽場，重複性工作必須有合適的工具。決定權仍在人手上。",
+        "needLabel": "需求",
+        "watch": {
+          "tag": "陣容監測",
+          "title": "Roster Watch：再也不漏掉任何陣容異動。",
+          "need": "加入與離隊消息發布在 X 上，分散於數十個帳號、多種語言。全靠人工閱讀根本撐不住。",
+          "note": "不會自動做任何修改：AI 負責標記，由真人查核並編輯頁面。",
+          "aiLink": "我們如何使用 AI",
+          "steps": {
+            "collect": {
+              "title": "蒐集",
+              "body": "每天一次，抓取追蹤中的隊伍帳號的新推文。"
+            },
+            "filter": {
+              "title": "規則篩選",
+              "body": "其他遊戲、宣傳內容和明顯的雜訊直接剔除，不呼叫任何 AI。"
+            },
+            "classify": {
+              "title": "AI 分類",
+              "body": "其餘分成三類：陣容相關、待查核或離題，並列出提及的人物。"
+            },
+            "translate": {
+              "title": "翻譯",
+              "body": "需要審閱的推文視情況翻譯成英文。"
+            },
+            "review": {
+              "title": "人工確認",
+              "body": "工作人員逐一檢視卡片，更新頁面或修正分類。"
+            },
+            "publish": {
+              "title": "發送",
+              "body": "確認後的異動透過 Webhook 傳給合作夥伴與訂閱的 Discord 頻道。"
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests：社群修正，工作人員查核。",
+          "need": "最先發現錯誤的往往是選手、隊伍和粉絲。他們需要比淹沒在 Discord 裡的訊息更好的管道。",
+          "note": "每個項目獨立判定：好的修正不會因為另一項被退回而一起消失。",
+          "steps": {
+            "suggest": {
+              "title": "建議",
+              "body": "已登入的使用者從隊伍或選手頁面提出修改：個人資料、社群帳號、陣容、標誌或照片。"
+            },
+            "diff": {
+              "title": "比對",
+              "body": "請求以修改前與修改後的形式保存。網站上的內容不會變動。"
+            },
+            "review": {
+              "title": "審核",
+              "body": "工作人員逐項核准或退回，並可在專屬討論串中與提出者溝通。"
+            },
+            "apply": {
+              "title": "套用",
+              "body": "核准的內容隨即套用，提出者可從自己的帳號追蹤請求狀態。"
+            }
+          }
+        },
+        "requests": {
+          "tag": "向隊伍提出請求",
+          "title": "Team Requests：直接向源頭取得資訊。",
+          "need": "缺少的標誌或存疑的陣容，常常傳個訊息給隊伍就能解決，前提是知道該找誰，而且不重複詢問。",
+          "note": "進行中與已完成的請求會共享，避免同一支隊伍被多人聯絡。",
+          "steps": {
+            "suggest": {
+              "title": "發掘",
+              "body": "工具會推薦近期出賽但尚未聯絡過的隊伍。"
+            },
+            "check": {
+              "title": "查核",
+              "body": "標誌、社群帳號、陣容，以及曾出賽卻未列入名單的人。"
+            },
+            "message": {
+              "title": "撰寫",
+              "body": "依據待確認事項與目前陣容擬好訊息。"
+            },
+            "track": {
+              "title": "追蹤",
+              "body": "請求在處理完畢前會一直保持待辦。"
+            }
+          }
+        },
+        "othersTitle": "工作坊裡還有",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "非官方電競體系的比賽，Riot 只保存三個月。我們的中繼服務會保存下來，並把重開的比賽接合在一起。"
+          },
+          "liquipedia": {
+            "title": "Liquipedia 橋接",
+            "body": "匯入賽事與個人檔案，並匯出 wikicode，任何人都能用於轉會、賽事與比賽資料。"
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "我們用來產生、排名與顯示對戰表的引擎，以 MIT 授權公開發布。"
+          },
+          "duplicates": {
+            "title": "重複與合併",
+            "body": "找出同一人或同一隊伍的兩個頁面，在不遺失歷史紀錄的情況下合併。"
+          }
+        },
+        "dataEyebrow": "開放資料",
+        "dataTitle": "賽場的資料也屬於賽場。",
+        "dataLead": "我們希望任何人都能查核我們的數字、重複使用並以此開發。依你想做的事，有三種入口。",
+        "available": "已開放",
+        "coming": "即將推出",
+        "access": {
+          "portal": {
+            "title": "OpenData 入口",
+            "body": "直接在瀏覽器中瀏覽、搜尋、篩選與排序，再下載 JSON。一行程式碼都不用寫。",
+            "link": "開啟入口"
+          },
+          "api": {
+            "title": "公開 API",
+            "body": "用來串接網站、機器人或分析工具。任何 GC Stats 帳號都能在幾秒內建立免費金鑰。",
+            "link": "閱讀文件"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "用日常語言提問，或自行組合查詢條件，即可取得表格或圖表。目前重建中。"
+          }
+        },
+        "datasetsTitle": "入口中的六個資料集",
+        "datasets": {
+          "tournaments": {
+            "title": "賽事",
+            "body": "日期、地區、類別、獎金、主辦組織。"
+          },
+          "teams": {
+            "title": "隊伍",
+            "body": "國家、陣容人數、比賽、社群帳號。"
+          },
+          "players": {
+            "title": "選手與工作人員",
+            "body": "國家、目前隊伍與角色、社群帳號。"
+          },
+          "matches": {
+            "title": "比賽",
+            "body": "賽事、階段、隊伍、比分、時間。"
+          },
+          "maps": {
+            "title": "地圖",
+            "body": "比分、勝方以及各陣營回合數。"
+          },
+          "scoreboards": {
+            "title": "數據板",
+            "body": "特務、ACS、ADR、KAST、殘局、多殺。"
+          }
+        },
+        "codeTitle": "一個請求就夠了",
+        "codeLabel": "GC Stats API 請求範例",
+        "webhooksTitle": "合作夥伴 Webhook",
+        "webhooksBody": "不必反覆輪詢 API，當比賽、賽事、隊伍、選手或陣容有變動時，合作夥伴金鑰會收到簽章呼叫。傳送失敗會自動重試。",
+        "rulesTitle": "開放，但界線清楚",
+        "rulesBody": "僅提供本已公開的資料：不含任何帳號、聯絡方式或私人欄位。嚴禁在博弈、假訊息、仇恨或非法平台上使用這些資料，網站負載很高時以網站本身為優先。",
+        "impactEyebrow": "社群",
+        "impactTitle": "實用，並傾聽社群。",
+        "impactLead": "GC Stats 服務讓賽場運轉的人，也與他們一起打造。",
+        "impact": {
+          "casters": {
+            "title": "主播與賽評",
+            "body": "用隊伍歷史準備轉播，並以小工具豐富轉播畫面。"
+          },
+          "prep": {
+            "title": "指揮與教練",
+            "body": "備戰：打過的地圖、陣容組合與對手傾向。"
+          },
+          "teams": {
+            "title": "隊伍與選手",
+            "body": "研究對手、追蹤自身進步，並讓自己被看見。"
+          },
+          "fans": {
+            "title": "粉絲",
+            "body": "追蹤賽事、玩勝負預測，並在 Discord 上接收賽果。"
+          }
+        },
+        "principlesEyebrow": "我們的承諾",
+        "principlesTitle": "一個禁得起細看的專案。",
+        "principlesLead": "GC Stats 是非營利的社群專案。透明是產品的一部分。",
+        "principles": {
+          "code": {
+            "title": "公開程式碼",
+            "body": "程式碼可在 GitHub 上閱讀，任何人都能回報錯誤或提出改進建議。其使用仍受我們的授權條款規範。"
+          },
+          "hosting": {
+            "title": "瑞士主機",
+            "body": "伺服器與資料庫設於 Infomaniak，加密備份存放於 Exoscale。"
+          },
+          "privacy": {
+            "title": "沒有廣告，沒有追蹤器",
+            "body": "不販售資料、不使用追蹤 Cookie，只保留網站運作所需的內容。"
+          },
+          "money": {
+            "title": "公開帳目",
+            "body": "支出與收入可在「透明公開」頁面查閱。"
+          }
+        },
+        "transparencyLink": "查看 GC Stats 的透明公開頁面",
+        "githubLink": "在 GitHub 上查看程式碼",
+        "nextEyebrow": "接下來",
+        "nextTitle": "V2 不是終點線。",
+        "nextLead": "我們希望 GC Stats 持續演進，並與使用者一起讓它更好。",
+        "nextBody": "新功能由工作人員考量收到的回饋後討論並投票決定。遇到重大決定或猶豫不決時，我們會在 Discord 或 X 上徵詢社群意見。",
+        "joinTitle": "想一起參與嗎？",
+        "join": {
+          "fix": {
+            "title": "修正頁面",
+            "body": "每個隊伍與選手頁面都有「建議修改」按鈕。"
+          },
+          "publish": {
+            "title": "發表你的文章",
+            "body": "媒體與獨立寫作者可以加入新聞專區。"
+          },
+          "build": {
+            "title": "用我們的資料開發",
+            "body": "建立公開金鑰，或申請合作夥伴金鑰以取得 Webhook。"
+          },
+          "contribute": {
+            "title": "貢獻程式碼",
+            "body": "回報問題、提出建議，或在我們的儲存庫發起 Pull Request。"
+          }
+        },
+        "ctaTitle": "親自查核資料。",
+        "ctaBody": "發現錯誤、缺漏，或有新點子？寫信給我們。",
+        "listenTitle": "有需要嗎？我們在這裡。",
+        "listenBody": "主播、賽評和各組織都曾向我們提出新功能需求，我們一一做好並上線。如果你在備戰、製作轉播或舉辦賽事時缺了什麼，告訴我們：我們可以把它做出來。",
+        "listenLink": "到 Discord 上聊聊",
+        "roadmapEyebrow": "2027 年路線圖",
+        "roadmapTitle": "我們為 2027 年準備的內容。",
+        "roadmapLead": "今年的工作項目。順序與內容可能依你的回饋調整。",
+        "planned": "已規劃",
+        "studying": "評估中",
+        "roadmap": {
+          "explorer": {
+            "title": "Data Explorer 回歸",
+            "body": "使用我們資料的簡單方式。"
+          },
+          "lol": {
+            "title": "拓展至 League of Legends",
+            "body": "把 GC Stats 帶到第二款遊戲。"
+          },
+          "widgets": {
+            "title": "更多小工具",
+            "body": "禁選地圖、比賽結果、遊戲內疊加畫面等。"
+          },
+          "twitch": {
+            "title": "Twitch 機器人",
+            "body": "直接在聊天室顯示你的下一場比賽、目前隊伍等資訊。"
+          },
+          "vods": {
+            "title": "VOD 中心",
+            "body": "依地圖、隊伍或賽事查找 VOD。需視與轉播方的協議而定。"
+          },
+          "livedata": {
+            "title": "Live Data",
+            "body": "比賽進行中即時追蹤：比分、回合、擊殺與經濟。"
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "Valorant Game Changers 的人才媒合平台：選手找到隊伍，隊伍找到選手。",
+        "aboutEyebrow": "專案介紹",
+        "aboutTitle": "找到隊伍不該靠運氣。",
+        "aboutBody": "GC Scouting 是讓 Game Changers 選手與隊伍發布需求的平台：找隊伍（LFT）、找選手（LFP）、找工作人員（LFS）或找組織（LFO）。所有資訊集中在一處，不再散落於各個 Discord 伺服器和社群媒體。",
+        "aboutBody2": "這是 GC Stats 順理成章的下一步：賽事資料已清楚呈現誰在哪裡打比賽，GC Scouting 則把它化為串聯彼此的管道。只做必要的事：兩個公開頁面和一個發布表單。",
+        "goalEyebrow": "我們的目標",
+        "goalTitle": "讓加入賽場變得更容易。",
+        "goalBody": "我們的目標是讓每位 Game Changers 選手和每支隊伍都有簡單的方式被找到。一則貼文一分鐘就能寫好，任何在尋找合適人選的人都能閱讀、排序和篩選。",
+        "goalBody2": "貼文會顯示重要資訊：牌位、角色定位、特務、語言、地區與可配合時間。篩選條件可完全自訂，並在下次造訪時保留，讓你只看與自己相關的內容。",
+        "goalBody3": "貼文在 10 天後過期，讓清單始終反映真正在尋找的人，而不是早已額滿的舊邀約。",
+        "objectivesEyebrow": "目標",
+        "objectivesTitle": "我們一則一則貼文努力的方向。",
+        "objectives": {
+          "simple": {
+            "title": "保持簡單",
+            "body": "幾個頁面加一個表單。沒有迷宮般的帳號流程，也沒有妨礙你找人的功能。"
+          },
+          "reliable": {
+            "title": "值得信賴的檔案",
+            "body": "經過驗證的檔案與來自 GC Stats 的資料，讓你讀到的選手資訊真實可靠。"
+          },
+          "free": {
+            "title": "持續免費",
+            "body": "所有人免費使用，沒有付費置頂，也不依金錢排序貼文。"
+          },
+          "community": {
+            "title": "傾聽賽場",
+            "body": "與相關的選手和隊伍一起打造，並依他們的回饋改進。"
+          }
+        },
+        "featuresEyebrow": "功能",
+        "featuresTitle": "找到合適組合所需的一切。",
+        "featuresBody": "平台目前提供的功能，以及即將推出的內容。",
+        "features": {
+          "types": {
+            "title": "四種貼文類型",
+            "body": "LFT、LFP、LFS 與 LFO，各自配有合適的欄位。"
+          },
+          "filters": {
+            "title": "篩選與排序",
+            "body": "地區、語言、牌位、角色定位等。篩選條件會儲存在你的裝置上。"
+          },
+          "tierlist": {
+            "title": "特務分級表",
+            "body": "選手以分級表呈現自己的特務，一眼就能看懂。"
+          },
+          "bot": {
+            "title": "Discord 通知",
+            "body": "機器人依你選擇的篩選條件，把新貼文發到你的伺服器。"
+          }
+        },
+        "ctaTitle": "正在找隊伍或選手嗎？",
+        "ctaBody": "前往網站發布或瀏覽貼文。",
+        "visit": "前往 scouting.gc-stats.app",
+        "join": "加入 Discord",
+        "reworkTitle": "本專案正在全面改版。",
+        "reworkBody": "我們正從頭重建 GC Scouting。你在目前網站上看到的內容將會改變，期間部分功能可能無法使用或運作方式不同。"
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "我們的贊助夥伴",
+    "title": "他們相信這件事。",
+    "lead": "感謝協助 Osthelia 保持免費與獨立的個人與組織。",
+    "tier": "合作夥伴",
+    "logoAlt": "{name} 標誌",
+    "visit": "前往 {name} 網站",
+    "bandTitle": "想幫助我們保持獨立嗎？",
+    "bandBody": "無論是合作還是捐款，每一份幫助都讓我們不必向社群收費。",
+    "becomePartner": "成為合作夥伴",
+    "empty": "目前還沒有贊助夥伴。成為第一個支持 Osthelia 的人吧。",
+    "support": "支持我們"
+  },
+  "contact": {
+    "eyebrow": "聯絡我們",
+    "title": "一起打造更好的東西。",
+    "lead": "有點子、想幫忙，或只是想告訴我們哪裡做錯了？很多事我們仍在摸索，而這正是重點所在。",
+    "byEmail": "透過電子郵件",
+    "form": {
+      "name": "姓名",
+      "namePlaceholder": "你的姓名",
+      "email": "電子郵件",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "主旨",
+      "subjectPlaceholder": "選擇主旨",
+      "subjects": {
+        "projects": "我們的專案",
+        "partnership": "合作洽談",
+        "volunteering": "志願服務",
+        "other": "其他事項"
+      },
+      "message": "訊息",
+      "messagePlaceholder": "有什麼想說的都告訴我們…",
+      "messageHint": "至少 20 個字元。",
+      "required": "標示 <star>*</star> 的欄位為必填。你的資料僅用於回覆你。",
+      "submit": "傳送訊息",
+      "sending": "傳送中…",
+      "errorSummary": "送出前還有 {count, plural, other {# 個欄位}}需要修正。",
+      "errors": {
+        "name": "請輸入你的姓名。",
+        "nameTooLong": "姓名不得超過 200 個字元。",
+        "emailRequired": "請輸入你的電子郵件地址。",
+        "emailInvalid": "電子郵件地址無效（例如 name@domain.com）。",
+        "emailTooLong": "電子郵件地址不得超過 320 個字元。",
+        "subject": "請選擇主旨。",
+        "message": "訊息至少需要 20 個字元。",
+        "messageTooLong": "訊息不得超過 1000 個字元。"
+      },
+      "rateLimited": "短時間內傳送的訊息過多。請幾分鐘後再試。",
+      "sendFailed": "訊息無法送出。請稍後再試，或直接寄電子郵件給我們。",
+      "successTitle": "訊息已送出",
+      "successBody": "感謝你！我們會盡快回覆。",
+      "another": "傳送另一則訊息",
+      "honeypot": "請留空"
+    },
+    "discord": "Discord",
+    "discordValue": "加入我們的伺服器"
+  },
+  "footer": {
+    "title": "頁尾",
+    "tagline": "與社群一起打造的獨立行動。為了更好的電競。",
+    "association": "協會",
+    "projects": "專案",
+    "information": "資訊",
+    "social": "社群媒體",
+    "contact": "聯絡我們",
+    "recruitment": "招募與貢獻",
+    "legal": "法律聲明",
+    "aiUsage": "AI 使用方式",
+    "privacy": "隱私權",
+    "copyright": "© {year} Osthelia。為了更好的電競。",
+    "support": "支持我們",
+    "finance": "財務",
+    "ecology": "環保"
+  },
+  "comingSoon": {
+    "eyebrow": "即將推出",
+    "title": "本頁面即將推出。",
+    "body": "我們正在網站改版中建置此頁面。",
+    "back": "返回首頁"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "body": "此頁面不存在或已移動。"
+  },
+  "support": {
+    "title": "支持 Osthelia",
+    "lead": "Osthelia 能保持免費與獨立，全靠你的支持。選擇適合你的平台。",
+    "close": "關閉",
+    "unavailable": "即將推出",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "透過專為協會打造的平台，捐款給本非營利組織。",
+      "fee": "免手續費"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "單次或每月捐款，不綁約。",
+      "fee": "2.90% + 0.35 歐元"
+    }
+  },
+  "team": {
+    "eyebrow": "協會",
+    "title": "團隊",
+    "lead": "利用閒暇時間、出於對電競的熱愛，讓 Osthelia 及其專案持續運作的志工們。",
+    "categories": {
+      "executive": "理事會",
+      "communication": "公關傳播",
+      "editors": "電競編輯"
+    },
+    "roles": {
+      "president": "會長",
+      "coPresident": "共同會長",
+      "communityManager": "社群經理",
+      "valorantEditor": "Valorant 編輯",
+      "lolEditor": "LoL 編輯"
+    },
+    "socialsOf": "{name} 的連結",
+    "joinTitle": "想加入我們嗎？",
+    "joinBody": "Osthelia 由社群共同打造。如果你想出一份力，這裡很可能有適合你的位置。",
+    "joinCta": "招募與貢獻",
+    "bios": {
+      "lacy": "一如既往地待業中。",
+      "miraeuw": "暫時休息的 GC 選手。\nTSK 的 Valorant 經理。",
+      "mamy-qoqo": "HellySport GC 的 IGL，電競心理表現教練。"
+    }
+  },
+  "recruitment": {
+    "eyebrow": "協會",
+    "title": "招募",
+    "lead": "Osthelia 由志工營運。如果你想協助打造我們所相信的電競，這裡很可能有適合你的位置。",
+    "expectations": {
+      "eyebrow": "我們的期待",
+      "title": "不需要履歷，需要的是熱忱。",
+      "lead": "我們尋找認同我們所作所為的人，不論背景。",
+      "items": {
+        "passion": {
+          "title": "熱情",
+          "body": "你熱愛電競，並想為它貢獻心力。"
+        },
+        "values": {
+          "title": "我們的價值",
+          "body": "包容、道德、公平、透明、環保與隱私：你認同這些價值，並體現在做事方式中。"
+        },
+        "pace": {
+          "title": "依自己的步調投入",
+          "body": "每個人都是志工，在 Osthelia 之外也有自己的生活。我們要的是可靠與溝通，而不是時數。"
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "如何申請",
+      "title": "申請很簡單，幾行字就好。",
+      "lead": "使用表單或 Discord，任你選擇。我們隨時歡迎自薦。",
+      "steps": {
+        "choose": {
+          "title": "挑選職位",
+          "body": "在下方清單中找一個開放職位，或提議清單上沒有的角色。"
+        },
+        "write": {
+          "title": "自我介紹",
+          "body": "告訴我們你是誰、什麼讓你有動力、你想帶來什麼。幾行字就夠了。"
+        },
+        "talk": {
+          "title": "聊一聊",
+          "body": "我們會盡快回覆你並聊聊，再向你介紹團隊與專案。"
+        }
+      },
+      "bandTitle": "聯絡我們的方式",
+      "bandBody": "透過表單（寄至 {email}），或直接在我們的 Discord 伺服器上。",
+      "mail": "以電子郵件申請",
+      "discord": "加入 Discord"
+    },
+    "form": {
+      "title": "申請",
+      "position": "職位",
+      "spontaneous": "自薦申請",
+      "message": "自我介紹",
+      "messagePlaceholder": "你是誰、什麼讓你有動力、你想帶來什麼…",
+      "submit": "送出申請",
+      "sendFailed": "申請無法送出。請稍後再試，或寫信到 {email} 給我們。",
+      "successTitle": "申請已送出",
+      "successBody": "感謝你！我們會盡快回覆。",
+      "done": "關閉",
+      "errors": {
+        "position": "此職位已停止招募，請選擇其他職位。",
+        "messageTooLong": "訊息不得超過 {max} 個字元。"
+      }
+    },
+    "positions": {
+      "eyebrow": "開放職位",
+      "title": "我們目前正在尋找的人才。",
+      "lead": "以下職位目前開放中。沒有適合你的？還是歡迎寫信給我們。",
+      "empty": "目前沒有開放職位，但歡迎自薦。",
+      "unavailable": "無法載入職位清單。請稍後再試，或直接寫信給我們。",
+      "readMore": "閱讀更多",
+      "close": "關閉",
+      "apply": "申請",
+      "applyMail": "以電子郵件申請",
+      "applyDiscord": "透過 Discord 申請",
+      "areas": {
+        "development": "開發",
+        "design": "設計",
+        "communication": "公關傳播",
+        "editorial": "撰稿與賽事報導",
+        "community": "社群與版務管理"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "協會",
+    "title": "透明公開",
+    "lead": "Osthelia 如何開發、託管與籌資。程式碼、基礎設施和每一歐元都公開。",
+    "dev": {
+      "title": "開發",
+      "body": "我們專案的原始碼是開放的，可在 GitHub 上取得。任何人都能檢視、回報錯誤或提出改進建議。",
+      "body2": "新增內容或功能由團隊討論並投票決定，同時考量社群回饋。",
+      "link": "查看原始碼"
+    },
+    "funding": {
+      "title": "資金來源",
+      "body": "Osthelia 是非營利協會，仰賴捐款與合作夥伴的支持，沒有廣告，也不轉售資料。",
+      "body2": "支出僅用於維持專案運作：伺服器、網域名稱與工具。"
+    },
+    "data": {
+      "title": "蒐集的資料",
+      "body": "若與網站營運無關，我們不蒐集任何資料。我們儲存的個人資料詳情載明於隱私權政策。"
+    },
+    "hosting": {
+      "eyebrow": "基礎設施",
+      "title": "主機代管",
+      "lead": "少數幾家服務商支撐我們的服務。以下清楚說明由誰託管什麼，蒐集的資料絕不轉售。",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "雲端、郵件與網域",
+        "body": "瑞士服務商。代管我們的 Public Cloud 伺服器、電子郵件、內部檔案，以及網域名稱管理。"
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "在世界各地的伺服器快取我們的靜態檔案與圖片，減輕自有伺服器的負擔。CDN 設定為不蒐集任何 IP 位址。"
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "異地備份",
+        "body": "每日加密備份資料庫與檔案，存放於瑞士。每份備份 30 天內無法變更，之後刪除。"
+      },
+      "why": {
+        "title": "為何選擇 Infomaniak 與瑞士",
+        "p1": "在隱私方面，瑞士提供具保護力的法律架構：聯邦資料保護法嚴格規範個人資料的蒐集與使用，且該國不受美國法律或歐盟監控法規管轄。把伺服器、郵件與檔案放在 Infomaniak，能讓社群資料受到這層保護，沒有廣告，也不轉售。",
+        "p2": "在環保方面，Infomaniak 以再生電力驅動資料中心，並回收伺服器廢熱為建築供暖。一家能減少自身足跡並公開說明的服務商，正是我們想支持的對象。",
+        "noteTitle": "Lacy，Osthelia 會長",
+        "n1": "Infomaniak 是一家瑞士主機服務商，與我共享一些價值：隱私、環保，以及尊重顧客。",
+        "n2": "我本來就在使用 kDrive 和他們的 VPS，過去也用過他們的 NAS。讓 Osthelia 也在他們那裡運作，對我很重要。我盡量把各項服務部署在那裡，即使部分服務稍微貴一點，我認為也值得。",
+        "n3": "我絕對沒有收錢替他們說話，事實恰恰相反：我們的雲端硬碟和郵件在 Google 或 Microsoft 可以免費使用，而我在 Infomaniak 每位使用者每月支付 1.90 歐元。",
+        "n4": "我認為有必要解釋這個選擇，更重要的是談談 Infomaniak：它是一家鮮為人知的主機商，卻值得被認識。況且免費信箱或 OneDrive 訂閱都能搬到他們那裡，花費幾乎不增加，服務一樣好，還能為你、你的隱私和我們的地球多一分基本尊重。"
+      }
+    },
+    "finance": {
+      "eyebrow": "財務",
+      "title": "每一歐元，全部攤在陽光下",
+      "lead": "每筆收入與支出都公開記載於帳冊中。",
+      "income": "總收入",
+      "expense": "總支出",
+      "balance": "餘額",
+      "ledger": "收支帳冊",
+      "unavailable": "帳冊暫時無法使用，請稍後再試。",
+      "count": "{count, plural, =0 {沒有任何收支} other {# 筆收支}}",
+      "period": {
+        "label": "顯示期間",
+        "months": "近 {count} 個月",
+        "all": "全部"
+      },
+      "pagination": {
+        "label": "帳冊分頁",
+        "previous": "上一頁",
+        "next": "下一頁",
+        "status": "第 {page} 頁，共 {total} 頁"
+      },
+      "receipt": "憑證",
+      "incomeEntry": "收入：",
+      "expenseEntry": "支出：",
+      "categories": {
+        "infrastructure": "基礎設施",
+        "software": "軟體與授權",
+        "donation": "捐款"
+      },
+      "from": "來自 {name}",
+      "to": "支付給 {name}",
+      "balanceInfo": {
+        "label": "以帳戶餘額支付，不計入總額",
+        "text": "以先前已儲值於服務商的餘額支付。列出此筆是為了透明，但不計入支出或餘額（儲值時已計入）。"
+      },
+      "link": "查看財務詳情",
+      "monthIncome": "{month}收入",
+      "monthExpense": "{month}支出",
+      "latest": "最新收支"
+    },
+    "ecology": {
+      "eyebrow": "環保",
+      "title": "我們的碳足跡",
+      "lead": "我們的伺服器與 AI 使用所產生排放量的估算。",
+      "none": "目前尚無估算。",
+      "link": "查看環保詳情",
+      "unavailable": "估算暫時無法使用，請稍後再試。",
+      "yearGross": "{year}，不含服務商的減碳行動",
+      "yearNet": "{year}，含服務商的減碳行動",
+      "lastMonth": "{month}，不含減碳行動",
+      "breakdown": "{year}排放量的來源"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "管理後台",
+      "manage": "管理",
+      "overview": "總覽",
+      "sponsors": "贊助夥伴",
+      "positions": "職位",
+      "finance": "財務",
+      "backToSite": "返回網站",
+      "cdn": "CDN",
+      "news": "最新消息",
+      "carbon": "碳排"
+    },
+    "settings": {
+      "title": "設定",
+      "open": "開啟設定",
+      "lead": "僅套用於此瀏覽器。",
+      "theme": "主題",
+      "themeLight": "淺色",
+      "themeDark": "深色",
+      "themeSystem": "跟隨系統",
+      "language": "語言",
+      "timezone": "時區",
+      "timezoneAuto": "自動（{zone}）",
+      "timezoneNow": "目前時間",
+      "density": "顯示",
+      "sidebarDensity": "側邊欄",
+      "densityNormal": "一般",
+      "densityCompact": "緊湊",
+      "densityNormalHint": "寬鬆間距，易於閱讀。",
+      "densityCompactHint": "較窄間距，畫面可容納更多列。"
+    },
+    "overview": {
+      "title": "總覽",
+      "lead": "一眼掌握協會現況。",
+      "balance": "餘額",
+      "income": "收入",
+      "expenses": "支出",
+      "sponsors": "贊助夥伴",
+      "recent": "最新紀錄",
+      "recentLead": "最近五筆收支。",
+      "sponsorsTitle": "贊助夥伴"
+    },
+    "error": {
+      "title": "無法載入資料",
+      "body": "資料庫沒有回應。請確認它正在執行，然後再試一次。",
+      "retry": "再試一次"
+    },
+    "common": {
+      "actions": "操作",
+      "edit": "編輯",
+      "delete": "刪除",
+      "editItem": "編輯 {name}",
+      "deleteItem": "刪除 {name}",
+      "moreInfo": "更多資訊",
+      "search": "搜尋",
+      "choose": "選擇",
+      "add": "新增",
+      "save": "儲存",
+      "saving": "儲存中...",
+      "added": "已新增。",
+      "saved": "變更已儲存。",
+      "deleted": "已刪除。",
+      "deleteFailed": "刪除失敗。",
+      "requiredNote": "標有紅色星號的欄位為必填。"
+    },
+    "delete": {
+      "title": "確認刪除",
+      "body": "「{name}」將永久刪除。",
+      "cancel": "取消",
+      "confirm": "刪除",
+      "deleting": "刪除中..."
+    },
+    "formAlert": {
+      "fields": "部分欄位無效，請修正後再試。",
+      "disabled": "此伺服器已停用管理後台。",
+      "notFound": "此項目已不存在，請重新載入頁面。",
+      "failed": "儲存失敗，請稍後再試。"
+    },
+    "errors": {
+      "required": "此欄位為必填。",
+      "tooLong": "文字過長。",
+      "invalidUrl": "請輸入以 http:// 或 https:// 開頭的完整網址。",
+      "invalidChoice": "請從清單中選擇一個值。",
+      "invalidAmount": "請輸入正數金額，最多兩位小數，例如 12.50。",
+      "invalidDate": "請輸入有效日期。",
+      "invalidSlug": "名稱至少需包含一個字母或數字。",
+      "duplicate": "此值已存在。",
+      "invalidEmail": "請輸入有效的電子郵件地址，例如 name@domain.com。",
+      "vatTooHigh": "增值稅不得高於金額。",
+      "currencyPair": "原始幣別與金額需一併填寫。",
+      "needsAdvancer": "請註明由誰代墊款項。",
+      "invalidFileType": "格式不支援，請使用 PDF、PNG、JPEG 或 WebP。",
+      "fileTooLarge": "檔案超過 10 MB。",
+      "notAnonymized": "儲存前請先將憑證去識別化。",
+      "uploadFailed": "憑證無法上傳，請稍後再試。",
+      "invalidImage": "格式不支援或圖片無法讀取，請使用 PNG、JPEG 或 WebP。",
+      "invalidLogo": "格式不支援或圖片無法讀取，請使用 SVG、PNG、JPEG 或 WebP。",
+      "logoTooSmall": "圖片最長邊至少需 1000 像素。",
+      "logoUploadFailed": "標誌無法上傳，請稍後再試。",
+      "cdnUnavailable": "CDN 尚未設定，無法上傳標誌。",
+      "imageUploadFailed": "圖片無法上傳，請稍後再試。",
+      "invalidFactor": "請輸入正數，例如 0.6。",
+      "invalidPeriod": "結束日期須晚於開始日期，且在三年以內。",
+      "invalidPercent": "請輸入 0 至 1000 之間的百分比。"
+    },
+    "sponsors": {
+      "title": "贊助夥伴",
+      "lead": "顯示於首頁的合作夥伴。",
+      "addTitle": "新增贊助夥伴",
+      "editTitle": "編輯贊助夥伴",
+      "empty": "目前還沒有贊助夥伴。",
+      "searchPlaceholder": "搜尋贊助夥伴",
+      "columns": {
+        "name": "名稱",
+        "href": "連結",
+        "description": "說明"
+      },
+      "fields": {
+        "name": "名稱",
+        "href": "網站連結",
+        "logo": "標誌",
+        "description": "說明"
+      },
+      "hints": {
+        "logo": "SVG、PNG、JPEG 或 WebP，上限 10 MB。未提供標誌時會顯示名稱縮寫。",
+        "description": "支援 Markdown（粗體、清單、連結）。"
+      },
+      "removeLogo": "移除標誌",
+      "keepLogo": "保留目前的標誌"
+    },
+    "positions": {
+      "title": "職位",
+      "lead": "顯示於招募頁面的職位。已關閉的職位仍保留在此，但不再公開。",
+      "addTitle": "新增職位",
+      "editTitle": "編輯職位",
+      "empty": "目前尚無職位。",
+      "searchPlaceholder": "搜尋職位",
+      "allAreas": "所有領域",
+      "allStatuses": "所有狀態",
+      "columns": {
+        "title": "職稱",
+        "area": "領域",
+        "status": "狀態"
+      },
+      "fields": {
+        "title": "職稱",
+        "description": "說明",
+        "area": "領域",
+        "status": "狀態"
+      },
+      "hints": {
+        "status": "只有開放中的職位會顯示在網站上。",
+        "description": "支援 Markdown（粗體、清單、連結）。"
+      },
+      "statuses": {
+        "open": "開放中",
+        "closed": "已關閉"
+      },
+      "areas": {
+        "development": "開發",
+        "design": "設計",
+        "communication": "公關傳播",
+        "editorial": "撰稿與賽事報導",
+        "community": "社群與版務管理"
+      }
+    },
+    "finance": {
+      "title": "財務",
+      "lead": "顯示於透明公開頁面的收入與支出。",
+      "addTitle": "新增紀錄",
+      "editTitle": "編輯紀錄",
+      "empty": "目前尚無紀錄。",
+      "searchPlaceholder": "搜尋紀錄",
+      "allTypes": "所有類型",
+      "allCategories": "所有類別",
+      "columns": {
+        "date": "日期",
+        "label": "摘要",
+        "type": "類型",
+        "category": "類別",
+        "amount": "金額",
+        "counterparty": "服務商或捐款人",
+        "paymentMethod": "付款",
+        "receipt": "憑證",
+        "pieceNumber": "憑單編號"
+      },
+      "fields": {
+        "date": "日期",
+        "type": "類型",
+        "category": "類別",
+        "amount": "金額（歐元，含稅）",
+        "label": "摘要",
+        "description": "說明",
+        "donor": "捐款人",
+        "provider": "服務商",
+        "party": "服務商或捐款人",
+        "paymentMethod": "付款方式",
+        "project": "專案",
+        "receipt": "憑證",
+        "documentNumber": "服務商發票號碼",
+        "documentDate": "單據日期",
+        "vat": "其中增值稅",
+        "originalCurrency": "原始幣別",
+        "originalAmount": "原始金額",
+        "advancedBy": "代墊人",
+        "reimbursementStatus": "款項歸還",
+        "taxReceiptNumber": "捐款收據編號"
+      },
+      "hints": {
+        "amount": "一律為正數，收支方向由類型決定。請輸入含所有稅金的金額。",
+        "date": "付款日期，即公開帳冊中顯示的日期。",
+        "party": "從清單中選擇，若該個人或公司不在清單中，可自行輸入名稱。",
+        "receipt": "完整檔案保持私密。公開帳冊僅顯示去識別化版本。",
+        "documentDate": "發票上所載日期，若與付款日期不同請填寫。",
+        "vat": "總額中包含的增值稅金額，若不清楚或無增值稅請留空。",
+        "originalCurrency": "用於以歐元以外幣別支付的款項。",
+        "advancedBy": "自掏腰包付款的成員姓名。",
+        "taxReceiptNumber": "開立給捐款人的稅務收據（Cerfa）流水號。",
+        "documentNumber": "收到的發票上所載號碼。內部憑單編號（例如 2026-0001）會依單據日期的年份自動編列。",
+        "paymentMethod": "自已付費的額度（儲值）中扣除的支出。會列於公開帳冊，但不計入支出或餘額。"
+      },
+      "types": {
+        "income": "收入",
+        "expense": "支出"
+      },
+      "categories": {
+        "infrastructure": "基礎設施",
+        "software": "軟體與授權",
+        "donation": "捐款"
+      },
+      "sections": {
+        "entry": "紀錄",
+        "payment": "付款",
+        "receipt": "憑證",
+        "accounting": "會計明細"
+      },
+      "paymentMethods": {
+        "card": "銀行卡",
+        "transfer": "銀行轉帳",
+        "direct_debit": "自動扣款",
+        "cash": "現金",
+        "cheque": "支票",
+        "paypal": "PayPal",
+        "other": "其他",
+        "account_balance": "帳戶餘額"
+      },
+      "projects": {
+        "association": "協會",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "無",
+        "pending": "待歸還",
+        "reimbursed": "已歸還"
+      },
+      "allPaymentMethods": "所有付款方式",
+      "noCurrency": "僅限歐元",
+      "openReceipt": "開啟 {name} 的憑證",
+      "receipt": {
+        "choose": "選擇檔案",
+        "replace": "更換檔案",
+        "stored": "已儲存的憑證",
+        "missing": "缺少",
+        "anonymize": "去識別化",
+        "review": "檢視",
+        "remove": "移除檔案",
+        "anonymized": "{count, plural, =0 {已去識別化，無遮罩} other {已去識別化，# 個遮罩}}",
+        "toAnonymize": "待去識別化",
+        "rules": "PDF、PNG、JPEG 或 WebP，上限 10 MB。",
+        "invalidFileType": "格式不支援，請使用 PDF、PNG、JPEG 或 WebP。",
+        "fileTooLarge": "檔案超過 10 MB。"
+      },
+      "redactor": {
+        "title": "檢查憑證",
+        "lead": "從文件讀取的資訊會以醒目標示並列於右側，必要時請修正，表單會直接更新。接著在每項需要隱藏的資訊（姓名、地址、IBAN、卡號）上畫框。點擊框即可移除。遮蔽區域會從公開版本中永久抹除。",
+        "failed": "無法讀取此檔案。請確認檔案未受保護或損毀。",
+        "tooLong": "此文件過長，無法完整檢查（上限 8 頁）。請分割文件或傳送較短的版本。",
+        "removeMask": "移除此遮罩",
+        "undo": "復原",
+        "clear": "全部清除",
+        "count": "{count, plural, =0 {沒有遮罩} other {# 個遮罩}}",
+        "apply": "確認公開版本",
+        "applying": "建立中...",
+        "scanningFile": "正在讀取並分析文件...",
+        "detected": "已偵測",
+        "panelTitle": "憑證資訊",
+        "panelLead": "將游標移到欄位上，可查看讀取位置。僅填入表單中原本空白的欄位。",
+        "scanning": "分析中...",
+        "found": "{count, plural, other {偵測到 # 個項目}}",
+        "nothingFound": "未偵測到任何內容。讀取功能適用於含文字的 PDF，不適用於照片或掃描檔，請在此手動填寫欄位。"
+      },
+      "manageParties": "服務商與捐款人"
+    },
+    "select": {
+      "placeholder": "選擇",
+      "search": "搜尋...",
+      "empty": "沒有結果。",
+      "idle": "輸入以搜尋。",
+      "loading": "載入中...",
+      "custom": "其他...",
+      "customPlaceholder": "輸入內容",
+      "backToList": "返回清單",
+      "openLink": "開啟連結"
+    },
+    "lastUpdated": {
+      "label": "更新於 {time}",
+      "justNow": "剛剛",
+      "never": "從未更新"
+    },
+    "widgets": {
+      "previous": "上一頁",
+      "next": "下一頁",
+      "sponsors": {
+        "partner": "合作夥伴",
+        "empty": "目前還沒有贊助夥伴。"
+      }
+    },
+    "parties": {
+      "title": "服務商與捐款人",
+      "lead": "協會付款對象或款項來源的個人與公司，可在每筆紀錄中重複使用。",
+      "addTitle": "新增服務商或捐款人",
+      "editTitle": "編輯資料",
+      "empty": "目前尚無資料。",
+      "searchPlaceholder": "搜尋資料",
+      "allKinds": "所有類型",
+      "columns": {
+        "name": "名稱",
+        "kind": "類型",
+        "publicName": "公開名稱",
+        "contact": "聯絡方式"
+      },
+      "fields": {
+        "kind": "類型",
+        "name": "名稱",
+        "firstName": "名字",
+        "lastName": "姓氏",
+        "nickname": "暱稱",
+        "donorType": "身分",
+        "website": "網站",
+        "email": "電子郵件",
+        "address": "郵寄地址",
+        "taxId": "法定識別碼",
+        "showNamePublicly": "公開顯示名稱"
+      },
+      "hints": {
+        "nickname": "在公開帳冊中取代名字與姓氏首字母顯示。",
+        "taxId": "SIRET、增值稅號或任何法定識別碼。",
+        "address": "開立稅務收據時需要。",
+        "showNamePublicly": "關閉時，此捐款人的捐款在公開帳冊中顯示為匿名。"
+      },
+      "kinds": {
+        "provider": "服務商",
+        "donor": "捐款人"
+      },
+      "donorTypes": {
+        "individual": "個人",
+        "company": "公司"
+      },
+      "alwaysPublic": "一律顯示",
+      "anonymous": "匿名"
+    },
+    "file": {
+      "choose": "選擇圖片",
+      "change": "變更",
+      "remove": "移除檔案"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "由 cdn.osthelia.org 提供的遊戲圖片與專案標誌。被取代的檔案最長可能在快取中保留 30 天。",
+      "notConfigured": "儲存空間尚未設定，請設定 S3 變數並重新啟動伺服器。",
+      "unreachable": "儲存空間沒有回應，請檢查 S3 憑證並重新載入頁面。",
+      "section": "區塊",
+      "category": "類別",
+      "categories": {
+        "agents": "特務",
+        "maps": "地圖",
+        "utilities": "特務技能道具",
+        "weapons": "武器",
+        "wins": "回合結束方式",
+        "champions": "英雄",
+        "roles": "角色定位",
+        "scoreboard": "數據板"
+      },
+      "addTitle": "新增或取代項目",
+      "editTitle": "更換 {name} 的圖片",
+      "editLead": "只會取代所選的圖片。",
+      "replace": "取代",
+      "confirmReplaceTitle": "取代圖片",
+      "confirmReplaceBody": "「{name}」已存在，所選圖片將覆蓋 CDN 上的圖片。",
+      "fields": {
+        "name": "名稱"
+      },
+      "hints": {
+        "name": "檔案名稱由此產生，不含空格與變音符號。",
+        "nameNested": "資料夾與檔案以斜線分隔，例如 jett/ability1。"
+      },
+      "fileName": "檔案名稱：{name}",
+      "existing": "「{name}」已存在，其圖片將被取代。",
+      "slots": {
+        "icon": "圖示",
+        "artwork": "美術圖",
+        "splash": "地圖圖片",
+        "minimap": "小地圖",
+        "image": "圖片"
+      },
+      "slotHints": {
+        "icon": "轉換為 WebP，最大 256 像素。",
+        "artwork": "轉換為 WebP，最大 1600 像素。",
+        "splash": "產生圖示（640 像素）與美術圖（1920 像素）。",
+        "minimap": "俯視圖，最大 1024 像素。",
+        "image": "以原始尺寸轉換為 WebP。"
+      },
+      "folders": {
+        "icon": "圖示",
+        "artwork": "美術圖",
+        "minimap": "小地圖"
+      },
+      "openFile": "開啟：{name}",
+      "missingFile": "缺少檔案：{name}",
+      "columns": {
+        "name": "名稱",
+        "files": "圖片",
+        "status": "狀態",
+        "updatedAt": "最後更新"
+      },
+      "status": {
+        "all": "所有狀態",
+        "complete": "完整",
+        "incomplete": "不完整"
+      },
+      "searchPlaceholder": "搜尋名稱",
+      "empty": "目前尚無檔案。",
+      "sync": {
+        "title": "自動更新",
+        "lead": "從遊戲的公開 API 匯入圖片。",
+        "check": "檢查新內容",
+        "checking": "檢查中...",
+        "importMissing": "匯入缺少項目（{count}）",
+        "updateAll": "全部更新",
+        "upToDate": "遊戲的 {total} 個項目中沒有任何缺漏。",
+        "missingList": "待匯入：{names}",
+        "progress": "{done} / {total}，正在處理：{name}",
+        "done": "{count, plural, other {已更新 # 個項目。}}",
+        "partial": "{count, plural, other {# 個項目失敗。}}",
+        "checkFailed": "檢查失敗，遊戲 API 或儲存空間沒有回應。",
+        "failedList": "失敗項目：{names}",
+        "confirmTitle": "全部更新",
+        "confirmBody": "遊戲 {count} 個項目的圖片將取代 CDN 上的圖片，包括手動新增的圖片。"
+      },
+      "logos": {
+        "tab": "標誌",
+        "addTitle": "更新標誌",
+        "lead": "圖片會轉換為 250、500 與 1000 像素的 WebP。標有紅色星號的欄位為必填。",
+        "fields": {
+          "owner": "專案",
+          "variant": "版本",
+          "file": "標誌"
+        },
+        "hints": {
+          "variant": "黑色用於淺色背景，白色用於深色背景。",
+          "file": "SVG，或至少 1000 像素的圖片。非正方形圖片會加上透明邊距。"
+        },
+        "variants": {
+          "black": "黑色",
+          "white": "白色"
+        },
+        "upload": "發布",
+        "converting": "轉換中...",
+        "confirmTitle": "取代標誌",
+        "confirmBody": "{name} 的線上標誌（{variant}版本）將在所有使用處被取代。",
+        "columns": {
+          "owner": "專案",
+          "variant": "版本",
+          "sizes": "解析度"
+        },
+        "searchPlaceholder": "搜尋專案"
+      }
+    },
+    "news": {
+      "title": "最新消息",
+      "lead": "協會撰寫的文章，僅提供英文。草稿只在此處可見，不公開列出的文章可透過連結閱讀，但不會出現在任何清單中。",
+      "addTitle": "新增文章",
+      "editTitle": "編輯文章",
+      "empty": "目前尚無文章。",
+      "searchPlaceholder": "搜尋文章",
+      "allStatuses": "所有狀態",
+      "allVisibilities": "所有公開設定",
+      "columns": {
+        "title": "標題",
+        "status": "狀態",
+        "visibility": "公開設定",
+        "home": "首頁",
+        "publishedAt": "發布日期"
+      },
+      "fields": {
+        "status": "狀態",
+        "visibility": "公開設定",
+        "showOnHome": "首頁",
+        "title": "標題",
+        "excerpt": "摘要",
+        "content": "內容"
+      },
+      "hints": {
+        "visibility": "公開文章會列在新聞頁面。不公開列出的文章只能透過連結閱讀。",
+        "showOnHome": "只有公開文章能顯示在首頁。首頁顯示最新 3 篇勾選此項的文章，其他文章僅留在新聞頁面。",
+        "excerpt": "顯示在卡片與搜尋結果中的簡短文字。",
+        "content": "格式化文字。發布日期於文章首次發布時設定。"
+      },
+      "statuses": {
+        "draft": "草稿",
+        "published": "已發布"
+      },
+      "visibilities": {
+        "public": "公開",
+        "unlisted": "不公開列出"
+      },
+      "home": {
+        "yes": "顯示",
+        "no": "隱藏"
+      },
+      "editor": {
+        "bold": "粗體",
+        "italic": "斜體",
+        "underline": "底線",
+        "strike": "刪除線",
+        "h2": "標題",
+        "h3": "副標題",
+        "bulletList": "項目符號清單",
+        "orderedList": "編號清單",
+        "blockquote": "引言",
+        "divider": "分隔線",
+        "link": "連結",
+        "image": "插入圖片",
+        "code": "程式碼區塊",
+        "linkHint": "留空可移除連結。請使用以 http://、https:// 或 mailto: 開頭的網址。",
+        "cancel": "取消",
+        "apply": "套用"
+      },
+      "preview": "預覽",
+      "previewItem": "預覽 {name}"
+    },
+    "carbon": {
+      "title": "碳足跡",
+      "lead": "基礎設施與 LLM 使用的 CO₂e 估算，依月與年統計（日期採 UTC）。",
+      "annualTitle": "年度報告",
+      "monthlyTitle": "月報告",
+      "collectorsTitle": "蒐集狀態",
+      "addTitle": "新增排放係數",
+      "editTitle": "編輯係數",
+      "empty": "尚未蒐集任何資料。",
+      "emptyFactors": "尚未儲存任何係數。",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "部分用量未計入，下列項目缺少係數：{list}。",
+      "anySource": "所有來源（預設）",
+      "allSources": "所有來源",
+      "allYears": "所有年份",
+      "allMetrics": "所有指標",
+      "columns": {
+        "year": "年",
+        "month": "月",
+        "source": "來源",
+        "total": "合計",
+        "provider": "其中服務商數據",
+        "collector": "蒐集器",
+        "state": "狀態",
+        "coveredUntil": "資料截至",
+        "lastRun": "上次執行",
+        "metric": "指標",
+        "grams": "gCO₂e",
+        "validFrom": "生效日期",
+        "reference": "參考來源",
+        "label": "標籤",
+        "periodFrom": "開始",
+        "periodTo": "結束",
+        "kind": "類型",
+        "percent": "抵銷比例",
+        "category": "用途類型",
+        "day": "日期"
+      },
+      "fields": {
+        "source": "來源",
+        "metric": "指標",
+        "grams": "CO₂e 公克數",
+        "validFrom": "生效日期",
+        "reference": "參考來源",
+        "label": "標籤",
+        "periodFrom": "期間開始",
+        "periodTo": "期間結束",
+        "kilograms": "CO₂e 公斤數",
+        "kind": "類型",
+        "percent": "抵銷比例（%）",
+        "validTo": "有效期限至",
+        "titleFr": "法文說明",
+        "titleEn": "英文說明",
+        "url": "來源連結",
+        "category": "用途類型",
+        "day": "日期",
+        "titleTranslation": "說明（{language}）"
+      },
+      "hints": {
+        "source": "針對單一來源設定的係數會取代預設係數。",
+        "grams": "對應指標所指的數量，例如每百萬個 token。",
+        "kind": "只有抵銷會從總量中扣除。",
+        "percent": "200 表示排放量被抵銷兩倍。",
+        "validTo": "行動持續進行中請留空。",
+        "titleTranslation": "留空的語言將顯示英文說明。"
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "每 vCPU 每小時",
+        "ram_gb_hour": "每 GB RAM 每小時",
+        "storage_gb_hour": "儲存空間，每 1000 GB 每小時",
+        "llm_input_token": "每百萬個輸入 token",
+        "llm_cached_token": "每百萬個快取 token",
+        "llm_output_token": "每百萬個輸出 token",
+        "co2_g": "服務商數據",
+        "instance_hour": "執行個體時數",
+        "load_balancer_hour": "每個負載平衡器每小時",
+        "network_gb": "網路，每傳輸 1 GB",
+        "drive_gb_hour": "Drive，每 1000 GB 每小時"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak，執行個體",
+        "infomaniak-storage": "Infomaniak，儲存空間",
+        "exoscale-report": "Exoscale，影響報告",
+        "s3-buckets": "OVHcloud 與 Hetzner，儲存空間",
+        "infomaniak-lb": "Infomaniak，負載平衡器與流量",
+        "infomaniak-kdrive": "Infomaniak，kDrive（kSuite）",
+        "bunny-cdn": "Bunny.net，CDN 流量"
+      },
+      "states": {
+        "off": "未設定",
+        "error": "執行失敗",
+        "ok": "運作中",
+        "waiting": "等待中"
+      },
+      "addInvoiceTitle": "新增發票數據",
+      "editInvoiceTitle": "編輯發票數據",
+      "invoiceLead": "用於發票上列出但未自動蒐集的數據（網站代管、郵件）。",
+      "emptyInvoices": "尚未輸入任何發票數據。",
+      "kinds": {
+        "offset": "碳抵銷",
+        "renewable": "再生電力",
+        "heat": "廢熱回收",
+        "other": "其他"
+      },
+      "addActionTitle": "新增服務商行動",
+      "editActionTitle": "編輯行動",
+      "emptyActions": "尚未儲存任何行動。",
+      "allKinds": "所有種類",
+      "categories": {
+        "compute": "伺服器",
+        "storage": "儲存空間",
+        "network": "網路",
+        "ai": "人工智慧",
+        "suite": "kSuite（郵件、Drive）",
+        "reported": "其他服務商數據"
+      },
+      "errors": {
+        "http": "服務商回應狀態碼 {status}。",
+        "timeout": "服務商未及時回應。",
+        "unknown": "蒐集失敗，詳情請見錯誤追蹤系統。"
+      },
+      "addMilestoneTitle": "新增重要日期",
+      "editMilestoneTitle": "編輯重要日期",
+      "emptyMilestones": "目前尚無重要日期。",
+      "translations": "其他語言"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "資訊",
+    "title": "法律聲明",
+    "lead": "本網站由誰發布、由誰代管，以及內容的使用條款。",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "發布者",
+        "paragraphs": ["osthelia.org 網站由 Osthelia 發布，Osthelia 是依法國 1901 年 7 月 1 日法律設立的非營利協會。", "發行負責人：Alice Alleman。"],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "主機代管",
+        "paragraphs": [
+          "本網站及其資料庫與伺服器日誌由 Infomaniak Network SA（Public Cloud）代管，地址：Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Switzerland。",
+          "異地備份經加密後存放於 Exoscale 的蘇黎世與日內瓦據點。圖片與標誌等公開檔案透過 Bunny.net CDN 傳送，並設定為不蒐集任何 IP 位址。"
+        ]
+      },
+      {
+        "id": "property",
+        "title": "智慧財產權",
+        "paragraphs": [
+          "除另有註明外，網站整體架構及原創內容（文字、視覺素材、標誌、品牌識別）歸 Osthelia 所有。未經事先授權，禁止全部或部分重製或呈現。",
+          "部分 Osthelia 專案公開其全部或部分程式碼或資料。凡有明確說明者，各專案的條款優先於本聲明。"
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "第三方內容",
+        "paragraphs": [
+          "我們專案中顯示的隊伍、賽事、選手與遊戲的標誌、名稱及圖片，均屬其各自作者或權利人所有。僅供資訊與示意之用，Osthelia 不主張任何權利。",
+          "若你擁有本站任一網站所示內容的權利，並希望移除或修改，請寫信告知相關頁面，我們將處理你的請求。"
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "個人資料",
+        "paragraphs": [
+          "我們處理的資料、處理原因與保存期限，載明於隱私權政策。依據 GDPR，你可寫信至政策中所列地址，查閱、更正及刪除你的資料。你也可以向法國資料保護機關 CNIL 提出申訴。"
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "外部連結",
+        "paragraphs": ["本網站含有第三方網站連結（社群網路、合作專案）。Osthelia 對其無控制權，亦不對其內容或行為負任何責任。"]
+      },
+      {
+        "id": "contact",
+        "title": "聯絡方式",
+        "paragraphs": ["若對本聲明有任何疑問，請寫信給我們。"],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "資訊",
+    "title": "隱私權政策",
+    "lead": "我們在本站蒐集哪些資料、原因以及保存多久。我們只保留最低限度的資料。",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "主機代管",
+        "paragraphs": [
+          "本網站及其資料庫與伺服器日誌由位於瑞士的 Infomaniak 代管。異地備份經加密後存放於 Exoscale 的蘇黎世與日內瓦據點。公開檔案（圖片、標誌）透過 Bunny.net CDN 傳送，並設定為不蒐集任何 IP 位址。"
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "瀏覽與統計",
+        "paragraphs": [
+          "我們僅從自己的伺服器量測網站流量。你的瀏覽器中沒有任何追蹤器，也沒有追蹤 Cookie。",
+          "為了計算造訪次數，伺服器會將 IP 位址與瀏覽器資訊轉換為每天變更的加密指紋，並於 3 天後清除。僅保留總數，且真人與機器人分開計算。",
+          "為了掌握流量並保護網站免受機器人與濫用行為侵害，伺服器會記錄每個請求（IP 位址、請求頁面、瀏覽器、日期），並附上由 IP 位址推斷的國家與網路業者，保存 14 天。由這些日誌彙整的整體數字不含任何 IP 位址。"
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "聯絡與申請表單",
+        "paragraphs": [
+          "使用聯絡表單時，我們會收到你輸入的姓名、電子郵件地址、主旨與訊息。這些資料僅用於回覆你，絕不分享或轉售，保存時間不超過處理你的請求所需。",
+          "申請表單會將你輸入的姓名、電子郵件地址、職位與訊息傳送給理事會。這些資料僅用於審查你的申請。"
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "字型與第三方服務",
+        "paragraphs": [
+          "字型由本站自行提供，你的瀏覽器不會連線至任何字型服務商。本站不載入廣告、分析服務或社群網路小工具。Discord、X、GitHub 及其他平台的連結僅在你點擊時才會離開本站，屆時適用各平台自身的隱私權政策。"
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "帳號",
+        "paragraphs": ["本站沒有公開的帳號系統。我們各專案（例如 GC Stats）的帳號，適用該專案網站上的隱私權政策。"]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookie",
+        "paragraphs": ["本站不使用任何廣告或用戶分析 Cookie。僅可能使用嚴格必要的技術性 Cookie，例如記住你語言設定的 Cookie。"]
+      },
+      {
+        "id": "retention",
+        "title": "資料保存",
+        "paragraphs": ["存取日誌於 14 天後刪除。透過聯絡與申請表單傳送的訊息，僅保存至處理完畢所需的時間。你可以隨時要求更正或刪除你的資料。"]
+      },
+      {
+        "id": "rights",
+        "title": "你的權利（GDPR）",
+        "paragraphs": [
+          "依據 GDPR，你有權查閱、更正及刪除你的個人資料，並有權拒絕資料處理。你也可以向法國資料保護機關 CNIL 提出申訴。",
+          "如有任何請求，請寫信給我們。"
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "資訊",
+    "title": "AI 使用方式",
+    "lead": "公開說明我們如何使用 AI。",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "我們的政策",
+        "paragraphs": ["Osthelia 的存在是為了打造更有道德、更具人性的電競。我們把 AI 當作輔助工作的工具，絕不用來取代人。"],
+        "items": [
+          "AI 是輔助工具：它絕不做決定，也絕不以全自動方式執行任務。",
+          "禁止使用生成式 AI。",
+          "我們在本頁清楚說明 AI 用在哪裡。",
+          "AI 絕不取代人的工作。"
+        ]
+      },
+      {
+        "id": "today",
+        "title": "程式碼中的 AI",
+        "paragraphs": ["AI 協助我們處理以下工作，每次都由真人審查結果。"],
+        "items": ["原始碼：偶爾協助撰寫程式碼本身。", "程式碼註解。", "程式碼審查。", "翻譯。", "原始碼的安全性審查。"]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats 與 GC Scouting：監測",
+        "paragraphs": [
+          "在 GC Stats 上，AI 協助我們發現隊伍公開推文中公告的陣容異動。運作方式如下。",
+          "GC Scouting 即將推出：我們計畫以同樣方式處理選手的「尋找隊伍」（LFT）與「尋找選手」（LFP）貼文，讓它們集中呈現。此功能尚未上線，上線後本頁面會更新。"
+        ],
+        "items": [
+          "蒐集：每天一次，抓取我們追蹤的隊伍帳號的新推文。",
+          "規則篩選：其他遊戲、宣傳內容和明顯的雜訊直接剔除，不呼叫任何 AI。",
+          "AI 分類：其餘分成三類（陣容相關、待查核或離題），並列出提及的人物。",
+          "翻譯：需要審閱的推文視情況翻譯成英文。",
+          "人工確認：工作人員逐一檢視卡片，更新頁面或修正分類。",
+          "發送：確認後的異動傳給合作夥伴與訂閱的 Discord 頻道。"
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "疑問",
+        "paragraphs": ["若你對我們使用 AI 的方式有疑問或顧慮，請寫信給我們。"],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "最後更新：{date}",
+    "writeUs": "寫信至 {email}",
+    "privacyLink": "閱讀我們的隱私權政策"
+  },
+  "news": {
+    "eyebrow": "最新消息",
+    "title": "協會消息。",
+    "lead": "我們正在進行的工作、公告與更新。文章以英文撰寫。",
+    "homeTitle": "最新動態。",
+    "homeLead": "Osthelia 及其專案的最新消息。",
+    "all": "所有消息",
+    "read": "閱讀文章",
+    "readItem": "閱讀文章：{title}",
+    "back": "返回新聞列表",
+    "empty": "目前還沒有消息，敬請期待。",
+    "unavailable": "無法載入新聞。請稍後再試。",
+    "previewNotice": "預覽：本文尚未發布，只有能存取管理後台的人可以看到。"
+  },
+  "financePage": {
+    "eyebrow": "透明公開",
+    "title": "財務",
+    "lead": "每一歐元都攤在陽光下：協會的所有收入與支出。"
+  },
+  "ecology": {
+    "eyebrow": "透明公開",
+    "title": "環保",
+    "lead": "我們的伺服器、網路、kSuite 與 AI 使用的估計碳足跡，逐月呈現。",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "目前尚無資料。",
+    "unavailable": "報告暫時無法使用，請稍後再試。",
+    "chart": {
+      "title": "排放量變化",
+      "label": "所選期間排放量的長條圖。",
+      "view": "檢視",
+      "compare": "含與不含減碳行動",
+      "providers": "依服務商",
+      "measure": "顯示的指標"
+    },
+    "table": {
+      "title": "每月紀錄",
+      "month": "月份",
+      "total": "合計",
+      "provider": "服務商",
+      "compensated": "已抵銷",
+      "share": "占總量比例",
+      "change": "較上月變化",
+      "download": "下載 CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "我們如何計算",
+        "body": "我們記錄伺服器與負載平衡器時數、儲存空間、網路流量與 AI token，再以排放係數換算。若服務商提供自身數據（發票、報告），則採用該數據。"
+      },
+      "limits": {
+        "title": "僅為估算",
+        "body": "部分係數仍屬暫定，尤其是 AI 方面。這些數字提供量級參考，之後會持續修正。"
+      },
+      "excluded": {
+        "title": "未計入的項目",
+        "body": "團隊成員的電腦、Discord、GitHub 與訪客的裝置不包含在內。"
+      },
+      "offsets": {
+        "title": "含或不含減碳行動",
+        "body": "碳抵銷並不會消除排放：不含減碳行動的數字仍是我們的足跡，我們也不宣稱自己碳中和。再生電力與回收熱能不予扣除，以免重複計算。"
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "不含減碳行動",
+      "net": "含減碳行動"
+    },
+    "breakdown": {
+      "title": "{year}碳足跡一覽",
+      "deducted": "透過抵銷扣除",
+      "byCategory": "依用途類型",
+      "byProvider": "依服務商",
+      "hours": "{year}執行個體時數：{value}",
+      "month": "本月：不含減碳行動 {gross}，含減碳行動 {net}，執行個體時數 {hours}。"
+    },
+    "detail": {
+      "title": "單月詳情",
+      "emissions": "各服務商排放量",
+      "usage": "各服務商用量",
+      "categories": "各用途類型排放量"
+    },
+    "usage": {
+      "instanceHours": "執行個體時數",
+      "vcpuHours": "vCPU 時數",
+      "ramGbHours": "RAM GB × 時數",
+      "storageTbMonths": "儲存空間（TB × 月）",
+      "inputTokens": "輸入 token",
+      "cachedTokens": "快取 token",
+      "outputTokens": "輸出 token",
+      "loadBalancerHours": "負載平衡器時數",
+      "driveTbMonths": "kSuite Drive（TB × 月）",
+      "networkGb": "網路流量（GB）"
+    },
+    "categories": {
+      "compute": "伺服器",
+      "storage": "儲存空間",
+      "network": "網路",
+      "ai": "人工智慧",
+      "suite": "kSuite（郵件、Drive）",
+      "reported": "其他服務商數據"
+    },
+    "compare": {
+      "title": "比較兩個月",
+      "first": "第一個月",
+      "second": "第二個月",
+      "measure": "指標",
+      "change": "變化"
+    },
+    "actions": {
+      "title": "我們的服務商做了什麼",
+      "lead": "服務商的聲明與來源。只有量化的抵銷會被扣除。",
+      "deducted": "抵銷 {percent}%，已扣除",
+      "notDeducted": "未扣除",
+      "source": "查看來源",
+      "since": "自 {from} 起",
+      "period": "{from} 至 {to}",
+      "ended": "已結束",
+      "upcoming": "即將開始"
+    },
+    "visits": {
+      "title": "排放量與造訪次數",
+      "view": "檢視",
+      "totals": "總量",
+      "intensity": "每次造訪",
+      "emissions": "排放量（kgCO₂e）",
+      "grams": "每次造訪 {value} gCO₂e",
+      "label": "排放量與本站各網站造訪次數的比較。",
+      "dates": "重要日期",
+      "empty": "尚未量測到任何造訪。",
+      "note": "每位訪客每天每個網站計一次。計數在我們的伺服器上進行，不使用任何追蹤器。每次造訪數值是以整體足跡（含 AI 與 kSuite）除以造訪次數，用於觀察趨勢。",
+      "real": "真人訪客",
+      "all": "真人訪客與機器人"
+    },
+    "period": {
+      "from": "從",
+      "to": "至",
+      "step": "間隔",
+      "week": "週",
+      "month": "月",
+      "weekOf": "{date} 當週",
+      "invalid": "開始日期必須早於結束日期。"
+    }
+  }
+}

@@ -1,0 +1,1893 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, niezależna organizacja non profit stojąca za GC Stats i GC Scouting: lepszy esport, budowany razem ze społecznością."
+  },
+  "common": {
+    "skipToContent": "Przejdź do treści",
+    "brandHome": "Osthelia, powrót na stronę główną",
+    "support": "Wesprzyj nas",
+    "supportShort": "Wsparcie",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "mainNav": "Nawigacja główna",
+    "mobileNav": "Nawigacja mobilna",
+    "language": "Język",
+    "languageSearch": "Szukaj języka...",
+    "languageEmpty": "Nie znaleziono języka.",
+    "loading": "Ładowanie",
+    "login": "Zaloguj się"
+  },
+  "nav": {
+    "projects": "Projekty",
+    "team": "Zespół",
+    "transparency": "Przejrzystość",
+    "recruitment": "Rekrutacja",
+    "news": "Aktualności"
+  },
+  "hero": {
+    "titleBefore": "Dla lepszego esportu, ",
+    "titleAccent": "budowanego razem ze społecznością",
+    "titleAfter": ".",
+    "lead": "Osthelia to niezależna inicjatywa tworząca sprawiedliwsze, bardziej etyczne i bardziej włączające alternatywy dla esportu: bezpłatne, łatwe w obsłudze i otwarte dla każdej osoby.",
+    "ctaProjects": "Poznaj nasze projekty",
+    "ctaSupport": "Wesprzyj nas"
+  },
+  "about": {
+    "eyebrow": "Stowarzyszenie",
+    "title": "Wszystko zaczęło się od frustracji.",
+    "lead": "Osthelia wyrosła z GC Stats, projektu rozpoczętego z frustracji, który stał się znacznie większy, niż planowaliśmy.",
+    "p1": "Zaczęło się od spostrzeżenia: istniejące platformy przestały relacjonować turnieje Game Changers na poziomie tier 2, tier 3 i niżej. Brak wyników, brak statystyk i drużyny grające bez pozostawienia śladu.",
+    "p2": "GC Stats powstało, by wypełnić tę lukę, z trzema zobowiązaniami: publiczne dane, projekt rozwijający się razem ze społecznością i żadnego pominiętego turnieju, niezależnie od jego rozmiaru czy poziomu.",
+    "teamLink": "Poznaj zespół",
+    "stats": {
+      "projects": "Opublikowane projekty",
+      "second": "Sponsoring",
+      "third": "Osoby członkowskie"
+    },
+    "p3": "Gdy GC Stats już działało, pojawiło się jedno pytanie: skoro to dało się naprawić, co jeszcze możemy naprawić? Nabraliśmy nawyku wyłapywania tego, co w esporcie nie działa, i proponowania konkretnych rozwiązań zamiast samego narzekania.",
+    "p4": "GC Scouting to naturalny następny krok: platforma, która pomaga osobom grającym znaleźć drużynę, a drużynom znaleźć skład, oparta na danych z GC Stats. Każde narzędzie odpowiada na prawdziwą lukę, zauważoną i opracowywaną z osobami, których dotyczy, a nie tylko przez nas. I pozostaje bezpłatne oraz otwarte dla każdej osoby."
+  },
+  "values": {
+    "eyebrow": "Nasze wartości",
+    "title": "Podstawowe wartości, zbyt często zapominane.",
+    "lead": "To, co kieruje każdym naszym wyborem, od pierwszego prototypu po ostatnią linijkę kodu.",
+    "items": {
+      "inclusion": {
+        "title": "Włączanie",
+        "body": "Twoja płeć, pochodzenie etniczne, orientacja seksualna czy niepełnosprawność to wyłącznie Twoja sprawa. Nikt nie powinien się zastanawiać, czy tu pasuje."
+      },
+      "ethics": {
+        "title": "Etyka",
+        "body": "Nie będziemy udawać, że ciągłe dramy, platformy bukmacherskie i społeczności stworzone do wyciągania pieniędzy to po prostu norma. Nie wszystko, co działa, warto budować."
+      },
+      "equity": {
+        "title": "Równe szanse",
+        "body": "Rywalizacja, nauka i bycie częścią społeczności nie powinny zależeć od zasobności portfela. Nie wszystko powinno być za paywallem."
+      },
+      "transparency": {
+        "title": "Przejrzystość",
+        "body": "Nasz zespół, nasze finanse i nasze wybory są publiczne. Wiesz, kto tworzy Osthelię i dokąd trafia każde euro."
+      },
+      "ecology": {
+        "title": "Ekologia",
+        "body": "Cyfrowy świat też ma swój koszt dla planety. Dlatego wybraliśmy hosting, który angażuje się w ograniczanie swojego wpływu na klimat."
+      },
+      "privacy": {
+        "title": "Prywatność",
+        "body": "Zbieramy tylko to, co niezbędne, bez śledzenia reklamowego i bez odsprzedaży danych. Twoje informacje służą wyłącznie do działania usługi."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Nasze projekty",
+    "title": "Narzędzia, projekt po projekcie.",
+    "lead": "Osthelia to nie jeden projekt, to wszystko, co wokół niej krąży: narzędzia i przestrzenie budowane jedno po drugim, by powstał esport, jaki naprawdę chcemy widzieć.",
+    "tags": {
+      "gcstats": "Statystyki i relacje",
+      "gcscouting": "Scouting"
+    },
+    "previewAlt": "Podgląd strony {name}",
+    "logoAlt": "Logo {name}",
+    "linksLabel": "Linki: {name}",
+    "discover": "Poznaj {name}",
+    "links": {
+      "website": "Strona internetowa",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Relacje z turniejów Valorant Game Changers: wyniki, statystyki i historie, które zasługują na większą widoczność.",
+      "gcscouting": "Platforma scoutingowa dla Game Changers: publikuj, szukaj i sprawdzaj historię, w oparciu o GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "Platforma, która w całości obejmuje Valorant Game Changers: wyniki, statystyki, narzędzia do ich rzetelnego tworzenia i dane otwarte dla każdej osoby.",
+        "visit": "Odwiedź gc-stats.app",
+        "write": "Napisz do zespołu",
+        "seeData": "Zobacz otwarte dane",
+        "factsLabel": "GC Stats w kilku liczbach",
+        "facts": {
+          "coverage": "śledzonych oficjalnych turniejów",
+          "languages": "języków na stronie",
+          "datasets": "otwartych zbiorów danych",
+          "widgets": "widgetów do transmisji"
+        },
+        "tocLabel": "Spis treści strony",
+        "toc": {
+          "mission": "Dlaczego",
+          "platform": "Platforma",
+          "v2": "Wersja V2",
+          "tools": "Nasze narzędzia wewnętrzne",
+          "data": "Otwarte dane",
+          "impact": "Słuchamy",
+          "principles": "Nasze zobowiązania",
+          "next": "Co dalej",
+          "roadmap": "Plan na 2027"
+        },
+        "missionEyebrow": "Dlaczego",
+        "missionTitle": "Game Changers zasługują na uwagę, niezależnie od poziomu.",
+        "missionLead": "GC Stats powstało z prostej frustracji i to z tego projektu wyrosła Osthelia.",
+        "missionBody": "Turnieje Game Changers były relacjonowane zbyt rzadko. Wyniki pojawiały się późno, otwarte kwalifikacje często przepadały, a to, co istniało, było rozproszone i niepełne. Przygotowanie do komentowania meczu albo analiza przeciwnej drużyny wymagały ręcznego składania wszystkiego w całość.",
+        "missionBody2": "Nasza odpowiedź to śledzenie każdego oficjalnego turnieju, od największych wydarzeń po najmniejsze otwarte kwalifikacje, i zebranie wszystkiego w jednym miejscu, za darmo. Żaden mecz, żadna drużyna i żadna osoba grająca nie powinny umknąć uwadze.",
+        "platformEyebrow": "Platforma",
+        "platformTitle": "Co znajdziesz w GC Stats.",
+        "platformLead": "Znacznie więcej niż tablica wyników.",
+        "platform": {
+          "stats": {
+            "title": "Mecze i statystyki",
+            "body": "Tablice wyników, rundy, clutche, forma na każdej mapie oraz nasz własny GCS Rating: 1.00 to średni poziom w tej samej roli."
+          },
+          "brackets": {
+            "title": "Drabinki i klasyfikacje",
+            "body": "Drzewka, grupy i rundy szwajcarskie z zasadami awansu i kryteriami rozstrzygania remisów, generowane przez nasz własny silnik."
+          },
+          "profiles": {
+            "title": "Drużyny, osoby grające i sztab",
+            "body": "Składy i ich historia, osiągnięcia, organizacje oraz informacje o ekipie produkcyjnej stojącej za transmisjami."
+          },
+          "calendar": {
+            "title": "Kalendarz i pick'em",
+            "body": "Kalendarz do subskrybowania, dla drużyny lub turnieju, oraz typowania, którymi można dzielić się w grupie."
+          },
+          "news": {
+            "title": "Aktualności i forum",
+            "body": "Media i niezależne osoby piszące publikują u nas z pełną swobodą redakcyjną i we własnym języku."
+          },
+          "widgets": {
+            "title": "Widgety",
+            "body": "Pojedynki bezpośrednie, mapa cieplna pozycji i drabinka, gotowe do dodania w OBS."
+          },
+          "bots": {
+            "title": "Discord i Twitch",
+            "body": "Bot na Discordzie śledzi mecze na Twoim serwerze. Bot na Twitcha pojawi się następny."
+          }
+        },
+        "v2Eyebrow": "Wersja V2",
+        "v2Title": "Przebudowaliśmy wszystko, by móc pójść dalej.",
+        "v2Lead": "Czytelniej, szybciej i z myślą przede wszystkim o osobach, które z tego korzystają.",
+        "v2Body": "V2 zaczyna od fundamentów, z trzema priorytetami: rozumiesz to, co czytasz, strony ładują się szybko i każda ścieżka jest przyjemna. Jest też gotowa na kolejne gry, zaczynając od League of Legends.",
+        "compareCaption": "Co się zmieniło między V1 a V2",
+        "compare": {
+          "topic": "Obszar",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "Strona",
+              "before": "Laravel i osobne API w Rust",
+              "after": "Next.js i TypeScript, w jednym projekcie"
+            },
+            "database": {
+              "topic": "Baza danych",
+              "before": "MySQL i MariaDB",
+              "after": "PostgreSQL, z modelem przebudowanym wokół zgłoszeń turniejowych"
+            },
+            "api": {
+              "topic": "API",
+              "before": "Udokumentowane, z kluczami wydawanymi przez ekipę",
+              "after": "Samoobsługowe klucze publiczne, kilka wersji i webhooki"
+            },
+            "brackets": {
+              "topic": "Drabinki",
+              "before": "Wbudowane w stronę",
+              "after": "Samodzielny silnik, opublikowany i wielokrotnego użytku"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "Osobna strona",
+              "after": "Wbudowane w stronę, z wyszukiwaniem, filtrami i eksportem"
+            },
+            "clarity": {
+              "topic": "Czytelność",
+              "before": "Informacje czasem trudne do znalezienia",
+              "after": "Lepiej ułożone strony, na których najważniejsze widać od razu"
+            },
+            "speed": {
+              "topic": "Szybkość",
+              "before": "Ciężkie strony, na które czasem trzeba było czekać",
+              "after": "Wyraźnie szybsza strona"
+            },
+            "ux": {
+              "topic": "Doświadczenie",
+              "before": "Przede wszystkim wyświetlanie danych",
+              "after": "Prawdziwa dbałość o UX, na telefonach tak jak na komputerach"
+            }
+          }
+        },
+        "timelineTitle": "I od tamtej pory się nie zatrzymujemy",
+        "timeline": {
+          "foundations": {
+            "date": "Październik 2026",
+            "title": "Fundamenty V2",
+            "body": "Import i eksport z Liquipedii, cztery kolejne języki i silnik drabinek przeniesiony do osobnego pakietu."
+          },
+          "open": {
+            "date": "Koniec października 2026",
+            "title": "Otwarcie danych",
+            "body": "Portal OpenData wraca, teraz wbudowany w stronę, z samoobsługowymi kluczami publicznymi i webhookami dla firm i projektów partnerskich."
+          },
+          "tools": {
+            "date": "Listopad 2026",
+            "title": "Narzędzia monitorujące",
+            "body": "GCS Rating, bot Discord, śledzenie składów i obsługa próśb do drużyn."
+          },
+          "broadcast": {
+            "date": "Grudzień 2026",
+            "title": "Transmisje",
+            "body": "Widget drabinki i grafiki z gry serwowane z naszego własnego CDN."
+          }
+        },
+        "toolsEyebrow": "Nasze narzędzia wewnętrzne",
+        "toolsTitle": "Co zbudowaliśmy, żeby pracować lepiej.",
+        "toolsLead": "Relacjonowanie całej sceny małym zespołem działa tylko wtedy, gdy powtarzalne zadania mają porządne narzędzia. Decyzje pozostają po stronie ludzi.",
+        "needLabel": "Potrzeba",
+        "watch": {
+          "tag": "Śledzenie składów",
+          "title": "Roster Watch: żadna zmiana w drużynie już nie umknie.",
+          "need": "Transfery i odejścia ogłaszane są na X, na dziesiątkach kont i w wielu językach. Ręczne czytanie wszystkiego jest nie do utrzymania.",
+          "note": "Nic nie zmienia się automatycznie: AI sygnalizuje, a człowiek sprawdza i edytuje stronę.",
+          "aiLink": "Jak korzystamy z AI",
+          "steps": {
+            "collect": {
+              "title": "Zbieranie",
+              "body": "Raz dziennie pobieramy nowe tweety śledzonych kont drużyn."
+            },
+            "filter": {
+              "title": "Sortowanie według reguł",
+              "body": "Inne gry, promocje i oczywisty szum są odkładane bez wywoływania AI."
+            },
+            "classify": {
+              "title": "Sortowanie przez AI",
+              "body": "Reszta trafia na trzy stosy: skład, do sprawdzenia lub nie na temat, wraz z wymienionymi osobami."
+            },
+            "translate": {
+              "title": "Tłumaczenie",
+              "body": "Tweety do przejrzenia są w razie potrzeby tłumaczone na angielski."
+            },
+            "review": {
+              "title": "Weryfikacja przez człowieka",
+              "body": "Ekipa przegląda karty, aktualizuje stronę lub poprawia sortowanie."
+            },
+            "publish": {
+              "title": "Rozsyłanie",
+              "body": "Zatwierdzona zmiana jest wysyłana webhookiem do firm i projektów partnerskich i subskrybujących kanałów Discord."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests: społeczność poprawia, ekipa sprawdza.",
+          "need": "Błędy jako pierwsze zauważają osoby grające, drużyny i społeczność kibicowska. Potrzebowały czegoś lepszego niż wiadomość ginąca na Discordzie.",
+          "note": "Każdy element jest oceniany osobno: dobra poprawka nie przepada dlatego, że odrzucono inną.",
+          "steps": {
+            "suggest": {
+              "title": "Propozycja",
+              "body": "Na stronie drużyny lub osoby grającej zalogowana osoba proponuje zmiany: profil, media społecznościowe, skład, logo lub zdjęcie."
+            },
+            "diff": {
+              "title": "Porównanie",
+              "body": "Prośba zapisywana jest jako stan przed i po. Na stronie nic się nie zmienia."
+            },
+            "review": {
+              "title": "Przegląd",
+              "body": "Ekipa zatwierdza lub odrzuca każdy element i może porozmawiać z daną osobą w osobnym wątku."
+            },
+            "apply": {
+              "title": "Wdrożenie",
+              "body": "To, co zatwierdzone, zostaje wprowadzone, a osoba zgłaszająca śledzi status prośby na swoim koncie."
+            }
+          }
+        },
+        "requests": {
+          "tag": "Prośby do drużyn",
+          "title": "Team Requests: informacje prosto od źródła.",
+          "need": "Brakujące logo czy wątpliwy skład często da się wyjaśnić, pisząc do drużyny, o ile wiadomo, do kogo, i nie robi się tego dwa razy.",
+          "note": "Oczekujące i zakończone prośby są widoczne dla całej ekipy, aby kilka osób nie kontaktowało się z tą samą drużyną.",
+          "steps": {
+            "suggest": {
+              "title": "Wyszukanie",
+              "body": "Narzędzie podpowiada drużyny, które ostatnio grały i z którymi jeszcze się nie kontaktowaliśmy."
+            },
+            "check": {
+              "title": "Sprawdzenie",
+              "body": "Logo, media społecznościowe, skład oraz osoby, które grały, choć ich w nim nie ma."
+            },
+            "message": {
+              "title": "Wiadomość",
+              "body": "Wiadomość powstaje na podstawie punktów do potwierdzenia, z aktualnym składem."
+            },
+            "track": {
+              "title": "Śledzenie",
+              "body": "Prośba pozostaje otwarta, dopóki nie zostanie załatwiona."
+            }
+          }
+        },
+        "othersTitle": "Również w warsztacie",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Poza oficjalnym obiegiem esportowym Riot przechowuje mecze tylko przez trzy miesiące. Nasz przekaźnik je zapisuje i łączy rozegrane od nowa mecze w całość."
+          },
+          "liquipedia": {
+            "title": "Most do Liquipedii",
+            "body": "Import turniejów i profili oraz eksport w wikikodzie, dostępny dla każdej osoby dla transferów, turniejów i meczów."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "Nasz silnik do generowania, klasyfikowania i wyświetlania drabinek, opublikowany na licencji MIT."
+          },
+          "duplicates": {
+            "title": "Duplikaty i scalanie",
+            "body": "Wykrywanie dwóch stron tej samej osoby lub drużyny i scalanie ich bez utraty historii."
+          }
+        },
+        "dataEyebrow": "Otwarte dane",
+        "dataTitle": "Dane o scenie należą także do sceny.",
+        "dataLead": "Chcemy, by każda osoba mogła sprawdzić nasze liczby, wykorzystać je i na nich budować. Trzy drogi dostępu, zależnie od tego, co chcesz zrobić.",
+        "available": "Dostępne",
+        "coming": "Wkrótce",
+        "access": {
+          "portal": {
+            "title": "Portal OpenData",
+            "body": "Przeglądaj, szukaj, filtruj i sortuj w przeglądarce, a potem pobierz jako JSON. Bez linijki kodu.",
+            "link": "Otwórz portal"
+          },
+          "api": {
+            "title": "Publiczne API",
+            "body": "Do podłączenia strony, bota lub analizy. Każde konto GC Stats może w kilka sekund utworzyć darmowy klucz.",
+            "link": "Przeczytaj dokumentację"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "Zadaj pytanie zwykłym językiem albo zbuduj zapytanie ręcznie i otrzymaj tabelę lub wykres. Trwa przebudowa."
+          }
+        },
+        "datasetsTitle": "Sześć zbiorów danych w portalu",
+        "datasets": {
+          "tournaments": {
+            "title": "Turnieje",
+            "body": "Daty, region, kategoria, pula nagród, organizacja."
+          },
+          "teams": {
+            "title": "Drużyny",
+            "body": "Kraj, wielkość składu, mecze, media społecznościowe."
+          },
+          "players": {
+            "title": "Osoby grające i sztab",
+            "body": "Kraj, obecna drużyna i rola, media społecznościowe."
+          },
+          "matches": {
+            "title": "Mecze",
+            "body": "Turniej, etap, drużyny, wynik, termin."
+          },
+          "maps": {
+            "title": "Mapy",
+            "body": "Wynik, strona zwycięska i rundy po każdej stronie."
+          },
+          "scoreboards": {
+            "title": "Tablice wyników",
+            "body": "Agent, ACS, ADR, KAST, clutche, multikille."
+          }
+        },
+        "codeTitle": "Wystarczy jedno zapytanie",
+        "codeLabel": "Przykład zapytania do API GC Stats",
+        "webhooksTitle": "Webhooki dla firm i projektów partnerskich",
+        "webhooksBody": "Zamiast ciągle odpytywać API, klucze partnerskie otrzymują podpisane wywołanie, gdy zmienia się mecz, turniej, drużyna, osoba grająca lub skład. Nieudane dostawy są ponawiane.",
+        "rulesTitle": "Otwarte, z jasnymi granicami",
+        "rulesBody": "Udostępniane są tylko dane już publiczne: żadnych kont, danych kontaktowych ani pól prywatnych. Wykorzystywanie ich na platformach hazardowych, dezinformacyjnych, szerzących nienawiść lub nielegalnych jest surowo zabronione, a przy dużym obciążeniu priorytet ma strona.",
+        "impactEyebrow": "Społeczność",
+        "impactTitle": "Przydatne i wsłuchane w społeczność.",
+        "impactLead": "GC Stats służy osobom, dzięki którym scena działa, i powstaje razem z nimi.",
+        "impact": {
+          "casters": {
+            "title": "Komentowanie",
+            "body": "Przygotowanie do transmisji dzięki historii drużyn i wzbogacenie jej widgetami."
+          },
+          "prep": {
+            "title": "IGL i sztab trenerski",
+            "body": "Przygotowanie do meczów: rozegrane mapy, kompozycje i tendencje przeciwnych drużyn."
+          },
+          "teams": {
+            "title": "Drużyny i osoby grające",
+            "body": "Analiza przeciwnych drużyn, śledzenie postępów i szansa na zauważenie."
+          },
+          "fans": {
+            "title": "Społeczność kibicowska",
+            "body": "Śledź turnieje, graj w pick'em i otrzymuj wyniki na Discordzie."
+          }
+        },
+        "principlesEyebrow": "Nasze zobowiązania",
+        "principlesTitle": "Projekt, któremu można przyjrzeć się z bliska.",
+        "principlesLead": "GC Stats to społecznościowy projekt non profit. Przejrzystość jest częścią produktu.",
+        "principles": {
+          "code": {
+            "title": "Publiczny kod",
+            "body": "Kod można przeczytać na GitHubie, gdzie każda osoba może zgłosić błąd lub zaproponować ulepszenie. Korzystanie z niego nadal reguluje nasza licencja."
+          },
+          "hosting": {
+            "title": "Hosting w Szwajcarii",
+            "body": "Serwery i baza danych w Infomaniak, szyfrowane kopie zapasowe w Exoscale."
+          },
+          "privacy": {
+            "title": "Bez reklam i trackerów",
+            "body": "Żadnej sprzedaży danych, żadnych ciasteczek śledzących, tylko to, czego strona potrzebuje do działania."
+          },
+          "money": {
+            "title": "Publiczne finanse",
+            "body": "Wydatki i przychody można sprawdzić na stronie Przejrzystość."
+          }
+        },
+        "transparencyLink": "Zobacz stronę Przejrzystość GC Stats",
+        "githubLink": "Zobacz kod na GitHubie",
+        "nextEyebrow": "Co dalej",
+        "nextTitle": "V2 to nie linia mety.",
+        "nextLead": "Chcemy nadal rozwijać GC Stats i ulepszać je razem z osobami, które z niego korzystają.",
+        "nextBody": "O nowych funkcjach ekipa dyskutuje i głosuje, biorąc pod uwagę otrzymane opinie. Przy ważnych decyzjach lub w razie wątpliwości robimy ankietę wśród społeczności na Discordzie lub X.",
+        "joinTitle": "Chcesz wziąć udział?",
+        "join": {
+          "fix": {
+            "title": "Popraw stronę",
+            "body": "Przycisk „Zaproponuj zmianę” znajduje się na każdej stronie drużyny i osoby grającej."
+          },
+          "publish": {
+            "title": "Publikuj swoje artykuły",
+            "body": "Media i niezależne osoby piszące mogą dołączyć do sekcji aktualności."
+          },
+          "build": {
+            "title": "Twórz z naszymi danymi",
+            "body": "Utwórz klucz publiczny lub poproś o klucz partnerski, by otrzymywać webhooki."
+          },
+          "contribute": {
+            "title": "Współtwórz kod",
+            "body": "Zgłaszaj, proponuj, otwórz pull request w naszych repozytoriach."
+          }
+        },
+        "ctaTitle": "Sprawdź dane na własne oczy.",
+        "ctaBody": "Coś się nie zgadza, czegoś brakuje albo masz pomysł? Napisz do nas.",
+        "listenTitle": "Czegoś potrzebujesz? Jesteśmy do dyspozycji.",
+        "listenBody": "O nowe funkcje prosiły nas osoby komentujące, a także organizacje, i te funkcje zbudowaliśmy oraz udostępniliśmy. Jeśli brakuje Ci czegoś do przygotowania meczu, realizacji transmisji lub prowadzenia turnieju, daj nam znać: możemy to zbudować.",
+        "listenLink": "Porozmawiajmy na Discordzie",
+        "roadmapEyebrow": "Plan na 2027",
+        "roadmapTitle": "Co przygotowujemy na 2027 rok.",
+        "roadmapLead": "Nasze prace na ten rok. Kolejność i zakres mogą się zmienić pod wpływem Waszych opinii.",
+        "planned": "Zaplanowane",
+        "studying": "Analizowane",
+        "roadmap": {
+          "explorer": {
+            "title": "Powrót Data Explorera",
+            "body": "Prosty sposób na korzystanie z naszych danych."
+          },
+          "lol": {
+            "title": "Rozszerzenie o League of Legends",
+            "body": "GC Stats dla drugiej gry."
+          },
+          "widgets": {
+            "title": "Więcej widgetów",
+            "body": "Veto, wynik meczu, nakładka w grze i inne."
+          },
+          "twitch": {
+            "title": "Bot na Twitcha",
+            "body": "Pokaż na czacie swoje najbliższe mecze, obecną drużynę i więcej."
+          },
+          "vods": {
+            "title": "Centrum VOD",
+            "body": "Znajdź VOD według mapy, drużyny lub turnieju. Zależy od porozumień z nadawcami."
+          },
+          "livedata": {
+            "title": "Dane na żywo",
+            "body": "Śledź mecz w trakcie gry: wynik, rundy, zabójstwa i ekonomia na żywo."
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "Platforma scoutingowa dla Valorant Game Changers: osoby grające znajdują drużynę, a drużyny znajdują skład.",
+        "aboutEyebrow": "Projekt",
+        "aboutTitle": "Znalezienie drużyny nie powinno zależeć od szczęścia.",
+        "aboutBody": "GC Scouting to platforma, na której osoby grające i drużyny z Game Changers ogłaszają, czego szukają: drużyny (LFT), osoby do gry (LFP), osoby do sztabu (LFS) lub organizacji (LFO). Wszystko jest w jednym miejscu, zamiast być rozproszone po serwerach Discord i mediach społecznościowych.",
+        "aboutBody2": "To naturalny następny krok po GC Stats: dane turniejowe już dają jasny obraz, kto gdzie gra, a GC Scouting zamienia to w sposób na łączenie ludzi. Nic ponad to, co potrzebne: dwie publiczne strony i formularz ogłoszenia.",
+        "goalEyebrow": "Nasz cel",
+        "goalTitle": "Łatwiej wejść na scenę.",
+        "goalBody": "Chcemy dać każdej osobie grającej i każdej drużynie z Game Changers prosty sposób na to, by zostać zauważoną. Napisanie ogłoszenia zajmuje minutę, a każda osoba szukająca właściwego profilu może je czytać, sortować i filtrować.",
+        "goalBody2": "Ogłoszenia pokazują najważniejsze szczegóły: rangę, role, agentów, języki, region i dostępność. Filtry można w pełni dostosować i są zapamiętywane między wizytami, więc widzisz tylko to, co Cię dotyczy.",
+        "goalBody3": "Ogłoszenia wygasają po 10 dniach, więc lista zawsze pokazuje osoby, które naprawdę szukają, a nie oferty od dawna nieaktualne.",
+        "objectivesEyebrow": "Cele",
+        "objectivesTitle": "Do czego dążymy, ogłoszenie po ogłoszeniu.",
+        "objectives": {
+          "simple": {
+            "title": "Prostota",
+            "body": "Kilka stron i jeden formularz. Bez labiryntu kont i bez funkcji, które przeszkadzają w znalezieniu kogoś."
+          },
+          "reliable": {
+            "title": "Wiarygodne profile",
+            "body": "Zweryfikowane profile i dane z GC Stats, by to, co czytasz o danej osobie, było prawdziwe."
+          },
+          "free": {
+            "title": "Zawsze za darmo",
+            "body": "Bezpłatnie dla każdej osoby, bez płatnego pozycjonowania i bez układania ogłoszeń według pieniędzy."
+          },
+          "community": {
+            "title": "Słuchanie sceny",
+            "body": "Tworzone z osobami grającymi i drużynami, których dotyczy, i ulepszane dzięki ich opiniom."
+          }
+        },
+        "featuresEyebrow": "Funkcje",
+        "featuresTitle": "Wszystko, by znaleźć dobre dopasowanie.",
+        "featuresBody": "Co platforma oferuje dziś i co pojawi się wkrótce.",
+        "features": {
+          "types": {
+            "title": "Cztery typy ogłoszeń",
+            "body": "LFT, LFP, LFS i LFO, każdy z polami, które mają dla niego sens."
+          },
+          "filters": {
+            "title": "Filtry i sortowanie",
+            "body": "Region, język, ranga, rola i więcej. Filtry są zapisywane na Twoim urządzeniu."
+          },
+          "tierlist": {
+            "title": "Tier lista agentów",
+            "body": "Agenci w formie tier listy, czytelnej na pierwszy rzut oka."
+          },
+          "bot": {
+            "title": "Powiadomienia na Discordzie",
+            "body": "Bot publikuje nowe ogłoszenia na Twoim serwerze zgodnie z wybranymi filtrami."
+          }
+        },
+        "ctaTitle": "Szukasz drużyny lub kogoś do składu?",
+        "ctaBody": "Wejdź na stronę, by dodać lub przeglądać ogłoszenia.",
+        "visit": "Odwiedź scouting.gc-stats.app",
+        "join": "Dołącz do Discorda",
+        "reworkTitle": "Trwa całkowita przebudowa projektu.",
+        "reworkBody": "Budujemy GC Scouting od podstaw. To, co widzisz na obecnej stronie, się zmieni, a niektóre funkcje mogą w tym czasie być niedostępne lub działać inaczej."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Sponsoring",
+    "title": "Wierzą w to.",
+    "lead": "Dziękujemy osobom i organizacjom, które pomagają Osthelii pozostać darmową i niezależną.",
+    "tier": "Partnerstwo",
+    "logoAlt": "Logo {name}",
+    "visit": "Odwiedź stronę {name}",
+    "bandTitle": "Chcesz pomóc nam zachować niezależność?",
+    "bandBody": "Partnerstwo czy darowizna, każda pomoc sprawia, że nie musimy pobierać opłat od społeczności.",
+    "becomePartner": "Nawiąż partnerstwo",
+    "empty": "Nie mamy jeszcze sponsorów. Wesprzyj Osthelię jako pierwsza osoba lub firma.",
+    "support": "Wesprzyj nas"
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Zbudujmy coś lepszego.",
+    "lead": "Masz pomysł, chcesz pomóc albo po prostu powiedzieć nam, że w czymś się mylimy? Wciąż wiele rzeczy dopiero odkrywamy i właściwie o to chodzi.",
+    "byEmail": "E-mailem",
+    "form": {
+      "name": "Nazwa lub imię",
+      "namePlaceholder": "Twoje imię",
+      "email": "E-mail",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Temat",
+      "subjectPlaceholder": "Wybierz temat",
+      "subjects": {
+        "projects": "Nasze projekty",
+        "partnership": "Partnerstwo",
+        "volunteering": "Wolontariat",
+        "other": "Inna sprawa"
+      },
+      "message": "Wiadomość",
+      "messagePlaceholder": "Napisz nam wszystko…",
+      "messageHint": "Minimum 20 znaków.",
+      "required": "Pola oznaczone <star>*</star> są wymagane. Twoje dane służą wyłącznie do udzielenia Ci odpowiedzi.",
+      "submit": "Wyślij wiadomość",
+      "sending": "Wysyłanie…",
+      "errorSummary": "{count, plural, one {# pole do poprawienia} few {# pola do poprawienia} many {# pól do poprawienia} other {# pola do poprawienia}} przed wysłaniem.",
+      "errors": {
+        "name": "Podaj swoje imię.",
+        "nameTooLong": "Imię może mieć maksymalnie 200 znaków.",
+        "emailRequired": "Podaj swój adres e-mail.",
+        "emailInvalid": "Nieprawidłowy adres e-mail (np. name@domain.com).",
+        "emailTooLong": "Adres e-mail może mieć maksymalnie 320 znaków.",
+        "subject": "Wybierz temat.",
+        "message": "Wiadomość musi mieć co najmniej 20 znaków.",
+        "messageTooLong": "Wiadomość może mieć maksymalnie 1000 znaków."
+      },
+      "rateLimited": "Wysłano zbyt wiele wiadomości w krótkim czasie. Spróbuj ponownie za kilka minut.",
+      "sendFailed": "Nie udało się wysłać wiadomości. Spróbuj za chwilę lub napisz do nas bezpośrednio e-mailem.",
+      "successTitle": "Wiadomość wysłana",
+      "successBody": "Dziękujemy! Wkrótce się odezwiemy.",
+      "another": "Wyślij kolejną wiadomość",
+      "honeypot": "Pozostaw puste"
+    },
+    "discord": "Discord",
+    "discordValue": "Dołącz do naszego serwera"
+  },
+  "footer": {
+    "title": "Stopka",
+    "tagline": "Niezależna inicjatywa, budowana razem ze społecznością. Dla lepszego esportu.",
+    "association": "Stowarzyszenie",
+    "projects": "Projekty",
+    "information": "Informacje",
+    "social": "Media społecznościowe",
+    "contact": "Kontakt",
+    "recruitment": "Rekrutacja / Współtworzenie",
+    "legal": "Nota prawna",
+    "aiUsage": "Wykorzystanie AI",
+    "privacy": "Prywatność",
+    "copyright": "© {year} Osthelia. Dla lepszego esportu.",
+    "support": "Wesprzyj nas",
+    "finance": "Finanse",
+    "ecology": "Ekologia"
+  },
+  "comingSoon": {
+    "eyebrow": "Wkrótce",
+    "title": "Ta strona pojawi się wkrótce.",
+    "body": "Budujemy ją w ramach przebudowy serwisu.",
+    "back": "Powrót na stronę główną"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "body": "Ta strona nie istnieje lub została przeniesiona."
+  },
+  "support": {
+    "title": "Wesprzyj Osthelię",
+    "lead": "Osthelia pozostaje darmowa i niezależna dzięki Tobie. Wybierz platformę, która Ci pasuje.",
+    "close": "Zamknij",
+    "unavailable": "Wkrótce",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Darowizna dla organizacji non profit przez platformę stworzoną dla stowarzyszeń.",
+      "fee": "Bez opłat"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "Darowizna jednorazowa lub miesięczna, bez zobowiązań.",
+      "fee": "2,90 % + 0,35 €"
+    }
+  },
+  "team": {
+    "eyebrow": "Stowarzyszenie",
+    "title": "Zespół",
+    "lead": "Osoby działające wolontariacko, które w wolnym czasie i z miłości do esportu utrzymują Osthelię i jej projekty.",
+    "categories": {
+      "executive": "Zarząd",
+      "communication": "Komunikacja",
+      "editors": "Redakcja esportowa"
+    },
+    "roles": {
+      "president": "Prezesura",
+      "coPresident": "Współprezesura",
+      "communityManager": "Opieka nad społecznością",
+      "valorantEditor": "Redakcja Valorant",
+      "lolEditor": "Redakcja LoL"
+    },
+    "socialsOf": "Linki: {name}",
+    "joinTitle": "Chcesz do nas dołączyć?",
+    "joinBody": "Osthelię buduje jej społeczność. Jeśli chcesz pomóc, pewnie znajdzie się dla Ciebie miejsce.",
+    "joinCta": "Rekrutacja i współtworzenie",
+    "bios": {
+      "lacy": "Jak zawsze bez pracy.",
+      "miraeuw": "Zawodniczka GC na przerwie.\nMenedżerka Valorant w TSK.",
+      "mamy-qoqo": "IGL w HellySport GC i trenerka przygotowania mentalnego w e-sporcie."
+    }
+  },
+  "recruitment": {
+    "eyebrow": "Stowarzyszenie",
+    "title": "Rekrutacja",
+    "lead": "Osthelia działa dzięki wolontariatowi. Jeśli chcesz współtworzyć esport, w który wierzymy, pewnie znajdzie się dla Ciebie miejsce.",
+    "expectations": {
+      "eyebrow": "Czego oczekujemy",
+      "title": "CV niepotrzebne, motywacja tak.",
+      "lead": "Szukamy osób, które odnajdują się w tym, co robimy, niezależnie od ich doświadczeń.",
+      "items": {
+        "passion": {
+          "title": "Pasja",
+          "body": "Pasjonujesz się esportem i chcesz coś do niego wnieść."
+        },
+        "values": {
+          "title": "Nasze wartości",
+          "body": "Włączanie, etyka, równe szanse, przejrzystość, ekologia i prywatność: są Ci bliskie i widać to w Twojej pracy."
+        },
+        "pace": {
+          "title": "Zaangażowanie we własnym tempie",
+          "body": "Każda osoba u nas działa wolontariacko i ma życie poza Osthelią. Prosimy o rzetelność i komunikację, nie o godziny."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Jak się zgłosić",
+      "title": "Proste zgłoszenie, kilka linijek.",
+      "lead": "Skorzystaj z formularza lub Discorda, jak wolisz. Zgłoszenia spontaniczne są zawsze mile widziane.",
+      "steps": {
+        "choose": {
+          "title": "Wybierz stanowisko",
+          "body": "Znajdź otwartą rolę na liście poniżej lub zaproponuj taką, której tam nie ma."
+        },
+        "write": {
+          "title": "Przedstaw się",
+          "body": "Napisz, kim jesteś, co Cię motywuje i co chcesz wnieść. Wystarczy kilka linijek."
+        },
+        "talk": {
+          "title": "Porozmawiajmy",
+          "body": "Szybko się odezwiemy, żeby porozmawiać, a potem przedstawimy Ci zespół i projekty."
+        }
+      },
+      "bandTitle": "Gdzie nas znaleźć",
+      "bandBody": "Przez formularz (wysyłany na {email}) lub bezpośrednio na naszym serwerze Discord.",
+      "mail": "Zgłoś się e-mailem",
+      "discord": "Dołącz do Discorda"
+    },
+    "form": {
+      "title": "Zgłoszenie",
+      "position": "Stanowisko",
+      "spontaneous": "Zgłoszenie spontaniczne",
+      "message": "Przedstaw się",
+      "messagePlaceholder": "Kim jesteś, co Cię motywuje, co chcesz wnieść…",
+      "submit": "Wyślij zgłoszenie",
+      "sendFailed": "Nie udało się wysłać zgłoszenia. Spróbuj za chwilę lub napisz do nas na {email}.",
+      "successTitle": "Zgłoszenie wysłane",
+      "successBody": "Dziękujemy! Wkrótce się odezwiemy.",
+      "done": "Zamknij",
+      "errors": {
+        "position": "To stanowisko nie jest już otwarte, wybierz inne.",
+        "messageTooLong": "Wiadomość może mieć maksymalnie {max} znaków."
+      }
+    },
+    "positions": {
+      "eyebrow": "Otwarte stanowiska",
+      "title": "Kogo teraz szukamy.",
+      "lead": "Poniższe stanowiska są dziś otwarte. Żadne nie pasuje do Twojego profilu? I tak do nas napisz.",
+      "empty": "Obecnie nie ma otwartych stanowisk, ale zgłoszenia spontaniczne są mile widziane.",
+      "unavailable": "Nie udało się wczytać listy stanowisk. Spróbuj za chwilę lub napisz do nas bezpośrednio.",
+      "readMore": "Czytaj więcej",
+      "close": "Zamknij",
+      "apply": "Zgłoś się",
+      "applyMail": "Zgłoś się e-mailem",
+      "applyDiscord": "Zgłoś się na Discordzie",
+      "areas": {
+        "development": "Programowanie",
+        "design": "Projektowanie",
+        "communication": "Komunikacja",
+        "editorial": "Redakcja i relacje",
+        "community": "Społeczność i moderacja"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Stowarzyszenie",
+    "title": "Przejrzystość",
+    "lead": "Jak Osthelia jest rozwijana, hostowana i finansowana. Kod, infrastruktura i każde euro są publiczne.",
+    "dev": {
+      "title": "Rozwój",
+      "body": "Kod źródłowy naszych projektów jest otwarty i dostępny na GitHubie. Każda osoba może go przejrzeć, zgłosić błąd lub zaproponować ulepszenie.",
+      "body2": "Decyzje o dodatkach i nowych funkcjach zespół podejmuje po dyskusji i głosowaniu, biorąc pod uwagę opinie społeczności.",
+      "link": "Zobacz kod źródłowy"
+    },
+    "funding": {
+      "title": "Finansowanie",
+      "body": "Osthelia to stowarzyszenie non profit. Utrzymuje się z darowizn i wsparcia partnerstw, bez reklam i bez odsprzedaży danych.",
+      "body2": "Wydatki obejmują wyłącznie utrzymanie projektów: serwery, domeny i narzędzia."
+    },
+    "data": {
+      "title": "Zbierane dane",
+      "body": "Nie zbieramy żadnych danych bez powodu związanego z działaniem strony. Szczegóły przechowywanych danych osobowych opisuje nasza polityka prywatności."
+    },
+    "hosting": {
+      "eyebrow": "Infrastruktura",
+      "title": "Hosting",
+      "lead": "Nasze usługi obsługuje niewielkie grono dostawców. Oto dokładnie, kto co hostuje, bez jakiejkolwiek odsprzedaży zbieranych danych.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Chmura, poczta i domena",
+        "body": "Szwajcarski dostawca. Hostuje nasze serwery Public Cloud, pocztę, pliki wewnętrzne i obsługuje naszą domenę."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Przechowuje w pamięci podręcznej nasze pliki statyczne i obrazy na serwerach na całym świecie, odciążając nasze serwery. CDN jest skonfigurowany tak, by nie zbierać adresów IP."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Zewnętrzne kopie zapasowe",
+        "body": "Codzienna szyfrowana kopia naszych baz danych i plików, przechowywana w Szwajcarii. Żadnej kopii nie można zmienić przez 30 dni, a potem jest usuwana."
+      },
+      "why": {
+        "title": "Dlaczego Infomaniak i Szwajcaria",
+        "p1": "W kwestii prywatności Szwajcaria zapewnia ochronne ramy prawne: federalna ustawa o ochronie danych ściśle reguluje zbieranie i wykorzystywanie danych osobowych, a kraj nie podlega ani prawu USA, ani unijnym przepisom dotyczącym nadzoru. Hostując serwery, pocztę i pliki w Infomaniak, utrzymujemy dane społeczności pod tą ochroną, bez reklam i bez odsprzedaży.",
+        "p2": "W kwestii ekologii Infomaniak zasila swoje centra danych prądem ze źródeł odnawialnych i wykorzystuje ciepło z serwerów do ogrzewania budynków. Chcemy wspierać hosting, który zmniejsza swój ślad i mówi o tym publicznie.",
+        "noteTitle": "Lacy, na czele stowarzyszenia Osthelia",
+        "n1": "Infomaniak to szwajcarski hosting, który podziela część moich wartości: prywatność, ekologię i szacunek dla klienteli.",
+        "n2": "Korzystam już z kDrive i ich VPS, a w przeszłości także z ich NAS. Ważne było dla mnie, żeby Osthelia również działała u nich. Staram się wdrażać tam jak najwięcej usług i nawet jeśli niektóre kosztują trochę więcej, uważam, że warto.",
+        "n3": "Absolutnie nikt mi nie płaci za te słowa, wręcz przeciwnie: nasz Drive i poczta byłyby darmowe w Google lub Microsoft, a w Infomaniak płacę 1,90 € za osobę miesięcznie.",
+        "n4": "Uważam, że warto wyjaśnić ten wybór, a przede wszystkim opowiedzieć o Infomaniak: to mało znany hosting, który zasługuje na poznanie. Tym bardziej że darmową skrzynkę czy subskrypcję OneDrive można przenieść do nich bez realnie wyższych kosztów, dostając równie dobrą usługę, ale z minimum szacunku dla Ciebie, Twojej prywatności i naszej planety."
+      }
+    },
+    "finance": {
+      "eyebrow": "Finanse",
+      "title": "Każde euro na widoku",
+      "lead": "Każdy przychód i wydatek trafia do publicznej księgi.",
+      "income": "Łączne przychody",
+      "expense": "Łączne wydatki",
+      "balance": "Saldo",
+      "ledger": "Rejestr operacji",
+      "unavailable": "Rejestr jest chwilowo niedostępny, spróbuj ponownie za chwilę.",
+      "count": "{count, plural, =0 {Brak operacji} one {# operacja} few {# operacje} many {# operacji} other {# operacji}}",
+      "period": {
+        "label": "Wyświetlany okres",
+        "months": "Ostatnie miesiące: {count}",
+        "all": "Wszystko"
+      },
+      "pagination": {
+        "label": "Stronicowanie rejestru",
+        "previous": "Poprzednia strona",
+        "next": "Następna strona",
+        "status": "Strona {page} z {total}"
+      },
+      "receipt": "Dowód",
+      "incomeEntry": "Przychód:",
+      "expenseEntry": "Wydatek:",
+      "categories": {
+        "infrastructure": "Infrastruktura",
+        "software": "Oprogramowanie i licencje",
+        "donation": "Darowizna"
+      },
+      "from": "Od: {name}",
+      "to": "Dla: {name}",
+      "balanceInfo": {
+        "label": "Opłacone z salda konta, nieliczone w sumach",
+        "text": "Opłacone z salda wcześniej doładowanego u dostawcy. Ta pozycja jest pokazana dla przejrzystości, ale nie wlicza się do wydatków ani salda (doładowanie zostało już policzone)."
+      },
+      "link": "Zobacz szczegóły finansów",
+      "monthIncome": "Przychody, {month}",
+      "monthExpense": "Wydatki, {month}",
+      "latest": "Ostatnie operacje"
+    },
+    "ecology": {
+      "eyebrow": "Ekologia",
+      "title": "Nasz ślad węglowy",
+      "lead": "Szacunek emisji naszych serwerów i korzystania z AI.",
+      "none": "Nie ma jeszcze szacunków.",
+      "link": "Zobacz szczegóły ekologiczne",
+      "unavailable": "Szacunek jest chwilowo niedostępny, spróbuj ponownie za chwilę.",
+      "yearGross": "{year}, bez działań dostawców",
+      "yearNet": "{year}, z działaniami dostawców",
+      "lastMonth": "{month}, bez działań",
+      "breakdown": "Skąd pochodzą emisje za rok {year}"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Panel",
+      "manage": "Zarządzanie",
+      "overview": "Przegląd",
+      "sponsors": "Sponsoring",
+      "positions": "Stanowiska",
+      "finance": "Finanse",
+      "backToSite": "Powrót do strony",
+      "cdn": "CDN",
+      "news": "Aktualności",
+      "carbon": "Ślad węglowy"
+    },
+    "settings": {
+      "title": "Ustawienia",
+      "open": "Otwórz ustawienia",
+      "lead": "Dotyczy tylko tej przeglądarki.",
+      "theme": "Motyw",
+      "themeLight": "Jasny",
+      "themeDark": "Ciemny",
+      "themeSystem": "Systemowy",
+      "language": "Język",
+      "timezone": "Strefa czasowa",
+      "timezoneAuto": "Automatycznie ({zone})",
+      "timezoneNow": "Aktualna godzina",
+      "density": "Wyświetlanie",
+      "sidebarDensity": "Panel boczny",
+      "densityNormal": "Normalne",
+      "densityCompact": "Zwarte",
+      "densityNormalHint": "Wygodne odstępy, łatwe czytanie.",
+      "densityCompactHint": "Mniejsze odstępy, więcej wierszy na ekranie."
+    },
+    "overview": {
+      "title": "Przegląd",
+      "lead": "Stan stowarzyszenia w skrócie.",
+      "balance": "Saldo",
+      "income": "Przychody",
+      "expenses": "Wydatki",
+      "sponsors": "Sponsoring",
+      "recent": "Najnowsze wpisy",
+      "recentLead": "Pięć ostatnich operacji.",
+      "sponsorsTitle": "Sponsoring"
+    },
+    "error": {
+      "title": "Nie udało się wczytać danych",
+      "body": "Baza danych nie odpowiada. Sprawdź, czy działa, i spróbuj ponownie.",
+      "retry": "Spróbuj ponownie"
+    },
+    "common": {
+      "actions": "Akcje",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "editItem": "Edytuj: {name}",
+      "deleteItem": "Usuń: {name}",
+      "moreInfo": "Więcej informacji",
+      "search": "Szukaj",
+      "choose": "Wybierz",
+      "add": "Dodaj",
+      "save": "Zapisz",
+      "saving": "Zapisywanie...",
+      "added": "Dodano.",
+      "saved": "Zapisano zmiany.",
+      "deleted": "Usunięto.",
+      "deleteFailed": "Usuwanie nie powiodło się.",
+      "requiredNote": "Pola oznaczone czerwoną gwiazdką są wymagane."
+    },
+    "delete": {
+      "title": "Potwierdź usunięcie",
+      "body": "Element „{name}” zostanie trwale usunięty.",
+      "cancel": "Anuluj",
+      "confirm": "Usuń",
+      "deleting": "Usuwanie..."
+    },
+    "formAlert": {
+      "fields": "Niektóre pola są nieprawidłowe, popraw je i spróbuj ponownie.",
+      "disabled": "Panel jest wyłączony na tym serwerze.",
+      "notFound": "Ten element już nie istnieje, odśwież stronę.",
+      "failed": "Zapis nie powiódł się, spróbuj ponownie za chwilę."
+    },
+    "errors": {
+      "required": "To pole jest wymagane.",
+      "tooLong": "Tekst jest zbyt długi.",
+      "invalidUrl": "Podaj pełny adres zaczynający się od http:// lub https://.",
+      "invalidChoice": "Wybierz wartość z listy.",
+      "invalidAmount": "Podaj dodatnią kwotę z maksymalnie dwoma miejscami po przecinku, na przykład 12.50.",
+      "invalidDate": "Podaj prawidłową datę.",
+      "invalidSlug": "Nazwa musi zawierać co najmniej jedną literę lub cyfrę.",
+      "duplicate": "Ta wartość już istnieje.",
+      "invalidEmail": "Podaj prawidłowy adres e-mail, na przykład name@domain.com.",
+      "vatTooHigh": "VAT nie może być wyższy niż kwota.",
+      "currencyPair": "Uzupełnij razem walutę oryginalną i kwotę.",
+      "needsAdvancer": "Wskaż, kto wyłożył pieniądze.",
+      "invalidFileType": "Nieobsługiwany format, użyj PDF, PNG, JPEG lub WebP.",
+      "fileTooLarge": "Plik jest większy niż 10 MB.",
+      "notAnonymized": "Zanonimizuj dowód przed zapisaniem.",
+      "uploadFailed": "Nie udało się przesłać dowodu, spróbuj ponownie za chwilę.",
+      "invalidImage": "Nieobsługiwany format lub nieczytelny obraz, użyj PNG, JPEG lub WebP.",
+      "invalidLogo": "Nieobsługiwany format lub nieczytelny obraz, użyj SVG, PNG, JPEG lub WebP.",
+      "logoTooSmall": "Dłuższy bok obrazu musi mieć co najmniej 1000 pikseli.",
+      "logoUploadFailed": "Nie udało się przesłać logo, spróbuj ponownie za chwilę.",
+      "cdnUnavailable": "CDN nie jest skonfigurowany, nie można przesłać logo.",
+      "imageUploadFailed": "Nie udało się przesłać obrazu, spróbuj ponownie za chwilę.",
+      "invalidFactor": "Podaj liczbę dodatnią, na przykład 0.6.",
+      "invalidPeriod": "Data końcowa musi być późniejsza niż początkowa i mieścić się w trzech latach.",
+      "invalidPercent": "Podaj wartość procentową od 0 do 1000."
+    },
+    "sponsors": {
+      "title": "Sponsoring",
+      "lead": "Firmy i organizacje partnerskie widoczne na stronie głównej.",
+      "addTitle": "Dodaj sponsora",
+      "editTitle": "Edytuj sponsora",
+      "empty": "Brak sponsorów.",
+      "searchPlaceholder": "Szukaj sponsora",
+      "columns": {
+        "name": "Nazwa",
+        "href": "Link",
+        "description": "Opis"
+      },
+      "fields": {
+        "name": "Nazwa",
+        "href": "Link do strony",
+        "logo": "Logo",
+        "description": "Opis"
+      },
+      "hints": {
+        "logo": "SVG, PNG, JPEG lub WebP, maksymalnie 10 MB. Bez logo wyświetlane są inicjały.",
+        "description": "Obsługiwany jest Markdown (pogrubienie, listy, linki)."
+      },
+      "removeLogo": "Usuń logo",
+      "keepLogo": "Zachowaj obecne logo"
+    },
+    "positions": {
+      "title": "Stanowiska",
+      "lead": "Stanowiska widoczne na stronie rekrutacji. Zamknięte stanowisko zostaje tutaj, ale nie jest już publiczne.",
+      "addTitle": "Dodaj stanowisko",
+      "editTitle": "Edytuj stanowisko",
+      "empty": "Brak stanowisk.",
+      "searchPlaceholder": "Szukaj stanowiska",
+      "allAreas": "Wszystkie obszary",
+      "allStatuses": "Wszystkie statusy",
+      "columns": {
+        "title": "Tytuł",
+        "area": "Obszar",
+        "status": "Status"
+      },
+      "fields": {
+        "title": "Tytuł",
+        "description": "Opis",
+        "area": "Obszar",
+        "status": "Status"
+      },
+      "hints": {
+        "status": "Na stronie widoczne są tylko otwarte stanowiska.",
+        "description": "Obsługiwany jest Markdown (pogrubienie, listy, linki)."
+      },
+      "statuses": {
+        "open": "Otwarte",
+        "closed": "Zamknięte"
+      },
+      "areas": {
+        "development": "Programowanie",
+        "design": "Projektowanie",
+        "communication": "Komunikacja",
+        "editorial": "Redakcja i relacje",
+        "community": "Społeczność i moderacja"
+      }
+    },
+    "finance": {
+      "title": "Finanse",
+      "lead": "Przychody i wydatki widoczne na stronie przejrzystości.",
+      "addTitle": "Dodaj wpis",
+      "editTitle": "Edytuj wpis",
+      "empty": "Brak wpisów.",
+      "searchPlaceholder": "Szukaj wpisu",
+      "allTypes": "Wszystkie typy",
+      "allCategories": "Wszystkie kategorie",
+      "columns": {
+        "date": "Data",
+        "label": "Tytuł",
+        "type": "Typ",
+        "category": "Kategoria",
+        "amount": "Kwota",
+        "counterparty": "Dostawca lub źródło darowizny",
+        "paymentMethod": "Płatność",
+        "receipt": "Dowód",
+        "pieceNumber": "Nr dowodu"
+      },
+      "fields": {
+        "date": "Data",
+        "type": "Typ",
+        "category": "Kategoria",
+        "amount": "Kwota w euro, z podatkiem",
+        "label": "Tytuł",
+        "description": "Opis",
+        "donor": "Źródło darowizny",
+        "provider": "Dostawca",
+        "party": "Dostawca lub źródło darowizny",
+        "paymentMethod": "Metoda płatności",
+        "project": "Projekt",
+        "receipt": "Dowód",
+        "documentNumber": "Numer faktury dostawcy",
+        "documentDate": "Data dokumentu",
+        "vat": "W tym VAT",
+        "originalCurrency": "Waluta oryginalna",
+        "originalAmount": "Kwota oryginalna",
+        "advancedBy": "Wyłożone przez",
+        "reimbursementStatus": "Zwrot kosztów",
+        "taxReceiptNumber": "Numer pokwitowania podatkowego"
+      },
+      "hints": {
+        "amount": "Zawsze dodatnia, o kierunku decyduje typ. Podaj kwotę ze wszystkimi podatkami.",
+        "date": "Data płatności, widoczna w publicznym rejestrze.",
+        "party": "Wybierz z listy lub wpisz dowolną nazwę, jeśli osoby lub firmy na niej nie ma.",
+        "receipt": "Pełny plik pozostaje prywatny. Publiczny rejestr pokazuje tylko wersję zanonimizowaną.",
+        "documentDate": "Data na fakturze, jeśli różni się od daty płatności.",
+        "vat": "Kwota VAT zawarta w sumie, pozostaw puste, jeśli nieznana lub bez VAT.",
+        "originalCurrency": "Dla płatności w walucie innej niż euro.",
+        "advancedBy": "Imię osoby z organizacji, która zapłaciła z własnej kieszeni.",
+        "taxReceiptNumber": "Kolejny numer pokwitowania podatkowego (Cerfa) wydanego darującej osobie lub firmie.",
+        "documentNumber": "Numer widniejący na otrzymanej fakturze. Wewnętrzny numer dowodu (na przykład 2026-0001) nadawany jest automatycznie, według roku daty dokumentu.",
+        "paymentMethod": "Wydatek pokryty z już opłaconych środków (doładowania). Widnieje w publicznym rejestrze, ale nie liczy się do wydatków ani salda."
+      },
+      "types": {
+        "income": "Przychód",
+        "expense": "Wydatek"
+      },
+      "categories": {
+        "infrastructure": "Infrastruktura",
+        "software": "Oprogramowanie i licencje",
+        "donation": "Darowizna"
+      },
+      "sections": {
+        "entry": "Wpis",
+        "payment": "Płatność",
+        "receipt": "Dowód",
+        "accounting": "Szczegóły księgowe"
+      },
+      "paymentMethods": {
+        "card": "Karta bankowa",
+        "transfer": "Przelew bankowy",
+        "direct_debit": "Polecenie zapłaty",
+        "cash": "Gotówka",
+        "cheque": "Czek",
+        "paypal": "PayPal",
+        "other": "Inna",
+        "account_balance": "Saldo konta"
+      },
+      "projects": {
+        "association": "Stowarzyszenie",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "Brak",
+        "pending": "Do zwrotu",
+        "reimbursed": "Zwrócone"
+      },
+      "allPaymentMethods": "Wszystkie metody płatności",
+      "noCurrency": "Tylko euro",
+      "openReceipt": "Otwórz dowód: {name}",
+      "receipt": {
+        "choose": "Wybierz plik",
+        "replace": "Zastąp plik",
+        "stored": "Zapisany dowód",
+        "missing": "Brak",
+        "anonymize": "Anonimizuj",
+        "review": "Sprawdź",
+        "remove": "Usuń plik",
+        "anonymized": "{count, plural, =0 {Zanonimizowano, bez masek} one {Zanonimizowano, # maska} few {Zanonimizowano, # maski} many {Zanonimizowano, # masek} other {Zanonimizowano, # maski}}",
+        "toAnonymize": "Do anonimizacji",
+        "rules": "PDF, PNG, JPEG lub WebP, maksymalnie 10 MB.",
+        "invalidFileType": "Nieobsługiwany format, użyj PDF, PNG, JPEG lub WebP.",
+        "fileTooLarge": "Plik jest większy niż 10 MB."
+      },
+      "redactor": {
+        "title": "Sprawdź dowód",
+        "lead": "Informacje odczytane z dokumentu są wyróżnione i wypisane po prawej, w razie potrzeby popraw je, formularz aktualizuje się od razu. Następnie narysuj prostokąt na każdej informacji do ukrycia (nazwisko, adres, IBAN, numer karty). Kliknij prostokąt, by go usunąć. Ukryte obszary są trwale usuwane z wersji publicznej.",
+        "failed": "Nie udało się odczytać pliku. Sprawdź, czy nie jest chroniony lub uszkodzony.",
+        "tooLong": "Dokument jest zbyt długi, by sprawdzić go w całości (maksymalnie 8 stron). Podziel go lub prześlij krótszą wersję.",
+        "removeMask": "Usuń tę maskę",
+        "undo": "Cofnij",
+        "clear": "Wyczyść wszystko",
+        "count": "{count, plural, =0 {Brak masek} one {# maska} few {# maski} many {# masek} other {# maski}}",
+        "apply": "Zatwierdź wersję publiczną",
+        "applying": "Tworzenie...",
+        "scanningFile": "Odczytywanie i analiza dokumentu...",
+        "detected": "Wykryto",
+        "panelTitle": "Informacje z dowodu",
+        "panelLead": "Najedź na pole, by zobaczyć, skąd zostało odczytane. Uzupełniono tylko puste pola formularza.",
+        "scanning": "Analizowanie...",
+        "found": "{count, plural, one {Wykryto # element} few {Wykryto # elementy} many {Wykryto # elementów} other {Wykryto # elementu}}",
+        "nothingFound": "Niczego nie wykryto. Odczyt działa dla plików PDF z tekstem, nie dla zdjęć ani skanów, wypełnij pola tutaj."
+      },
+      "manageParties": "Dostawcy i osoby darujące"
+    },
+    "select": {
+      "placeholder": "Wybierz",
+      "search": "Szukaj...",
+      "empty": "Brak wyników.",
+      "idle": "Wpisz, by wyszukać.",
+      "loading": "Ładowanie...",
+      "custom": "Inne...",
+      "customPlaceholder": "Wpisz wartość",
+      "backToList": "Powrót do listy",
+      "openLink": "Otwórz link"
+    },
+    "lastUpdated": {
+      "label": "Aktualizacja: {time}",
+      "justNow": "przed chwilą",
+      "never": "Nigdy nie aktualizowano"
+    },
+    "widgets": {
+      "previous": "Poprzednia strona",
+      "next": "Następna strona",
+      "sponsors": {
+        "partner": "Partnerstwo",
+        "empty": "Brak sponsorów."
+      }
+    },
+    "parties": {
+      "title": "Dostawcy i osoby darujące",
+      "lead": "Osoby i firmy, którym stowarzyszenie płaci lub od których otrzymuje środki, wykorzystywane w każdym wpisie.",
+      "addTitle": "Dodaj dostawcę lub źródło darowizny",
+      "editTitle": "Edytuj kartę",
+      "empty": "Brak kart.",
+      "searchPlaceholder": "Szukaj karty",
+      "allKinds": "Wszystkie typy",
+      "columns": {
+        "name": "Nazwa",
+        "kind": "Typ",
+        "publicName": "Nazwa publiczna",
+        "contact": "Kontakt"
+      },
+      "fields": {
+        "kind": "Typ",
+        "name": "Nazwa",
+        "firstName": "Imię",
+        "lastName": "Nazwisko",
+        "nickname": "Pseudonim",
+        "donorType": "Profil",
+        "website": "Strona internetowa",
+        "email": "E-mail",
+        "address": "Adres pocztowy",
+        "taxId": "Identyfikator prawny",
+        "showNamePublicly": "Pokazuj nazwę publicznie"
+      },
+      "hints": {
+        "nickname": "Wyświetlany w publicznym rejestrze zamiast imienia i inicjału nazwiska.",
+        "taxId": "SIRET, numer VAT lub inny identyfikator prawny.",
+        "address": "Potrzebny do pokwitowania podatkowego.",
+        "showNamePublicly": "Po wyłączeniu darowizny z tego źródła widnieją w publicznym rejestrze jako anonimowe."
+      },
+      "kinds": {
+        "provider": "Dostawca",
+        "donor": "Źródło darowizny"
+      },
+      "donorTypes": {
+        "individual": "Osoba prywatna",
+        "company": "Firma"
+      },
+      "alwaysPublic": "Zawsze widoczne",
+      "anonymous": "Anonimowo"
+    },
+    "file": {
+      "choose": "Wybierz obraz",
+      "change": "Zmień",
+      "remove": "Usuń plik"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "Grafiki z gier i logo projektów serwowane przez cdn.osthelia.org. Zastąpione pliki mogą pozostawać w pamięci podręcznej do 30 dni.",
+      "notConfigured": "Magazyn plików nie jest skonfigurowany, ustaw zmienne S3 i uruchom serwer ponownie.",
+      "unreachable": "Magazyn plików nie odpowiada, sprawdź dane dostępowe S3 i odśwież stronę.",
+      "section": "Sekcja",
+      "category": "Kategoria",
+      "categories": {
+        "agents": "Agenci",
+        "maps": "Mapy",
+        "utilities": "Umiejętności agentów",
+        "weapons": "Broń",
+        "wins": "Zakończenia rund",
+        "champions": "Postacie (champions)",
+        "roles": "Role",
+        "scoreboard": "Tablica wyników"
+      },
+      "addTitle": "Dodaj lub zastąp element",
+      "editTitle": "Zastąp obrazy: {name}",
+      "editLead": "Zastępowane są tylko wybrane obrazy.",
+      "replace": "Zastąp",
+      "confirmReplaceTitle": "Zastąp obrazy",
+      "confirmReplaceBody": "Element „{name}” już istnieje, wybrane obrazy nadpiszą te na CDN.",
+      "fields": {
+        "name": "Nazwa"
+      },
+      "hints": {
+        "name": "Na jej podstawie powstaje nazwa pliku, bez spacji i polskich znaków czy akcentów.",
+        "nameNested": "Folder i plik oddzielone ukośnikiem, np. jett/ability1."
+      },
+      "fileName": "Nazwa pliku: {name}",
+      "existing": "Element „{name}” już istnieje, jego obrazy zostaną zastąpione.",
+      "slots": {
+        "icon": "Ikona",
+        "artwork": "Grafika",
+        "splash": "Obraz mapy",
+        "minimap": "Minimapa",
+        "image": "Obraz"
+      },
+      "slotHints": {
+        "icon": "Konwertowane do WebP, maksymalnie 256 pikseli.",
+        "artwork": "Konwertowane do WebP, maksymalnie 1600 pikseli.",
+        "splash": "Generuje ikonę (640 pikseli) i grafikę (1920 pikseli).",
+        "minimap": "Widok z góry, maksymalnie 1024 piksele.",
+        "image": "Konwertowane do WebP, w oryginalnym rozmiarze."
+      },
+      "folders": {
+        "icon": "ikona",
+        "artwork": "grafika",
+        "minimap": "minimapa"
+      },
+      "openFile": "Otwórz: {name}",
+      "missingFile": "Brakujący plik: {name}",
+      "columns": {
+        "name": "Nazwa",
+        "files": "Obrazy",
+        "status": "Status",
+        "updatedAt": "Ostatnia aktualizacja"
+      },
+      "status": {
+        "all": "Wszystkie statusy",
+        "complete": "Kompletne",
+        "incomplete": "Niekompletne"
+      },
+      "searchPlaceholder": "Szukaj nazwy",
+      "empty": "Brak plików.",
+      "sync": {
+        "title": "Automatyczna aktualizacja",
+        "lead": "Importuje obrazy z publicznego API gry.",
+        "check": "Sprawdź nową zawartość",
+        "checking": "Sprawdzanie...",
+        "importMissing": "Importuj brakujące ({count})",
+        "updateAll": "Zaktualizuj wszystko",
+        "upToDate": "Niczego nie brakuje, liczba elementów gry: {total}.",
+        "missingList": "Do zaimportowania: {names}",
+        "progress": "{done} z {total}, w trakcie: {name}",
+        "done": "{count, plural, one {Zaktualizowano # element.} few {Zaktualizowano # elementy.} many {Zaktualizowano # elementów.} other {Zaktualizowano # elementu.}}",
+        "partial": "{count, plural, one {Nie powiódł się # element.} few {Nie powiodły się # elementy.} many {Nie powiodło się # elementów.} other {Nie powiodło się # elementu.}}",
+        "checkFailed": "Sprawdzanie nie powiodło się, API gry lub magazyn plików nie odpowiada.",
+        "failedList": "Błędy: {names}",
+        "confirmTitle": "Zaktualizuj wszystko",
+        "confirmBody": "Obrazy elementów gry (liczba: {count}) zastąpią te na CDN, także dodane ręcznie."
+      },
+      "logos": {
+        "tab": "Logo",
+        "addTitle": "Zaktualizuj logo",
+        "lead": "Obraz jest konwertowany do WebP w rozmiarach 250, 500 i 1000 pikseli. Pola oznaczone czerwoną gwiazdką są wymagane.",
+        "fields": {
+          "owner": "Projekt",
+          "variant": "Wersja",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Czarne na jasne tła, białe na ciemne.",
+          "file": "SVG lub obraz o wielkości co najmniej 1000 pikseli. Obraz niekwadratowy otrzymuje przezroczyste marginesy."
+        },
+        "variants": {
+          "black": "Czarne",
+          "white": "Białe"
+        },
+        "upload": "Opublikuj",
+        "converting": "Konwertowanie...",
+        "confirmTitle": "Zastąp logo",
+        "confirmBody": "Opublikowane logo {name} (wersja: {variant}) zostanie zastąpione wszędzie, gdzie jest używane.",
+        "columns": {
+          "owner": "Projekt",
+          "variant": "Wersja",
+          "sizes": "Rozdzielczości"
+        },
+        "searchPlaceholder": "Szukaj projektu"
+      }
+    },
+    "news": {
+      "title": "Aktualności",
+      "lead": "Artykuły pisane przez stowarzyszenie, tylko po angielsku. Szkic jest widoczny tylko tutaj, a artykuł niepubliczny można czytać przez link, ale nigdy nie pojawia się na liście.",
+      "addTitle": "Dodaj artykuł",
+      "editTitle": "Edytuj artykuł",
+      "empty": "Brak artykułów.",
+      "searchPlaceholder": "Szukaj artykułu",
+      "allStatuses": "Wszystkie statusy",
+      "allVisibilities": "Każda widoczność",
+      "columns": {
+        "title": "Tytuł",
+        "status": "Status",
+        "visibility": "Widoczność",
+        "home": "Strona główna",
+        "publishedAt": "Opublikowano"
+      },
+      "fields": {
+        "status": "Status",
+        "visibility": "Widoczność",
+        "showOnHome": "Strona główna",
+        "title": "Tytuł",
+        "excerpt": "Streszczenie",
+        "content": "Treść"
+      },
+      "hints": {
+        "visibility": "Publiczny artykuł widnieje na stronie aktualności. Niepubliczny można czytać tylko przez link.",
+        "showOnHome": "Na stronie głównej można pokazać tylko publiczne artykuły. Wyświetlane są 3 najnowsze tak oznaczone, pozostałe zostają tylko na stronie aktualności.",
+        "excerpt": "Krótki tekst widoczny na kartach i w wynikach wyszukiwania.",
+        "content": "Tekst sformatowany. Data publikacji jest ustawiana przy pierwszym opublikowaniu artykułu."
+      },
+      "statuses": {
+        "draft": "Szkic",
+        "published": "Opublikowany"
+      },
+      "visibilities": {
+        "public": "Publiczny",
+        "unlisted": "Niepubliczny"
+      },
+      "home": {
+        "yes": "Widoczny",
+        "no": "Ukryty"
+      },
+      "editor": {
+        "bold": "Pogrubienie",
+        "italic": "Kursywa",
+        "underline": "Podkreślenie",
+        "strike": "Przekreślenie",
+        "h2": "Nagłówek",
+        "h3": "Podnagłówek",
+        "bulletList": "Lista punktowana",
+        "orderedList": "Lista numerowana",
+        "blockquote": "Cytat",
+        "divider": "Separator",
+        "link": "Link",
+        "image": "Wstaw obraz",
+        "code": "Blok kodu",
+        "linkHint": "Pozostaw puste, by usunąć link. Użyj adresu zaczynającego się od http://, https:// lub mailto:.",
+        "cancel": "Anuluj",
+        "apply": "Zastosuj"
+      },
+      "preview": "Podgląd",
+      "previewItem": "Podgląd: {name}"
+    },
+    "carbon": {
+      "title": "Ślad węglowy",
+      "lead": "Szacunek CO₂e naszej infrastruktury i korzystania z modeli LLM, miesięcznie i rocznie (daty UTC).",
+      "annualTitle": "Raport roczny",
+      "monthlyTitle": "Raport miesięczny",
+      "collectorsTitle": "Stan zbierania danych",
+      "addTitle": "Dodaj współczynnik emisji",
+      "editTitle": "Edytuj współczynnik",
+      "empty": "Nic jeszcze nie zebrano.",
+      "emptyFactors": "Brak zapisanych współczynników.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "Część zużycia nie jest liczona, brakuje współczynnika dla: {list}.",
+      "anySource": "Każde źródło (domyślnie)",
+      "allSources": "Wszystkie źródła",
+      "allYears": "Wszystkie lata",
+      "allMetrics": "Wszystkie metryki",
+      "columns": {
+        "year": "Rok",
+        "month": "Miesiąc",
+        "source": "Źródło",
+        "total": "Razem",
+        "provider": "W tym dane dostawcy",
+        "collector": "Kolektor",
+        "state": "Stan",
+        "coveredUntil": "Dane do",
+        "lastRun": "Ostatnie uruchomienie",
+        "metric": "Metryka",
+        "grams": "gCO₂e",
+        "validFrom": "Ważne od",
+        "reference": "Źródło odniesienia",
+        "label": "Tytuł",
+        "periodFrom": "Początek",
+        "periodTo": "Koniec",
+        "kind": "Typ",
+        "percent": "Kompensowany udział",
+        "category": "Rodzaj zużycia",
+        "day": "Data"
+      },
+      "fields": {
+        "source": "Źródło",
+        "metric": "Metryka",
+        "grams": "Gramy CO₂e",
+        "validFrom": "Ważne od",
+        "reference": "Źródło odniesienia",
+        "label": "Tytuł",
+        "periodFrom": "Początek okresu",
+        "periodTo": "Koniec okresu",
+        "kilograms": "Kilogramy CO₂e",
+        "kind": "Typ",
+        "percent": "Kompensowany udział (%)",
+        "validTo": "Ważne do",
+        "titleFr": "Opis po francusku",
+        "titleEn": "Opis po angielsku",
+        "url": "Link do źródła",
+        "category": "Rodzaj zużycia",
+        "day": "Data",
+        "titleTranslation": "Opis ({language})"
+      },
+      "hints": {
+        "source": "Współczynnik ustawiony dla jednego źródła zastępuje domyślny.",
+        "grams": "Dla wielkości wskazanej przez metrykę, na przykład na milion tokenów.",
+        "kind": "Od sumy odejmowana jest tylko kompensacja.",
+        "percent": "200 oznacza, że emisje są skompensowane dwukrotnie.",
+        "validTo": "Pozostaw puste, dopóki działanie trwa.",
+        "titleTranslation": "W języku pozostawionym pustym wyświetla się opis po angielsku."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "Na vCPU i godzinę",
+        "ram_gb_hour": "Na GB RAM i godzinę",
+        "storage_gb_hour": "Magazyn danych, na 1000 GB i godzinę",
+        "llm_input_token": "Na milion tokenów wejściowych",
+        "llm_cached_token": "Na milion tokenów z pamięci podręcznej",
+        "llm_output_token": "Na milion tokenów wyjściowych",
+        "co2_g": "Dane dostawcy",
+        "instance_hour": "Godziny pracy instancji",
+        "load_balancer_hour": "Na load balancer i godzinę",
+        "network_gb": "Sieć, na przesłany GB",
+        "drive_gb_hour": "Drive, na 1000 GB i godzinę"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, instancje",
+        "infomaniak-storage": "Infomaniak, magazyn danych",
+        "exoscale-report": "Exoscale, raport o wpływie",
+        "s3-buckets": "OVHcloud i Hetzner, magazyn danych",
+        "infomaniak-lb": "Infomaniak, load balancer i ruch",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, ruch CDN"
+      },
+      "states": {
+        "off": "Nieskonfigurowany",
+        "error": "Błąd",
+        "ok": "Działa",
+        "waiting": "Oczekuje"
+      },
+      "addInvoiceTitle": "Dodaj wartość z faktury",
+      "editInvoiceTitle": "Edytuj wartość z faktury",
+      "invoiceLead": "Dla wartości z faktur, które nie są zbierane automatycznie (hosting stron, poczta).",
+      "emptyInvoices": "Nie wpisano wartości z faktur.",
+      "kinds": {
+        "offset": "Kompensacja",
+        "renewable": "Energia odnawialna",
+        "heat": "Odzysk ciepła",
+        "other": "Inne"
+      },
+      "addActionTitle": "Dodaj działanie dostawcy",
+      "editActionTitle": "Edytuj działanie",
+      "emptyActions": "Brak zapisanych działań.",
+      "allKinds": "Wszystkie rodzaje",
+      "categories": {
+        "compute": "Serwery",
+        "storage": "Magazyn danych",
+        "network": "Sieć",
+        "ai": "Sztuczna inteligencja",
+        "suite": "kSuite (poczta, Drive)",
+        "reported": "Inne dane dostawcy"
+      },
+      "errors": {
+        "http": "Dostawca odpowiedział statusem {status}.",
+        "timeout": "Dostawca nie odpowiedział na czas.",
+        "unknown": "Zbieranie nie powiodło się, szczegóły są w systemie śledzenia błędów."
+      },
+      "addMilestoneTitle": "Dodaj ważną datę",
+      "editMilestoneTitle": "Edytuj ważną datę",
+      "emptyMilestones": "Brak ważnych dat.",
+      "translations": "Inne języki"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Informacje",
+    "title": "Nota prawna",
+    "lead": "Kto publikuje tę stronę, kto ją hostuje i na jakich zasadach można korzystać z jej treści.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Wydawca",
+        "paragraphs": [
+          "Stronę osthelia.org wydaje Osthelia, stowarzyszenie non profit działające na podstawie francuskiej ustawy z 1 lipca 1901 roku.",
+          "Odpowiedzialność za publikację: Alice Alleman."
+        ],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "Stronę, jej bazę danych i logi serwera hostuje Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Szwajcaria.",
+          "Zewnętrzne kopie zapasowe są szyfrowane i przechowywane w Exoscale, w Zurychu i Genewie. Pliki publiczne, takie jak obrazy i logo, dostarczane są przez CDN Bunny.net, skonfigurowany tak, by nie zbierać adresów IP."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Własność intelektualna",
+        "paragraphs": [
+          "Ogólna struktura strony i jej oryginalne treści (teksty, grafiki, logo, identyfikacja wizualna) należą do Osthelii, o ile nie zaznaczono inaczej. Wszelkie powielanie lub przedstawianie, w całości lub w części, bez uprzedniej zgody jest zabronione.",
+          "Niektóre projekty Osthelii udostępniają część lub całość swojego kodu albo danych. Tam, gdzie jest to wyraźnie wskazane, zasady danego projektu mają pierwszeństwo przed niniejszą notą."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Treści stron trzecich",
+        "paragraphs": [
+          "Logo, nazwy i wizerunki drużyn, turniejów, osób grających i gier widoczne w naszych projektach należą do odpowiednich autorów lub podmiotów praw. Są wykorzystywane wyłącznie w celach informacyjnych i ilustracyjnych, a Osthelia nie rości sobie do nich żadnych praw.",
+          "Jeśli masz prawa do treści widocznej na jednej z naszych stron i chcesz ją usunąć lub zmienić, napisz do nas, wskazując daną stronę, a zajmiemy się Twoją prośbą."
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "Dane osobowe",
+        "paragraphs": [
+          "Przetwarzane dane, cele i okres ich przechowywania opisuje nasza polityka prywatności. Zgodnie z RODO możesz uzyskać dostęp do swoich danych, poprawić je i usunąć, pisząc na podany tam adres. Możesz też złożyć skargę do CNIL, francuskiego organu ochrony danych."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "Linki zewnętrzne",
+        "paragraphs": [
+          "Ta strona zawiera linki do stron trzecich (sieci społecznościowych, projektów partnerskich). Osthelia nie ma nad nimi kontroli i nie ponosi odpowiedzialności za ich treści ani praktyki."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Kontakt",
+        "paragraphs": ["W razie pytań dotyczących tej noty napisz do nas."],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Informacje",
+    "title": "Polityka prywatności",
+    "lead": "Co zbieramy na tej stronie, dlaczego i jak długo. Ograniczamy się do niezbędnego minimum.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "Stronę, jej bazę danych i logi serwera hostuje Infomaniak w Szwajcarii. Zewnętrzne kopie zapasowe są szyfrowane i przechowywane w Exoscale, w Zurychu i Genewie. Pliki publiczne (obrazy, logo) przechodzą przez CDN Bunny.net, skonfigurowany tak, by nie zbierać adresów IP."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Nawigacja i statystyki",
+        "paragraphs": [
+          "Mierzymy oglądalność strony wyłącznie po stronie naszych serwerów. W Twojej przeglądarce nie ma żadnego trackera ani ciasteczka śledzącego.",
+          "Aby liczyć wizyty, nasze serwery zamieniają adres IP i przeglądarkę w zaszyfrowany odcisk, który zmienia się codziennie i jest usuwany po 3 dniach. Przechowywane są tylko sumy, z osobnym liczeniem ludzi i botów.",
+          "Aby śledzić ruch i chronić stronę przed botami i nadużyciami, nasze serwery zapisują każde żądanie (adres IP, żądaną stronę, przeglądarkę, datę) przez 14 dni, wraz z krajem i operatorem sieci ustalonymi na podstawie adresu IP. Zbiorcze statystyki z tych logów nie zawierają adresów IP."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Formularze kontaktowy i zgłoszeniowy",
+        "paragraphs": [
+          "Gdy korzystasz z formularza kontaktowego, otrzymujemy imię, adres e-mail, temat i wpisaną wiadomość. Służą one wyłącznie do udzielenia Ci odpowiedzi, nigdy nie są udostępniane ani sprzedawane i są przechowywane nie dłużej, niż wymaga obsługa Twojej sprawy.",
+          "Formularz zgłoszeniowy przesyła do naszego zarządu imię, adres e-mail, stanowisko i wpisaną wiadomość. Służą one wyłącznie do rozpatrzenia Twojego zgłoszenia."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Czcionki i usługi stron trzecich",
+        "paragraphs": [
+          "Czcionki są serwowane z naszej strony, więc Twoja przeglądarka nie łączy się z żadnym dostawcą czcionek. Strona nie wczytuje reklam, usług analitycznych ani widgetów sieci społecznościowych. Linki do Discorda, X, GitHuba i innych platform opuszczają stronę dopiero po kliknięciu, a wtedy obowiązują ich polityki prywatności."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Konta",
+        "paragraphs": [
+          "Ta strona nie ma publicznego systemu kont. Konta w naszych projektach, takich jak GC Stats, mają własne polityki prywatności na stronach projektów."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Pliki cookie",
+        "paragraphs": [
+          "Ta strona nie używa żadnych ciasteczek reklamowych ani profilujących. Mogą być używane tylko ściśle niezbędne ciasteczka techniczne, na przykład to, które pamięta Twój język."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Okres przechowywania danych",
+        "paragraphs": [
+          "Logi dostępu są usuwane po 14 dniach. Wiadomości z formularzy kontaktowego i zgłoszeniowego przechowujemy tylko tak długo, jak wymaga ich obsługa. W każdej chwili możesz poprosić o poprawienie lub usunięcie swoich danych."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Twoje prawa (RODO)",
+        "paragraphs": [
+          "Zgodnie z RODO masz prawo dostępu do swoich danych osobowych, ich poprawiania i usuwania oraz sprzeciwu wobec ich przetwarzania. Możesz też złożyć skargę do CNIL, francuskiego organu ochrony danych.",
+          "W każdej sprawie napisz do nas."
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Informacje",
+    "title": "Wykorzystanie AI",
+    "lead": "Przejrzyście o tym, jak korzystamy z AI.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Nasze zasady",
+        "paragraphs": [
+          "Osthelia istnieje po to, by budować bardziej etyczny, ludzki esport. AI traktujemy jako narzędzie pomagające w pracy, nigdy jako zastępstwo dla ludzi."
+        ],
+        "items": [
+          "AI to narzędzie pomocnicze: nigdy nie podejmuje decyzji i nigdy nie wykonuje zadania w pełni automatycznie.",
+          "Generatywna AI jest zakazana.",
+          "Jasno informujemy, gdzie używamy AI, na tej stronie.",
+          "AI nigdy nie zastępuje ludzkiej pracy."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "AI w naszym kodzie",
+        "paragraphs": ["AI pomaga nam w poniższych zadaniach, a człowiek za każdym razem sprawdza wynik."],
+        "items": [
+          "Kod źródłowy: okazjonalna pomoc przy samym kodzie.",
+          "Komentarze w kodzie.",
+          "Przegląd kodu.",
+          "Tłumaczenie.",
+          "Przegląd bezpieczeństwa naszego kodu źródłowego."
+        ]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats i GC Scouting: monitoring",
+        "paragraphs": [
+          "W GC Stats AI pomaga nam wychwytywać zmiany w składach ogłaszane w publicznych tweetach drużyn. Oto jak to działa.",
+          "Wkrótce w GC Scouting: planujemy zastosować to samo podejście do publikowanych przez osoby grające ogłoszeń „looking for team” (LFT) i „looking for player” (LFP), aby były widoczne w jednym miejscu. Ta funkcja jeszcze nie działa, a gdy ruszy, zaktualizujemy tę stronę."
+        ],
+        "items": [
+          "Zbieranie: raz dziennie pobieramy nowe tweety śledzonych kont drużyn.",
+          "Sortowanie według reguł: inne gry, promocje i oczywisty szum są odkładane bez wywoływania AI.",
+          "Sortowanie przez AI: reszta trafia na trzy stosy (skład, do sprawdzenia lub nie na temat), wraz z wymienionymi osobami.",
+          "Tłumaczenie: tweety do przejrzenia są w razie potrzeby tłumaczone na angielski.",
+          "Weryfikacja przez człowieka: ekipa przegląda karty, aktualizuje stronę lub poprawia sortowanie.",
+          "Rozsyłanie: zatwierdzona zmiana trafia do firm i projektów partnerskich i subskrybujących kanałów Discord."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Pytania",
+        "paragraphs": ["Jeśli masz pytanie lub wątpliwość dotyczącą naszego korzystania z AI, napisz do nas."],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Ostatnia aktualizacja: {date}",
+    "writeUs": "Napisz na {email}",
+    "privacyLink": "Przeczytaj naszą politykę prywatności"
+  },
+  "news": {
+    "eyebrow": "Aktualności",
+    "title": "Aktualności stowarzyszenia.",
+    "lead": "Nad czym pracujemy, ogłoszenia i nowości. Artykuły są pisane po angielsku.",
+    "homeTitle": "Najnowsze wiadomości.",
+    "homeLead": "Co nowego w Osthelii i jej projektach.",
+    "all": "Wszystkie aktualności",
+    "read": "Przeczytaj artykuł",
+    "readItem": "Przeczytaj artykuł: {title}",
+    "back": "Powrót do aktualności",
+    "empty": "Nie ma jeszcze aktualności, zajrzyj wkrótce.",
+    "unavailable": "Nie udało się wczytać aktualności. Spróbuj ponownie za chwilę.",
+    "previewNotice": "Podgląd: ten artykuł nie jest jeszcze opublikowany, widzą go tylko osoby z dostępem do panelu."
+  },
+  "financePage": {
+    "eyebrow": "Przejrzystość",
+    "title": "Finanse",
+    "lead": "Każde euro na widoku: wszystkie przychody i wydatki stowarzyszenia."
+  },
+  "ecology": {
+    "eyebrow": "Przejrzystość",
+    "title": "Ekologia",
+    "lead": "Szacowany ślad węglowy naszych serwerów, sieci, kSuite i korzystania z AI, miesiąc po miesiącu.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "Brak danych.",
+    "unavailable": "Raport jest chwilowo niedostępny, spróbuj ponownie za chwilę.",
+    "chart": {
+      "title": "Emisje w czasie",
+      "label": "Wykres słupkowy emisji w wybranym okresie.",
+      "view": "Widok",
+      "compare": "Z działaniami i bez",
+      "providers": "Według dostawcy",
+      "measure": "Wyświetlana miara"
+    },
+    "table": {
+      "title": "Historia miesięczna",
+      "month": "Miesiąc",
+      "total": "Razem",
+      "provider": "Dostawca",
+      "compensated": "Skompensowane",
+      "share": "Udział w całości",
+      "change": "Zmiana względem poprzedniego miesiąca",
+      "download": "Pobierz jako CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "Jak liczymy",
+        "body": "Rejestrujemy godziny pracy serwerów i load balancerów, magazyn danych, ruch sieciowy i tokeny AI, a potem przeliczamy je za pomocą współczynników emisji. Gdy dostawca podaje własną wartość (faktura, raport), używamy jej."
+      },
+      "limits": {
+        "title": "To szacunek",
+        "body": "Część współczynników jest wciąż tymczasowa, zwłaszcza dla AI. Liczby pokazują rząd wielkości i będą doprecyzowywane."
+      },
+      "excluded": {
+        "title": "Czego nie liczymy",
+        "body": "Komputery zespołu, Discord, GitHub i urządzenia osób odwiedzających nie są uwzględnione."
+      },
+      "offsets": {
+        "title": "Z działaniami lub bez",
+        "body": "Kompensacja nie usuwa emisji: wartość bez działań pozostaje naszym śladem i nie twierdzimy, że jesteśmy neutralni węglowo. Energii odnawialnej i odzyskanego ciepła nie odejmujemy, by nie liczyć ich podwójnie."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Bez działań",
+      "net": "Z działaniami"
+    },
+    "breakdown": {
+      "title": "Ślad za rok {year} w skrócie",
+      "deducted": "Odjęte dzięki kompensacji",
+      "byCategory": "Według rodzaju zużycia",
+      "byProvider": "Według dostawcy",
+      "hours": "Godziny pracy instancji w roku {year}: {value}",
+      "month": "Bieżący miesiąc: {gross} bez działań, {net} z nimi, godziny pracy instancji: {hours}."
+    },
+    "detail": {
+      "title": "Jeden miesiąc w szczegółach",
+      "emissions": "Emisje według dostawcy",
+      "usage": "Zużycie według dostawcy",
+      "categories": "Emisje według rodzaju zużycia"
+    },
+    "usage": {
+      "instanceHours": "Godziny pracy instancji",
+      "vcpuHours": "Godziny vCPU",
+      "ramGbHours": "GB RAM × godziny",
+      "storageTbMonths": "Magazyn danych (TB × miesiące)",
+      "inputTokens": "Tokeny wejściowe",
+      "cachedTokens": "Tokeny z pamięci podręcznej",
+      "outputTokens": "Tokeny wyjściowe",
+      "loadBalancerHours": "Godziny pracy load balancera",
+      "driveTbMonths": "kSuite Drive (TB × miesiące)",
+      "networkGb": "Ruch sieciowy (GB)"
+    },
+    "categories": {
+      "compute": "Serwery",
+      "storage": "Magazyn danych",
+      "network": "Sieć",
+      "ai": "Sztuczna inteligencja",
+      "suite": "kSuite (poczta, Drive)",
+      "reported": "Inne dane dostawcy"
+    },
+    "compare": {
+      "title": "Porównaj dwa miesiące",
+      "first": "Pierwszy miesiąc",
+      "second": "Drugi miesiąc",
+      "measure": "Miara",
+      "change": "Zmiana"
+    },
+    "actions": {
+      "title": "Co robią nasi dostawcy",
+      "lead": "Ich deklaracje wraz ze źródłem. Odejmujemy tylko kompensacje wyrażone liczbowo.",
+      "deducted": "{percent}% kompensacji, odjęte",
+      "notDeducted": "Nieodjęte",
+      "source": "Zobacz źródło",
+      "since": "Od {from}",
+      "period": "Od {from} do {to}",
+      "ended": "Zakończone",
+      "upcoming": "Nadchodzące"
+    },
+    "visits": {
+      "title": "Emisje i wizyty",
+      "view": "Widok",
+      "totals": "Razem",
+      "intensity": "Na wizytę",
+      "emissions": "Emisje (kgCO₂e)",
+      "grams": "{value} gCO₂e na wizytę",
+      "label": "Emisje w porównaniu z liczbą wizyt na naszych stronach.",
+      "dates": "Ważne daty",
+      "empty": "Nie zmierzono jeszcze żadnej wizyty.",
+      "note": "Każda osoba odwiedzająca liczona jest raz dziennie dla każdej strony. Liczenie odbywa się na naszych serwerach, bez trackerów. Wartość na wizytę to cały nasz ślad (w tym AI i kSuite) podzielony przez liczbę wizyt i służy do śledzenia trendu.",
+      "real": "Tylko ludzie",
+      "all": "Ludzie i boty"
+    },
+    "period": {
+      "from": "Od",
+      "to": "do",
+      "step": "Przedział",
+      "week": "Tydzień",
+      "month": "Miesiąc",
+      "weekOf": "Tydzień od {date}",
+      "invalid": "Data początkowa musi być wcześniejsza niż końcowa."
+    }
+  }
+}

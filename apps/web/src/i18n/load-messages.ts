@@ -7,7 +7,7 @@ function isPlainObject(value: unknown): value is Messages {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Keys missing from a partial translation fall back to the default locale. Arrays are replaced, not merged. */
+/** Keys missing from a partial translation fall back to English, then to the default locale. Arrays are replaced, not merged. */
 function withFallback(base: Messages, override: Messages): Messages {
   const merged: Messages = { ...base };
   for (const [key, value] of Object.entries(override)) {
@@ -24,5 +24,7 @@ async function importMessages(locale: AppLocale): Promise<Messages> {
 export async function loadMessages(locale: AppLocale): Promise<AbstractIntlMessages> {
   const messages = await importMessages(locale);
   if (locale === routing.defaultLocale) return messages;
-  return withFallback(await importMessages(routing.defaultLocale), messages);
+  const base = await importMessages(routing.defaultLocale);
+  if (locale === "en") return withFallback(base, messages);
+  return withFallback(withFallback(base, await importMessages("en")), messages);
 }

@@ -10,6 +10,8 @@ const PATHS = [
   "/news",
   "/team",
   "/transparency",
+  "/finance",
+  "/ecology",
   "/recruitment",
   "/legal",
   "/ai-usage",

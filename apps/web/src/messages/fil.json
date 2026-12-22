@@ -1,0 +1,1893 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, ang independiyenteng non-profit sa likod ng GC Stats at GC Scouting: isang mas mahusay na esport na binuo kasama ang komunidad nito."
+  },
+  "common": {
+    "skipToContent": "Lumaktaw sa nilalaman",
+    "brandHome": "Osthelia, bumalik sa home",
+    "support": "Suportahan kami",
+    "supportShort": "Suporta",
+    "openMenu": "Buksan ang menu",
+    "closeMenu": "Isara ang menu",
+    "mainNav": "Pangunahing nabigasyon",
+    "mobileNav": "Nabigasyon sa mobile",
+    "language": "Wika",
+    "languageSearch": "Maghanap ng wika...",
+    "languageEmpty": "Walang nahanap na wika.",
+    "loading": "Naglo-load",
+    "login": "Mag-log in"
+  },
+  "nav": {
+    "projects": "Mga Proyekto",
+    "team": "Koponan",
+    "transparency": "Pagiging bukas",
+    "recruitment": "Pagre-recruit",
+    "news": "Balita"
+  },
+  "hero": {
+    "titleBefore": "Para sa mas mahusay na esport, ",
+    "titleAccent": "binuo kasama ang komunidad nito",
+    "titleAfter": ".",
+    "lead": "Ang Osthelia ay isang independiyenteng inisyatiba na bumubuo ng mas patas, mas etikal at mas inklusibong alternatibo para sa esport: libre, madaling gamitin at bukas para sa lahat.",
+    "ctaProjects": "Tuklasin ang aming mga proyekto",
+    "ctaSupport": "Suportahan kami"
+  },
+  "about": {
+    "eyebrow": "Ang asosasyon",
+    "title": "Nagsimula ang lahat sa pagkadismaya.",
+    "lead": "Nagmula ang Osthelia sa GC Stats, isang proyektong sinimulan dahil sa pagkadismaya na lumaki nang higit pa sa inaasahan.",
+    "p1": "Nagsimula ang lahat sa isang obserbasyon: tumigil na ang mga kasalukuyang platform sa pagsubaybay sa mga Game Changers tournament sa tier 2, tier 3 at pababa. Walang score, walang stats, at naglalaro ang mga koponan nang walang naiiwang bakas.",
+    "p2": "Isinilang ang GC Stats para punan ang puwang na iyon, na may tatlong pangako: pampublikong datos, isang proyektong umuunlad kasama ang komunidad, at walang torneong naiiwan, anuman ang laki o antas nito.",
+    "teamLink": "Kilalanin ang koponan",
+    "stats": {
+      "projects": "Mga nailathalang proyekto",
+      "second": "Mga Sponsor",
+      "third": "Mga Miyembro"
+    },
+    "p3": "Nang tumakbo na ang GC Stats, isang tanong ang lumitaw: kung naayos namin ito, ano pa ang kaya naming ayusin? Nasanay kaming tukuyin ang mali sa esport, saka magmungkahi ng kongkretong solusyon sa halip na puro reklamo lang.",
+    "p4": "Ang GC Scouting ang natural na susunod na hakbang: isang platform na tumutulong sa mga manlalaro na makahanap ng koponan, at sa mga koponan na makahanap ng manlalaro, gamit ang datos ng GC Stats. Bawat tool ay tumutugon sa tunay na pangangailangan na nakita at pinagtrabahuhan kasama ang mga taong apektado nito, hindi lang namin. At mananatili itong libre at bukas para sa lahat."
+  },
+  "values": {
+    "eyebrow": "Ang aming mga pinahahalagahan",
+    "title": "Mga batayang pagpapahalaga na madalas makalimutan.",
+    "lead": "Ito ang gumagabay sa bawat pasya namin, mula sa unang prototype hanggang sa huling linya ng code.",
+    "items": {
+      "inclusion": {
+        "title": "Pagsasama",
+        "body": "Ang iyong kasarian, etnisidad, oryentasyong seksuwal o kapansanan ay sa iyo lamang. Walang dapat mag-isip kung kabilang ba sila rito."
+      },
+      "ethics": {
+        "title": "Etika",
+        "body": "Hindi kami magkukunwaring normal lang ang walang katapusang drama, mga platform ng pustahan at mga komunidad na itinayo para kumuha ng pera. Hindi lahat ng kumikita ay dapat buuin."
+      },
+      "equity": {
+        "title": "Pagkakapantay",
+        "body": "Ang pakikipagkompetensiya, pagkatuto at pagiging bahagi ng komunidad ay hindi dapat nakadepende sa laman ng pitaka mo. Hindi lahat ay dapat nasa likod ng paywall."
+      },
+      "transparency": {
+        "title": "Pagiging bukas",
+        "body": "Pampubliko ang aming koponan, mga account at mga pasya. Alam mo kung sino ang bumubuo sa Osthelia at kung saan napupunta ang bawat euro."
+      },
+      "ecology": {
+        "title": "Ekolohiya",
+        "body": "May kapalit din sa planeta ang digital. Kaya pumili kami ng host na nakatuon sa pagbabawas ng epekto nito sa klima."
+      },
+      "privacy": {
+        "title": "Pagkapribado",
+        "body": "Kinokolekta lang namin ang kailangan, walang ad tracking at walang muling pagbebenta ng datos. Ginagamit ang iyong impormasyon para patakbuhin ang serbisyo, wala nang iba."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Ang aming mga proyekto",
+    "title": "Mga tool, isang proyekto sa bawat pagkakataon.",
+    "lead": "Hindi iisang proyekto ang Osthelia, ito ang lahat ng umiikot sa paligid nito: mga tool at espasyong isa-isang binuo para maging esport na talagang gusto naming makita.",
+    "tags": {
+      "gcstats": "Stats at coverage",
+      "gcscouting": "Scouting"
+    },
+    "previewAlt": "Preview ng website ng {name}",
+    "logoAlt": "Logo ng {name}",
+    "linksLabel": "Mga link ng {name}",
+    "discover": "Tuklasin ang {name}",
+    "links": {
+      "website": "Website",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Sinusubaybayan ang mga Valorant Game Changers tournament: mga score, stats at kuwentong nararapat na mas makita.",
+      "gcscouting": "Isang scouting platform para sa Game Changers: mag-post, maghanap at tingnan ang kasaysayan, gamit ang GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "Ang platform na buong sumusubaybay sa Valorant Game Changers: mga resulta, istatistika, mga tool para gawin ang mga ito nang maayos, at datos na bukas sa lahat.",
+        "visit": "Bisitahin ang gc-stats.app",
+        "write": "Sumulat sa koponan",
+        "seeData": "Tingnan ang bukas na datos",
+        "factsLabel": "Ang GC Stats sa ilang numero",
+        "facts": {
+          "coverage": "ng mga opisyal na torneo ang sinusubaybayan",
+          "languages": "wika sa website",
+          "datasets": "bukas na dataset",
+          "widgets": "widget para sa mga broadcast"
+        },
+        "tocLabel": "Mga nilalaman ng pahina",
+        "toc": {
+          "mission": "Bakit",
+          "platform": "Ang platform",
+          "v2": "Ang V2",
+          "tools": "Aming mga panloob na tool",
+          "data": "Bukas na datos",
+          "impact": "Pakikinig",
+          "principles": "Aming mga pangako",
+          "next": "Ang susunod",
+          "roadmap": "Roadmap 2027"
+        },
+        "missionEyebrow": "Bakit",
+        "missionTitle": "Nararapat subaybayan ang Game Changers, anuman ang tier.",
+        "missionLead": "Nagsimula ang GC Stats sa isang simpleng pagkadismaya, at ito ang proyektong pinagmulan ng Osthelia.",
+        "missionBody": "Masyadong madalang masubaybayan ang mga Game Changers tournament. Huli dumating ang mga resulta, madalas nawawala ang mga open qualifier, at ang mayroon ay kalat-kalat at kulang. Ang paghahanda ng cast o pag-aaral ng kalaban ay nangangahulugang pagdudugtong-dugtong ng lahat nang mano-mano.",
+        "missionBody2": "Ang sagot namin ay subaybayan ang bawat opisyal na torneo, mula sa pinakamalalaking event hanggang sa pinakamaliliit na open qualifier, at tipunin ang lahat sa iisang lugar, nang libre. Walang laban, koponan o manlalaro ang dapat maiwan.",
+        "platformEyebrow": "Ang platform",
+        "platformTitle": "Ang makikita mo sa GC Stats.",
+        "platformLead": "Higit pa sa scoreboard.",
+        "platform": {
+          "stats": {
+            "title": "Mga laban at istatistika",
+            "body": "Mga scoreboard, round, clutch, performance bawat map at ang sarili naming GCS Rating: 1.00 ang karaniwang antas ng parehong role."
+          },
+          "brackets": {
+            "title": "Mga bracket at standing",
+            "body": "Mga tree, grupo at swiss round na may mga panuntunan sa kwalipikasyon at tiebreaker, gawa ng sarili naming engine."
+          },
+          "profiles": {
+            "title": "Mga koponan, manlalaro at staff",
+            "body": "Mga roster at kasaysayan nila, mga nakamit, organisasyon, at production credit para sa mga tao sa likod ng broadcast."
+          },
+          "calendar": {
+            "title": "Kalendaryo at pick'em",
+            "body": "Kalendaryong maaari mong i-subscribe, bawat koponan o torneo, at mga prediksyong maibabahagi sa isang grupo."
+          },
+          "news": {
+            "title": "Balita at forum",
+            "body": "Naglalathala sa amin ang mga media outlet at independiyenteng manunulat, na may buong kalayaang editoryal at sa sarili nilang wika."
+          },
+          "widgets": {
+            "title": "Mga widget",
+            "body": "Head to head, heatmap ng posisyon at bracket, handang ilagay sa OBS."
+          },
+          "bots": {
+            "title": "Discord at Twitch",
+            "body": "Sinusubaybayan ng Discord bot ang mga laban sa iyong server. Susunod ang Twitch bot."
+          }
+        },
+        "v2Eyebrow": "Ang V2",
+        "v2Title": "Binuo naming muli ang lahat para makalayo pa.",
+        "v2Lead": "Mas malinaw, mas mabilis, at idinisenyo una para sa mga gumagamit nito.",
+        "v2Body": "Muling nagsimula ang V2 mula sa pundasyon na may tatlong prayoridad: naiintindihan mo ang binabasa mo, mabilis mag-load ang mga pahina, at maganda ang pakiramdam ng bawat paggamit. Handa rin itong tumanggap ng ibang laro, simula sa League of Legends.",
+        "compareCaption": "Ang mga nagbago mula V1 hanggang V2",
+        "compare": {
+          "topic": "Bahagi",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "Website",
+              "before": "Laravel at hiwalay na Rust API",
+              "after": "Next.js at TypeScript, sa iisang proyekto"
+            },
+            "database": {
+              "topic": "Database",
+              "before": "MySQL at MariaDB",
+              "after": "PostgreSQL, na may modelong muling binuo batay sa mga entry sa torneo"
+            },
+            "api": {
+              "topic": "API",
+              "before": "May dokumentasyon, na may mga key na ibinibigay ng staff",
+              "after": "Mga pampublikong key na self service, ilang bersyon at mga webhook"
+            },
+            "brackets": {
+              "topic": "Mga Bracket",
+              "before": "Nakapaloob sa website",
+              "after": "Isang standalone engine, nakalathala at magagamit muli"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "Hiwalay na website",
+              "after": "Nakapaloob sa website, na may search, mga filter at export"
+            },
+            "clarity": {
+              "topic": "Linaw",
+              "before": "Impormasyong minsan mahirap hanapin",
+              "after": "Mas maayos na mga pahina, kung saan agad makikita ang mahalaga"
+            },
+            "speed": {
+              "topic": "Bilis",
+              "before": "Mabibigat na pahinang maaaring magpahintay sa iyo",
+              "after": "Kapansin-pansing mas mabilis na website"
+            },
+            "ux": {
+              "topic": "Karanasan",
+              "before": "Una ang pagpapakita ng datos",
+              "after": "Tunay na pag-aalaga sa UX, sa telepono man o computer"
+            }
+          }
+        },
+        "timelineTitle": "At hindi pa kami tumitigil mula noon",
+        "timeline": {
+          "foundations": {
+            "date": "Oktubre 2026",
+            "title": "Ang mga pundasyon ng V2",
+            "body": "Import at export ng Liquipedia, apat pang wika at inilipat ang bracket engine sa sarili nitong package."
+          },
+          "open": {
+            "date": "Huling bahagi ng Oktubre 2026",
+            "title": "Pagbubukas ng datos",
+            "body": "Bumalik ang OpenData portal, ngayon ay nakapaloob sa website, na may mga pampublikong key na self service at mga webhook para sa mga partner."
+          },
+          "tools": {
+            "date": "Nobyembre 2026",
+            "title": "Ang mga tool sa pagsubaybay",
+            "body": "GCS Rating, Discord bot, pagbabantay ng roster at pagsubaybay sa mga kahilingan sa mga koponan."
+          },
+          "broadcast": {
+            "date": "Disyembre 2026",
+            "title": "Broadcast",
+            "body": "Bracket widget at mga larawan ng laro na inihahatid ng sarili naming CDN."
+          }
+        },
+        "toolsEyebrow": "Aming mga panloob na tool",
+        "toolsTitle": "Ang binuo namin para mas mahusay na makapagtrabaho.",
+        "toolsLead": "Ang pagsubaybay sa isang buong eksena gamit ang maliit na koponan ay gumagana lang kung may maayos na tool ang mga paulit-ulit na gawain. Tao pa rin ang nagpapasya.",
+        "needLabel": "Ang pangangailangan",
+        "watch": {
+          "tag": "Pagsubaybay sa roster",
+          "title": "Roster Watch: huwag nang makaligtaan ang pagbabago sa koponan.",
+          "need": "Inaanunsyo sa X ang mga pagdating at pag-alis, sa dose-dosenang account at ilang wika. Hindi kakayanin ang basahin ang lahat nang mano-mano.",
+          "note": "Walang awtomatikong binabago: nagfa-flag ang AI, at isang tao ang tumitingin at nag-e-edit ng pahina.",
+          "aiLink": "Paano namin ginagamit ang AI",
+          "steps": {
+            "collect": {
+              "title": "Kolektahin",
+              "body": "Isang beses sa isang araw, kinukuha namin ang mga bagong tweet ng mga sinusubaybayang account ng koponan."
+            },
+            "filter": {
+              "title": "Pagsasala batay sa panuntunan",
+              "body": "Isinasantabi ang ibang laro, mga promo at halatang ingay nang hindi gumagamit ng anumang AI."
+            },
+            "classify": {
+              "title": "Pagsasala gamit ang AI",
+              "body": "Ang natira ay napupunta sa tatlong grupo: roster, susuriin o wala sa paksa, kasama ang mga taong nabanggit."
+            },
+            "translate": {
+              "title": "Pagsasalin",
+              "body": "Isinasalin sa Ingles ang mga tweet na susuriin kung kailangan."
+            },
+            "review": {
+              "title": "Pagpapatunay ng tao",
+              "body": "Dinaraanan ng staff ang mga card, ina-update ang pahina o itinatama ang pagsasala."
+            },
+            "publish": {
+              "title": "Pagpapakalat",
+              "body": "Ipinapadala ang napatunayang pagbabago sa pamamagitan ng webhook sa mga partner at mga naka-subscribe na Discord channel."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Mga Change Request",
+          "title": "Mga Change Request: nagtatama ang komunidad, sumusuri ang staff.",
+          "need": "Ang unang nakakapansin ng mali ay mga manlalaro, koponan at fan. Kailangan nila ng mas mainam kaysa mensaheng nalulunod sa Discord.",
+          "note": "Bawat item ay hinahatulan nang hiwalay: hindi nasasayang ang magandang pagtatama dahil lang tinanggihan ang iba.",
+          "steps": {
+            "suggest": {
+              "title": "Magmungkahi",
+              "body": "Mula sa pahina ng koponan o manlalaro, ang naka-sign in ay nagmumungkahi ng mga pagbabago: profile, social, roster, logo o larawan."
+            },
+            "diff": {
+              "title": "Ihambing",
+              "body": "Iniimbak ang kahilingan bilang bago at pagkatapos. Walang gumagalaw sa website."
+            },
+            "review": {
+              "title": "Suriin",
+              "body": "Inaaprubahan o tinatanggihan ng staff ang bawat item, at maaaring makipag-usap sa nagpadala sa hiwalay na thread."
+            },
+            "apply": {
+              "title": "Ilapat",
+              "body": "Inilalapat ang naaprubahan, at sinusundan ng nagpadala ang katayuan ng kahilingan mula sa kanilang account."
+            }
+          }
+        },
+        "requests": {
+          "tag": "Mga kahilingan sa koponan",
+          "title": "Mga Team Request: kunin ang impormasyon mula sa pinagmulan.",
+          "need": "Ang nawawalang logo o kaduda-dudang roster ay madalas maayos sa pagmemensahe sa koponan, basta alam mo kung kanino susulat at hindi mo ito uulitin.",
+          "note": "Ibinabahagi ang mga nakabinbin at natapos na kahilingan, para hindi makontak ng maraming tao ang isang koponan.",
+          "steps": {
+            "suggest": {
+              "title": "Tukuyin",
+              "body": "Nagmumungkahi ang tool ng mga koponang naglaro kamakailan at hindi pa nakokontak."
+            },
+            "check": {
+              "title": "Suriin",
+              "body": "Logo, social, roster, at ang mga naglaro nang hindi nakalista rito."
+            },
+            "message": {
+              "title": "Sumulat",
+              "body": "Inihahanda ang mensahe mula sa mga puntong kukumpirmahin, kasama ang kasalukuyang roster."
+            },
+            "track": {
+              "title": "Subaybayan",
+              "body": "Nananatiling nakabinbin ang kahilingan hanggang maasikaso."
+            }
+          }
+        },
+        "othersTitle": "Nasa pagawaan din",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Tatlong buwan lang itinatago ng Riot ang mga laban sa labas ng esports circuit. Iniimbak ito ng aming relay, at pinagdurugtong ang mga na-remake na laban."
+          },
+          "liquipedia": {
+            "title": "Tulay sa Liquipedia",
+            "body": "Import ng mga torneo at profile, at export ng wikicode, bukas sa lahat para sa mga transfer, torneo at laban."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "Aming engine para gumawa, mag-ranggo at magpakita ng mga bracket, nakalathala sa ilalim ng MIT license."
+          },
+          "duplicates": {
+            "title": "Mga doble at pagsasanib",
+            "body": "Tukuyin ang dalawang pahina para sa iisang tao o koponan at pagsanibin nang hindi nawawala ang kasaysayan."
+          }
+        },
+        "dataEyebrow": "Bukas na datos",
+        "dataTitle": "Ang datos ng eksena ay para rin sa eksena.",
+        "dataLead": "Gusto naming masuri ng kahit sino ang aming mga numero, magamit muli at makabuo gamit ang mga ito. Tatlong daan, depende sa gusto mong gawin.",
+        "available": "Magagamit na",
+        "coming": "Malapit na",
+        "access": {
+          "portal": {
+            "title": "OpenData portal",
+            "body": "Mag-browse, maghanap, mag-filter at mag-sort sa iyong browser, saka i-download bilang JSON. Walang kahit isang linya ng code.",
+            "link": "Buksan ang portal"
+          },
+          "api": {
+            "title": "Pampublikong API",
+            "body": "Para magkabit ng website, bot o pagsusuri. Ang anumang GC Stats account ay makagagawa ng libreng key sa loob ng ilang segundo.",
+            "link": "Basahin ang dokumentasyon"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "Magtanong sa karaniwang salita, o buuin ang iyong query nang mano-mano, at kunin ang talahanayan o tsart. Muling binubuo."
+          }
+        },
+        "datasetsTitle": "Anim na dataset sa portal",
+        "datasets": {
+          "tournaments": {
+            "title": "Mga Torneo",
+            "body": "Mga petsa, rehiyon, kategorya, premyo, organisasyon."
+          },
+          "teams": {
+            "title": "Mga Koponan",
+            "body": "Bansa, laki ng roster, mga laban, social."
+          },
+          "players": {
+            "title": "Mga manlalaro at staff",
+            "body": "Bansa, kasalukuyang koponan at role, social."
+          },
+          "matches": {
+            "title": "Mga Laban",
+            "body": "Torneo, yugto, mga koponan, score, iskedyul."
+          },
+          "maps": {
+            "title": "Mga Map",
+            "body": "Score, nanalo at mga round bawat panig."
+          },
+          "scoreboards": {
+            "title": "Mga Scoreboard",
+            "body": "Agent, ACS, ADR, KAST, clutch, multikill."
+          }
+        },
+        "codeTitle": "Sapat na ang isang request",
+        "codeLabel": "Halimbawa ng request sa GC Stats API",
+        "webhooksTitle": "Mga webhook para sa partner",
+        "webhooksBody": "Sa halip na paulit-ulit na tawagin ang API, tumatanggap ang mga partner key ng nilagdaang tawag kapag nagbago ang isang laban, torneo, koponan, manlalaro o roster. Inuulit ang mga nabigong paghahatid.",
+        "rulesTitle": "Bukas, na may malinaw na hangganan",
+        "rulesBody": "Datos lang na pampubliko na ang inilalantad: walang account, contact o pribadong field. Mahigpit na ipinagbabawal ang paggamit nito sa mga platform ng sugal, disimpormasyon, poot o ilegal, at inuuna ang website kapag abala ito.",
+        "impactEyebrow": "Ang komunidad",
+        "impactTitle": "Kapaki-pakinabang, at nakikinig sa komunidad.",
+        "impactLead": "Pinaglilingkuran ng GC Stats ang mga taong nagpapatakbo sa eksena, at binuo ito kasama nila.",
+        "impact": {
+          "casters": {
+            "title": "Mga Caster",
+            "body": "Ihanda ang kanilang cast gamit ang kasaysayan ng koponan, at pagandahin ang broadcast gamit ang mga widget."
+          },
+          "prep": {
+            "title": "Mga IGL at coach",
+            "body": "Maghanda para sa laban: mga map na nilaro, komposisyon at tendensiya ng kalaban."
+          },
+          "teams": {
+            "title": "Mga koponan at manlalaro",
+            "body": "Pag-aralan ang kalaban, subaybayan ang pag-unlad at mapansin."
+          },
+          "fans": {
+            "title": "Mga Fan",
+            "body": "Sundan ang mga torneo, maglaro ng pick'em at tumanggap ng resulta sa Discord."
+          }
+        },
+        "principlesEyebrow": "Aming mga pangako",
+        "principlesTitle": "Isang proyektong maaari mong suriing mabuti.",
+        "principlesLead": "Ang GC Stats ay isang non-profit na proyektong pangkomunidad. Bahagi ng produkto ang pagiging bukas.",
+        "principles": {
+          "code": {
+            "title": "Pampublikong code",
+            "body": "Mababasa ang code sa GitHub, kung saan puwedeng mag-ulat ng bug o magmungkahi ng pagpapabuti ang kahit sino. Sakop pa rin ng aming lisensiya ang paggamit nito."
+          },
+          "hosting": {
+            "title": "Naka-host sa Switzerland",
+            "body": "Mga server at database sa Infomaniak, naka-encrypt na backup sa Exoscale."
+          },
+          "privacy": {
+            "title": "Walang ads, walang tracker",
+            "body": "Walang pagbebenta ng datos, walang tracking cookie, at tanging kailangan ng website para gumana."
+          },
+          "money": {
+            "title": "Nakalathalang mga account",
+            "body": "Makikita ang mga gastos at kita sa pahina ng Pagiging bukas."
+          }
+        },
+        "transparencyLink": "Tingnan ang pahina ng Pagiging bukas ng GC Stats",
+        "githubLink": "Tingnan ang code sa GitHub",
+        "nextEyebrow": "Ang susunod",
+        "nextTitle": "Hindi pa ang V2 ang dulo.",
+        "nextLead": "Gusto naming patuloy na umunlad ang GC Stats, at pahusayin ito kasama ang mga gumagamit nito.",
+        "nextBody": "Pinag-uusapan at pinagbobotohan ng staff ang mga bagong feature, isinasaalang-alang ang natatanggap naming feedback. Para sa malalaking pasya, o kapag may alinlangan, nagpapa-poll kami sa komunidad sa Discord o sa X.",
+        "joinTitle": "Gusto mong makilahok?",
+        "join": {
+          "fix": {
+            "title": "Itama ang pahina",
+            "body": "Nasa bawat pahina ng koponan at manlalaro ang button na “Magmungkahi ng pagbabago”."
+          },
+          "publish": {
+            "title": "Ilathala ang iyong mga artikulo",
+            "body": "Puwedeng sumali sa seksyon ng balita ang mga media outlet at independiyenteng manunulat."
+          },
+          "build": {
+            "title": "Bumuo gamit ang aming datos",
+            "body": "Gumawa ng pampublikong key, o humiling ng partner key para makatanggap ng mga webhook."
+          },
+          "contribute": {
+            "title": "Mag-ambag sa code",
+            "body": "Mag-ulat, magmungkahi, magbukas ng pull request sa aming mga repository."
+          }
+        },
+        "ctaTitle": "Ikaw mismo ang sumuri sa datos.",
+        "ctaBody": "May mali, may kulang, o may ideya? Sumulat sa amin.",
+        "listenTitle": "May kailangan ka? Handa kaming tumulong.",
+        "listenBody": "Humiling sa amin ng mga bagong feature ang mga caster, pati mga organisasyon, at binuo at inilabas namin ang mga ito. Kung may kulang sa iyo para maghanda sa laban, gumawa ng broadcast o magpatakbo ng torneo, sabihin sa amin: kaya naming buuin ito.",
+        "listenLink": "Pag-usapan sa Discord",
+        "roadmapEyebrow": "Roadmap 2027",
+        "roadmapTitle": "Ang inihahanda namin para sa 2027.",
+        "roadmapLead": "Ang aming gawain para sa taon. Maaaring magbago ang pagkakasunod at nilalaman batay sa iyong feedback.",
+        "planned": "Nakaplano",
+        "studying": "Pinag-aaralan",
+        "roadmap": {
+          "explorer": {
+            "title": "Babalik ang Data Explorer",
+            "body": "Isang simpleng paraan para gamitin ang aming datos."
+          },
+          "lol": {
+            "title": "Pagpapalawak sa League of Legends",
+            "body": "Pagdadala ng GC Stats sa ikalawang laro."
+          },
+          "widgets": {
+            "title": "Mas maraming widget",
+            "body": "Veto, resulta ng laban, in game overlay, at iba pa."
+          },
+          "twitch": {
+            "title": "Twitch bot",
+            "body": "Ipakita ang susunod mong mga laban, kasalukuyang koponan at iba pa, mismo sa chat."
+          },
+          "vods": {
+            "title": "VOD hub",
+            "body": "Humanap ng VOD ayon sa map, koponan o torneo. Nakadepende sa kasunduan sa mga broadcaster."
+          },
+          "livedata": {
+            "title": "Live Data",
+            "body": "Sundan ang laban habang nilalaro: score, round, kill at ekonomiya, nang live."
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "Ang scouting platform para sa Valorant Game Changers: humahanap ng koponan ang mga manlalaro, humahanap ng manlalaro ang mga koponan.",
+        "aboutEyebrow": "Ang proyekto",
+        "aboutTitle": "Hindi dapat nakasalalay sa suwerte ang paghahanap ng koponan.",
+        "aboutBody": "Ang GC Scouting ay isang platform kung saan nagpo-post ang mga manlalaro at koponan ng Game Changers ng kanilang hinahanap: koponan (LFT), manlalaro (LFP), miyembro ng staff (LFS) o organisasyon (LFO). Nasa iisang lugar ang lahat, sa halip na kalat sa mga Discord server at social media.",
+        "aboutBody2": "Ito ang natural na susunod na hakbang ng GC Stats: malinaw nang ipinapakita ng datos ng torneo kung sino ang naglalaro saan, at ginagawa itong paraan ng GC Scouting para pagtagpuin ang mga tao. Walang higit sa kailangan: dalawang pampublikong pahina at isang form ng pag-post.",
+        "goalEyebrow": "Ang aming layunin",
+        "goalTitle": "Gawing mas madaling salihan ang eksena.",
+        "goalBody": "Layunin naming bigyan ang bawat manlalaro at koponan ng Game Changers ng simpleng paraan para mahanap. Isang minuto lang isulat ang post, at mababasa, masasaayos at masasala ito ng sinumang naghahanap ng tamang profile.",
+        "goalBody2": "Ipinapakita ng mga post ang mga detalyeng mahalaga: rank, mga role, agent, wika, rehiyon at availability. Ganap na nako-customize ang mga filter at naaalala sa bawat pagbisita, kaya ang may kaugnayan sa iyo lang ang tinitingnan mo.",
+        "goalBody3": "Nag-e-expire ang mga post pagkalipas ng 10 araw, kaya laging ipinapakita ng listahan ang mga talagang naghahanap, hindi mga alok na matagal nang napunan.",
+        "objectivesEyebrow": "Mga Layunin",
+        "objectivesTitle": "Ang pinagsisikapan namin, post kada post.",
+        "objectives": {
+          "simple": {
+            "title": "Manatiling simple",
+            "body": "Ilang pahina at isang form. Walang magulong account, walang feature na sagabal sa paghahanap."
+          },
+          "reliable": {
+            "title": "Mapagkatiwalaan ang mga profile",
+            "body": "Mga napatunayang profile at datos mula sa GC Stats, para totoo ang binabasa mo tungkol sa isang manlalaro."
+          },
+          "free": {
+            "title": "Manatiling libre",
+            "body": "Libre para sa lahat, walang bayad na puwesto at walang pagraranggo ng post ayon sa pera."
+          },
+          "community": {
+            "title": "Makinig sa eksena",
+            "body": "Binuo kasama ang mga manlalaro at koponang apektado nito, at pinahuhusay gamit ang kanilang feedback."
+          }
+        },
+        "featuresEyebrow": "Mga Feature",
+        "featuresTitle": "Lahat para mahanap ang tamang tugma.",
+        "featuresBody": "Ang iniaalok ng platform ngayon at ang mga susunod.",
+        "features": {
+          "types": {
+            "title": "Apat na uri ng post",
+            "body": "LFT, LFP, LFS at LFO, bawat isa may mga field na angkop dito."
+          },
+          "filters": {
+            "title": "Mga filter at pagsasaayos",
+            "body": "Rehiyon, wika, rank, role at iba pa. Naka-save ang iyong mga filter sa iyong device."
+          },
+          "tierlist": {
+            "title": "Tier list ng agent",
+            "body": "Ipinapakita ng mga manlalaro ang kanilang agent bilang tier list, mababasa sa isang tingin."
+          },
+          "bot": {
+            "title": "Mga abiso sa Discord",
+            "body": "Nagpo-post ang bot ng mga bagong anunsyo sa iyong server, batay sa mga filter na pinili mo."
+          }
+        },
+        "ctaTitle": "Naghahanap ng koponan o manlalaro?",
+        "ctaBody": "Pumunta sa website para mag-post o tumingin ng mga anunsyo.",
+        "visit": "Bisitahin ang scouting.gc-stats.app",
+        "join": "Sumali sa Discord",
+        "reworkTitle": "Isinasagawa ang kumpletong pagbabago ng proyekto.",
+        "reworkBody": "Binubuo naming muli ang GC Scouting mula sa simula. Magbabago ang nakikita mo sa kasalukuyang website, at maaaring hindi magamit o iba ang kilos ng ilang feature pansamantala."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Aming mga sponsor",
+    "title": "Naniniwala sila rito.",
+    "lead": "Salamat sa mga tao at organisasyong tumutulong na manatiling libre at independiyente ang Osthelia.",
+    "tier": "Partner",
+    "logoAlt": "Logo ng {name}",
+    "visit": "Bisitahin ang website ng {name}",
+    "bandTitle": "Gusto mo bang tulungan kaming manatiling independiyente?",
+    "bandBody": "Partnership man o donasyon, bawat tulong ay pumipigil na pagbayarin namin ang mga komunidad.",
+    "becomePartner": "Maging partner",
+    "empty": "Wala pang sponsor. Ikaw ang maunang sumuporta sa Osthelia.",
+    "support": "Suportahan kami"
+  },
+  "contact": {
+    "eyebrow": "Makipag-ugnayan",
+    "title": "Bumuo tayo ng mas mahusay.",
+    "lead": "May ideya, gustong tumulong, o gusto lang sabihing mali kami sa isang bagay? Marami pa kaming inaalam, at iyon nga ang punto.",
+    "byEmail": "Sa email",
+    "form": {
+      "name": "Pangalan",
+      "namePlaceholder": "Iyong pangalan",
+      "email": "Email",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Paksa",
+      "subjectPlaceholder": "Pumili ng paksa",
+      "subjects": {
+        "projects": "Aming mga proyekto",
+        "partnership": "Partnership",
+        "volunteering": "Pagboboluntaryo",
+        "other": "Ibang kahilingan"
+      },
+      "message": "Mensahe",
+      "messagePlaceholder": "Ikuwento sa amin ang lahat…",
+      "messageHint": "Hindi bababa sa 20 karakter.",
+      "required": "Kinakailangan ang mga field na may markang <star>*</star>. Ginagamit lang ang iyong datos para makasagot sa iyo.",
+      "submit": "Ipadala ang mensahe",
+      "sending": "Ipinapadala…",
+      "errorSummary": "{count, plural, one {# field na aayusin} other {# field na aayusin}} bago ipadala.",
+      "errors": {
+        "name": "Pakilagay ang iyong pangalan.",
+        "nameTooLong": "Dapat hindi hihigit sa 200 karakter ang iyong pangalan.",
+        "emailRequired": "Pakilagay ang iyong email address.",
+        "emailInvalid": "Di-wastong email address (hal. name@domain.com).",
+        "emailTooLong": "Dapat hindi hihigit sa 320 karakter ang iyong email address.",
+        "subject": "Pakipili ng paksa.",
+        "message": "Dapat hindi bababa sa 20 karakter ang iyong mensahe.",
+        "messageTooLong": "Dapat hindi hihigit sa 1000 karakter ang iyong mensahe."
+      },
+      "rateLimited": "Masyadong maraming mensahe ang naipadala sa maikling panahon. Subukang muli pagkalipas ng ilang minuto.",
+      "sendFailed": "Hindi naipadala ang mensahe. Subukang muli maya-maya, o direktang mag-email sa amin.",
+      "successTitle": "Naipadala ang mensahe",
+      "successBody": "Salamat! Babalikan ka namin agad.",
+      "another": "Magpadala ng isa pang mensahe",
+      "honeypot": "Iwanang blangko"
+    },
+    "discord": "Discord",
+    "discordValue": "Sumali sa aming server"
+  },
+  "footer": {
+    "title": "Footer",
+    "tagline": "Isang independiyenteng inisyatiba, binuo kasama ang komunidad nito. Para sa mas mahusay na esport.",
+    "association": "Asosasyon",
+    "projects": "Mga Proyekto",
+    "information": "Impormasyon",
+    "social": "Social",
+    "contact": "Makipag-ugnayan",
+    "recruitment": "Pagre-recruit / Kontribusyon",
+    "legal": "Paunawang legal",
+    "aiUsage": "Paggamit ng AI",
+    "privacy": "Pagkapribado",
+    "copyright": "© {year} Osthelia. Para sa mas mahusay na esport.",
+    "support": "Suportahan kami",
+    "finance": "Pananalapi",
+    "ecology": "Ekolohiya"
+  },
+  "comingSoon": {
+    "eyebrow": "Malapit na",
+    "title": "Malapit nang dumating ang pahinang ito.",
+    "body": "Binubuo namin ito bilang bahagi ng pagbabago ng website.",
+    "back": "Bumalik sa home"
+  },
+  "notFound": {
+    "title": "Hindi nahanap ang pahina",
+    "body": "Wala ang pahinang ito o inilipat na."
+  },
+  "support": {
+    "title": "Suportahan ang Osthelia",
+    "lead": "Nananatiling libre at independiyente ang Osthelia dahil sa iyo. Piliin ang platform na angkop sa iyo.",
+    "close": "Isara",
+    "unavailable": "Malapit na",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Donasyon sa non-profit, sa platform na ginawa para sa mga asosasyon.",
+      "fee": "Walang bayarin"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "Isang beses o buwanang donasyon, walang obligasyon.",
+      "fee": "2,90 % + 0,35 €"
+    }
+  },
+  "team": {
+    "eyebrow": "Asosasyon",
+    "title": "Ang koponan",
+    "lead": "Ang mga boluntaryong nagpapatakbo sa Osthelia at mga proyekto nito, sa kanilang libreng oras at dahil sa pagmamahal sa esport.",
+    "categories": {
+      "executive": "Lupong tagapagpaganap",
+      "communication": "Komunikasyon",
+      "editors": "Mga editor ng esport"
+    },
+    "roles": {
+      "president": "Pangulo",
+      "coPresident": "Katuwang na Pangulo",
+      "communityManager": "Community manager",
+      "valorantEditor": "Editor ng Valorant",
+      "lolEditor": "Editor ng LoL"
+    },
+    "socialsOf": "Mga link ni {name}",
+    "joinTitle": "Gusto mong sumali sa amin?",
+    "joinBody": "Binuo ang Osthelia ng komunidad nito. Kung gusto mong tumulong, malamang may lugar para sa iyo.",
+    "joinCta": "Pagre-recruit at kontribusyon",
+    "bios": {
+      "lacy": "Wala pa ring trabaho, gaya ng dati.",
+      "miraeuw": "GC player na nagpapahinga muna.\nValorant manager ng TSK.",
+      "mamy-qoqo": "IGL ng HellySport GC, at coach sa mental performance sa esports."
+    }
+  },
+  "recruitment": {
+    "eyebrow": "Asosasyon",
+    "title": "Pagre-recruit",
+    "lead": "Pinapatakbo ng mga boluntaryo ang Osthelia. Kung gusto mong tumulong bumuo ng esport na pinaniniwalaan namin, malamang may lugar para sa iyo.",
+    "expectations": {
+      "eyebrow": "Ang inaasahan namin",
+      "title": "Hindi kailangan ng résumé, motibasyon ang kailangan.",
+      "lead": "Naghahanap kami ng mga taong nakikita ang sarili sa ginagawa namin, anuman ang pinanggalingan.",
+      "items": {
+        "passion": {
+          "title": "Pagkahilig",
+          "body": "Mahilig ka sa esport at gusto mong mag-ambag dito."
+        },
+        "values": {
+          "title": "Aming mga pinahahalagahan",
+          "body": "Pagsasama, etika, pagkakapantay, pagiging bukas, ekolohiya at pagkapribado: pinaniniwalaan mo ang mga ito, at nakikita ito sa paraan mo ng pagtatrabaho."
+        },
+        "pace": {
+          "title": "Paglahok sa sarili mong bilis",
+          "body": "Boluntaryo ang lahat at may buhay sa labas ng Osthelia. Pagiging maaasahan at komunikasyon ang hinihingi namin, hindi oras."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Paano mag-apply",
+      "title": "Simpleng aplikasyon, ilang linya lang.",
+      "lead": "Gamitin ang form o Discord, alinman ang gusto mo. Laging malugod ang kusang aplikasyon.",
+      "steps": {
+        "choose": {
+          "title": "Pumili ng posisyon",
+          "body": "Humanap ng bukas na posisyon sa listahan sa ibaba, o magmungkahi ng role na wala roon."
+        },
+        "write": {
+          "title": "Magpakilala",
+          "body": "Sabihin kung sino ka, ano ang nagtutulak sa iyo at ano ang gusto mong iambag. Sapat na ang ilang linya."
+        },
+        "talk": {
+          "title": "Mag-usap tayo",
+          "body": "Babalikan ka namin agad para makipagkuwentuhan, saka ipakikilala sa koponan at mga proyekto."
+        }
+      },
+      "bandTitle": "Saan kami makokontak",
+      "bandBody": "Gamit ang form (ipinapadala sa {email}), o direkta sa aming Discord server.",
+      "mail": "Mag-apply sa email",
+      "discord": "Sumali sa Discord"
+    },
+    "form": {
+      "title": "Mag-apply",
+      "position": "Posisyon",
+      "spontaneous": "Kusang aplikasyon",
+      "message": "Magpakilala",
+      "messagePlaceholder": "Sino ka, ano ang nagtutulak sa iyo, ano ang gusto mong iambag…",
+      "submit": "Ipadala ang aplikasyon ko",
+      "sendFailed": "Hindi naipadala ang aplikasyon. Subukang muli maya-maya, o sumulat sa amin sa {email}.",
+      "successTitle": "Naipadala ang aplikasyon",
+      "successBody": "Salamat! Babalikan ka namin agad.",
+      "done": "Isara",
+      "errors": {
+        "position": "Sarado na ang posisyong ito, pumili ng iba.",
+        "messageTooLong": "Dapat hindi hihigit sa {max} karakter ang iyong mensahe."
+      }
+    },
+    "positions": {
+      "eyebrow": "Mga bukas na posisyon",
+      "title": "Ang hinahanap namin ngayon.",
+      "lead": "Bukas ngayon ang mga posisyon sa ibaba. Walang tugma sa iyong profile? Sumulat pa rin sa amin.",
+      "empty": "Walang bukas na posisyon sa ngayon, pero malugod ang mga kusang aplikasyon.",
+      "unavailable": "Hindi ma-load ang listahan ng posisyon. Subukang muli maya-maya, o direktang sumulat sa amin.",
+      "readMore": "Magbasa pa",
+      "close": "Isara",
+      "apply": "Mag-apply",
+      "applyMail": "Mag-apply sa email",
+      "applyDiscord": "Mag-apply sa Discord",
+      "areas": {
+        "development": "Pag-develop",
+        "design": "Disenyo",
+        "communication": "Komunikasyon",
+        "editorial": "Pagsusulat at coverage",
+        "community": "Komunidad at moderasyon"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Asosasyon",
+    "title": "Pagiging bukas",
+    "lead": "Paano dine-develop, hino-host at pinopondohan ang Osthelia. Pampubliko ang code, imprastruktura at bawat euro.",
+    "dev": {
+      "title": "Pag-develop",
+      "body": "Bukas at makikita sa GitHub ang source code ng aming mga proyekto. Kahit sino ay puwedeng sumuri rito, mag-ulat ng bug o magmungkahi ng pagpapabuti.",
+      "body2": "Ang mga pasya tungkol sa mga dagdag o bagong feature ay ginagawa ng koponan matapos ang talakayan at botohan, isinasaalang-alang ang feedback ng komunidad.",
+      "link": "Tingnan ang source code"
+    },
+    "funding": {
+      "title": "Pondo",
+      "body": "Ang Osthelia ay isang non-profit na asosasyon. Nabubuhay ito sa mga donasyon at suporta ng mga partner, walang advertising at walang muling pagbebenta ng datos.",
+      "body2": "Sa pagpapatakbo lang ng mga proyekto napupunta ang gastos: mga server, domain name at tool."
+    },
+    "data": {
+      "title": "Nakolektang datos",
+      "body": "Wala kaming kinokolektang datos nang walang dahilang kaugnay ng pagpapatakbo ng site. Nasa aming patakaran sa pagkapribado ang mga detalye ng personal na datos na iniimbak namin."
+    },
+    "hosting": {
+      "eyebrow": "Imprastruktura",
+      "title": "Pagho-host",
+      "lead": "Iilang provider ang nagpapatakbo sa aming mga serbisyo. Heto mismo kung sino ang nagho-host ng ano, nang hindi kailanman muling ibinebenta ang datos na kinokolekta namin.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, mail at domain",
+        "body": "Isang Swiss provider. Hino-host nito ang aming mga Public Cloud server, email, panloob na file at pamamahala ng aming domain name."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Kina-cache ang aming mga static na file at larawan sa mga server sa buong mundo para gumaan ang karga ng sarili naming server. Naka-set ang CDN na huwag mangolekta ng anumang IP address."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Backup sa labas ng site",
+        "body": "Araw-araw na naka-encrypt na backup ng aming mga database at file, nakaimbak sa Switzerland. Hindi mababago ang bawat backup sa loob ng 30 araw, saka ito buburahin."
+      },
+      "why": {
+        "title": "Bakit Infomaniak at Switzerland",
+        "p1": "Pagdating sa pagkapribado, may mapagprotektang legal na balangkas ang Switzerland: mahigpit na isinasaayos ng pederal na batas sa proteksyon ng datos kung paano kinokolekta at ginagamit ang personal na datos, at hindi saklaw ng bansa ng batas ng US o ng mga batas sa pagmamanman ng European Union. Sa pagho-host ng aming mga server, mail at file sa Infomaniak, nananatili sa ilalim ng proteksyong iyon ang datos ng komunidad, walang advertising at walang muling pagbebenta.",
+        "p2": "Pagdating sa ekolohiya, pinapaandar ng Infomaniak ang mga data center nito gamit ang renewable na kuryente at muling ginagamit ang init ng mga server para painitin ang mga gusali. Ang host na nagbabawas ng bakas nito, at hayagang sinasabi ito, ang gusto naming suportahan.",
+        "noteTitle": "Lacy, pangulo ng Osthelia",
+        "n1": "Ang Infomaniak ay isang Swiss host na kapareho ng ilan sa aking pinahahalagahan: pagkapribado, ekolohiya, at paggalang sa mga kostumer nito.",
+        "n2": "Gumagamit na ako ng kDrive at VPS nila, at gumamit ako ng NAS nila noon. Mahalaga sa akin na sa kanila rin tumakbo ang Osthelia. Sinisikap kong mag-deploy ng pinakamaraming serbisyo roon, at kahit medyo mas mahal ang ilan, sa tingin ko sulit ito.",
+        "n3": "Talagang hindi ako binabayaran para sabihin ito, kabaligtaran pa nga: libre sana ang aming Drive at mail sa Google o Microsoft, pero nagbabayad ako ng €1.90 bawat user kada buwan sa Infomaniak.",
+        "n4": "Mahalaga sa aking ipaliwanag ang pasyang ito, at higit sa lahat ay pag-usapan ang Infomaniak: hindi ito gaanong kilalang host, pero nararapat makilala. Lalo na dahil ang libreng mailbox o OneDrive subscription ay puwedeng ilipat sa kanila nang halos walang dagdag na bayad, para sa kasinghusay na serbisyo, pero may kahit kaunting paggalang sa iyo, sa iyong pagkapribado at sa ating planeta."
+      }
+    },
+    "finance": {
+      "eyebrow": "Pananalapi",
+      "title": "Bawat euro, hayag sa lahat",
+      "lead": "Bawat kita at gastos ay nakalathala sa pampublikong ledger.",
+      "income": "Kabuuang kita",
+      "expense": "Kabuuang gastos",
+      "balance": "Balanse",
+      "ledger": "Ledger ng mga galaw",
+      "unavailable": "Pansamantalang hindi magamit ang ledger, subukang muli maya-maya.",
+      "count": "{count, plural, =0 {Walang galaw} one {# galaw} other {# na galaw}}",
+      "period": {
+        "label": "Ipinapakitang panahon",
+        "months": "Huling {count} buwan",
+        "all": "Lahat"
+      },
+      "pagination": {
+        "label": "Mga pahina ng ledger",
+        "previous": "Nakaraang pahina",
+        "next": "Susunod na pahina",
+        "status": "Pahina {page} ng {total}"
+      },
+      "receipt": "Resibo",
+      "incomeEntry": "Kita:",
+      "expenseEntry": "Gastos:",
+      "categories": {
+        "infrastructure": "Imprastruktura",
+        "software": "Software at mga lisensiya",
+        "donation": "Donasyon"
+      },
+      "from": "Mula kay {name}",
+      "to": "Para kay {name}",
+      "balanceInfo": {
+        "label": "Binayaran mula sa balanse ng account, hindi kasama sa mga kabuuan",
+        "text": "Binayaran mula sa balanseng naikarga na sa provider. Ipinapakita ang linyang ito para sa pagiging bukas, pero hindi ito binibilang sa gastos o sa balanse (nabilang na ang pagkakarga)."
+      },
+      "link": "Tingnan ang detalye ng pananalapi",
+      "monthIncome": "Kita noong {month}",
+      "monthExpense": "Gastos noong {month}",
+      "latest": "Pinakabagong galaw"
+    },
+    "ecology": {
+      "eyebrow": "Ekolohiya",
+      "title": "Aming carbon footprint",
+      "lead": "Tantiya ng ibinubuga ng aming mga server at paggamit ng AI.",
+      "none": "Wala pang tantiya.",
+      "link": "Tingnan ang detalye ng ekolohiya",
+      "unavailable": "Pansamantalang hindi magamit ang tantiya, subukang muli maya-maya.",
+      "yearGross": "{year}, walang aksyon ng provider",
+      "yearNet": "{year}, kasama ang aksyon ng provider",
+      "lastMonth": "{month}, walang aksyon",
+      "breakdown": "Saan nanggaling ang emisyon noong {year}"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Dashboard",
+      "manage": "Pamahalaan",
+      "overview": "Buod",
+      "sponsors": "Mga Sponsor",
+      "positions": "Mga Posisyon",
+      "finance": "Pananalapi",
+      "backToSite": "Bumalik sa site",
+      "cdn": "CDN",
+      "news": "Balita",
+      "carbon": "Carbon"
+    },
+    "settings": {
+      "title": "Mga Setting",
+      "open": "Buksan ang mga setting",
+      "lead": "Para sa browser na ito lang.",
+      "theme": "Tema",
+      "themeLight": "Maliwanag",
+      "themeDark": "Madilim",
+      "themeSystem": "Sistema",
+      "language": "Wika",
+      "timezone": "Time zone",
+      "timezoneAuto": "Awtomatiko ({zone})",
+      "timezoneNow": "Kasalukuyang oras",
+      "density": "Display",
+      "sidebarDensity": "Sidebar",
+      "densityNormal": "Normal",
+      "densityCompact": "Siksik",
+      "densityNormalHint": "Maluwag na espasyo, madaling basahin.",
+      "densityCompactHint": "Mas masikip na espasyo, mas maraming row sa screen."
+    },
+    "overview": {
+      "title": "Buod",
+      "lead": "Ang lagay ng asosasyon sa isang tingin.",
+      "balance": "Balanse",
+      "income": "Kita",
+      "expenses": "Gastos",
+      "sponsors": "Mga Sponsor",
+      "recent": "Pinakabagong entry",
+      "recentLead": "Ang limang pinakabagong galaw.",
+      "sponsorsTitle": "Mga Sponsor"
+    },
+    "error": {
+      "title": "Hindi ma-load ang datos",
+      "body": "Hindi tumutugon ang database. Tiyaking tumatakbo ito, saka subukang muli.",
+      "retry": "Subukang muli"
+    },
+    "common": {
+      "actions": "Mga Aksyon",
+      "edit": "I-edit",
+      "delete": "Burahin",
+      "editItem": "I-edit ang {name}",
+      "deleteItem": "Burahin ang {name}",
+      "moreInfo": "Karagdagang impormasyon",
+      "search": "Maghanap",
+      "choose": "Pumili",
+      "add": "Idagdag",
+      "save": "I-save",
+      "saving": "Sine-save...",
+      "added": "Naidagdag.",
+      "saved": "Na-save ang mga pagbabago.",
+      "deleted": "Nabura.",
+      "deleteFailed": "Nabigo ang pagbura.",
+      "requiredNote": "Kinakailangan ang mga field na may pulang bituin."
+    },
+    "delete": {
+      "title": "Kumpirmahin ang pagbura",
+      "body": "Permanenteng buburahin ang \"{name}\".",
+      "cancel": "Kanselahin",
+      "confirm": "Burahin",
+      "deleting": "Binubura..."
+    },
+    "formAlert": {
+      "fields": "May mga di-wastong field, ayusin ang mga ito at subukang muli.",
+      "disabled": "Naka-disable ang dashboard sa server na ito.",
+      "notFound": "Wala na ang item na ito, i-reload ang pahina.",
+      "failed": "Nabigo ang pag-save, subukang muli maya-maya."
+    },
+    "errors": {
+      "required": "Kinakailangan ang field na ito.",
+      "tooLong": "Masyadong mahaba ang teksto.",
+      "invalidUrl": "Maglagay ng buong address na nagsisimula sa http:// o https://.",
+      "invalidChoice": "Pumili ng halaga mula sa listahan.",
+      "invalidAmount": "Maglagay ng positibong halaga na may hanggang dalawang decimal, halimbawa 12.50.",
+      "invalidDate": "Maglagay ng wastong petsa.",
+      "invalidSlug": "Dapat may kahit isang titik o digit ang pangalan.",
+      "duplicate": "Mayroon na ang halagang ito.",
+      "invalidEmail": "Maglagay ng wastong email address, halimbawa name@domain.com.",
+      "vatTooHigh": "Hindi maaaring mas mataas ang VAT kaysa sa halaga.",
+      "currencyPair": "Sabay na punan ang orihinal na currency at halaga.",
+      "needsAdvancer": "Sabihin kung sino ang nag-abono ng pera.",
+      "invalidFileType": "Hindi suportadong format, gumamit ng PDF, PNG, JPEG o WebP.",
+      "fileTooLarge": "Mas malaki sa 10 MB ang file.",
+      "notAnonymized": "I-anonymize muna ang resibo bago i-save.",
+      "uploadFailed": "Hindi ma-upload ang resibo, subukang muli maya-maya.",
+      "invalidImage": "Hindi suportadong format o di-mabasang larawan, gumamit ng PNG, JPEG o WebP.",
+      "invalidLogo": "Hindi suportadong format o di-mabasang larawan, gumamit ng SVG, PNG, JPEG o WebP.",
+      "logoTooSmall": "Dapat hindi bababa sa 1000 pixel ang pinakamahabang gilid ng larawan.",
+      "logoUploadFailed": "Hindi ma-upload ang logo, subukang muli maya-maya.",
+      "cdnUnavailable": "Hindi naka-configure ang CDN, hindi ma-upload ang logo.",
+      "imageUploadFailed": "Hindi ma-upload ang larawan, subukang muli maya-maya.",
+      "invalidFactor": "Maglagay ng positibong numero, halimbawa 0.6.",
+      "invalidPeriod": "Dapat kasunod ng petsa ng simula ang petsa ng pagtatapos, sa loob ng tatlong taon.",
+      "invalidPercent": "Maglagay ng porsiyento mula 0 hanggang 1000."
+    },
+    "sponsors": {
+      "title": "Mga Sponsor",
+      "lead": "Ang mga partner na ipinapakita sa home page.",
+      "addTitle": "Magdagdag ng sponsor",
+      "editTitle": "I-edit ang sponsor",
+      "empty": "Wala pang sponsor.",
+      "searchPlaceholder": "Maghanap ng sponsor",
+      "columns": {
+        "name": "Pangalan",
+        "href": "Link",
+        "description": "Paglalarawan"
+      },
+      "fields": {
+        "name": "Pangalan",
+        "href": "Link ng website",
+        "logo": "Logo",
+        "description": "Paglalarawan"
+      },
+      "hints": {
+        "logo": "SVG, PNG, JPEG o WebP, hanggang 10 MB. Kung walang logo, ipinapakita ang mga inisyal.",
+        "description": "Suportado ang Markdown (bold, listahan, link)."
+      },
+      "removeLogo": "Alisin ang logo",
+      "keepLogo": "Panatilihin ang kasalukuyang logo"
+    },
+    "positions": {
+      "title": "Mga Posisyon",
+      "lead": "Ang mga posisyong ipinapakita sa pahina ng pagre-recruit. Nananatili rito ang saradong posisyon pero hindi na pampubliko.",
+      "addTitle": "Magdagdag ng posisyon",
+      "editTitle": "I-edit ang posisyon",
+      "empty": "Wala pang posisyon.",
+      "searchPlaceholder": "Maghanap ng posisyon",
+      "allAreas": "Lahat ng larangan",
+      "allStatuses": "Lahat ng katayuan",
+      "columns": {
+        "title": "Pamagat",
+        "area": "Larangan",
+        "status": "Katayuan"
+      },
+      "fields": {
+        "title": "Pamagat",
+        "description": "Paglalarawan",
+        "area": "Larangan",
+        "status": "Katayuan"
+      },
+      "hints": {
+        "status": "Mga bukas na posisyon lang ang nakikita sa site.",
+        "description": "Suportado ang Markdown (bold, listahan, link)."
+      },
+      "statuses": {
+        "open": "Bukas",
+        "closed": "Sarado"
+      },
+      "areas": {
+        "development": "Pag-develop",
+        "design": "Disenyo",
+        "communication": "Komunikasyon",
+        "editorial": "Pagsusulat at coverage",
+        "community": "Komunidad at moderasyon"
+      }
+    },
+    "finance": {
+      "title": "Pananalapi",
+      "lead": "Ang kita at gastos na ipinapakita sa pahina ng pagiging bukas.",
+      "addTitle": "Magdagdag ng entry",
+      "editTitle": "I-edit ang entry",
+      "empty": "Wala pang entry.",
+      "searchPlaceholder": "Maghanap ng entry",
+      "allTypes": "Lahat ng uri",
+      "allCategories": "Lahat ng kategorya",
+      "columns": {
+        "date": "Petsa",
+        "label": "Label",
+        "type": "Uri",
+        "category": "Kategorya",
+        "amount": "Halaga",
+        "counterparty": "Provider o donor",
+        "paymentMethod": "Bayad",
+        "receipt": "Resibo",
+        "pieceNumber": "Blg. ng dokumento"
+      },
+      "fields": {
+        "date": "Petsa",
+        "type": "Uri",
+        "category": "Kategorya",
+        "amount": "Halaga sa euro, kasama ang buwis",
+        "label": "Label",
+        "description": "Paglalarawan",
+        "donor": "Donor",
+        "provider": "Provider",
+        "party": "Provider o donor",
+        "paymentMethod": "Paraan ng pagbabayad",
+        "project": "Proyekto",
+        "receipt": "Resibo",
+        "documentNumber": "Numero ng invoice ng provider",
+        "documentDate": "Petsa ng dokumento",
+        "vat": "Kung saan VAT",
+        "originalCurrency": "Orihinal na currency",
+        "originalAmount": "Orihinal na halaga",
+        "advancedBy": "Inabonohan ni",
+        "reimbursementStatus": "Pagbabalik ng bayad",
+        "taxReceiptNumber": "Numero ng resibong pambuwis"
+      },
+      "hints": {
+        "amount": "Laging positibo, ang uri ang nagtatakda ng direksyon. Ilagay ang halaga kasama na ang lahat ng buwis.",
+        "date": "Petsa ng pagbabayad, ang ipinapakita sa pampublikong ledger.",
+        "party": "Pumili sa listahan, o mag-type ng sariling pangalan kung wala roon ang tao o kompanya.",
+        "receipt": "Nananatiling pribado ang buong file. Ang anonymized na bersyon lang ang ipinapakita ng pampublikong ledger.",
+        "documentDate": "Petsang nakasulat sa invoice, kung iba sa petsa ng pagbabayad.",
+        "vat": "Halaga ng VAT na kasama sa kabuuan, iwanang blangko kung hindi alam o walang VAT.",
+        "originalCurrency": "Para sa bayad na ginawa sa currency na hindi euro.",
+        "advancedBy": "Pangalan ng miyembrong nagbayad mula sa sariling bulsa.",
+        "taxReceiptNumber": "Sunod-sunod na numero ng resibong pambuwis (Cerfa) na ibinigay sa donor.",
+        "documentNumber": "Numerong nakasulat sa natanggap na invoice. Awtomatikong itinatalaga ang panloob na numero ng dokumento (halimbawa 2026-0001), ayon sa taon ng petsa ng dokumento.",
+        "paymentMethod": "Gastos na kinuha sa kreditong nabayaran na (pagkakarga). Lumalabas ito sa pampublikong ledger, pero hindi binibilang sa gastos o sa balanse."
+      },
+      "types": {
+        "income": "Kita",
+        "expense": "Gastos"
+      },
+      "categories": {
+        "infrastructure": "Imprastruktura",
+        "software": "Software at mga lisensiya",
+        "donation": "Donasyon"
+      },
+      "sections": {
+        "entry": "Entry",
+        "payment": "Bayad",
+        "receipt": "Resibo",
+        "accounting": "Mga detalye sa accounting"
+      },
+      "paymentMethods": {
+        "card": "Bank card",
+        "transfer": "Bank transfer",
+        "direct_debit": "Direct debit",
+        "cash": "Cash",
+        "cheque": "Tseke",
+        "paypal": "PayPal",
+        "other": "Iba pa",
+        "account_balance": "Balanse ng account"
+      },
+      "projects": {
+        "association": "Asosasyon",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "Wala",
+        "pending": "Ibabalik pa",
+        "reimbursed": "Naibalik na"
+      },
+      "allPaymentMethods": "Lahat ng paraan ng pagbabayad",
+      "noCurrency": "Euro lang",
+      "openReceipt": "Buksan ang resibo ng {name}",
+      "receipt": {
+        "choose": "Pumili ng file",
+        "replace": "Palitan ang file",
+        "stored": "Nakaimbak na resibo",
+        "missing": "Wala",
+        "anonymize": "I-anonymize",
+        "review": "Suriin",
+        "remove": "Alisin ang file",
+        "anonymized": "{count, plural, =0 {Na-anonymize, walang mask} one {Na-anonymize, # mask} other {Na-anonymize, # na mask}}",
+        "toAnonymize": "Ia-anonymize pa",
+        "rules": "PDF, PNG, JPEG o WebP, hanggang 10 MB.",
+        "invalidFileType": "Hindi suportadong format, gumamit ng PDF, PNG, JPEG o WebP.",
+        "fileTooLarge": "Mas malaki sa 10 MB ang file."
+      },
+      "redactor": {
+        "title": "Suriin ang resibo",
+        "lead": "Naka-highlight at nakalista sa kanan ang impormasyong nabasa mula sa dokumento, ayusin kung kailangan, direktang ina-update ang form. Saka gumuhit ng kahon sa bawat impormasyong itatago (pangalan, address, IBAN, numero ng card). I-click ang kahon para alisin ito. Permanenteng binubura ang mga nakatagong bahagi sa pampublikong bersyon.",
+        "failed": "Hindi mabasa ang file na ito. Tiyaking hindi ito protektado o sira.",
+        "tooLong": "Masyadong mahaba ang dokumentong ito para masuri nang buo (hanggang 8 pahina). Hatiin ito o magpadala ng mas maikling bersyon.",
+        "removeMask": "Alisin ang mask na ito",
+        "undo": "I-undo",
+        "clear": "Burahin lahat",
+        "count": "{count, plural, =0 {Walang mask} one {# mask} other {# na mask}}",
+        "apply": "Kumpirmahin ang pampublikong bersyon",
+        "applying": "Ginagawa...",
+        "scanningFile": "Binabasa at sinusuri ang dokumento...",
+        "detected": "Natukoy",
+        "panelTitle": "Impormasyon ng resibo",
+        "panelLead": "Itapat ang cursor sa field para makita kung saan ito nabasa. Ang mga blangkong field lang ng form ang pinunan.",
+        "scanning": "Sinusuri...",
+        "found": "{count, plural, one {# item ang natukoy} other {# na item ang natukoy}}",
+        "nothingFound": "Walang natukoy. Gumagana ang pagbasa sa mga PDF na may teksto, hindi sa mga larawan o scan, punan ang mga field dito."
+      },
+      "manageParties": "Mga provider at donor"
+    },
+    "select": {
+      "placeholder": "Pumili",
+      "search": "Maghanap...",
+      "empty": "Walang resulta.",
+      "idle": "Mag-type para maghanap.",
+      "loading": "Naglo-load...",
+      "custom": "Iba pa...",
+      "customPlaceholder": "Mag-type ng halaga",
+      "backToList": "Bumalik sa listahan",
+      "openLink": "Buksan ang link"
+    },
+    "lastUpdated": {
+      "label": "Na-update {time}",
+      "justNow": "ngayon lang",
+      "never": "Hindi pa na-update"
+    },
+    "widgets": {
+      "previous": "Nakaraang pahina",
+      "next": "Susunod na pahina",
+      "sponsors": {
+        "partner": "Partner",
+        "empty": "Wala pang sponsor."
+      }
+    },
+    "parties": {
+      "title": "Mga provider at donor",
+      "lead": "Ang mga tao at kompanyang binabayaran ng asosasyon o pinagkukunan nito, ginagamit muli sa bawat entry.",
+      "addTitle": "Magdagdag ng provider o donor",
+      "editTitle": "I-edit ang rekord",
+      "empty": "Wala pang rekord.",
+      "searchPlaceholder": "Maghanap ng rekord",
+      "allKinds": "Lahat ng uri",
+      "columns": {
+        "name": "Pangalan",
+        "kind": "Uri",
+        "publicName": "Pampublikong pangalan",
+        "contact": "Contact"
+      },
+      "fields": {
+        "kind": "Uri",
+        "name": "Pangalan",
+        "firstName": "Unang pangalan",
+        "lastName": "Apelyido",
+        "nickname": "Palayaw",
+        "donorType": "Profile",
+        "website": "Website",
+        "email": "Email",
+        "address": "Postal address",
+        "taxId": "Legal na pagkakakilanlan",
+        "showNamePublicly": "Ipakita sa publiko ang pangalan"
+      },
+      "hints": {
+        "nickname": "Ipinapakita sa halip na unang pangalan at inisyal ng apelyido sa pampublikong ledger.",
+        "taxId": "SIRET, VAT number o anumang legal na pagkakakilanlan.",
+        "address": "Kailangan para sa resibong pambuwis.",
+        "showNamePublicly": "Kapag naka-off, lumalabas bilang anonymous sa pampublikong ledger ang mga regalo ng donor na ito."
+      },
+      "kinds": {
+        "provider": "Provider",
+        "donor": "Donor"
+      },
+      "donorTypes": {
+        "individual": "Indibidwal",
+        "company": "Kompanya"
+      },
+      "alwaysPublic": "Laging ipinapakita",
+      "anonymous": "Anonymous"
+    },
+    "file": {
+      "choose": "Pumili ng larawan",
+      "change": "Palitan",
+      "remove": "Alisin ang file"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "Mga larawan ng laro at logo ng proyekto na inihahatid ng cdn.osthelia.org. Maaaring manatiling naka-cache nang hanggang 30 araw ang mga napalitang file.",
+      "notConfigured": "Hindi naka-configure ang storage, itakda ang mga S3 variable at i-restart ang server.",
+      "unreachable": "Hindi tumutugon ang storage, suriin ang mga S3 credential at i-reload ang pahina.",
+      "section": "Seksyon",
+      "category": "Kategorya",
+      "categories": {
+        "agents": "Mga Agent",
+        "maps": "Mga Map",
+        "utilities": "Mga utility ng agent",
+        "weapons": "Mga Armas",
+        "wins": "Mga pagtatapos ng round",
+        "champions": "Mga Champion",
+        "roles": "Mga Role",
+        "scoreboard": "Scoreboard"
+      },
+      "addTitle": "Magdagdag o magpalit ng elemento",
+      "editTitle": "Palitan ang mga larawan ng {name}",
+      "editLead": "Ang mga piniling larawan lang ang papalitan.",
+      "replace": "Palitan",
+      "confirmReplaceTitle": "Palitan ang mga larawan",
+      "confirmReplaceBody": "Mayroon nang \"{name}\", papatungan ng mga piniling larawan ang nasa CDN.",
+      "fields": {
+        "name": "Pangalan"
+      },
+      "hints": {
+        "name": "Dito kinukuha ang pangalan ng file, walang espasyo o tuldik.",
+        "nameNested": "Folder at file na pinaghihiwalay ng slash, gaya ng jett/ability1."
+      },
+      "fileName": "Pangalan ng file: {name}",
+      "existing": "Mayroon nang \"{name}\", papalitan ang mga larawan nito.",
+      "slots": {
+        "icon": "Icon",
+        "artwork": "Artwork",
+        "splash": "Larawan ng map",
+        "minimap": "Minimap",
+        "image": "Larawan"
+      },
+      "slotHints": {
+        "icon": "Kino-convert sa WebP, hanggang 256 pixel.",
+        "artwork": "Kino-convert sa WebP, hanggang 1600 pixel.",
+        "splash": "Gumagawa ng icon (640 pixel) at artwork (1920 pixel).",
+        "minimap": "Tanaw mula sa itaas, hanggang 1024 pixel.",
+        "image": "Kino-convert sa WebP, sa orihinal nitong laki."
+      },
+      "folders": {
+        "icon": "icon",
+        "artwork": "artwork",
+        "minimap": "minimap"
+      },
+      "openFile": "Buksan: {name}",
+      "missingFile": "Nawawalang file: {name}",
+      "columns": {
+        "name": "Pangalan",
+        "files": "Mga Larawan",
+        "status": "Katayuan",
+        "updatedAt": "Huling update"
+      },
+      "status": {
+        "all": "Lahat ng katayuan",
+        "complete": "Kumpleto",
+        "incomplete": "Hindi kumpleto"
+      },
+      "searchPlaceholder": "Maghanap ng pangalan",
+      "empty": "Wala pang file.",
+      "sync": {
+        "title": "Awtomatikong update",
+        "lead": "Ini-import ang mga larawan mula sa pampublikong API ng laro.",
+        "check": "Tingnan kung may bagong nilalaman",
+        "checking": "Tinitingnan...",
+        "importMissing": "I-import ang mga kulang ({count})",
+        "updateAll": "I-update lahat",
+        "upToDate": "Walang kulang sa {total} elemento ng laro.",
+        "missingList": "Ii-import: {names}",
+        "progress": "{done} sa {total}, ginagawa: {name}",
+        "done": "{count, plural, one {# elemento ang na-update.} other {# na elemento ang na-update.}}",
+        "partial": "{count, plural, one {# elemento ang nabigo.} other {# na elemento ang nabigo.}}",
+        "checkFailed": "Nabigo ang pagsusuri, hindi tumutugon ang API ng laro o ang storage.",
+        "failedList": "Nabigo: {names}",
+        "confirmTitle": "I-update lahat",
+        "confirmBody": "Papalitan ng mga larawan ng {count} elemento ng laro ang nasa CDN, pati ang mga idinagdag nang mano-mano."
+      },
+      "logos": {
+        "tab": "Mga Logo",
+        "addTitle": "Mag-update ng logo",
+        "lead": "Kino-convert ang larawan sa WebP na 250, 500 at 1000 pixel. Kinakailangan ang mga field na may pulang bituin.",
+        "fields": {
+          "owner": "Proyekto",
+          "variant": "Bersyon",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Itim para sa maliwanag na background, puti para sa madilim.",
+          "file": "SVG, o larawang hindi bababa sa 1000 pixel. Ang larawang hindi parisukat ay lalagyan ng transparent na margin."
+        },
+        "variants": {
+          "black": "Itim",
+          "white": "Puti"
+        },
+        "upload": "Ilathala",
+        "converting": "Kino-convert...",
+        "confirmTitle": "Palitan ang logo",
+        "confirmBody": "Papalitan ang online na logo ng {name} (bersyong {variant}) saanman ito ginagamit.",
+        "columns": {
+          "owner": "Proyekto",
+          "variant": "Bersyon",
+          "sizes": "Mga Resolusyon"
+        },
+        "searchPlaceholder": "Maghanap ng proyekto"
+      }
+    },
+    "news": {
+      "title": "Balita",
+      "lead": "Ang mga artikulong isinulat ng asosasyon, sa Ingles lamang. Dito lang nakikita ang draft, at ang hindi nakalistang artikulo ay mababasa gamit ang link pero hindi kailanman inililista.",
+      "addTitle": "Magdagdag ng artikulo",
+      "editTitle": "I-edit ang artikulo",
+      "empty": "Wala pang artikulo.",
+      "searchPlaceholder": "Maghanap ng artikulo",
+      "allStatuses": "Lahat ng katayuan",
+      "allVisibilities": "Lahat ng visibility",
+      "columns": {
+        "title": "Pamagat",
+        "status": "Katayuan",
+        "visibility": "Visibility",
+        "home": "Home page",
+        "publishedAt": "Nailathala"
+      },
+      "fields": {
+        "status": "Katayuan",
+        "visibility": "Visibility",
+        "showOnHome": "Home page",
+        "title": "Pamagat",
+        "excerpt": "Buod",
+        "content": "Nilalaman"
+      },
+      "hints": {
+        "visibility": "Nakalista sa pahina ng balita ang pampublikong artikulo. Mababasa lang gamit ang link ang hindi nakalista.",
+        "showOnHome": "Mga pampublikong artikulo lang ang maipapakita sa home page. Ipinapakita ng home page ang 3 pinakabagong may ganitong marka, nananatili ang iba sa pahina ng balita lang.",
+        "excerpt": "Maikling tekstong ipinapakita sa mga card at resulta ng paghahanap.",
+        "content": "Rich text. Itinatakda ang petsa ng paglalathala sa unang paglathala ng artikulo."
+      },
+      "statuses": {
+        "draft": "Draft",
+        "published": "Nailathala"
+      },
+      "visibilities": {
+        "public": "Pampubliko",
+        "unlisted": "Hindi nakalista"
+      },
+      "home": {
+        "yes": "Ipinapakita",
+        "no": "Nakatago"
+      },
+      "editor": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Salungguhit",
+        "strike": "Guhit sa gitna",
+        "h2": "Heading",
+        "h3": "Subheading",
+        "bulletList": "Listahang may bullet",
+        "orderedList": "Listahang may numero",
+        "blockquote": "Sipi",
+        "divider": "Panghati",
+        "link": "Link",
+        "image": "Maglagay ng larawan",
+        "code": "Code block",
+        "linkHint": "Iwanang blangko para alisin ang link. Gumamit ng address na nagsisimula sa http://, https:// o mailto:.",
+        "cancel": "Kanselahin",
+        "apply": "Ilapat"
+      },
+      "preview": "I-preview",
+      "previewItem": "I-preview ang {name}"
+    },
+    "carbon": {
+      "title": "Carbon footprint",
+      "lead": "Tantiyang CO₂e ng aming imprastruktura at paggamit ng LLM, bawat buwan at bawat taon (mga petsang UTC).",
+      "annualTitle": "Taunang ulat",
+      "monthlyTitle": "Buwanang ulat",
+      "collectorsTitle": "Katayuan ng pagkolekta",
+      "addTitle": "Magdagdag ng emission factor",
+      "editTitle": "I-edit ang factor",
+      "empty": "Wala pang nakolekta.",
+      "emptyFactors": "Walang naka-save na factor.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "May paggamit na hindi nabibilang, kulang ng factor para sa: {list}.",
+      "anySource": "Bawat pinagmulan (default)",
+      "allSources": "Lahat ng pinagmulan",
+      "allYears": "Lahat ng taon",
+      "allMetrics": "Lahat ng sukatan",
+      "columns": {
+        "year": "Taon",
+        "month": "Buwan",
+        "source": "Pinagmulan",
+        "total": "Kabuuan",
+        "provider": "Kung saan numero ng provider",
+        "collector": "Tagakolekta",
+        "state": "Lagay",
+        "coveredUntil": "Datos hanggang",
+        "lastRun": "Huling takbo",
+        "metric": "Sukatan",
+        "grams": "gCO₂e",
+        "validFrom": "May bisa mula",
+        "reference": "Sanggunian",
+        "label": "Label",
+        "periodFrom": "Simula",
+        "periodTo": "Wakas",
+        "kind": "Uri",
+        "percent": "Bahaging na-offset",
+        "category": "Uri ng paggamit",
+        "day": "Petsa"
+      },
+      "fields": {
+        "source": "Pinagmulan",
+        "metric": "Sukatan",
+        "grams": "Gramo ng CO₂e",
+        "validFrom": "May bisa mula",
+        "reference": "Sanggunian",
+        "label": "Label",
+        "periodFrom": "Simula ng panahon",
+        "periodTo": "Wakas ng panahon",
+        "kilograms": "Kilogramo ng CO₂e",
+        "kind": "Uri",
+        "percent": "Bahaging na-offset (%)",
+        "validTo": "May bisa hanggang",
+        "titleFr": "Paglalarawan sa Pranses",
+        "titleEn": "Paglalarawan sa Ingles",
+        "url": "Link ng pinagmulan",
+        "category": "Uri ng paggamit",
+        "day": "Petsa",
+        "titleTranslation": "Paglalarawan ({language})"
+      },
+      "hints": {
+        "source": "Pinapalitan ng factor para sa isang pinagmulan ang default.",
+        "grams": "Para sa dami na tinukoy ng sukatan, halimbawa bawat milyong token.",
+        "kind": "Offset lang ang ibinabawas sa kabuuan.",
+        "percent": "Ang 200 ay nangangahulugang dalawang beses na na-offset ang emisyon.",
+        "validTo": "Iwanang blangko habang nagpapatuloy ang aksyon.",
+        "titleTranslation": "Ipinapakita ang paglalarawang Ingles kapag iniwang blangko ang isang wika."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "Bawat vCPU at oras",
+        "ram_gb_hour": "Bawat GB ng RAM at oras",
+        "storage_gb_hour": "Storage, bawat 1000 GB at oras",
+        "llm_input_token": "Bawat milyong input token",
+        "llm_cached_token": "Bawat milyong cached token",
+        "llm_output_token": "Bawat milyong output token",
+        "co2_g": "Numero ng provider",
+        "instance_hour": "Oras ng instance",
+        "load_balancer_hour": "Bawat load balancer at oras",
+        "network_gb": "Network, bawat GB na nailipat",
+        "drive_gb_hour": "Drive, bawat 1000 GB at oras"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, mga instance",
+        "infomaniak-storage": "Infomaniak, storage",
+        "exoscale-report": "Exoscale, ulat ng epekto",
+        "s3-buckets": "OVHcloud at Hetzner, storage",
+        "infomaniak-lb": "Infomaniak, load balancer at trapiko",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, trapiko ng CDN"
+      },
+      "states": {
+        "off": "Hindi naka-configure",
+        "error": "Pumapalya",
+        "ok": "Gumagana",
+        "waiting": "Naghihintay"
+      },
+      "addInvoiceTitle": "Magdagdag ng numero mula sa invoice",
+      "editInvoiceTitle": "I-edit ang numero mula sa invoice",
+      "invoiceLead": "Para sa mga numerong nakasulat sa invoice at hindi awtomatikong kinokolekta (web hosting, mail).",
+      "emptyInvoices": "Walang nailagay na numero mula sa invoice.",
+      "kinds": {
+        "offset": "Offset",
+        "renewable": "Renewable na kuryente",
+        "heat": "Muling paggamit ng init",
+        "other": "Iba pa"
+      },
+      "addActionTitle": "Magdagdag ng aksyon ng provider",
+      "editActionTitle": "I-edit ang aksyon",
+      "emptyActions": "Walang naka-save na aksyon.",
+      "allKinds": "Lahat ng uri",
+      "categories": {
+        "compute": "Mga Server",
+        "storage": "Storage",
+        "network": "Network",
+        "ai": "Artificial intelligence",
+        "suite": "kSuite (mail, Drive)",
+        "reported": "Ibang numero ng provider"
+      },
+      "errors": {
+        "http": "Sumagot ang provider ng status {status}.",
+        "timeout": "Hindi sumagot sa oras ang provider.",
+        "unknown": "Nabigo ang pagkolekta, nasa error tracking ang detalye."
+      },
+      "addMilestoneTitle": "Magdagdag ng mahalagang petsa",
+      "editMilestoneTitle": "I-edit ang mahalagang petsa",
+      "emptyMilestones": "Wala pang mahalagang petsa.",
+      "translations": "Iba pang wika"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Impormasyon",
+    "title": "Paunawang legal",
+    "lead": "Sino ang naglalathala ng site na ito, sino ang nagho-host at sa anong mga tuntunin ginagamit ang nilalaman nito.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Tagapaglathala",
+        "paragraphs": [
+          "Ang website na osthelia.org ay inilalathala ng Osthelia, isang non-profit na asosasyong saklaw ng batas ng Pransiya noong 1 Hulyo 1901.",
+          "Direktor ng publikasyon: Alice Alleman."
+        ],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "Pagho-host",
+        "paragraphs": [
+          "Ang site, database at mga server log nito ay hino-host ng Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Switzerland.",
+          "Naka-encrypt ang mga backup sa labas ng site at nakaimbak sa Exoscale, sa Zurich at Geneva. Ang mga pampublikong file gaya ng larawan at logo ay inihahatid sa pamamagitan ng Bunny.net CDN, na naka-set na huwag mangolekta ng anumang IP address."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Intelektuwal na pag-aari",
+        "paragraphs": [
+          "Ang pangkalahatang istruktura ng site at orihinal na nilalaman nito (teksto, visual, logo, pagkakakilanlan ng brand) ay pag-aari ng Osthelia maliban kung iba ang nakasaad. Ipinagbabawal ang anumang pagpaparami o representasyon, buo man o bahagi, nang walang paunang pahintulot.",
+          "Ginagawang magagamit ng ilang proyekto ng Osthelia ang bahagi o lahat ng kanilang code o datos. Kung hayagang nakasaad, mas nananaig ang mga tuntunin ng bawat proyekto kaysa sa paunawang ito."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Nilalaman ng ikatlong partido",
+        "paragraphs": [
+          "Ang mga logo, pangalan at larawan ng mga koponan, torneo, manlalaro at laro na ipinapakita sa aming mga proyekto ay pag-aari ng kani-kanilang may-akda o may-ari ng karapatan. Ginagamit lang ang mga ito para sa impormasyon at paglalarawan, at walang inaangking karapatan ang Osthelia sa mga ito.",
+          "Kung may hawak kang karapatan sa nilalamang ipinapakita sa isa sa aming mga site at gusto mong alisin o baguhin ito, sumulat sa amin kasama ang pahinang tinutukoy at aasikasuhin namin ang iyong kahilingan."
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "Personal na datos",
+        "paragraphs": [
+          "Nakalarawan sa aming patakaran sa pagkapribado ang datos na pinoproseso namin, bakit, at gaano katagal namin itinatago. Sa ilalim ng GDPR, maaari mong i-access, itama at burahin ang iyong datos sa pagsulat sa address na nakasaad doon. Maaari ka ring magreklamo sa CNIL, ang awtoridad sa proteksyon ng datos ng Pransiya."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "Mga panlabas na link",
+        "paragraphs": [
+          "May mga link ang site na ito sa mga site ng ikatlong partido (social network, proyektong partner). Walang kontrol ang Osthelia sa mga ito at tinatanggihan ang anumang pananagutan sa kanilang nilalaman o gawi."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Makipag-ugnayan",
+        "paragraphs": ["Para sa anumang tanong tungkol sa paunawang ito, sumulat sa amin."],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Impormasyon",
+    "title": "Patakaran sa pagkapribado",
+    "lead": "Ano ang kinokolekta namin sa site na ito, bakit, at gaano katagal. Pinananatili namin ito sa pinakakaunti.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Pagho-host",
+        "paragraphs": [
+          "Ang site, database at mga server log nito ay hino-host ng Infomaniak, sa Switzerland. Naka-encrypt ang mga backup sa labas ng site at nakaimbak sa Exoscale, sa Zurich at Geneva. Dumadaan ang mga pampublikong file (larawan, logo) sa Bunny.net CDN, na naka-set na huwag mangolekta ng anumang IP address."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Pag-navigate at istatistika",
+        "paragraphs": [
+          "Sinusukat namin ang dami ng bumibisita sa site mula sa aming mga server lang. Walang tracker sa iyong browser at walang tracking cookie.",
+          "Para mabilang ang mga bisita, ginagawang naka-encrypt na fingerprint ng aming mga server ang IP address at browser na nagbabago araw-araw at binubura pagkalipas ng 3 araw. Mga kabuuan lang ang itinatago, at hiwalay na binibilang ang mga tao at bot.",
+          "Para masubaybayan ang trapiko at maprotektahan ang site laban sa mga bot at pang-aabuso, nilo-log ng aming mga server ang bawat request (IP address, hiniling na pahina, browser, petsa) sa loob ng 14 na araw, kasama ang bansa at network operator na nahinuha mula sa IP address. Walang IP address ang mga kabuuang numerong hinango sa mga log na ito."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Mga form ng pakikipag-ugnayan at aplikasyon",
+        "paragraphs": [
+          "Kapag ginamit mo ang contact form, natatanggap namin ang pangalan, email address, paksa at mensaheng tina-type mo. Ginagamit lang ang mga ito para sagutin ka, hindi kailanman ibinabahagi o muling ibinebenta, at hindi itinatago nang mas matagal kaysa kailangan para asikasuhin ang iyong kahilingan.",
+          "Ipinapadala ng application form sa aming lupon ang pangalan, email address, posisyon at mensaheng tina-type mo. Ginagamit lang ang mga ito para suriin ang iyong aplikasyon."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Mga font at serbisyo ng ikatlong partido",
+        "paragraphs": [
+          "Inihahatid ng sarili naming site ang mga font, kaya walang kinokontak na font provider ang iyong browser. Walang ina-load ang site na advertising, analytics service o social network widget. Umaalis lang sa site ang mga link sa Discord, X, GitHub at ibang platform kapag na-click mo, at ang kanilang sariling patakaran sa pagkapribado na ang umiiral."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Mga account",
+        "paragraphs": [
+          "Walang pampublikong sistema ng account ang site na ito. Ang mga account para sa aming mga proyekto, gaya ng GC Stats, ay may sariling patakaran sa pagkapribado sa site ng proyekto."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Mga Cookie",
+        "paragraphs": [
+          "Walang ginagamit na advertising o profiling cookie ang site na ito. Mga teknikal na cookie na talagang kailangan lang, gaya ng umaalala sa iyong wika, ang maaaring gamitin."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Pagtatago ng datos",
+        "paragraphs": [
+          "Binubura ang mga access log pagkalipas ng 14 na araw. Itinatago lang ang mga mensaheng ipinadala sa contact at application form hangga't kailangan para asikasuhin. Maaari mong hilinging itama o burahin ang iyong datos anumang oras."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Iyong mga karapatan (GDPR)",
+        "paragraphs": [
+          "Alinsunod sa GDPR, may karapatan kang i-access, itama at burahin ang iyong personal na datos, at tumutol sa pagproseso nito. Maaari ka ring magreklamo sa CNIL, ang awtoridad sa proteksyon ng datos ng Pransiya.",
+          "Para sa anumang kahilingan, sumulat sa amin."
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Impormasyon",
+    "title": "Paggamit ng AI",
+    "lead": "Pagiging bukas sa kung paano namin ginagamit ang AI.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Aming patakaran",
+        "paragraphs": [
+          "Umiiral ang Osthelia para bumuo ng mas etikal at makataong esport. Ginagamit namin ang AI bilang tool na tumutulong sa aming gawain, hindi kailanman bilang kapalit ng tao."
+        ],
+        "items": [
+          "Ang AI ay tool na pantulong: hindi ito kailanman nagpapasya at hindi kailanman gumagawa ng gawain nang ganap na awtomatiko.",
+          "Ipinagbabawal ang generative AI.",
+          "Malinaw naming sinasabi sa pahinang ito kung saan ginagamit ang AI.",
+          "Hindi kailanman pinapalitan ng AI ang gawa ng tao."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "AI sa aming code",
+        "paragraphs": ["Tinutulungan kami ng AI sa mga sumusunod na gawain, at isang tao ang sumusuri sa resulta sa bawat pagkakataon."],
+        "items": [
+          "Source code: paminsan-minsang tulong sa mismong code.",
+          "Mga komento sa code.",
+          "Pagsusuri ng code.",
+          "Pagsasalin.",
+          "Pagsusuri sa seguridad ng aming source code."
+        ]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats at GC Scouting: ang pagbabantay",
+        "paragraphs": [
+          "Sa GC Stats, tinutulungan kami ng AI na matukoy ang mga pagbabago sa roster na inaanunsyo sa pampublikong tweet ng mga koponan. Ganito ito gumagana.",
+          "Malapit na sa GC Scouting: balak naming ilapat ang parehong paraan sa mga post ng manlalaro na \"looking for team\" (LFT) at \"looking for player\" (LFP), para makita ang mga ito sa iisang lugar. Hindi pa ito live, at ia-update ang pahinang ito kapag live na."
+        ],
+        "items": [
+          "Pagkolekta: isang beses sa isang araw, kinukuha namin ang mga bagong tweet ng mga account ng koponang sinusubaybayan namin.",
+          "Pagsasala batay sa panuntunan: isinasantabi ang ibang laro, mga promo at halatang ingay nang hindi gumagamit ng anumang AI.",
+          "Pagsasala gamit ang AI: ang natira ay napupunta sa tatlong grupo (roster, susuriin o wala sa paksa), kasama ang mga taong nabanggit.",
+          "Pagsasalin: isinasalin sa Ingles ang mga tweet na susuriin kung kailangan.",
+          "Pagpapatunay ng tao: dinaraanan ng staff ang mga card, ina-update ang pahina o itinatama ang pagsasala.",
+          "Pamamahagi: ipinapadala ang napatunayang pagbabago sa mga partner at mga naka-subscribe na Discord channel."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Mga Tanong",
+        "paragraphs": ["Kung may tanong o pag-aalala ka tungkol sa paggamit namin ng AI, sumulat sa amin."],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Huling na-update: {date}",
+    "writeUs": "Sumulat sa {email}",
+    "privacyLink": "Basahin ang aming patakaran sa pagkapribado"
+  },
+  "news": {
+    "eyebrow": "Balita",
+    "title": "Balita mula sa asosasyon.",
+    "lead": "Ang pinagtatrabahuhan namin, mga anunsyo at update. Nakasulat sa Ingles ang mga artikulo.",
+    "homeTitle": "Pinakabagong balita.",
+    "homeLead": "Ang pinakabago mula sa Osthelia at mga proyekto nito.",
+    "all": "Lahat ng balita",
+    "read": "Basahin ang artikulo",
+    "readItem": "Basahin ang artikulo: {title}",
+    "back": "Bumalik sa balita",
+    "empty": "Wala pang balita, bumalik agad.",
+    "unavailable": "Hindi ma-load ang balita. Subukang muli maya-maya.",
+    "previewNotice": "Preview: hindi pa nailathala ang artikulong ito, mga may access sa dashboard lang ang nakakakita."
+  },
+  "financePage": {
+    "eyebrow": "Pagiging bukas",
+    "title": "Pananalapi",
+    "lead": "Bawat euro ay hayag: lahat ng kita at gastos ng asosasyon."
+  },
+  "ecology": {
+    "eyebrow": "Pagiging bukas",
+    "title": "Ekolohiya",
+    "lead": "Ang tinatayang carbon footprint ng aming mga server, network, kSuite at paggamit ng AI, buwan-buwan.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "Wala pang datos.",
+    "unavailable": "Pansamantalang hindi magamit ang ulat, subukang muli maya-maya.",
+    "chart": {
+      "title": "Emisyon sa paglipas ng panahon",
+      "label": "Bar chart ng emisyon sa piniling panahon.",
+      "view": "Tanaw",
+      "compare": "May aksyon at wala",
+      "providers": "Ayon sa provider",
+      "measure": "Ipinapakitang sukat"
+    },
+    "table": {
+      "title": "Buwanang kasaysayan",
+      "month": "Buwan",
+      "total": "Kabuuan",
+      "provider": "Provider",
+      "compensated": "Offset",
+      "share": "Bahagi ng kabuuan",
+      "change": "Pagbabago mula sa nakaraang buwan",
+      "download": "I-download bilang CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "Paano kami nagkakalkula",
+        "body": "Itinatala namin ang oras ng server at load balancer, storage, trapiko ng network at mga AI token, saka kino-convert gamit ang mga emission factor. Kapag nagbibigay ng sariling numero ang provider (invoice, ulat), iyon ang ginagamit namin."
+      },
+      "limits": {
+        "title": "Isang tantiya",
+        "body": "Pansamantala pa ang ilang factor, lalo na para sa AI. Nagbibigay ng pangkalahatang laki ang mga numero at pipinuhin pa."
+      },
+      "excluded": {
+        "title": "Ang hindi binibilang",
+        "body": "Hindi kasama ang mga computer ng koponan, Discord, GitHub at mga device ng bisita."
+      },
+      "offsets": {
+        "title": "May aksyon o wala",
+        "body": "Hindi inaalis ng offset ang emisyon: ang numerong walang aksyon pa rin ang aming bakas, at hindi namin inaangking carbon neutral kami. Hindi ibinabawas ang renewable na kuryente at nabawing init, para hindi mabilang nang dalawang beses."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Walang aksyon",
+      "net": "May aksyon"
+    },
+    "breakdown": {
+      "title": "Ang bakas ng {year} sa isang tingin",
+      "deducted": "Ibinawas sa pamamagitan ng offset",
+      "byCategory": "Ayon sa uri ng paggamit",
+      "byProvider": "Ayon sa provider",
+      "hours": "Oras ng instance noong {year}: {value}",
+      "month": "Kasalukuyang buwan: {gross} nang walang aksyon, {net} kasama ang mga ito, {hours} na oras ng instance."
+    },
+    "detail": {
+      "title": "Isang buwan nang detalyado",
+      "emissions": "Emisyon bawat provider",
+      "usage": "Paggamit bawat provider",
+      "categories": "Emisyon bawat uri ng paggamit"
+    },
+    "usage": {
+      "instanceHours": "Oras ng instance",
+      "vcpuHours": "Oras ng vCPU",
+      "ramGbHours": "GB ng RAM × oras",
+      "storageTbMonths": "Storage (TB × buwan)",
+      "inputTokens": "Mga input token",
+      "cachedTokens": "Mga cached token",
+      "outputTokens": "Mga output token",
+      "loadBalancerHours": "Oras ng load balancer",
+      "driveTbMonths": "kSuite Drive (TB × buwan)",
+      "networkGb": "Trapiko ng network (GB)"
+    },
+    "categories": {
+      "compute": "Mga Server",
+      "storage": "Storage",
+      "network": "Network",
+      "ai": "Artificial intelligence",
+      "suite": "kSuite (mail, Drive)",
+      "reported": "Ibang numero ng provider"
+    },
+    "compare": {
+      "title": "Ihambing ang dalawang buwan",
+      "first": "Unang buwan",
+      "second": "Ikalawang buwan",
+      "measure": "Sukat",
+      "change": "Pagbabago"
+    },
+    "actions": {
+      "title": "Ang ginagawa ng aming mga provider",
+      "lead": "Ang kanilang pahayag, kasama ang pinagmulan. Mga offset na may sukat lang ang ibinabawas.",
+      "deducted": "{percent}% offset, ibinawas",
+      "notDeducted": "Hindi ibinawas",
+      "source": "Tingnan ang pinagmulan",
+      "since": "Mula {from}",
+      "period": "Mula {from} hanggang {to}",
+      "ended": "Natapos na",
+      "upcoming": "Paparating"
+    },
+    "visits": {
+      "title": "Emisyon at pagbisita",
+      "view": "Tanaw",
+      "totals": "Kabuuan",
+      "intensity": "Bawat pagbisita",
+      "emissions": "Emisyon (kgCO₂e)",
+      "grams": "{value} gCO₂e bawat pagbisita",
+      "label": "Emisyon kumpara sa mga pagbisita sa aming mga site.",
+      "dates": "Mahahalagang petsa",
+      "empty": "Wala pang nasusukat na pagbisita.",
+      "note": "Isang beses binibilang ang bisita bawat araw at bawat site. Sa aming mga server nagaganap ang pagbilang, nang walang anumang tracker. Hinahati ng numerong bawat pagbisita ang buong bakas namin (kasama ang AI at kSuite) sa dami ng pagbisita, para masundan ang takbo.",
+      "real": "Mga totoong bisita",
+      "all": "Mga totoong bisita at bot"
+    },
+    "period": {
+      "from": "Mula",
+      "to": "hanggang",
+      "step": "Pagitan",
+      "week": "Linggo",
+      "month": "Buwan",
+      "weekOf": "Linggo ng {date}",
+      "invalid": "Dapat mauna ang petsa ng simula sa petsa ng pagtatapos."
+    }
+  }
+}

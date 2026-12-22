@@ -13,8 +13,8 @@ const nextConfig = {
   // Monorepo: trace file dependencies from the repo root, so hoisted workspace deps resolve.
   outputFileTracingRoot: path.join(__dirname, "../../"),
   poweredByHeader: false,
-  // The workspace packages ship as TypeScript source.
-  transpilePackages: ["@osthelia/dashboard-ui", "@osthelia/db"],
+  // The database package ships as TypeScript source.
+  transpilePackages: ["@osthelia/db"],
   // Uploads go through server actions, up to two files of 10 MB each (receipts, CDN pictures).
   // The proxy cuts request bodies at its own limit, which has to match.
   experimental: { serverActions: { bodySizeLimit: "22mb" }, proxyClientMaxBodySize: "22mb" },

@@ -14,7 +14,9 @@
     "mobileNav": "Navigation mobile",
     "language": "Langue",
     "languageSearch": "Rechercher une langue...",
-    "languageEmpty": "Aucune langue trouvée."
+    "languageEmpty": "Aucune langue trouvée.",
+    "loading": "Chargement",
+    "login": "Connexion"
   },
   "nav": {
     "projects": "Projets",
@@ -631,7 +633,8 @@
     "privacy": "Confidentialité",
     "copyright": "© {year} Osthelia. Pour un meilleur esport.",
     "support": "Nous soutenir",
-    "dashboard": "Dashboard"
+    "finance": "Finances",
+    "ecology": "Écologie"
   },
   "comingSoon": {
     "eyebrow": "Bientôt",
@@ -678,7 +681,12 @@
     "socialsOf": "Réseaux de {name}",
     "joinTitle": "Envie de nous rejoindre ?",
     "joinBody": "Osthelia est faite par sa communauté. Si vous voulez donner un coup de main, il y a sûrement une place pour vous.",
-    "joinCta": "Recrutement et contribution"
+    "joinCta": "Recrutement et contribution",
+    "bios": {
+      "lacy": "Toujours au chômage.",
+      "miraeuw": "Joueuse GC en pause.\nManager Valorant pour TSK.",
+      "mamy-qoqo": "IGL de HellySport GC, et coach en performance mentale dans l'esport."
+    }
   },
   "recruitment": {
     "eyebrow": "Association",
@@ -814,7 +822,7 @@
     "finance": {
       "eyebrow": "Finances",
       "title": "Chaque euro, à découvert",
-      "lead": "Chaque entrée et chaque dépense est publiée dans ce registre public, mis à jour à chaque mouvement.",
+      "lead": "Chaque entrée et chaque dépense est publiée dans un registre public.",
       "income": "Total des entrées",
       "expense": "Total des dépenses",
       "balance": "Solde",
@@ -845,7 +853,23 @@
       "balanceInfo": {
         "label": "Payé avec le solde de compte, non compté dans les totaux",
         "text": "Payé avec un solde déjà rechargé auprès du prestataire. Cette ligne est affichée pour la transparence, mais elle n'est pas comptée dans les dépenses ni dans le solde (la recharge l'a déjà été)."
-      }
+      },
+      "link": "Voir le détail des finances",
+      "monthIncome": "Entrées en {month}",
+      "monthExpense": "Dépenses en {month}",
+      "latest": "Derniers mouvements"
+    },
+    "ecology": {
+      "eyebrow": "Écologie",
+      "title": "Notre empreinte carbone",
+      "lead": "Une estimation de ce que nos serveurs et nos usages d'IA émettent.",
+      "none": "Aucune estimation disponible pour le moment.",
+      "link": "Voir le détail écologique",
+      "unavailable": "L'estimation est momentanément indisponible, réessayez dans quelques instants.",
+      "yearGross": "{year}, sans les actions des prestataires",
+      "yearNet": "{year}, avec les actions des prestataires",
+      "lastMonth": "{month}, sans les actions",
+      "breakdown": "D'où viennent les émissions de {year}"
     }
   },
   "dashboard": {
@@ -858,7 +882,8 @@
       "finance": "Finances",
       "backToSite": "Retour au site",
       "cdn": "CDN",
-      "news": "Actualités"
+      "news": "Actualités",
+      "carbon": "Carbone"
     },
     "settings": {
       "title": "Réglages",
@@ -948,7 +973,10 @@
       "logoTooSmall": "Le plus grand côté de l'image doit faire au moins 1000 pixels.",
       "logoUploadFailed": "Le logo n'a pas pu être envoyé, réessaie dans un instant.",
       "cdnUnavailable": "Le CDN n'est pas configuré, le logo ne peut pas être envoyé.",
-      "imageUploadFailed": "L'image n'a pas pu être envoyée, réessayez dans un instant."
+      "imageUploadFailed": "L'image n'a pas pu être envoyée, réessayez dans un instant.",
+      "invalidFactor": "Saisis un nombre positif, par exemple 0,6.",
+      "invalidPeriod": "La date de fin doit suivre la date de début, sur trois ans au plus.",
+      "invalidPercent": "Saisis un pourcentage entre 0 et 1000."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -1387,6 +1415,140 @@
       },
       "preview": "Aperçu",
       "previewItem": "Aperçu de {name}"
+    },
+    "carbon": {
+      "title": "Empreinte carbone",
+      "lead": "Estimation en CO₂e de notre infrastructure et de nos usages de LLM, par mois et par année (dates en UTC).",
+      "annualTitle": "Bilan annuel",
+      "monthlyTitle": "Bilan mensuel",
+      "collectorsTitle": "État des collectes",
+      "addTitle": "Ajouter un facteur d'émission",
+      "editTitle": "Modifier le facteur",
+      "empty": "Aucune donnée collectée pour le moment.",
+      "emptyFactors": "Aucun facteur enregistré.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "Certaines consommations ne sont pas comptées, il manque un facteur pour : {list}.",
+      "anySource": "Toutes les sources (par défaut)",
+      "allSources": "Toutes les sources",
+      "allYears": "Toutes les années",
+      "allMetrics": "Toutes les mesures",
+      "columns": {
+        "year": "Année",
+        "month": "Mois",
+        "source": "Source",
+        "total": "Total",
+        "provider": "Dont chiffre du fournisseur",
+        "collector": "Collecte",
+        "state": "État",
+        "coveredUntil": "Données jusqu'au",
+        "lastRun": "Dernier passage",
+        "metric": "Mesure",
+        "grams": "gCO₂e",
+        "validFrom": "Valable à partir du",
+        "reference": "Référence",
+        "label": "Libellé",
+        "periodFrom": "Début",
+        "periodTo": "Fin",
+        "kind": "Type",
+        "percent": "Part compensée",
+        "category": "Type d'usage",
+        "day": "Date"
+      },
+      "fields": {
+        "source": "Source",
+        "metric": "Mesure",
+        "grams": "Grammes de CO₂e",
+        "validFrom": "Valable à partir du",
+        "reference": "Référence",
+        "label": "Libellé",
+        "periodFrom": "Début de la période",
+        "periodTo": "Fin de la période",
+        "kilograms": "Kilogrammes de CO₂e",
+        "kind": "Type",
+        "percent": "Part compensée (%)",
+        "validTo": "Valable jusqu'au",
+        "titleFr": "Description en français",
+        "titleEn": "Description en anglais",
+        "url": "Lien de la source",
+        "category": "Type d'usage",
+        "day": "Date",
+        "titleTranslation": "Description ({language})"
+      },
+      "hints": {
+        "source": "Un facteur propre à une source remplace le facteur par défaut.",
+        "grams": "Pour la quantité indiquée par la mesure choisie, par exemple par million de tokens.",
+        "kind": "Seule une compensation est déduite du total.",
+        "percent": "200 signifie que les émissions sont compensées deux fois.",
+        "validTo": "À laisser vide tant que l'action est en cours.",
+        "titleTranslation": "Une langue laissée vide affiche la description en anglais."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "Par vCPU et par heure",
+        "ram_gb_hour": "Par Go de RAM et par heure",
+        "storage_gb_hour": "Stockage, par 1000 Go et par heure",
+        "llm_input_token": "Par million de tokens en entrée",
+        "llm_cached_token": "Par million de tokens en cache",
+        "llm_output_token": "Par million de tokens en sortie",
+        "co2_g": "Chiffre du fournisseur",
+        "instance_hour": "Heures d'instance",
+        "load_balancer_hour": "Par load balancer et par heure",
+        "network_gb": "Réseau, par Go transféré",
+        "drive_gb_hour": "Drive, par 1000 Go et par heure"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, instances",
+        "infomaniak-storage": "Infomaniak, stockage",
+        "exoscale-report": "Exoscale, rapport d'impact",
+        "s3-buckets": "OVHcloud et Hetzner, stockage",
+        "infomaniak-lb": "Infomaniak, load balancer et trafic",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, trafic CDN"
+      },
+      "states": {
+        "off": "Non configurée",
+        "error": "En erreur",
+        "ok": "À jour",
+        "waiting": "En attente"
+      },
+      "addInvoiceTitle": "Ajouter un chiffre de facture",
+      "editInvoiceTitle": "Modifier le chiffre de facture",
+      "invoiceLead": "Pour les chiffres imprimés sur une facture et non collectés automatiquement (hébergement web, mail).",
+      "emptyInvoices": "Aucun chiffre de facture saisi.",
+      "kinds": {
+        "offset": "Compensation",
+        "renewable": "Électricité renouvelable",
+        "heat": "Chaleur récupérée",
+        "other": "Autre"
+      },
+      "addActionTitle": "Ajouter une action de fournisseur",
+      "editActionTitle": "Modifier l'action",
+      "emptyActions": "Aucune action enregistrée.",
+      "allKinds": "Tous les types",
+      "categories": {
+        "compute": "Serveurs",
+        "storage": "Stockage",
+        "network": "Réseau",
+        "ai": "Intelligence artificielle",
+        "suite": "kSuite (mails, Drive)",
+        "reported": "Autre chiffre du fournisseur"
+      },
+      "errors": {
+        "http": "Le fournisseur a répondu avec le statut {status}.",
+        "timeout": "Le fournisseur n'a pas répondu à temps.",
+        "unknown": "La collecte a échoué, le détail est dans le suivi des erreurs."
+      },
+      "addMilestoneTitle": "Ajouter une date repère",
+      "editMilestoneTitle": "Modifier la date repère",
+      "emptyMilestones": "Aucune date repère enregistrée.",
+      "translations": "Autres langues"
     }
   },
   "legalNotice": {
@@ -1467,7 +1629,8 @@
         "id": "logs",
         "title": "Navigation et statistiques",
         "paragraphs": [
-          "Nous mesurons l'audience du site uniquement à partir de nos journaux serveur. Il n'y a aucun traceur dans votre navigateur, aucun cookie de suivi et aucun fingerprinting.",
+          "Nous mesurons l'audience du site uniquement depuis nos serveurs. Il n'y a aucun traceur dans votre navigateur ni cookie de suivi.",
+          "Pour compter les visites, nos serveurs transforment l'adresse IP et le navigateur en une empreinte chiffrée qui change chaque jour, effacée au bout de 3 jours. Seuls des totaux sont conservés, en séparant les personnes des robots.",
           "Pour suivre le trafic et protéger le site contre les robots et les abus, nos serveurs journalisent chaque requête (adresse IP, page demandée, navigateur, date) pendant 14 jours, avec le pays et l'opérateur réseau déduits de l'adresse IP. Les chiffres globaux tirés de ces journaux ne contiennent aucune adresse IP."
         ]
       },
@@ -1540,7 +1703,13 @@
         "id": "today",
         "title": "L'IA dans le code",
         "paragraphs": ["L'IA nous assiste sur les tâches suivantes, et une personne relit le résultat à chaque fois."],
-        "items": ["Code source : assistance ponctuelle sur le code lui-même.", "Revue de code.", "Traduction.", "Revue de sécurité de notre code source."]
+        "items": [
+          "Code source : assistance ponctuelle sur le code lui-même.",
+          "Commentaires du code.",
+          "Revue de code.",
+          "Traduction.",
+          "Revue de sécurité de notre code source."
+        ]
       },
       {
         "id": "watch",
@@ -1584,5 +1753,141 @@
     "empty": "Aucune actualité pour le moment, revenez bientôt.",
     "unavailable": "Les actualités n'ont pas pu être chargées. Réessayez dans un instant.",
     "previewNotice": "Aperçu : cet article n'est pas encore publié, seules les personnes ayant accès au dashboard peuvent le voir."
+  },
+  "financePage": {
+    "eyebrow": "Transparence",
+    "title": "Finances",
+    "lead": "Chaque euro, à découvert : toutes les entrées et dépenses de l'association."
+  },
+  "ecology": {
+    "eyebrow": "Transparence",
+    "title": "Écologie",
+    "lead": "L'empreinte carbone estimée de nos serveurs, de notre réseau, de kSuite et de nos usages d'IA, mois par mois.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "Aucune donnée pour le moment.",
+    "unavailable": "Le bilan est momentanément indisponible, réessayez dans quelques instants.",
+    "chart": {
+      "title": "Émissions dans le temps",
+      "label": "Histogramme des émissions sur la période choisie.",
+      "view": "Vue",
+      "compare": "Avec et sans actions",
+      "providers": "Par fournisseur",
+      "measure": "Mesure affichée"
+    },
+    "table": {
+      "title": "Historique mensuel",
+      "month": "Mois",
+      "total": "Total",
+      "provider": "Fournisseur",
+      "compensated": "Compensé",
+      "share": "Part du total",
+      "change": "Écart avec le mois précédent",
+      "download": "Télécharger en CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "Comment nous calculons",
+        "body": "Nous relevons les heures de serveur et de load balancer, le stockage, le trafic réseau et les tokens d'IA, puis nous les convertissons avec des facteurs d'émission. Quand un prestataire fournit son propre chiffre (facture, rapport), nous le reprenons."
+      },
+      "limits": {
+        "title": "Une estimation",
+        "body": "Plusieurs facteurs sont encore provisoires, surtout pour l'IA. Les chiffres donnent un ordre de grandeur et seront affinés."
+      },
+      "excluded": {
+        "title": "Ce qui n'est pas compté",
+        "body": "Les ordinateurs de l'équipe, Discord, GitHub et les appareils des visiteur·ses ne sont pas inclus."
+      },
+      "offsets": {
+        "title": "Avec ou sans actions",
+        "body": "Compenser ne supprime pas les émissions : le chiffre sans les actions reste notre empreinte, et nous ne nous présentons pas comme neutres en carbone. L'électricité renouvelable et la chaleur récupérée ne sont pas déduites, pour ne pas les compter deux fois."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Sans les actions",
+      "net": "Avec les actions"
+    },
+    "breakdown": {
+      "title": "Bilan {year} en un coup d'œil",
+      "deducted": "Déduit par les compensations",
+      "byCategory": "Par type d'usage",
+      "byProvider": "Par fournisseur",
+      "hours": "Heures d'instance en {year} : {value}",
+      "month": "Mois en cours : {gross} sans les actions, {net} avec, {hours} heures d'instance."
+    },
+    "detail": {
+      "title": "Détail d'un mois",
+      "emissions": "Émissions par fournisseur",
+      "usage": "Consommation par fournisseur",
+      "categories": "Émissions par type d'usage"
+    },
+    "usage": {
+      "instanceHours": "Heures d'instance",
+      "vcpuHours": "Heures vCPU",
+      "ramGbHours": "Go de RAM × heures",
+      "storageTbMonths": "Stockage (To × mois)",
+      "inputTokens": "Tokens en entrée",
+      "cachedTokens": "Tokens en cache",
+      "outputTokens": "Tokens en sortie",
+      "loadBalancerHours": "Heures de load balancer",
+      "driveTbMonths": "Drive kSuite (To × mois)",
+      "networkGb": "Trafic réseau (Go)"
+    },
+    "categories": {
+      "compute": "Serveurs",
+      "storage": "Stockage",
+      "network": "Réseau",
+      "ai": "Intelligence artificielle",
+      "suite": "kSuite (mails, Drive)",
+      "reported": "Autre chiffre du fournisseur"
+    },
+    "compare": {
+      "title": "Comparer deux mois",
+      "first": "Premier mois",
+      "second": "Second mois",
+      "measure": "Mesure",
+      "change": "Évolution"
+    },
+    "actions": {
+      "title": "Les actions de nos fournisseurs",
+      "lead": "Ce qu'ils annoncent, avec la source. Seules les compensations chiffrées sont déduites.",
+      "deducted": "Compensation de {percent} %, déduite",
+      "notDeducted": "Non déduite du calcul",
+      "source": "Voir la source",
+      "since": "Depuis le {from}",
+      "period": "Du {from} au {to}",
+      "ended": "Terminée",
+      "upcoming": "À venir"
+    },
+    "visits": {
+      "title": "Émissions et visites",
+      "view": "Vue",
+      "totals": "Total",
+      "intensity": "Par visite",
+      "emissions": "Émissions (kgCO₂e)",
+      "grams": "{value} gCO₂e par visite",
+      "label": "Évolution des émissions par rapport aux visites de nos sites.",
+      "dates": "Dates repères",
+      "empty": "Aucune visite mesurée pour le moment.",
+      "note": "Un·e visiteur·se compte une fois par jour et par site. Le comptage se fait sur nos serveurs, sans traceur. Le chiffre par visite rapporte toute notre empreinte (IA et kSuite comprises) aux visites, il sert à suivre une tendance.",
+      "real": "Visiteur·ses réel·les",
+      "all": "Réel·les et robots"
+    },
+    "period": {
+      "from": "Du",
+      "to": "au",
+      "step": "Intervalle",
+      "week": "Semaine",
+      "month": "Mois",
+      "weekOf": "Semaine du {date}",
+      "invalid": "La date de début doit précéder la date de fin."
+    }
   }
 }

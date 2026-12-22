@@ -37,3 +37,28 @@ export type PaymentMethodValue = (typeof PAYMENT_METHODS)[number];
 export type FinanceProjectValue = (typeof FINANCE_PROJECTS)[number];
 export type ReimbursementStatusValue = (typeof REIMBURSEMENT_STATUSES)[number];
 export type ForeignCurrencyValue = (typeof FOREIGN_CURRENCIES)[number];
+
+export const CARBON_SOURCES = ["infomaniak", "exoscale", "ovh", "hetzner", "bunny", "anthropic"] as const;
+/** `co2_g` is a figure the provider computed itself, the other metrics are raw quantities that need a factor. */
+export const CARBON_METRICS = [
+  "vcpu_hour",
+  "ram_gb_hour",
+  "storage_gb_hour",
+  "llm_input_token",
+  "llm_cached_token",
+  "llm_output_token",
+  "co2_g",
+  "instance_hour",
+  "load_balancer_hour",
+  "network_gb",
+  "drive_gb_hour",
+] as const;
+/** Kind of use shown to readers. `suite` is kSuite (mail, drive), `reported` a provider figure that names none. */
+export const CARBON_CATEGORIES = ["compute", "storage", "network", "ai", "suite", "reported"] as const;
+export type CarbonCategoryValue = (typeof CARBON_CATEGORIES)[number];
+export type CarbonSourceValue = (typeof CARBON_SOURCES)[number];
+export type CarbonMetricValue = (typeof CARBON_METRICS)[number];
+
+/** Only an offset is deducted: renewable power and heat reuse are already in the factors or cannot be quantified. */
+export const CARBON_ACTION_KINDS = ["offset", "renewable", "heat", "other"] as const;
+export type CarbonActionKindValue = (typeof CARBON_ACTION_KINDS)[number];

@@ -17,7 +17,7 @@ export const LOCALE_CATALOG = {
   es: { name: "Español", code: "ES", country: "ES", tag: "es-ES" },
   de: { name: "Deutsch", code: "DE", country: "DE", tag: "de-DE" },
   it: { name: "Italiano", code: "IT", country: "IT", tag: "it-IT" },
-  pt: { name: "Português", code: "PT", country: "PT", tag: "pt-PT" },
+  pt: { name: "Português", code: "PT", country: "BR", tag: "pt-BR" },
   nl: { name: "Nederlands", code: "NL", country: "NL", tag: "nl-NL" },
   pl: { name: "Polski", code: "PL", country: "PL", tag: "pl-PL" },
   cs: { name: "Čeština", code: "CS", country: "CZ", tag: "cs-CZ" },
@@ -39,9 +39,11 @@ export const LOCALE_CATALOG = {
   id: { name: "Bahasa Indonesia", code: "ID", country: "ID", tag: "id-ID" },
   vi: { name: "Tiếng Việt", code: "VI", country: "VN", tag: "vi-VN" },
   th: { name: "ไทย", code: "TH", country: "TH", tag: "th-TH" },
-  zh: { name: "中文", code: "ZH", country: "CN", tag: "zh-CN" },
+  zh: { name: "简体中文", code: "ZH", country: "CN", tag: "zh-CN" },
   ja: { name: "日本語", code: "JA", country: "JP", tag: "ja-JP" },
   ko: { name: "한국어", code: "KO", country: "KR", tag: "ko-KR" },
+  fil: { name: "Filipino", code: "FIL", country: "PH", tag: "fil-PH" },
+  "zh-TW": { name: "繁體中文", code: "TW", country: "TW", tag: "zh-TW" },
 } as const satisfies Record<string, LocaleInfo>;
 
 export type CatalogLocale = keyof typeof LOCALE_CATALOG;

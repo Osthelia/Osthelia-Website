@@ -42,7 +42,7 @@ export default async function TeamPage({ params }: Props) {
             </h2>
             <div className="grid-3">
               {members.map((member) => {
-                const bio = member.bio?.[locale as AppLocale];
+                const bio = t.has(`bios.${member.id}`) ? t(`bios.${member.id}`) : null;
                 const socials = Object.entries(member.socials) as [SocialKey, string][];
                 return (
                   <article className="card team-card" key={member.id}>

@@ -1,0 +1,1887 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, asosiasi nirlaba independen di balik GC Stats dan GC Scouting: esport yang lebih baik, dibangun bersama komunitasnya."
+  },
+  "common": {
+    "skipToContent": "Lompat ke konten",
+    "brandHome": "Osthelia, kembali ke beranda",
+    "support": "Dukung kami",
+    "supportShort": "Dukung",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "mainNav": "Navigasi utama",
+    "mobileNav": "Navigasi seluler",
+    "language": "Bahasa",
+    "languageSearch": "Cari bahasa...",
+    "languageEmpty": "Bahasa tidak ditemukan.",
+    "loading": "Memuat",
+    "login": "Masuk"
+  },
+  "nav": {
+    "projects": "Proyek",
+    "team": "Tim",
+    "transparency": "Transparansi",
+    "recruitment": "Rekrutmen",
+    "news": "Berita"
+  },
+  "hero": {
+    "titleBefore": "Untuk esport yang lebih baik, ",
+    "titleAccent": "dibangun bersama komunitasnya",
+    "titleAfter": ".",
+    "lead": "Osthelia adalah inisiatif independen yang membangun alternatif yang lebih adil, lebih etis, dan lebih inklusif untuk esport: gratis, mudah digunakan, dan terbuka untuk semua.",
+    "ctaProjects": "Jelajahi proyek kami",
+    "ctaSupport": "Dukung kami"
+  },
+  "about": {
+    "eyebrow": "Asosiasi",
+    "title": "Semuanya berawal dari rasa frustrasi.",
+    "lead": "Osthelia tumbuh dari GC Stats, proyek yang lahir dari rasa frustrasi dan menjadi jauh lebih besar dari rencana.",
+    "p1": "Semuanya bermula dari sebuah pengamatan: platform yang ada sudah berhenti meliput turnamen Game Changers di tier 2, tier 3, dan di bawahnya. Tidak ada skor, tidak ada statistik, dan tim bermain tanpa meninggalkan jejak.",
+    "p2": "GC Stats lahir untuk mengisi celah itu, dengan tiga komitmen: data publik, proyek yang berkembang bersama komunitas, dan tidak ada turnamen yang terlewat, apa pun ukuran atau levelnya.",
+    "teamLink": "Kenali tim kami",
+    "stats": {
+      "projects": "Proyek diterbitkan",
+      "second": "Sponsor",
+      "third": "Anggota"
+    },
+    "p3": "Setelah GC Stats tayang, muncul satu pertanyaan: kalau kami bisa memperbaiki ini, apa lagi yang bisa kami perbaiki? Kami terbiasa menemukan apa yang salah di esport, lalu mengusulkan solusi nyata alih-alih sekadar mengeluh.",
+    "p4": "GC Scouting adalah langkah alami berikutnya: platform yang membantu pemain menemukan tim, dan tim menemukan pemain, dengan dukungan data GC Stats. Setiap alat menjawab kebutuhan nyata, yang diamati dan dikerjakan bersama orang-orang yang bersangkutan, bukan hanya oleh kami. Dan semuanya tetap gratis serta terbuka untuk semua."
+  },
+  "values": {
+    "eyebrow": "Nilai kami",
+    "title": "Nilai dasar, yang terlalu sering dilupakan.",
+    "lead": "Hal yang memandu setiap pilihan kami, dari prototipe pertama hingga baris kode terakhir.",
+    "items": {
+      "inclusion": {
+        "title": "Inklusi",
+        "body": "Gender, etnis, orientasi seksual, atau disabilitas Anda bukan urusan siapa pun selain Anda. Tidak seorang pun perlu bertanya-tanya apakah mereka diterima di sini."
+      },
+      "ethics": {
+        "title": "Etika",
+        "body": "Kami tidak akan berpura-pura bahwa drama tanpa henti, platform taruhan, dan komunitas yang dibangun untuk mengeruk uang adalah hal yang wajar. Tidak semua yang berhasil layak dibangun."
+      },
+      "equity": {
+        "title": "Kesetaraan",
+        "body": "Bertanding, belajar, dan menjadi bagian dari komunitas seharusnya tidak bergantung pada isi dompet. Tidak semua hal pantas diletakkan di balik paywall."
+      },
+      "transparency": {
+        "title": "Transparansi",
+        "body": "Tim, keuangan, dan pilihan kami bersifat publik. Anda tahu siapa yang membangun Osthelia dan ke mana setiap euro pergi."
+      },
+      "ecology": {
+        "title": "Ekologi",
+        "body": "Dunia digital juga membebani planet. Karena itu kami memilih penyedia hosting yang berkomitmen mengurangi dampak iklimnya."
+      },
+      "privacy": {
+        "title": "Privasi",
+        "body": "Kami hanya mengumpulkan yang diperlukan, tanpa pelacakan iklan dan tanpa menjual ulang data. Informasi Anda dipakai untuk menjalankan layanan, tidak untuk hal lain."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Proyek kami",
+    "title": "Alat, satu proyek demi satu proyek.",
+    "lead": "Osthelia bukan satu proyek saja, melainkan segala yang berputar di sekitarnya: alat dan ruang yang dibangun satu per satu untuk menjadi esport yang benar-benar ingin kami lihat.",
+    "tags": {
+      "gcstats": "Statistik dan liputan",
+      "gcscouting": "Scouting"
+    },
+    "previewAlt": "Pratinjau situs web {name}",
+    "logoAlt": "Logo {name}",
+    "linksLabel": "Tautan {name}",
+    "discover": "Jelajahi {name}",
+    "links": {
+      "website": "Situs web",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Meliput turnamen Valorant Game Changers: skor, statistik, dan cerita yang layak mendapat lebih banyak perhatian.",
+      "gcscouting": "Platform scouting untuk Game Changers: pasang iklan, cari, dan cek riwayat, didukung oleh GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "Platform yang meliput Valorant Game Changers secara lengkap: hasil, statistik, alat untuk menghasilkannya dengan baik, dan data yang terbuka untuk semua.",
+        "visit": "Kunjungi gc-stats.app",
+        "write": "Tulis pesan ke tim",
+        "seeData": "Lihat data terbuka",
+        "factsLabel": "GC Stats dalam beberapa angka",
+        "facts": {
+          "coverage": "turnamen resmi terpantau",
+          "languages": "bahasa di situs web",
+          "datasets": "himpunan data terbuka",
+          "widgets": "widget untuk siaran"
+        },
+        "tocLabel": "Isi halaman",
+        "toc": {
+          "mission": "Alasannya",
+          "platform": "Platform",
+          "v2": "V2",
+          "tools": "Alat internal kami",
+          "data": "Data terbuka",
+          "impact": "Mendengarkan",
+          "principles": "Komitmen kami",
+          "next": "Selanjutnya",
+          "roadmap": "Peta jalan 2027"
+        },
+        "missionEyebrow": "Alasannya",
+        "missionTitle": "Game Changers layak diikuti, apa pun tiernya.",
+        "missionLead": "GC Stats berawal dari rasa frustrasi yang sederhana, dan dari proyek inilah Osthelia tumbuh.",
+        "missionBody": "Turnamen Game Changers terlalu jarang diliput. Hasil datang terlambat, kualifikasi terbuka sering terlewat, dan yang tersedia tercecer serta tidak lengkap. Menyiapkan cast atau mempelajari lawan berarti menyusun semuanya secara manual.",
+        "missionBody2": "Jawaban kami adalah memantau setiap turnamen resmi, dari acara terbesar hingga kualifikasi terbuka terkecil, dan mengumpulkan semuanya di satu tempat, secara gratis. Tidak boleh ada pertandingan, tim, atau pemain yang terlewat.",
+        "platformEyebrow": "Platform",
+        "platformTitle": "Apa yang ada di GC Stats.",
+        "platformLead": "Jauh lebih dari sekadar papan skor.",
+        "platform": {
+          "stats": {
+            "title": "Pertandingan dan statistik",
+            "body": "Papan skor, ronde, clutch, performa per peta, dan GCS Rating milik kami: 1.00 adalah level rata-rata untuk peran yang sama."
+          },
+          "brackets": {
+            "title": "Bagan dan klasemen",
+            "body": "Bagan pohon, grup, dan ronde Swiss dengan aturan kualifikasi serta tiebreaker, dihasilkan oleh mesin kami sendiri."
+          },
+          "profiles": {
+            "title": "Tim, pemain, dan staf",
+            "body": "Roster beserta riwayatnya, pencapaian, organisasi, dan kredit produksi untuk orang-orang di balik siaran."
+          },
+          "calendar": {
+            "title": "Kalender dan pick'em",
+            "body": "Kalender yang bisa Anda langgani, per tim atau turnamen, serta prediksi yang bisa dibagikan dengan grup."
+          },
+          "news": {
+            "title": "Berita dan forum",
+            "body": "Media dan penulis independen menerbitkan tulisan bersama kami, dengan kebebasan editorial penuh dan dalam bahasa mereka sendiri."
+          },
+          "widgets": {
+            "title": "Widget",
+            "body": "Head to head, heatmap posisi, dan bagan, siap dipasang di OBS."
+          },
+          "bots": {
+            "title": "Discord dan Twitch",
+            "body": "Bot Discord mengikuti pertandingan di server Anda. Bot Twitch menyusul."
+          }
+        },
+        "v2Eyebrow": "V2",
+        "v2Title": "Kami membangun ulang semuanya agar bisa melangkah lebih jauh.",
+        "v2Lead": "Lebih jelas, lebih cepat, dan dirancang pertama-tama untuk penggunanya.",
+        "v2Body": "V2 dimulai lagi dari fondasi dengan tiga prioritas: Anda memahami yang Anda baca, halaman dimuat cepat, dan setiap alur terasa nyaman. V2 juga siap menampung game lain, dimulai dengan League of Legends.",
+        "compareCaption": "Apa yang berubah antara V1 dan V2",
+        "compare": {
+          "topic": "Bidang",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "Situs web",
+              "before": "Laravel dan API Rust terpisah",
+              "after": "Next.js dan TypeScript, dalam satu proyek"
+            },
+            "database": {
+              "topic": "Basis data",
+              "before": "MySQL dan MariaDB",
+              "after": "PostgreSQL, dengan model yang dibangun ulang berdasarkan keikutsertaan turnamen"
+            },
+            "api": {
+              "topic": "API",
+              "before": "Terdokumentasi, dengan kunci yang diterbitkan staf",
+              "after": "Kunci publik swalayan, beberapa versi, dan webhook"
+            },
+            "brackets": {
+              "topic": "Bagan",
+              "before": "Tertanam di situs web",
+              "after": "Mesin mandiri, dipublikasikan dan dapat dipakai ulang"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "Situs web terpisah",
+              "after": "Menyatu dengan situs web, dengan pencarian, filter, dan ekspor"
+            },
+            "clarity": {
+              "topic": "Kejelasan",
+              "before": "Informasi yang kadang sulit ditemukan",
+              "after": "Halaman yang lebih tertata, hal penting langsung terlihat"
+            },
+            "speed": {
+              "topic": "Kecepatan",
+              "before": "Halaman berat yang bisa membuat Anda menunggu",
+              "after": "Situs web yang jauh lebih cepat"
+            },
+            "ux": {
+              "topic": "Pengalaman",
+              "before": "Menampilkan data menjadi prioritas",
+              "after": "Perhatian nyata pada UX, di ponsel maupun komputer"
+            }
+          }
+        },
+        "timelineTitle": "Dan sejak itu kami tidak berhenti",
+        "timeline": {
+          "foundations": {
+            "date": "Oktober 2026",
+            "title": "Fondasi V2",
+            "body": "Impor dan ekspor Liquipedia, empat bahasa tambahan, dan mesin bagan dipindahkan ke paketnya sendiri."
+          },
+          "open": {
+            "date": "Akhir Oktober 2026",
+            "title": "Membuka data",
+            "body": "Portal OpenData kembali, kini menyatu dengan situs web, dengan kunci publik swalayan dan webhook untuk mitra."
+          },
+          "tools": {
+            "date": "November 2026",
+            "title": "Alat pemantauan",
+            "body": "GCS Rating, bot Discord, pemantauan roster, dan pelacakan permintaan ke tim."
+          },
+          "broadcast": {
+            "date": "Desember 2026",
+            "title": "Siaran",
+            "body": "Widget bagan dan gambar game yang disajikan oleh CDN kami sendiri."
+          }
+        },
+        "toolsEyebrow": "Alat internal kami",
+        "toolsTitle": "Yang kami bangun agar bekerja lebih baik.",
+        "toolsLead": "Meliput seluruh scene dengan tim kecil hanya bisa dilakukan jika tugas berulang punya alat yang tepat. Keputusan tetap di tangan manusia.",
+        "needLabel": "Kebutuhannya",
+        "watch": {
+          "tag": "Pemantauan roster",
+          "title": "Roster Watch: tidak ada lagi perubahan tim yang terlewat.",
+          "need": "Pemain datang dan pergi diumumkan di X, tersebar di puluhan akun dan beberapa bahasa. Membaca semuanya secara manual tidak mungkin bertahan lama.",
+          "note": "Tidak ada yang diubah secara otomatis: AI menandai, lalu seseorang memeriksa dan menyunting halaman.",
+          "aiLink": "Cara kami memakai AI",
+          "steps": {
+            "collect": {
+              "title": "Kumpulkan",
+              "body": "Sekali sehari, kami mengambil tweet baru dari akun tim yang dipantau."
+            },
+            "filter": {
+              "title": "Penyortiran berbasis aturan",
+              "body": "Game lain, promosi, dan gangguan yang jelas disisihkan tanpa memanggil AI apa pun."
+            },
+            "classify": {
+              "title": "Penyortiran AI",
+              "body": "Sisanya dibagi ke tiga tumpukan: roster, perlu dicek, atau di luar topik, beserta orang yang disebut."
+            },
+            "translate": {
+              "title": "Terjemahan",
+              "body": "Tweet yang perlu ditinjau diterjemahkan ke bahasa Inggris bila perlu."
+            },
+            "review": {
+              "title": "Validasi manusia",
+              "body": "Staf menelusuri kartu, memperbarui halaman, atau mengoreksi penyortiran."
+            },
+            "publish": {
+              "title": "Penyebaran",
+              "body": "Perubahan yang divalidasi dikirim lewat webhook ke mitra dan kanal Discord yang berlangganan."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests: komunitas memperbaiki, staf memeriksa.",
+          "need": "Yang pertama kali menemukan kesalahan adalah pemain, tim, dan penggemar. Mereka butuh sesuatu yang lebih baik daripada pesan yang tenggelam di Discord.",
+          "note": "Setiap butir dinilai sendiri: perbaikan yang bagus tidak hilang hanya karena yang lain ditolak.",
+          "steps": {
+            "suggest": {
+              "title": "Usulkan",
+              "body": "Dari halaman tim atau pemain, pengguna yang sudah masuk mengusulkan perubahan: profil, media sosial, roster, logo, atau foto."
+            },
+            "diff": {
+              "title": "Bandingkan",
+              "body": "Permintaan disimpan sebagai versi sebelum dan sesudah. Belum ada yang berubah di situs web."
+            },
+            "review": {
+              "title": "Tinjau",
+              "body": "Staf menyetujui atau menolak butir demi butir, dan bisa berdiskusi dengan pengusul dalam utas khusus."
+            },
+            "apply": {
+              "title": "Terapkan",
+              "body": "Yang disetujui diterapkan, dan pengusul memantau status permintaan dari akunnya."
+            }
+          }
+        },
+        "requests": {
+          "tag": "Permintaan ke tim",
+          "title": "Team Requests: dapatkan informasi dari sumbernya.",
+          "need": "Logo yang hilang atau roster yang meragukan sering bisa diselesaikan dengan mengirim pesan ke tim, asalkan Anda tahu harus menghubungi siapa dan tidak melakukannya dua kali.",
+          "note": "Permintaan yang tertunda dan selesai dibagikan, agar satu tim tidak dihubungi oleh beberapa orang.",
+          "steps": {
+            "suggest": {
+              "title": "Temukan",
+              "body": "Alat ini menyarankan tim yang baru-baru ini bermain dan belum dihubungi."
+            },
+            "check": {
+              "title": "Periksa",
+              "body": "Logo, media sosial, roster, dan orang yang pernah bermain tanpa tercantum di dalamnya."
+            },
+            "message": {
+              "title": "Tulis",
+              "body": "Pesan disiapkan dari poin yang perlu dikonfirmasi, beserta roster saat ini."
+            },
+            "track": {
+              "title": "Tindak lanjuti",
+              "body": "Permintaan tetap tertunda sampai ditangani."
+            }
+          }
+        },
+        "othersTitle": "Juga sedang dikerjakan",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Riot hanya menyimpan pertandingan selama tiga bulan di luar sirkuit esport. Relay kami menyimpannya, dan menyambung kembali pertandingan yang diulang."
+          },
+          "liquipedia": {
+            "title": "Jembatan Liquipedia",
+            "body": "Impor turnamen dan profil, serta ekspor wikicode, terbuka untuk semua untuk transfer, turnamen, dan pertandingan."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "Mesin kami untuk membuat, memeringkat, dan menampilkan bagan, dipublikasikan di bawah lisensi MIT."
+          },
+          "duplicates": {
+            "title": "Duplikat dan penggabungan",
+            "body": "Temukan dua halaman untuk orang atau tim yang sama dan gabungkan tanpa kehilangan riwayat."
+          }
+        },
+        "dataEyebrow": "Data terbuka",
+        "dataTitle": "Data scene ini juga milik scene.",
+        "dataLead": "Kami ingin siapa pun bisa memeriksa angka kami, memakainya kembali, dan membangun sesuatu dengannya. Ada tiga pintu masuk, tergantung apa yang ingin Anda lakukan.",
+        "available": "Tersedia",
+        "coming": "Segera hadir",
+        "access": {
+          "portal": {
+            "title": "Portal OpenData",
+            "body": "Jelajahi, cari, filter, dan urutkan di peramban, lalu unduh sebagai JSON. Tanpa satu baris kode pun.",
+            "link": "Buka portal"
+          },
+          "api": {
+            "title": "API publik",
+            "body": "Untuk menghubungkan situs web, bot, atau analisis. Akun GC Stats mana pun bisa membuat kunci gratis dalam beberapa detik.",
+            "link": "Baca dokumentasi"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "Ajukan pertanyaan dengan bahasa biasa, atau susun kueri secara manual, lalu dapatkan tabel atau grafiknya. Sedang dibangun ulang."
+          }
+        },
+        "datasetsTitle": "Enam himpunan data di portal",
+        "datasets": {
+          "tournaments": {
+            "title": "Turnamen",
+            "body": "Tanggal, wilayah, kategori, total hadiah, organisasi."
+          },
+          "teams": {
+            "title": "Tim",
+            "body": "Negara, jumlah roster, pertandingan, media sosial."
+          },
+          "players": {
+            "title": "Pemain dan staf",
+            "body": "Negara, tim dan peran saat ini, media sosial."
+          },
+          "matches": {
+            "title": "Pertandingan",
+            "body": "Turnamen, tahap, tim, skor, jadwal."
+          },
+          "maps": {
+            "title": "Peta",
+            "body": "Skor, pemenang, dan ronde per sisi."
+          },
+          "scoreboards": {
+            "title": "Papan skor",
+            "body": "Agent, ACS, ADR, KAST, clutch, multikill."
+          }
+        },
+        "codeTitle": "Satu permintaan sudah cukup",
+        "codeLabel": "Contoh permintaan ke API GC Stats",
+        "webhooksTitle": "Webhook untuk mitra",
+        "webhooksBody": "Alih-alih terus menanyai API, kunci mitra menerima panggilan bertanda tangan saat pertandingan, turnamen, tim, pemain, atau roster berubah. Pengiriman yang gagal akan diulang.",
+        "rulesTitle": "Terbuka, dengan batasan jelas",
+        "rulesBody": "Hanya data yang sudah publik yang dibuka: tanpa akun, kontak, atau kolom pribadi. Penggunaan ulang di platform judi, disinformasi, ujaran kebencian, atau ilegal dilarang keras, dan situs web tetap diprioritaskan saat sangat sibuk.",
+        "impactEyebrow": "Komunitas",
+        "impactTitle": "Berguna, dan mendengarkan komunitas.",
+        "impactLead": "GC Stats melayani orang-orang yang menghidupkan scene, dan dibangun bersama mereka.",
+        "impact": {
+          "casters": {
+            "title": "Caster",
+            "body": "Menyiapkan cast dengan riwayat tim, dan mempercantik siaran dengan widget."
+          },
+          "prep": {
+            "title": "IGL dan pelatih",
+            "body": "Menyiapkan pertandingan: peta yang dimainkan, komposisi, dan kecenderungan lawan."
+          },
+          "teams": {
+            "title": "Tim dan pemain",
+            "body": "Mempelajari lawan, memantau perkembangan, dan mendapat perhatian."
+          },
+          "fans": {
+            "title": "Penggemar",
+            "body": "Mengikuti turnamen, bermain pick'em, dan menerima hasil di Discord."
+          }
+        },
+        "principlesEyebrow": "Komitmen kami",
+        "principlesTitle": "Proyek yang bisa Anda periksa dari dekat.",
+        "principlesLead": "GC Stats adalah proyek komunitas nirlaba. Transparansi adalah bagian dari produk.",
+        "principles": {
+          "code": {
+            "title": "Kode publik",
+            "body": "Kodenya bisa dibaca di GitHub, tempat siapa pun dapat melaporkan bug atau menyarankan perbaikan. Penggunaannya tetap diatur oleh lisensi kami."
+          },
+          "hosting": {
+            "title": "Dihosting di Swiss",
+            "body": "Server dan basis data di Infomaniak, cadangan terenkripsi di Exoscale."
+          },
+          "privacy": {
+            "title": "Tanpa iklan, tanpa pelacak",
+            "body": "Tidak ada penjualan data, tidak ada cookie pelacak, dan hanya yang dibutuhkan situs web agar berfungsi."
+          },
+          "money": {
+            "title": "Keuangan dipublikasikan",
+            "body": "Pengeluaran dan pemasukan bisa dilihat di halaman Transparansi."
+          }
+        },
+        "transparencyLink": "Lihat halaman Transparansi GC Stats",
+        "githubLink": "Lihat kode di GitHub",
+        "nextEyebrow": "Selanjutnya",
+        "nextTitle": "V2 bukan garis akhir.",
+        "nextLead": "Kami ingin GC Stats terus berkembang, dan menyempurnakannya bersama para penggunanya.",
+        "nextBody": "Fitur baru didiskusikan dan dipungut suara oleh staf, dengan mempertimbangkan masukan yang kami terima. Untuk keputusan besar, atau saat ragu, kami mengadakan jajak pendapat komunitas di Discord atau di X.",
+        "joinTitle": "Ingin ikut serta?",
+        "join": {
+          "fix": {
+            "title": "Perbaiki halaman",
+            "body": "Tombol “Sarankan suntingan” ada di setiap halaman tim dan pemain."
+          },
+          "publish": {
+            "title": "Terbitkan artikel Anda",
+            "body": "Media dan penulis independen bisa bergabung dengan bagian berita."
+          },
+          "build": {
+            "title": "Bangun dengan data kami",
+            "body": "Buat kunci publik, atau minta kunci mitra untuk mendapatkan webhook."
+          },
+          "contribute": {
+            "title": "Berkontribusi pada kode",
+            "body": "Laporkan, sarankan, atau buka pull request di repositori kami."
+          }
+        },
+        "ctaTitle": "Periksa datanya sendiri.",
+        "ctaBody": "Ada yang salah, kurang, atau punya ide? Tulis pesan kepada kami.",
+        "listenTitle": "Butuh sesuatu? Kami siap membantu.",
+        "listenBody": "Para caster pernah meminta fitur baru kepada kami, begitu juga organisasi, lalu kami membangun dan merilisnya. Jika ada yang kurang untuk menyiapkan pertandingan, memproduksi siaran, atau menjalankan turnamen Anda, beri tahu kami: kami bisa membuatnya.",
+        "listenLink": "Bicarakan di Discord",
+        "roadmapEyebrow": "Peta jalan 2027",
+        "roadmapTitle": "Yang kami siapkan untuk 2027.",
+        "roadmapLead": "Rencana kerja kami untuk tahun ini. Urutan dan isinya bisa berubah sesuai masukan Anda.",
+        "planned": "Direncanakan",
+        "studying": "Sedang dikaji",
+        "roadmap": {
+          "explorer": {
+            "title": "Data Explorer kembali",
+            "body": "Cara sederhana untuk memakai data kami."
+          },
+          "lol": {
+            "title": "Ekspansi ke League of Legends",
+            "body": "Membawa GC Stats ke game kedua."
+          },
+          "widgets": {
+            "title": "Lebih banyak widget",
+            "body": "Veto, hasil pertandingan, overlay dalam game, dan lainnya."
+          },
+          "twitch": {
+            "title": "Bot Twitch",
+            "body": "Tampilkan pertandingan Anda berikutnya, tim Anda saat ini, dan lainnya, langsung di chat."
+          },
+          "vods": {
+            "title": "Pusat VOD",
+            "body": "Cari VOD berdasarkan peta, tim, atau turnamen. Bergantung pada kesepakatan dengan penyiar."
+          },
+          "livedata": {
+            "title": "Data langsung",
+            "body": "Ikuti pertandingan selagi dimainkan: skor, ronde, kill, dan ekonomi, secara langsung."
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "Platform scouting untuk Valorant Game Changers: pemain menemukan tim, tim menemukan pemain.",
+        "aboutEyebrow": "Proyek",
+        "aboutTitle": "Menemukan tim seharusnya tidak bergantung pada keberuntungan.",
+        "aboutBody": "GC Scouting adalah platform tempat pemain dan tim Game Changers memasang iklan tentang apa yang mereka cari: tim (LFT), pemain (LFP), anggota staf (LFS), atau organisasi (LFO). Semuanya berada di satu tempat, tidak lagi tercecer di server Discord dan media sosial.",
+        "aboutBody2": "Ini kelanjutan alami dari GC Stats: data turnamen sudah memberi gambaran jelas tentang siapa bermain di mana, dan GC Scouting mengubahnya menjadi cara untuk menghubungkan orang. Tidak lebih dari yang dibutuhkan: dua halaman publik dan satu formulir iklan.",
+        "goalEyebrow": "Tujuan kami",
+        "goalTitle": "Membuat scene lebih mudah dimasuki.",
+        "goalBody": "Tujuan kami adalah memberi setiap pemain dan tim Game Changers cara sederhana untuk ditemukan. Menulis iklan hanya butuh semenit, dan siapa pun yang mencari profil yang tepat bisa membaca, mengurutkan, dan memfilternya.",
+        "goalBody2": "Iklan menampilkan detail yang penting: rank, peran, agent, bahasa, wilayah, dan ketersediaan. Filter sepenuhnya bisa disesuaikan dan diingat di kunjungan berikutnya, jadi Anda hanya melihat yang relevan bagi Anda.",
+        "goalBody3": "Iklan kedaluwarsa setelah 10 hari, sehingga daftar selalu mencerminkan orang yang benar-benar sedang mencari, bukan tawaran yang sudah lama terisi.",
+        "objectivesEyebrow": "Sasaran",
+        "objectivesTitle": "Yang kami upayakan, iklan demi iklan.",
+        "objectives": {
+          "simple": {
+            "title": "Tetap sederhana",
+            "body": "Beberapa halaman dan satu formulir. Tanpa labirin akun, tanpa fitur yang menghalangi pencarian seseorang."
+          },
+          "reliable": {
+            "title": "Profil tepercaya",
+            "body": "Profil terverifikasi dan data dari GC Stats, sehingga apa yang Anda baca tentang seorang pemain benar adanya."
+          },
+          "free": {
+            "title": "Tetap gratis",
+            "body": "Gratis untuk semua, tanpa penempatan berbayar dan tanpa pemeringkatan iklan berdasarkan uang."
+          },
+          "community": {
+            "title": "Mendengarkan scene",
+            "body": "Dibangun bersama pemain dan tim yang bersangkutan, dan disempurnakan berkat masukan mereka."
+          }
+        },
+        "featuresEyebrow": "Fitur",
+        "featuresTitle": "Semua untuk menemukan yang cocok.",
+        "featuresBody": "Yang ditawarkan platform saat ini dan yang akan datang.",
+        "features": {
+          "types": {
+            "title": "Empat jenis iklan",
+            "body": "LFT, LFP, LFS, dan LFO, masing-masing dengan kolom yang sesuai."
+          },
+          "filters": {
+            "title": "Filter dan pengurutan",
+            "body": "Wilayah, bahasa, rank, peran, dan lainnya. Filter Anda disimpan di perangkat Anda."
+          },
+          "tierlist": {
+            "title": "Tier list agent",
+            "body": "Pemain menampilkan agent mereka dalam bentuk tier list, terbaca sekilas."
+          },
+          "bot": {
+            "title": "Notifikasi Discord",
+            "body": "Bot memposting iklan baru di server Anda, berdasarkan filter yang Anda pilih."
+          }
+        },
+        "ctaTitle": "Mencari tim atau pemain?",
+        "ctaBody": "Buka situs web untuk memasang atau menelusuri iklan.",
+        "visit": "Kunjungi scouting.gc-stats.app",
+        "join": "Gabung Discord",
+        "reworkTitle": "Perombakan total proyek sedang berlangsung.",
+        "reworkBody": "Kami membangun ulang GC Scouting dari awal. Apa yang Anda lihat di situs saat ini akan berubah, dan beberapa fitur mungkin tidak tersedia atau berperilaku berbeda untuk sementara."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Sponsor kami",
+    "title": "Mereka percaya.",
+    "lead": "Terima kasih kepada orang dan organisasi yang membantu Osthelia tetap gratis dan independen.",
+    "tier": "Mitra",
+    "logoAlt": "Logo {name}",
+    "visit": "Kunjungi situs web {name}",
+    "bandTitle": "Ingin membantu kami tetap independen?",
+    "bandBody": "Kemitraan atau donasi, setiap bantuan membuat kami tidak perlu membebankan biaya kepada komunitas.",
+    "becomePartner": "Jadi mitra",
+    "empty": "Belum ada sponsor. Jadilah yang pertama mendukung Osthelia.",
+    "support": "Dukung kami"
+  },
+  "contact": {
+    "eyebrow": "Kontak",
+    "title": "Mari bangun sesuatu yang lebih baik.",
+    "lead": "Punya ide, ingin membantu, atau sekadar ingin bilang bahwa kami keliru soal sesuatu? Kami masih mempelajari banyak hal, dan memang itu intinya.",
+    "byEmail": "Lewat email",
+    "form": {
+      "name": "Nama",
+      "namePlaceholder": "Nama Anda",
+      "email": "Email",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Subjek",
+      "subjectPlaceholder": "Pilih subjek",
+      "subjects": {
+        "projects": "Proyek kami",
+        "partnership": "Kemitraan",
+        "volunteering": "Kerelawanan",
+        "other": "Permintaan lain"
+      },
+      "message": "Pesan",
+      "messagePlaceholder": "Ceritakan semuanya…",
+      "messageHint": "Minimal 20 karakter.",
+      "required": "Kolom bertanda <star>*</star> wajib diisi. Data Anda hanya dipakai untuk membalas Anda.",
+      "submit": "Kirim pesan",
+      "sending": "Mengirim…",
+      "errorSummary": "{count, plural, other {# kolom perlu diperbaiki}} sebelum mengirim.",
+      "errors": {
+        "name": "Masukkan nama Anda.",
+        "nameTooLong": "Nama Anda maksimal 200 karakter.",
+        "emailRequired": "Masukkan alamat email Anda.",
+        "emailInvalid": "Alamat email tidak valid (mis. name@domain.com).",
+        "emailTooLong": "Alamat email Anda maksimal 320 karakter.",
+        "subject": "Pilih subjek.",
+        "message": "Pesan Anda minimal 20 karakter.",
+        "messageTooLong": "Pesan Anda maksimal 1000 karakter."
+      },
+      "rateLimited": "Terlalu banyak pesan dikirim dalam waktu singkat. Coba lagi beberapa menit lagi.",
+      "sendFailed": "Pesan tidak dapat dikirim. Coba lagi sebentar, atau kirim email langsung kepada kami.",
+      "successTitle": "Pesan terkirim",
+      "successBody": "Terima kasih! Kami akan segera menghubungi Anda.",
+      "another": "Kirim pesan lain",
+      "honeypot": "Biarkan kosong"
+    },
+    "discord": "Discord",
+    "discordValue": "Gabung server kami"
+  },
+  "footer": {
+    "title": "Kaki halaman",
+    "tagline": "Inisiatif independen, dibangun bersama komunitasnya. Untuk esport yang lebih baik.",
+    "association": "Asosiasi",
+    "projects": "Proyek",
+    "information": "Informasi",
+    "social": "Media sosial",
+    "contact": "Kontak",
+    "recruitment": "Rekrutmen / Kontribusi",
+    "legal": "Informasi hukum",
+    "aiUsage": "Penggunaan AI",
+    "privacy": "Privasi",
+    "copyright": "© {year} Osthelia. Untuk esport yang lebih baik.",
+    "support": "Dukung kami",
+    "finance": "Keuangan",
+    "ecology": "Ekologi"
+  },
+  "comingSoon": {
+    "eyebrow": "Segera",
+    "title": "Halaman ini segera hadir.",
+    "body": "Kami sedang membangunnya sebagai bagian dari perombakan situs web.",
+    "back": "Kembali ke beranda"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman ini tidak ada atau sudah dipindahkan."
+  },
+  "support": {
+    "title": "Dukung Osthelia",
+    "lead": "Osthelia tetap gratis dan independen berkat Anda. Pilih platform yang cocok bagi Anda.",
+    "close": "Tutup",
+    "unavailable": "Segera hadir",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Donasi ke organisasi nirlaba, melalui platform yang dibuat untuk asosiasi.",
+      "fee": "Tanpa biaya"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "Donasi sekali atau bulanan, tanpa komitmen.",
+      "fee": "2,90 % + 0,35 €"
+    }
+  },
+  "team": {
+    "eyebrow": "Asosiasi",
+    "title": "Tim",
+    "lead": "Para relawan yang menjaga Osthelia dan proyeknya tetap berjalan, di waktu luang dan karena cinta pada esport.",
+    "categories": {
+      "executive": "Pengurus eksekutif",
+      "communication": "Komunikasi",
+      "editors": "Editor esport"
+    },
+    "roles": {
+      "president": "Presiden",
+      "coPresident": "Wakil presiden bersama",
+      "communityManager": "Manajer komunitas",
+      "valorantEditor": "Editor Valorant",
+      "lolEditor": "Editor LoL"
+    },
+    "socialsOf": "Tautan {name}",
+    "joinTitle": "Ingin bergabung dengan kami?",
+    "joinBody": "Osthelia dibangun oleh komunitasnya. Jika Anda ingin membantu, kemungkinan ada tempat untuk Anda.",
+    "joinCta": "Rekrutmen dan kontribusi",
+    "bios": {
+      "lacy": "Seperti biasa, masih menganggur.",
+      "miraeuw": "Pemain GC yang sedang rehat.\nManajer Valorant untuk TSK.",
+      "mamy-qoqo": "IGL HellySport GC, dan pelatih performa mental di esports."
+    }
+  },
+  "recruitment": {
+    "eyebrow": "Asosiasi",
+    "title": "Rekrutmen",
+    "lead": "Osthelia dijalankan oleh relawan. Jika Anda ingin membantu membangun esport yang kami yakini, kemungkinan ada tempat untuk Anda.",
+    "expectations": {
+      "eyebrow": "Harapan kami",
+      "title": "Tidak perlu CV, yang perlu motivasi.",
+      "lead": "Kami mencari orang yang merasa cocok dengan apa yang kami lakukan, apa pun latar belakangnya.",
+      "items": {
+        "passion": {
+          "title": "Gairah",
+          "body": "Anda bergairah terhadap esport dan ingin berkontribusi."
+        },
+        "values": {
+          "title": "Nilai kami",
+          "body": "Inklusi, etika, kesetaraan, transparansi, ekologi, dan privasi: Anda memegangnya, dan itu tecermin dalam cara Anda bekerja."
+        },
+        "pace": {
+          "title": "Komitmen sesuai ritme Anda",
+          "body": "Semua orang adalah relawan yang punya kehidupan di luar Osthelia. Yang kami minta adalah keandalan dan komunikasi, bukan jumlah jam."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Cara melamar",
+      "title": "Lamaran sederhana, cukup beberapa baris.",
+      "lead": "Gunakan formulir atau Discord, mana saja yang Anda suka. Lamaran spontan selalu diterima.",
+      "steps": {
+        "choose": {
+          "title": "Pilih posisi",
+          "body": "Temukan posisi terbuka di daftar di bawah, atau usulkan peran yang belum tercantum."
+        },
+        "write": {
+          "title": "Perkenalkan diri",
+          "body": "Ceritakan siapa Anda, apa yang memotivasi Anda, dan apa yang ingin Anda bawa. Beberapa baris sudah cukup."
+        },
+        "talk": {
+          "title": "Mari mengobrol",
+          "body": "Kami segera menghubungi Anda untuk mengobrol, lalu memperkenalkan Anda pada tim dan proyek."
+        }
+      },
+      "bandTitle": "Cara menghubungi kami",
+      "bandBody": "Lewat formulir (dikirim ke {email}), atau langsung di server Discord kami.",
+      "mail": "Lamar lewat email",
+      "discord": "Gabung Discord"
+    },
+    "form": {
+      "title": "Lamar",
+      "position": "Posisi",
+      "spontaneous": "Lamaran spontan",
+      "message": "Perkenalkan diri",
+      "messagePlaceholder": "Siapa Anda, apa yang memotivasi Anda, apa yang ingin Anda bawa…",
+      "submit": "Kirim lamaran saya",
+      "sendFailed": "Lamaran tidak dapat dikirim. Coba lagi sebentar, atau tulis kepada kami di {email}.",
+      "successTitle": "Lamaran terkirim",
+      "successBody": "Terima kasih! Kami akan segera menghubungi Anda.",
+      "done": "Tutup",
+      "errors": {
+        "position": "Posisi ini sudah tidak dibuka, pilih posisi lain.",
+        "messageTooLong": "Pesan Anda maksimal {max} karakter."
+      }
+    },
+    "positions": {
+      "eyebrow": "Posisi terbuka",
+      "title": "Yang sedang kami cari saat ini.",
+      "lead": "Posisi di bawah ini sedang dibuka. Tidak ada yang cocok dengan profil Anda? Tetap tulis saja kepada kami.",
+      "empty": "Saat ini tidak ada posisi terbuka, tetapi lamaran spontan tetap diterima.",
+      "unavailable": "Daftar posisi tidak dapat dimuat. Coba lagi sebentar, atau tulis langsung kepada kami.",
+      "readMore": "Baca selengkapnya",
+      "close": "Tutup",
+      "apply": "Lamar",
+      "applyMail": "Lamar lewat email",
+      "applyDiscord": "Lamar di Discord",
+      "areas": {
+        "development": "Pengembangan",
+        "design": "Desain",
+        "communication": "Komunikasi",
+        "editorial": "Penulisan dan liputan",
+        "community": "Komunitas dan moderasi"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Asosiasi",
+    "title": "Transparansi",
+    "lead": "Bagaimana Osthelia dikembangkan, dihosting, dan didanai. Kode, infrastruktur, dan setiap euro bersifat publik.",
+    "dev": {
+      "title": "Pengembangan",
+      "body": "Kode sumber proyek kami terbuka dan tersedia di GitHub. Siapa pun bisa meninjaunya, melaporkan bug, atau menyarankan perbaikan.",
+      "body2": "Keputusan tentang penambahan atau fitur baru diambil oleh tim setelah diskusi dan pemungutan suara, dengan mempertimbangkan masukan komunitas.",
+      "link": "Lihat kode sumber"
+    },
+    "funding": {
+      "title": "Pendanaan",
+      "body": "Osthelia adalah asosiasi nirlaba. Asosiasi ini hidup dari donasi dan dukungan mitra, tanpa iklan dan tanpa menjual ulang data.",
+      "body2": "Pengeluaran hanya digunakan untuk menjalankan proyek: server, nama domain, dan alat."
+    },
+    "data": {
+      "title": "Data yang dikumpulkan",
+      "body": "Kami tidak mengumpulkan data tanpa alasan yang terkait dengan pengoperasian situs. Rincian data pribadi yang kami simpan dijelaskan dalam kebijakan privasi kami."
+    },
+    "hosting": {
+      "eyebrow": "Infrastruktur",
+      "title": "Hosting",
+      "lead": "Sejumlah kecil penyedia menjalankan layanan kami. Berikut siapa yang menghosting apa, tanpa pernah menjual ulang data yang kami kumpulkan.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, email, dan domain",
+        "body": "Penyedia asal Swiss. Menghosting server Public Cloud kami, email kami, berkas internal, dan pengelolaan nama domain kami."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Menyimpan cache berkas statis dan gambar kami di server di seluruh dunia untuk meringankan beban server kami sendiri. CDN ini diatur agar tidak mengumpulkan alamat IP."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Cadangan luar lokasi",
+        "body": "Cadangan terenkripsi harian dari basis data dan berkas kami, disimpan di Swiss. Setiap cadangan tidak bisa diubah selama 30 hari, lalu dihapus."
+      },
+      "why": {
+        "title": "Mengapa Infomaniak dan Swiss",
+        "p1": "Soal privasi, Swiss memiliki kerangka hukum yang melindungi: undang-undang federal perlindungan data mengatur ketat cara data pribadi dikumpulkan dan digunakan, dan negara ini tidak tunduk pada hukum Amerika Serikat maupun undang-undang pengawasan Uni Eropa. Dengan menghosting server, email, dan berkas kami di Infomaniak, data komunitas tetap berada di bawah perlindungan itu, tanpa iklan dan tanpa dijual ulang.",
+        "p2": "Soal ekologi, Infomaniak memasok pusat datanya dengan listrik terbarukan dan memanfaatkan kembali panas server untuk menghangatkan gedung. Penyedia hosting yang mengurangi jejaknya, dan menyatakannya secara terbuka, adalah yang ingin kami dukung.",
+        "noteTitle": "Lacy, presiden Osthelia",
+        "n1": "Infomaniak adalah penyedia hosting Swiss yang memegang sebagian nilai saya: privasi, ekologi, dan rasa hormat kepada pelanggan.",
+        "n2": "Saya sudah memakai kDrive dan VPS mereka, dan dulu pernah memakai NAS mereka. Penting bagi saya agar Osthelia juga berjalan di sana. Saya berusaha menempatkan sebanyak mungkin layanan di sana, dan meskipun beberapa di antaranya sedikit lebih mahal, menurut saya itu sepadan.",
+        "n3": "Saya sama sekali tidak dibayar untuk mengatakan ini, justru sebaliknya: Drive dan email kami bisa gratis di Google atau Microsoft, sementara saya membayar €1.90 per pengguna per bulan di Infomaniak.",
+        "n4": "Saya merasa penting menjelaskan pilihan ini, dan terutama membicarakan Infomaniak: penyedia hosting yang kurang dikenal, tetapi layak dikenal. Terlebih lagi karena kotak surat gratis atau langganan OneDrive bisa dipindahkan ke mereka tanpa benar-benar membayar lebih, dengan layanan yang sama baiknya, tetapi dengan rasa hormat terhadap Anda, privasi Anda, dan planet kita."
+      }
+    },
+    "finance": {
+      "eyebrow": "Keuangan",
+      "title": "Setiap euro, terbuka untuk umum",
+      "lead": "Setiap pemasukan dan pengeluaran dipublikasikan dalam buku kas publik.",
+      "income": "Total pemasukan",
+      "expense": "Total pengeluaran",
+      "balance": "Saldo",
+      "ledger": "Buku mutasi",
+      "unavailable": "Buku kas sementara tidak tersedia, coba lagi sebentar.",
+      "count": "{count, plural, =0 {Tidak ada mutasi} other {# mutasi}}",
+      "period": {
+        "label": "Periode ditampilkan",
+        "months": "{count} bulan terakhir",
+        "all": "Semua"
+      },
+      "pagination": {
+        "label": "Paginasi buku kas",
+        "previous": "Halaman sebelumnya",
+        "next": "Halaman berikutnya",
+        "status": "Halaman {page} dari {total}"
+      },
+      "receipt": "Bukti",
+      "incomeEntry": "Pemasukan:",
+      "expenseEntry": "Pengeluaran:",
+      "categories": {
+        "infrastructure": "Infrastruktur",
+        "software": "Perangkat lunak dan lisensi",
+        "donation": "Donasi"
+      },
+      "from": "Dari {name}",
+      "to": "Ke {name}",
+      "balanceInfo": {
+        "label": "Dibayar dari saldo akun, tidak dihitung dalam total",
+        "text": "Dibayar dari saldo yang sudah diisi di penyedia. Baris ini ditampilkan demi transparansi, tetapi tidak dihitung dalam pengeluaran maupun saldo (pengisian saldonya sudah dihitung)."
+      },
+      "link": "Lihat rincian keuangan",
+      "monthIncome": "Pemasukan pada {month}",
+      "monthExpense": "Pengeluaran pada {month}",
+      "latest": "Mutasi terbaru"
+    },
+    "ecology": {
+      "eyebrow": "Ekologi",
+      "title": "Jejak karbon kami",
+      "lead": "Perkiraan emisi dari server kami dan penggunaan AI.",
+      "none": "Belum ada perkiraan.",
+      "link": "Lihat rincian ekologi",
+      "unavailable": "Perkiraan sementara tidak tersedia, coba lagi sebentar.",
+      "yearGross": "{year}, tanpa aksi penyedia",
+      "yearNet": "{year}, dengan aksi penyedia",
+      "lastMonth": "{month}, tanpa aksi",
+      "breakdown": "Asal emisi {year}"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Dasbor",
+      "manage": "Kelola",
+      "overview": "Ringkasan",
+      "sponsors": "Sponsor",
+      "positions": "Posisi",
+      "finance": "Keuangan",
+      "backToSite": "Kembali ke situs",
+      "cdn": "CDN",
+      "news": "Berita",
+      "carbon": "Karbon"
+    },
+    "settings": {
+      "title": "Pengaturan",
+      "open": "Buka pengaturan",
+      "lead": "Hanya berlaku di peramban ini.",
+      "theme": "Tema",
+      "themeLight": "Terang",
+      "themeDark": "Gelap",
+      "themeSystem": "Sistem",
+      "language": "Bahasa",
+      "timezone": "Zona waktu",
+      "timezoneAuto": "Otomatis ({zone})",
+      "timezoneNow": "Waktu saat ini",
+      "density": "Tampilan",
+      "sidebarDensity": "Bilah sisi",
+      "densityNormal": "Normal",
+      "densityCompact": "Ringkas",
+      "densityNormalHint": "Jarak lega, mudah dibaca.",
+      "densityCompactHint": "Jarak lebih rapat, lebih banyak baris di layar."
+    },
+    "overview": {
+      "title": "Ringkasan",
+      "lead": "Kondisi asosiasi dalam sekilas pandang.",
+      "balance": "Saldo",
+      "income": "Pemasukan",
+      "expenses": "Pengeluaran",
+      "sponsors": "Sponsor",
+      "recent": "Entri terbaru",
+      "recentLead": "Lima mutasi terbaru.",
+      "sponsorsTitle": "Sponsor"
+    },
+    "error": {
+      "title": "Data tidak dapat dimuat",
+      "body": "Basis data tidak merespons. Pastikan basis data berjalan, lalu coba lagi.",
+      "retry": "Coba lagi"
+    },
+    "common": {
+      "actions": "Tindakan",
+      "edit": "Sunting",
+      "delete": "Hapus",
+      "editItem": "Sunting {name}",
+      "deleteItem": "Hapus {name}",
+      "moreInfo": "Informasi lebih lanjut",
+      "search": "Cari",
+      "choose": "Pilih",
+      "add": "Tambah",
+      "save": "Simpan",
+      "saving": "Menyimpan...",
+      "added": "Ditambahkan.",
+      "saved": "Perubahan disimpan.",
+      "deleted": "Dihapus.",
+      "deleteFailed": "Penghapusan gagal.",
+      "requiredNote": "Kolom bertanda bintang merah wajib diisi."
+    },
+    "delete": {
+      "title": "Konfirmasi penghapusan",
+      "body": "\"{name}\" akan dihapus secara permanen.",
+      "cancel": "Batal",
+      "confirm": "Hapus",
+      "deleting": "Menghapus..."
+    },
+    "formAlert": {
+      "fields": "Beberapa kolom tidak valid, perbaiki lalu coba lagi.",
+      "disabled": "Dasbor dinonaktifkan di server ini.",
+      "notFound": "Item ini sudah tidak ada, muat ulang halaman.",
+      "failed": "Penyimpanan gagal, coba lagi sebentar."
+    },
+    "errors": {
+      "required": "Kolom ini wajib diisi.",
+      "tooLong": "Teks terlalu panjang.",
+      "invalidUrl": "Masukkan alamat lengkap yang diawali http:// atau https://.",
+      "invalidChoice": "Pilih nilai dari daftar.",
+      "invalidAmount": "Masukkan jumlah positif dengan maksimal dua desimal, misalnya 12.50.",
+      "invalidDate": "Masukkan tanggal yang valid.",
+      "invalidSlug": "Nama harus berisi setidaknya satu huruf atau angka.",
+      "duplicate": "Nilai ini sudah ada.",
+      "invalidEmail": "Masukkan alamat email yang valid, misalnya name@domain.com.",
+      "vatTooHigh": "PPN tidak boleh lebih besar dari jumlahnya.",
+      "currencyPair": "Isi mata uang asli dan jumlahnya sekaligus.",
+      "needsAdvancer": "Sebutkan siapa yang menalangi uangnya.",
+      "invalidFileType": "Format tidak didukung, gunakan PDF, PNG, JPEG, atau WebP.",
+      "fileTooLarge": "Berkas lebih besar dari 10 MB.",
+      "notAnonymized": "Anonimkan bukti sebelum menyimpan.",
+      "uploadFailed": "Bukti tidak dapat diunggah, coba lagi sebentar.",
+      "invalidImage": "Format tidak didukung atau gambar tidak terbaca, gunakan PNG, JPEG, atau WebP.",
+      "invalidLogo": "Format tidak didukung atau gambar tidak terbaca, gunakan SVG, PNG, JPEG, atau WebP.",
+      "logoTooSmall": "Sisi terpanjang gambar minimal 1000 piksel.",
+      "logoUploadFailed": "Logo tidak dapat diunggah, coba lagi sebentar.",
+      "cdnUnavailable": "CDN belum dikonfigurasi, logo tidak dapat diunggah.",
+      "imageUploadFailed": "Gambar tidak dapat diunggah, coba lagi sebentar.",
+      "invalidFactor": "Masukkan angka positif, misalnya 0.6.",
+      "invalidPeriod": "Tanggal akhir harus setelah tanggal mulai, dalam rentang tiga tahun.",
+      "invalidPercent": "Masukkan persentase antara 0 dan 1000."
+    },
+    "sponsors": {
+      "title": "Sponsor",
+      "lead": "Mitra yang ditampilkan di beranda.",
+      "addTitle": "Tambah sponsor",
+      "editTitle": "Sunting sponsor",
+      "empty": "Belum ada sponsor.",
+      "searchPlaceholder": "Cari sponsor",
+      "columns": {
+        "name": "Nama",
+        "href": "Tautan",
+        "description": "Deskripsi"
+      },
+      "fields": {
+        "name": "Nama",
+        "href": "Tautan situs web",
+        "logo": "Logo",
+        "description": "Deskripsi"
+      },
+      "hints": {
+        "logo": "SVG, PNG, JPEG, atau WebP, maksimal 10 MB. Tanpa logo, inisial akan ditampilkan.",
+        "description": "Markdown didukung (tebal, daftar, tautan)."
+      },
+      "removeLogo": "Hapus logo",
+      "keepLogo": "Pertahankan logo saat ini"
+    },
+    "positions": {
+      "title": "Posisi",
+      "lead": "Posisi yang ditampilkan di halaman rekrutmen. Posisi yang ditutup tetap ada di sini tetapi tidak lagi publik.",
+      "addTitle": "Tambah posisi",
+      "editTitle": "Sunting posisi",
+      "empty": "Belum ada posisi.",
+      "searchPlaceholder": "Cari posisi",
+      "allAreas": "Semua bidang",
+      "allStatuses": "Semua status",
+      "columns": {
+        "title": "Judul",
+        "area": "Bidang",
+        "status": "Status"
+      },
+      "fields": {
+        "title": "Judul",
+        "description": "Deskripsi",
+        "area": "Bidang",
+        "status": "Status"
+      },
+      "hints": {
+        "status": "Hanya posisi terbuka yang terlihat di situs.",
+        "description": "Markdown didukung (tebal, daftar, tautan)."
+      },
+      "statuses": {
+        "open": "Terbuka",
+        "closed": "Ditutup"
+      },
+      "areas": {
+        "development": "Pengembangan",
+        "design": "Desain",
+        "communication": "Komunikasi",
+        "editorial": "Penulisan dan liputan",
+        "community": "Komunitas dan moderasi"
+      }
+    },
+    "finance": {
+      "title": "Keuangan",
+      "lead": "Pemasukan dan pengeluaran yang ditampilkan di halaman transparansi.",
+      "addTitle": "Tambah entri",
+      "editTitle": "Sunting entri",
+      "empty": "Belum ada entri.",
+      "searchPlaceholder": "Cari entri",
+      "allTypes": "Semua jenis",
+      "allCategories": "Semua kategori",
+      "columns": {
+        "date": "Tanggal",
+        "label": "Label",
+        "type": "Jenis",
+        "category": "Kategori",
+        "amount": "Jumlah",
+        "counterparty": "Penyedia atau donatur",
+        "paymentMethod": "Pembayaran",
+        "receipt": "Bukti",
+        "pieceNumber": "No. dokumen"
+      },
+      "fields": {
+        "date": "Tanggal",
+        "type": "Jenis",
+        "category": "Kategori",
+        "amount": "Jumlah dalam euro, termasuk pajak",
+        "label": "Label",
+        "description": "Deskripsi",
+        "donor": "Donatur",
+        "provider": "Penyedia",
+        "party": "Penyedia atau donatur",
+        "paymentMethod": "Metode pembayaran",
+        "project": "Proyek",
+        "receipt": "Bukti",
+        "documentNumber": "Nomor faktur penyedia",
+        "documentDate": "Tanggal dokumen",
+        "vat": "Termasuk PPN",
+        "originalCurrency": "Mata uang asli",
+        "originalAmount": "Jumlah asli",
+        "advancedBy": "Ditalangi oleh",
+        "reimbursementStatus": "Penggantian",
+        "taxReceiptNumber": "Nomor kuitansi pajak"
+      },
+      "hints": {
+        "amount": "Selalu positif, arahnya ditentukan oleh jenis. Masukkan jumlah termasuk semua pajak.",
+        "date": "Tanggal pembayaran, yang ditampilkan di buku kas publik.",
+        "party": "Pilih dari daftar, atau ketik nama bebas jika orang atau perusahaan tidak terdaftar.",
+        "receipt": "Berkas lengkap tetap privat. Buku kas publik hanya menampilkan versi anonim.",
+        "documentDate": "Tanggal yang tertulis di faktur, jika berbeda dari tanggal pembayaran.",
+        "vat": "Jumlah PPN yang termasuk dalam total, kosongkan jika tidak diketahui atau tanpa PPN.",
+        "originalCurrency": "Untuk pembayaran dalam mata uang selain euro.",
+        "advancedBy": "Nama anggota yang membayar dari kantong sendiri.",
+        "taxReceiptNumber": "Nomor urut kuitansi pajak (Cerfa) yang diberikan kepada donatur.",
+        "documentNumber": "Nomor yang tertulis di faktur yang diterima. Nomor dokumen internal (misalnya 2026-0001) diberikan otomatis, berdasarkan tahun tanggal dokumen.",
+        "paymentMethod": "Pengeluaran diambil dari saldo yang sudah dibayar (isi ulang). Muncul di buku kas publik, tetapi tidak dihitung dalam pengeluaran maupun saldo."
+      },
+      "types": {
+        "income": "Pemasukan",
+        "expense": "Pengeluaran"
+      },
+      "categories": {
+        "infrastructure": "Infrastruktur",
+        "software": "Perangkat lunak dan lisensi",
+        "donation": "Donasi"
+      },
+      "sections": {
+        "entry": "Entri",
+        "payment": "Pembayaran",
+        "receipt": "Bukti",
+        "accounting": "Rincian akuntansi"
+      },
+      "paymentMethods": {
+        "card": "Kartu bank",
+        "transfer": "Transfer bank",
+        "direct_debit": "Debit otomatis",
+        "cash": "Tunai",
+        "cheque": "Cek",
+        "paypal": "PayPal",
+        "other": "Lainnya",
+        "account_balance": "Saldo akun"
+      },
+      "projects": {
+        "association": "Asosiasi",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "Tidak ada",
+        "pending": "Perlu diganti",
+        "reimbursed": "Sudah diganti"
+      },
+      "allPaymentMethods": "Semua metode pembayaran",
+      "noCurrency": "Hanya euro",
+      "openReceipt": "Buka bukti {name}",
+      "receipt": {
+        "choose": "Pilih berkas",
+        "replace": "Ganti berkas",
+        "stored": "Bukti tersimpan",
+        "missing": "Belum ada",
+        "anonymize": "Anonimkan",
+        "review": "Tinjau",
+        "remove": "Hapus berkas",
+        "anonymized": "{count, plural, =0 {Dianonimkan, tanpa penutup} other {Dianonimkan, # penutup}}",
+        "toAnonymize": "Perlu dianonimkan",
+        "rules": "PDF, PNG, JPEG, atau WebP, maksimal 10 MB.",
+        "invalidFileType": "Format tidak didukung, gunakan PDF, PNG, JPEG, atau WebP.",
+        "fileTooLarge": "Berkas lebih besar dari 10 MB."
+      },
+      "redactor": {
+        "title": "Periksa bukti",
+        "lead": "Informasi yang terbaca dari dokumen disorot dan dicantumkan di sebelah kanan, perbaiki jika perlu, formulir langsung diperbarui. Lalu gambar kotak di atas setiap informasi yang akan disembunyikan (nama, alamat, IBAN, nomor kartu). Klik kotak untuk menghapusnya. Area tersembunyi dihapus permanen dari versi publik.",
+        "failed": "Berkas ini tidak dapat dibaca. Pastikan berkas tidak diproteksi atau rusak.",
+        "tooLong": "Dokumen ini terlalu panjang untuk diperiksa seluruhnya (maksimal 8 halaman). Pecah dokumen atau kirim versi yang lebih pendek.",
+        "removeMask": "Hapus penutup ini",
+        "undo": "Urungkan",
+        "clear": "Hapus semua",
+        "count": "{count, plural, =0 {Tanpa penutup} other {# penutup}}",
+        "apply": "Konfirmasi versi publik",
+        "applying": "Membuat...",
+        "scanningFile": "Membaca dan menganalisis dokumen...",
+        "detected": "Terdeteksi",
+        "panelTitle": "Informasi bukti",
+        "panelLead": "Arahkan kursor ke kolom untuk melihat dari mana dibaca. Hanya kolom formulir yang kosong yang diisi.",
+        "scanning": "Menganalisis...",
+        "found": "{count, plural, other {# item terdeteksi}}",
+        "nothingFound": "Tidak ada yang terdeteksi. Pembacaan berfungsi pada PDF berisi teks, bukan pada foto atau hasil pindaian, isi kolomnya di sini."
+      },
+      "manageParties": "Penyedia dan donatur"
+    },
+    "select": {
+      "placeholder": "Pilih",
+      "search": "Cari...",
+      "empty": "Tidak ada hasil.",
+      "idle": "Ketik untuk mencari.",
+      "loading": "Memuat...",
+      "custom": "Lainnya...",
+      "customPlaceholder": "Ketik nilai",
+      "backToList": "Kembali ke daftar",
+      "openLink": "Buka tautan"
+    },
+    "lastUpdated": {
+      "label": "Diperbarui {time}",
+      "justNow": "baru saja",
+      "never": "Belum pernah diperbarui"
+    },
+    "widgets": {
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman berikutnya",
+      "sponsors": {
+        "partner": "Mitra",
+        "empty": "Belum ada sponsor."
+      }
+    },
+    "parties": {
+      "title": "Penyedia dan donatur",
+      "lead": "Orang dan perusahaan yang dibayar asosiasi atau memberi dana kepadanya, dipakai ulang di setiap entri.",
+      "addTitle": "Tambah penyedia atau donatur",
+      "editTitle": "Sunting data",
+      "empty": "Belum ada data.",
+      "searchPlaceholder": "Cari data",
+      "allKinds": "Semua jenis",
+      "columns": {
+        "name": "Nama",
+        "kind": "Jenis",
+        "publicName": "Nama publik",
+        "contact": "Kontak"
+      },
+      "fields": {
+        "kind": "Jenis",
+        "name": "Nama",
+        "firstName": "Nama depan",
+        "lastName": "Nama belakang",
+        "nickname": "Nama panggilan",
+        "donorType": "Profil",
+        "website": "Situs web",
+        "email": "Email",
+        "address": "Alamat pos",
+        "taxId": "Nomor identitas hukum",
+        "showNamePublicly": "Tampilkan nama secara publik"
+      },
+      "hints": {
+        "nickname": "Ditampilkan menggantikan nama depan dan inisial nama belakang di buku kas publik.",
+        "taxId": "SIRET, nomor PPN, atau nomor identitas hukum lain.",
+        "address": "Diperlukan untuk kuitansi pajak.",
+        "showNamePublicly": "Jika dimatikan, sumbangan dari donatur ini tampil sebagai anonim di buku kas publik."
+      },
+      "kinds": {
+        "provider": "Penyedia",
+        "donor": "Donatur"
+      },
+      "donorTypes": {
+        "individual": "Perorangan",
+        "company": "Perusahaan"
+      },
+      "alwaysPublic": "Selalu ditampilkan",
+      "anonymous": "Anonim"
+    },
+    "file": {
+      "choose": "Pilih gambar",
+      "change": "Ubah",
+      "remove": "Hapus berkas"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "Gambar game dan logo proyek yang disajikan oleh cdn.osthelia.org. Berkas yang diganti bisa tetap tersimpan di cache hingga 30 hari.",
+      "notConfigured": "Penyimpanan belum dikonfigurasi, atur variabel S3 lalu mulai ulang server.",
+      "unreachable": "Penyimpanan tidak merespons, periksa kredensial S3 lalu muat ulang halaman.",
+      "section": "Bagian",
+      "category": "Kategori",
+      "categories": {
+        "agents": "Agent",
+        "maps": "Peta",
+        "utilities": "Utilitas agent",
+        "weapons": "Senjata",
+        "wins": "Akhir ronde",
+        "champions": "Champion",
+        "roles": "Peran",
+        "scoreboard": "Papan skor"
+      },
+      "addTitle": "Tambah atau ganti elemen",
+      "editTitle": "Ganti gambar {name}",
+      "editLead": "Hanya gambar yang dipilih yang diganti.",
+      "replace": "Ganti",
+      "confirmReplaceTitle": "Ganti gambar",
+      "confirmReplaceBody": "\"{name}\" sudah ada, gambar yang dipilih akan menimpa yang ada di CDN.",
+      "fields": {
+        "name": "Nama"
+      },
+      "hints": {
+        "name": "Nama berkas diambil dari sini, tanpa spasi atau aksen.",
+        "nameNested": "Folder dan berkas dipisahkan garis miring, seperti jett/ability1."
+      },
+      "fileName": "Nama berkas: {name}",
+      "existing": "\"{name}\" sudah ada, gambarnya akan diganti.",
+      "slots": {
+        "icon": "Ikon",
+        "artwork": "Artwork",
+        "splash": "Gambar peta",
+        "minimap": "Minimap",
+        "image": "Gambar"
+      },
+      "slotHints": {
+        "icon": "Dikonversi ke WebP, maksimal 256 piksel.",
+        "artwork": "Dikonversi ke WebP, maksimal 1600 piksel.",
+        "splash": "Menghasilkan ikon (640 piksel) dan artwork (1920 piksel).",
+        "minimap": "Tampak atas, maksimal 1024 piksel.",
+        "image": "Dikonversi ke WebP, dalam ukuran aslinya."
+      },
+      "folders": {
+        "icon": "ikon",
+        "artwork": "artwork",
+        "minimap": "minimap"
+      },
+      "openFile": "Buka: {name}",
+      "missingFile": "Berkas hilang: {name}",
+      "columns": {
+        "name": "Nama",
+        "files": "Gambar",
+        "status": "Status",
+        "updatedAt": "Pembaruan terakhir"
+      },
+      "status": {
+        "all": "Semua status",
+        "complete": "Lengkap",
+        "incomplete": "Belum lengkap"
+      },
+      "searchPlaceholder": "Cari nama",
+      "empty": "Belum ada berkas.",
+      "sync": {
+        "title": "Pembaruan otomatis",
+        "lead": "Mengimpor gambar dari API publik game.",
+        "check": "Cek konten baru",
+        "checking": "Memeriksa...",
+        "importMissing": "Impor yang kurang ({count})",
+        "updateAll": "Perbarui semua",
+        "upToDate": "Tidak ada yang kurang di antara {total} elemen game.",
+        "missingList": "Akan diimpor: {names}",
+        "progress": "{done} dari {total}, sedang mengerjakan: {name}",
+        "done": "{count, plural, other {# elemen diperbarui.}}",
+        "partial": "{count, plural, other {# elemen gagal.}}",
+        "checkFailed": "Pemeriksaan gagal, API game atau penyimpanan tidak merespons.",
+        "failedList": "Gagal: {names}",
+        "confirmTitle": "Perbarui semua",
+        "confirmBody": "Gambar dari {count} elemen game akan menggantikan yang ada di CDN, termasuk yang ditambahkan secara manual."
+      },
+      "logos": {
+        "tab": "Logo",
+        "addTitle": "Perbarui logo",
+        "lead": "Gambar dikonversi ke WebP dalam 250, 500, dan 1000 piksel. Kolom bertanda bintang merah wajib diisi.",
+        "fields": {
+          "owner": "Proyek",
+          "variant": "Versi",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Hitam untuk latar terang, putih untuk latar gelap.",
+          "file": "SVG, atau gambar minimal 1000 piksel. Gambar yang tidak persegi akan diberi margin transparan."
+        },
+        "variants": {
+          "black": "Hitam",
+          "white": "Putih"
+        },
+        "upload": "Terbitkan",
+        "converting": "Mengonversi...",
+        "confirmTitle": "Ganti logo",
+        "confirmBody": "Logo daring {name} (versi {variant}) akan diganti di semua tempat penggunaannya.",
+        "columns": {
+          "owner": "Proyek",
+          "variant": "Versi",
+          "sizes": "Resolusi"
+        },
+        "searchPlaceholder": "Cari proyek"
+      }
+    },
+    "news": {
+      "title": "Berita",
+      "lead": "Artikel yang ditulis oleh asosiasi, hanya dalam bahasa Inggris. Draf hanya terlihat di sini, dan artikel tidak terdaftar bisa dibaca lewat tautannya tetapi tidak pernah dicantumkan.",
+      "addTitle": "Tambah artikel",
+      "editTitle": "Sunting artikel",
+      "empty": "Belum ada artikel.",
+      "searchPlaceholder": "Cari artikel",
+      "allStatuses": "Semua status",
+      "allVisibilities": "Semua visibilitas",
+      "columns": {
+        "title": "Judul",
+        "status": "Status",
+        "visibility": "Visibilitas",
+        "home": "Beranda",
+        "publishedAt": "Diterbitkan"
+      },
+      "fields": {
+        "status": "Status",
+        "visibility": "Visibilitas",
+        "showOnHome": "Beranda",
+        "title": "Judul",
+        "excerpt": "Ringkasan",
+        "content": "Konten"
+      },
+      "hints": {
+        "visibility": "Artikel publik dicantumkan di halaman berita. Artikel tidak terdaftar hanya bisa dibaca lewat tautannya.",
+        "showOnHome": "Hanya artikel publik yang bisa ditampilkan di beranda. Beranda menampilkan 3 terbaru yang ditandai demikian, sisanya hanya ada di halaman berita.",
+        "excerpt": "Teks pendek yang ditampilkan di kartu dan hasil pencarian.",
+        "content": "Teks kaya. Tanggal terbit ditetapkan saat artikel pertama kali diterbitkan."
+      },
+      "statuses": {
+        "draft": "Draf",
+        "published": "Diterbitkan"
+      },
+      "visibilities": {
+        "public": "Publik",
+        "unlisted": "Tidak terdaftar"
+      },
+      "home": {
+        "yes": "Ditampilkan",
+        "no": "Disembunyikan"
+      },
+      "editor": {
+        "bold": "Tebal",
+        "italic": "Miring",
+        "underline": "Garis bawah",
+        "strike": "Coret",
+        "h2": "Judul bagian",
+        "h3": "Subjudul",
+        "bulletList": "Daftar berbutir",
+        "orderedList": "Daftar bernomor",
+        "blockquote": "Kutipan",
+        "divider": "Pemisah",
+        "link": "Tautan",
+        "image": "Sisipkan gambar",
+        "code": "Blok kode",
+        "linkHint": "Kosongkan untuk menghapus tautan. Gunakan alamat yang diawali http://, https://, atau mailto:.",
+        "cancel": "Batal",
+        "apply": "Terapkan"
+      },
+      "preview": "Pratinjau",
+      "previewItem": "Pratinjau {name}"
+    },
+    "carbon": {
+      "title": "Jejak karbon",
+      "lead": "Perkiraan CO₂e dari infrastruktur dan penggunaan LLM kami, per bulan dan per tahun (tanggal UTC).",
+      "annualTitle": "Laporan tahunan",
+      "monthlyTitle": "Laporan bulanan",
+      "collectorsTitle": "Status pengumpulan",
+      "addTitle": "Tambah faktor emisi",
+      "editTitle": "Sunting faktor",
+      "empty": "Belum ada yang dikumpulkan.",
+      "emptyFactors": "Belum ada faktor tersimpan.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "Sebagian penggunaan tidak dihitung, faktor belum ada untuk: {list}.",
+      "anySource": "Semua sumber (bawaan)",
+      "allSources": "Semua sumber",
+      "allYears": "Semua tahun",
+      "allMetrics": "Semua metrik",
+      "columns": {
+        "year": "Tahun",
+        "month": "Bulan",
+        "source": "Sumber",
+        "total": "Total",
+        "provider": "Termasuk angka penyedia",
+        "collector": "Pengumpul",
+        "state": "Kondisi",
+        "coveredUntil": "Data hingga",
+        "lastRun": "Terakhir dijalankan",
+        "metric": "Metrik",
+        "grams": "gCO₂e",
+        "validFrom": "Berlaku sejak",
+        "reference": "Referensi",
+        "label": "Label",
+        "periodFrom": "Mulai",
+        "periodTo": "Selesai",
+        "kind": "Jenis",
+        "percent": "Porsi dikompensasi",
+        "category": "Jenis penggunaan",
+        "day": "Tanggal"
+      },
+      "fields": {
+        "source": "Sumber",
+        "metric": "Metrik",
+        "grams": "Gram CO₂e",
+        "validFrom": "Berlaku sejak",
+        "reference": "Referensi",
+        "label": "Label",
+        "periodFrom": "Awal periode",
+        "periodTo": "Akhir periode",
+        "kilograms": "Kilogram CO₂e",
+        "kind": "Jenis",
+        "percent": "Porsi dikompensasi (%)",
+        "validTo": "Berlaku hingga",
+        "titleFr": "Deskripsi dalam bahasa Prancis",
+        "titleEn": "Deskripsi dalam bahasa Inggris",
+        "url": "Tautan sumber",
+        "category": "Jenis penggunaan",
+        "day": "Tanggal",
+        "titleTranslation": "Deskripsi ({language})"
+      },
+      "hints": {
+        "source": "Faktor yang diatur untuk satu sumber menggantikan faktor bawaan.",
+        "grams": "Untuk besaran yang disebut oleh metrik, misalnya per sejuta token.",
+        "kind": "Hanya kompensasi yang dikurangkan dari total.",
+        "percent": "200 berarti emisi dikompensasi dua kali lipat.",
+        "validTo": "Kosongkan selama aksi masih berlangsung.",
+        "titleTranslation": "Bahasa yang dikosongkan menampilkan deskripsi bahasa Inggris."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "Per vCPU dan jam",
+        "ram_gb_hour": "Per GB RAM dan jam",
+        "storage_gb_hour": "Penyimpanan, per 1000 GB dan jam",
+        "llm_input_token": "Per sejuta token masukan",
+        "llm_cached_token": "Per sejuta token cache",
+        "llm_output_token": "Per sejuta token keluaran",
+        "co2_g": "Angka penyedia",
+        "instance_hour": "Jam instance",
+        "load_balancer_hour": "Per load balancer dan jam",
+        "network_gb": "Jaringan, per GB ditransfer",
+        "drive_gb_hour": "Drive, per 1000 GB dan jam"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, instance",
+        "infomaniak-storage": "Infomaniak, penyimpanan",
+        "exoscale-report": "Exoscale, laporan dampak",
+        "s3-buckets": "OVHcloud dan Hetzner, penyimpanan",
+        "infomaniak-lb": "Infomaniak, load balancer dan lalu lintas",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, lalu lintas CDN"
+      },
+      "states": {
+        "off": "Belum dikonfigurasi",
+        "error": "Gagal",
+        "ok": "Berfungsi",
+        "waiting": "Menunggu"
+      },
+      "addInvoiceTitle": "Tambah angka faktur",
+      "editInvoiceTitle": "Sunting angka faktur",
+      "invoiceLead": "Untuk angka yang tercetak di faktur dan tidak dikumpulkan otomatis (hosting web, email).",
+      "emptyInvoices": "Belum ada angka faktur yang dimasukkan.",
+      "kinds": {
+        "offset": "Kompensasi",
+        "renewable": "Listrik terbarukan",
+        "heat": "Pemanfaatan panas",
+        "other": "Lainnya"
+      },
+      "addActionTitle": "Tambah aksi penyedia",
+      "editActionTitle": "Sunting aksi",
+      "emptyActions": "Belum ada aksi tersimpan.",
+      "allKinds": "Semua jenis",
+      "categories": {
+        "compute": "Server",
+        "storage": "Penyimpanan",
+        "network": "Jaringan",
+        "ai": "Kecerdasan buatan",
+        "suite": "kSuite (email, Drive)",
+        "reported": "Angka penyedia lainnya"
+      },
+      "errors": {
+        "http": "Penyedia merespons dengan status {status}.",
+        "timeout": "Penyedia tidak merespons tepat waktu.",
+        "unknown": "Pengumpulan gagal, rinciannya ada di pelacakan galat."
+      },
+      "addMilestoneTitle": "Tambah tanggal penting",
+      "editMilestoneTitle": "Sunting tanggal penting",
+      "emptyMilestones": "Belum ada tanggal penting.",
+      "translations": "Bahasa lain"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Informasi",
+    "title": "Informasi hukum",
+    "lead": "Siapa yang menerbitkan situs ini, siapa yang menghostingnya, dan dengan ketentuan apa kontennya digunakan.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Penerbit",
+        "paragraphs": [
+          "Situs web osthelia.org diterbitkan oleh Osthelia, asosiasi nirlaba yang diatur oleh undang-undang Prancis tanggal 1 Juli 1901.",
+          "Direktur publikasi: Alice Alleman."
+        ],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "Situs, basis data, dan log servernya dihosting oleh Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Swiss.",
+          "Cadangan luar lokasi dienkripsi dan disimpan di Exoscale, di Zurich dan Jenewa. Berkas publik seperti gambar dan logo disalurkan melalui CDN Bunny.net, yang diatur agar tidak mengumpulkan alamat IP."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Kekayaan intelektual",
+        "paragraphs": [
+          "Struktur umum situs dan konten aslinya (teks, visual, logo, identitas merek) adalah milik Osthelia kecuali dinyatakan lain. Reproduksi atau penyajian apa pun, seluruhnya atau sebagian, tanpa izin sebelumnya dilarang.",
+          "Sebagian proyek Osthelia menyediakan sebagian atau seluruh kode atau datanya. Jika dinyatakan secara tegas, ketentuan tiap proyek lebih diutamakan daripada pemberitahuan ini."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Konten pihak ketiga",
+        "paragraphs": [
+          "Logo, nama, dan gambar tim, turnamen, pemain, dan game yang ditampilkan di proyek kami adalah milik pembuat atau pemegang hak masing-masing. Semuanya digunakan hanya untuk informasi dan ilustrasi, dan Osthelia tidak mengklaim hak apa pun atasnya.",
+          "Jika Anda memegang hak atas konten yang ditampilkan di salah satu situs kami dan ingin konten itu dihapus atau diubah, tulis kepada kami dengan menyebut halaman terkait dan kami akan menangani permintaan Anda."
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "Data pribadi",
+        "paragraphs": [
+          "Data yang kami proses, alasannya, dan berapa lama kami menyimpannya dijelaskan dalam kebijakan privasi kami. Berdasarkan GDPR, Anda dapat mengakses, memperbaiki, dan menghapus data Anda dengan menulis ke alamat yang tercantum di sana. Anda juga dapat mengajukan keluhan ke CNIL, otoritas perlindungan data Prancis."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "Tautan eksternal",
+        "paragraphs": [
+          "Situs ini memuat tautan ke situs pihak ketiga (jejaring sosial, proyek mitra). Osthelia tidak memiliki kendali atas situs tersebut dan menolak segala tanggung jawab atas konten atau praktiknya."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Kontak",
+        "paragraphs": ["Jika ada pertanyaan tentang pemberitahuan ini, tulis kepada kami."],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Informasi",
+    "title": "Kebijakan privasi",
+    "lead": "Apa yang kami kumpulkan di situs ini, mengapa, dan berapa lama. Kami membatasinya seminimal mungkin.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": [
+          "Situs, basis data, dan log servernya dihosting oleh Infomaniak, di Swiss. Cadangan luar lokasi dienkripsi dan disimpan di Exoscale, di Zurich dan Jenewa. Berkas publik (gambar, logo) melewati CDN Bunny.net, yang diatur agar tidak mengumpulkan alamat IP."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Navigasi dan statistik",
+        "paragraphs": [
+          "Kami mengukur jumlah pengunjung situs hanya dari server kami. Tidak ada pelacak di peramban Anda dan tidak ada cookie pelacak.",
+          "Untuk menghitung kunjungan, server kami mengubah alamat IP dan peramban menjadi sidik terenkripsi yang berganti setiap hari dan dihapus setelah 3 hari. Hanya angka total yang disimpan, dengan manusia dan bot dihitung terpisah.",
+          "Untuk memantau lalu lintas serta melindungi situs dari bot dan penyalahgunaan, server kami mencatat setiap permintaan (alamat IP, halaman yang diminta, peramban, tanggal) selama 14 hari, beserta negara dan operator jaringan yang disimpulkan dari alamat IP. Angka keseluruhan yang diambil dari log ini tidak memuat alamat IP."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Formulir kontak dan lamaran",
+        "paragraphs": [
+          "Saat Anda menggunakan formulir kontak, kami menerima nama, alamat email, subjek, dan pesan yang Anda ketik. Data itu hanya digunakan untuk menjawab Anda, tidak pernah dibagikan atau dijual ulang, dan tidak disimpan lebih lama dari yang diperlukan untuk menangani permintaan Anda.",
+          "Formulir lamaran mengirimkan nama, alamat email, posisi, dan pesan yang Anda ketik kepada pengurus kami. Data itu hanya digunakan untuk meninjau lamaran Anda."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Font dan layanan pihak ketiga",
+        "paragraphs": [
+          "Font disajikan oleh situs kami sendiri, sehingga peramban Anda tidak menghubungi penyedia font mana pun. Situs ini tidak memuat iklan, layanan analitik, atau widget jejaring sosial. Tautan ke Discord, X, GitHub, dan platform lain baru meninggalkan situs saat Anda mengekliknya, lalu kebijakan privasi mereka yang berlaku."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Akun",
+        "paragraphs": [
+          "Situs ini tidak memiliki sistem akun publik. Akun untuk proyek kami, seperti GC Stats, memiliki kebijakan privasi sendiri di situs proyek tersebut."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookie",
+        "paragraphs": [
+          "Situs ini tidak menggunakan cookie iklan atau pembuatan profil. Hanya cookie teknis yang benar-benar diperlukan, seperti cookie yang mengingat bahasa Anda, yang mungkin digunakan."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Penyimpanan data",
+        "paragraphs": [
+          "Log akses dihapus setelah 14 hari. Pesan yang dikirim lewat formulir kontak dan lamaran hanya disimpan selama diperlukan untuk menanganinya. Anda dapat meminta data Anda diperbaiki atau dihapus kapan saja."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Hak Anda (GDPR)",
+        "paragraphs": [
+          "Sesuai GDPR, Anda berhak mengakses, memperbaiki, dan menghapus data pribadi Anda, serta menolak pemrosesannya. Anda juga dapat mengajukan keluhan ke CNIL, otoritas perlindungan data Prancis.",
+          "Untuk permintaan apa pun, tulis kepada kami."
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Informasi",
+    "title": "Penggunaan AI",
+    "lead": "Transparansi tentang cara kami memakai AI.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Kebijakan kami",
+        "paragraphs": [
+          "Osthelia ada untuk membangun esport yang lebih etis dan manusiawi. Kami memakai AI sebagai alat bantu dalam pekerjaan, tidak pernah sebagai pengganti manusia."
+        ],
+        "items": [
+          "AI adalah alat bantu: AI tidak pernah mengambil keputusan dan tidak pernah menjalankan tugas secara sepenuhnya otomatis.",
+          "AI generatif dilarang.",
+          "Kami menyatakan dengan jelas di mana AI digunakan, di halaman ini.",
+          "AI tidak pernah menggantikan kerja manusia."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "AI dalam kode kami",
+        "paragraphs": ["AI membantu kami pada tugas berikut, dan seseorang meninjau hasilnya setiap kali."],
+        "items": ["Kode sumber: bantuan sesekali pada kodenya.", "Komentar kode.", "Tinjauan kode.", "Terjemahan.", "Tinjauan keamanan kode sumber kami."]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats dan GC Scouting: pemantauan",
+        "paragraphs": [
+          "Di GC Stats, AI membantu kami menemukan perubahan roster yang diumumkan dalam tweet publik tim. Begini cara kerjanya.",
+          "Segera hadir di GC Scouting: kami berencana menerapkan pendekatan yang sama pada unggahan \"mencari tim\" (LFT) dan \"mencari pemain\" (LFP) milik para pemain, agar terlihat di satu tempat. Fitur ini belum aktif, dan halaman ini akan diperbarui saat sudah aktif."
+        ],
+        "items": [
+          "Pengumpulan: sekali sehari, kami mengambil tweet baru dari akun tim yang kami ikuti.",
+          "Penyortiran berbasis aturan: game lain, promosi, dan gangguan yang jelas disisihkan tanpa memanggil AI apa pun.",
+          "Penyortiran AI: sisanya dibagi ke tiga tumpukan (roster, perlu dicek, atau di luar topik), beserta orang yang disebut.",
+          "Terjemahan: tweet yang akan ditinjau diterjemahkan ke bahasa Inggris bila perlu.",
+          "Validasi manusia: staf menelusuri kartu, memperbarui halaman, atau mengoreksi penyortiran.",
+          "Distribusi: perubahan yang divalidasi dikirim ke mitra dan kanal Discord yang berlangganan."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Pertanyaan",
+        "paragraphs": ["Jika Anda punya pertanyaan atau kekhawatiran tentang cara kami memakai AI, tulis kepada kami."],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Terakhir diperbarui: {date}",
+    "writeUs": "Tulis ke {email}",
+    "privacyLink": "Baca kebijakan privasi kami"
+  },
+  "news": {
+    "eyebrow": "Berita",
+    "title": "Berita dari asosiasi.",
+    "lead": "Apa yang sedang kami kerjakan, pengumuman, dan pembaruan. Artikel ditulis dalam bahasa Inggris.",
+    "homeTitle": "Berita terbaru.",
+    "homeLead": "Kabar terbaru dari Osthelia dan proyeknya.",
+    "all": "Semua berita",
+    "read": "Baca artikel",
+    "readItem": "Baca artikel: {title}",
+    "back": "Kembali ke berita",
+    "empty": "Belum ada berita, kunjungi lagi nanti.",
+    "unavailable": "Berita tidak dapat dimuat. Coba lagi sebentar.",
+    "previewNotice": "Pratinjau: artikel ini belum diterbitkan, hanya orang yang memiliki akses ke dasbor yang dapat melihatnya."
+  },
+  "financePage": {
+    "eyebrow": "Transparansi",
+    "title": "Keuangan",
+    "lead": "Setiap euro terbuka: seluruh pemasukan dan pengeluaran asosiasi."
+  },
+  "ecology": {
+    "eyebrow": "Transparansi",
+    "title": "Ekologi",
+    "lead": "Perkiraan jejak karbon dari server, jaringan, kSuite, dan penggunaan AI kami, bulan demi bulan.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "Belum ada data.",
+    "unavailable": "Laporan sementara tidak tersedia, coba lagi sebentar.",
+    "chart": {
+      "title": "Emisi dari waktu ke waktu",
+      "label": "Diagram batang emisi selama periode yang dipilih.",
+      "view": "Tampilan",
+      "compare": "Dengan dan tanpa aksi",
+      "providers": "Per penyedia",
+      "measure": "Ukuran yang ditampilkan"
+    },
+    "table": {
+      "title": "Riwayat bulanan",
+      "month": "Bulan",
+      "total": "Total",
+      "provider": "Penyedia",
+      "compensated": "Kompensasi",
+      "share": "Porsi dari total",
+      "change": "Perubahan dari bulan sebelumnya",
+      "download": "Unduh sebagai CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "Cara kami menghitung",
+        "body": "Kami mencatat jam server dan load balancer, penyimpanan, lalu lintas jaringan, dan token AI, lalu mengonversinya dengan faktor emisi. Jika penyedia memberikan angkanya sendiri (faktur, laporan), angka itu yang kami pakai."
+      },
+      "limits": {
+        "title": "Sebuah perkiraan",
+        "body": "Beberapa faktor masih sementara, terutama untuk AI. Angka ini memberi gambaran besaran dan akan disempurnakan."
+      },
+      "excluded": {
+        "title": "Yang tidak dihitung",
+        "body": "Komputer tim, Discord, GitHub, dan perangkat pengunjung tidak disertakan."
+      },
+      "offsets": {
+        "title": "Dengan atau tanpa aksi",
+        "body": "Kompensasi tidak menghilangkan emisi: angka tanpa aksi tetap merupakan jejak kami, dan kami tidak mengklaim netral karbon. Listrik terbarukan dan panas yang dimanfaatkan tidak dikurangkan, agar tidak dihitung dua kali."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Tanpa aksi",
+      "net": "Dengan aksi"
+    },
+    "breakdown": {
+      "title": "Sekilas jejak {year}",
+      "deducted": "Dikurangkan lewat kompensasi",
+      "byCategory": "Per jenis penggunaan",
+      "byProvider": "Per penyedia",
+      "hours": "Jam instance pada {year}: {value}",
+      "month": "Bulan berjalan: {gross} tanpa aksi, {net} dengan aksi, {hours} jam instance."
+    },
+    "detail": {
+      "title": "Rincian satu bulan",
+      "emissions": "Emisi per penyedia",
+      "usage": "Penggunaan per penyedia",
+      "categories": "Emisi per jenis penggunaan"
+    },
+    "usage": {
+      "instanceHours": "Jam instance",
+      "vcpuHours": "Jam vCPU",
+      "ramGbHours": "GB RAM × jam",
+      "storageTbMonths": "Penyimpanan (TB × bulan)",
+      "inputTokens": "Token masukan",
+      "cachedTokens": "Token cache",
+      "outputTokens": "Token keluaran",
+      "loadBalancerHours": "Jam load balancer",
+      "driveTbMonths": "kSuite Drive (TB × bulan)",
+      "networkGb": "Lalu lintas jaringan (GB)"
+    },
+    "categories": {
+      "compute": "Server",
+      "storage": "Penyimpanan",
+      "network": "Jaringan",
+      "ai": "Kecerdasan buatan",
+      "suite": "kSuite (email, Drive)",
+      "reported": "Angka penyedia lainnya"
+    },
+    "compare": {
+      "title": "Bandingkan dua bulan",
+      "first": "Bulan pertama",
+      "second": "Bulan kedua",
+      "measure": "Ukuran",
+      "change": "Perubahan"
+    },
+    "actions": {
+      "title": "Yang dilakukan penyedia kami",
+      "lead": "Apa yang mereka nyatakan, beserta sumbernya. Hanya kompensasi yang terukur yang dikurangkan.",
+      "deducted": "{percent}% dikompensasi, dikurangkan",
+      "notDeducted": "Tidak dikurangkan",
+      "source": "Lihat sumber",
+      "since": "Sejak {from}",
+      "period": "Dari {from} hingga {to}",
+      "ended": "Berakhir",
+      "upcoming": "Akan datang"
+    },
+    "visits": {
+      "title": "Emisi dan kunjungan",
+      "view": "Tampilan",
+      "totals": "Total",
+      "intensity": "Per kunjungan",
+      "emissions": "Emisi (kgCO₂e)",
+      "grams": "{value} gCO₂e per kunjungan",
+      "label": "Emisi dibandingkan dengan kunjungan ke situs kami.",
+      "dates": "Tanggal penting",
+      "empty": "Belum ada kunjungan yang diukur.",
+      "note": "Satu pengunjung dihitung sekali per hari dan per situs. Penghitungan dilakukan di server kami, tanpa pelacak apa pun. Angka per kunjungan membagi seluruh jejak kami (termasuk AI dan kSuite) dengan jumlah kunjungan, gunanya untuk mengikuti tren.",
+      "real": "Pengunjung manusia",
+      "all": "Pengunjung manusia dan bot"
+    },
+    "period": {
+      "from": "Dari",
+      "to": "hingga",
+      "step": "Interval",
+      "week": "Minggu",
+      "month": "Bulan",
+      "weekOf": "Minggu tanggal {date}",
+      "invalid": "Tanggal mulai harus sebelum tanggal akhir."
+    }
+  }
+}

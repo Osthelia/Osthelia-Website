@@ -1,0 +1,1880 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "GC Stats와 GC Scouting을 만드는 독립 비영리 단체 Osthelia: 커뮤니티와 함께 만드는 더 나은 e스포츠."
+  },
+  "common": {
+    "skipToContent": "본문으로 건너뛰기",
+    "brandHome": "Osthelia, 홈으로 돌아가기",
+    "support": "후원하기",
+    "supportShort": "후원",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "mainNav": "주 메뉴",
+    "mobileNav": "모바일 메뉴",
+    "language": "언어",
+    "languageSearch": "언어 검색...",
+    "languageEmpty": "검색된 언어가 없습니다.",
+    "loading": "불러오는 중",
+    "login": "로그인"
+  },
+  "nav": {
+    "projects": "프로젝트",
+    "team": "팀",
+    "transparency": "투명성",
+    "recruitment": "모집",
+    "news": "소식"
+  },
+  "hero": {
+    "titleBefore": "더 나은 e스포츠를 위해, ",
+    "titleAccent": "커뮤니티와 함께 만듭니다",
+    "titleAfter": ".",
+    "lead": "Osthelia는 더 공정하고, 더 윤리적이며, 더 포용적인 e스포츠 대안을 만드는 독립 이니셔티브입니다. 무료이고, 사용하기 쉬우며, 누구에게나 열려 있습니다.",
+    "ctaProjects": "프로젝트 알아보기",
+    "ctaSupport": "후원하기"
+  },
+  "about": {
+    "eyebrow": "단체 소개",
+    "title": "모든 것은 답답함에서 시작되었습니다.",
+    "lead": "Osthelia는 답답함에서 출발해 예상보다 훨씬 커진 프로젝트, GC Stats에서 탄생했습니다.",
+    "p1": "시작은 한 가지 발견이었습니다. 기존 플랫폼들이 티어 2, 티어 3 및 그 아래의 Game Changers 대회를 더 이상 다루지 않고 있었습니다. 점수도 통계도 없었고, 팀들은 아무런 흔적도 남기지 못한 채 경기를 치렀습니다.",
+    "p2": "GC Stats는 그 빈자리를 채우기 위해 태어났으며, 세 가지를 약속합니다. 공개 데이터, 커뮤니티와 함께 발전하는 프로젝트, 그리고 규모나 수준에 상관없이 어떤 대회도 빠뜨리지 않는 것입니다.",
+    "teamLink": "팀 만나보기",
+    "stats": {
+      "projects": "공개한 프로젝트",
+      "second": "스폰서",
+      "third": "구성원"
+    },
+    "p3": "GC Stats를 공개하고 나니 한 가지 질문이 떠올랐습니다. 이 문제를 고칠 수 있었다면, 또 무엇을 고칠 수 있을까? 그때부터 e스포츠의 잘못된 점을 찾아내고, 불평에 그치지 않고 구체적인 해결책을 제안하는 것이 습관이 되었습니다.",
+    "p4": "GC Scouting은 자연스러운 다음 단계입니다. 선수가 팀을 찾고 팀이 선수를 찾도록 돕는 플랫폼으로, GC Stats 데이터를 바탕으로 합니다. 각 도구는 실제로 관찰한 빈틈을 메우며, 저희끼리가 아니라 관련 당사자들과 함께 만듭니다. 그리고 언제나 누구에게나 무료로 열려 있습니다."
+  },
+  "values": {
+    "eyebrow": "우리의 가치",
+    "title": "너무 자주 잊히는 기본적인 가치.",
+    "lead": "첫 프로토타입부터 마지막 코드 한 줄까지, 모든 선택을 이끄는 기준입니다.",
+    "items": {
+      "inclusion": {
+        "title": "포용",
+        "body": "성별, 인종, 성적 지향, 장애는 오직 본인의 일입니다. 누구도 자신이 여기에 있어도 되는지 고민해서는 안 됩니다."
+      },
+      "ethics": {
+        "title": "윤리",
+        "body": "끊임없는 논란, 베팅 플랫폼, 돈을 뽑아내려고 만든 커뮤니티를 어쩔 수 없는 일로 여기지 않겠습니다. 잘 팔린다고 해서 모두 만들 가치가 있는 것은 아닙니다."
+      },
+      "equity": {
+        "title": "공평",
+        "body": "경쟁하고, 배우고, 커뮤니티에 속하는 일이 지갑 사정에 좌우되어서는 안 됩니다. 모든 것을 유료 장벽 뒤에 둘 필요는 없습니다."
+      },
+      "transparency": {
+        "title": "투명성",
+        "body": "팀, 회계, 선택은 모두 공개됩니다. 누가 Osthelia를 만들고 1유로까지 어디에 쓰이는지 확인할 수 있습니다."
+      },
+      "ecology": {
+        "title": "환경",
+        "body": "디지털에도 지구가 치르는 비용이 있습니다. 그래서 기후 영향을 줄이기 위해 노력하는 호스팅 업체를 선택했습니다."
+      },
+      "privacy": {
+        "title": "개인정보 보호",
+        "body": "꼭 필요한 것만 수집하며, 광고 추적도 데이터 재판매도 하지 않습니다. 정보는 서비스 운영에만 사용합니다."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "우리의 프로젝트",
+    "title": "하나씩 만들어 가는 도구.",
+    "lead": "Osthelia는 하나의 프로젝트가 아니라 그 주위를 도는 모든 것입니다. 우리가 정말 보고 싶은 e스포츠가 되기 위해 하나씩 만들어 가는 도구와 공간입니다.",
+    "tags": {
+      "gcstats": "통계와 중계 기록",
+      "gcscouting": "스카우팅"
+    },
+    "previewAlt": "{name} 웹사이트 미리보기",
+    "logoAlt": "{name} 로고",
+    "linksLabel": "{name} 링크",
+    "discover": "{name} 알아보기",
+    "links": {
+      "website": "웹사이트",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "발로란트 Game Changers 대회를 기록합니다. 더 주목받아야 할 점수, 통계, 이야기를 전합니다.",
+      "gcscouting": "Game Changers를 위한 스카우팅 플랫폼입니다. GC Stats를 바탕으로 공고를 올리고, 검색하고, 이력을 확인하세요."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "발로란트 Game Changers를 빠짐없이 다루는 플랫폼입니다. 결과, 통계, 이를 제대로 만들어 내는 도구, 그리고 누구에게나 열린 데이터를 제공합니다.",
+        "visit": "gc-stats.app 방문하기",
+        "write": "팀에게 메일 보내기",
+        "seeData": "공개 데이터 보기",
+        "factsLabel": "숫자로 보는 GC Stats",
+        "facts": {
+          "coverage": "추적 중인 공식 대회",
+          "languages": "지원 언어",
+          "datasets": "공개 데이터셋",
+          "widgets": "방송용 위젯"
+        },
+        "tocLabel": "페이지 목차",
+        "toc": {
+          "mission": "이유",
+          "platform": "플랫폼",
+          "v2": "V2",
+          "tools": "내부 도구",
+          "data": "공개 데이터",
+          "impact": "경청",
+          "principles": "우리의 약속",
+          "next": "앞으로",
+          "roadmap": "2027 로드맵"
+        },
+        "missionEyebrow": "이유",
+        "missionTitle": "티어와 상관없이, Game Changers는 주목받을 자격이 있습니다.",
+        "missionLead": "GC Stats는 단순한 답답함에서 시작되었고, Osthelia가 탄생한 바탕이 된 프로젝트입니다.",
+        "missionBody": "Game Changers 대회는 제대로 다뤄지는 경우가 너무 드물었습니다. 결과는 늦게 나왔고, 오픈 예선은 자주 누락되었으며, 남아 있는 자료도 흩어져 있고 불완전했습니다. 캐스팅을 준비하거나 상대를 분석하려면 모든 것을 손으로 짜 맞춰야 했습니다.",
+        "missionBody2": "저희의 답은 가장 큰 대회부터 가장 작은 오픈 예선까지 모든 공식 대회를 추적하고, 모든 것을 한곳에 무료로 모으는 것입니다. 어떤 경기, 팀, 선수도 빠져서는 안 됩니다.",
+        "platformEyebrow": "플랫폼",
+        "platformTitle": "GC Stats에서 만날 수 있는 것.",
+        "platformLead": "점수판 그 이상입니다.",
+        "platform": {
+          "stats": {
+            "title": "경기와 통계",
+            "body": "스코어보드, 라운드, 클러치, 맵별 성적, 그리고 자체 GCS Rating을 제공합니다. 1.00은 같은 역할군의 평균 수준입니다."
+          },
+          "brackets": {
+            "title": "대진표와 순위",
+            "body": "트리, 조별 리그, 스위스 라운드를 진출 규정과 타이브레이크까지 포함해 자체 엔진으로 생성합니다."
+          },
+          "profiles": {
+            "title": "팀, 선수, 스태프",
+            "body": "로스터와 그 이력, 성과, 조직, 그리고 방송을 만드는 사람들의 제작 크레딧을 제공합니다."
+          },
+          "calendar": {
+            "title": "일정과 승부 예측",
+            "body": "팀이나 대회별로 구독할 수 있는 일정과, 그룹과 함께 나누는 승부 예측을 제공합니다."
+          },
+          "news": {
+            "title": "뉴스와 포럼",
+            "body": "언론 매체와 독립 작가가 완전한 편집 자유를 가지고 각자의 언어로 글을 발행합니다."
+          },
+          "widgets": {
+            "title": "위젯",
+            "body": "상대 전적, 포지션 히트맵, 대진표를 OBS에 바로 넣을 수 있습니다."
+          },
+          "bots": {
+            "title": "Discord와 Twitch",
+            "body": "Discord 봇이 서버에서 경기를 알려 줍니다. Twitch 봇이 다음 차례입니다."
+          }
+        },
+        "v2Eyebrow": "V2",
+        "v2Title": "더 멀리 나아가기 위해 모든 것을 다시 만들었습니다.",
+        "v2Lead": "더 명확하고, 더 빠르며, 무엇보다 사용하는 사람을 위해 설계했습니다.",
+        "v2Body": "V2는 세 가지 우선순위를 두고 기초부터 다시 시작합니다. 읽는 내용이 이해되고, 페이지가 빠르게 뜨며, 모든 과정이 쾌적해야 합니다. 리그 오브 레전드를 시작으로 다른 게임을 받아들일 준비도 되어 있습니다.",
+        "compareCaption": "V1과 V2의 달라진 점",
+        "compare": {
+          "topic": "항목",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "웹사이트",
+              "before": "Laravel과 별도의 Rust API",
+              "after": "하나의 프로젝트로 구성한 Next.js와 TypeScript"
+            },
+            "database": {
+              "topic": "데이터베이스",
+              "before": "MySQL과 MariaDB",
+              "after": "대회 참가 항목을 중심으로 모델을 다시 설계한 PostgreSQL"
+            },
+            "api": {
+              "topic": "API",
+              "before": "문서화, 스태프가 키 발급",
+              "after": "직접 발급하는 공개 키, 여러 버전, 웹훅"
+            },
+            "brackets": {
+              "topic": "대진표",
+              "before": "웹사이트에 내장",
+              "after": "공개되어 재사용할 수 있는 독립 엔진"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "별도 웹사이트",
+              "after": "검색, 필터, 내보내기 기능을 갖추고 웹사이트에 통합"
+            },
+            "clarity": {
+              "topic": "명확성",
+              "before": "가끔 찾기 어려웠던 정보",
+              "after": "중요한 내용이 바로 보이도록 더 잘 정리한 페이지"
+            },
+            "speed": {
+              "topic": "속도",
+              "before": "기다리게 만들기도 했던 무거운 페이지",
+              "after": "눈에 띄게 빨라진 웹사이트"
+            },
+            "ux": {
+              "topic": "사용 경험",
+              "before": "데이터 표시가 우선",
+              "after": "휴대폰과 컴퓨터 모두에서 세심하게 다듬은 UX"
+            }
+          }
+        },
+        "timelineTitle": "그 이후로도 멈추지 않았습니다",
+        "timeline": {
+          "foundations": {
+            "date": "2026년 10월",
+            "title": "V2의 기초",
+            "body": "Liquipedia 가져오기와 내보내기, 언어 4개 추가, 대진표 엔진을 별도 패키지로 분리했습니다."
+          },
+          "open": {
+            "date": "2026년 10월 말",
+            "title": "데이터 개방",
+            "body": "OpenData 포털이 돌아와 이제 웹사이트에 통합되었고, 직접 발급하는 공개 키와 파트너용 웹훅을 제공합니다."
+          },
+          "tools": {
+            "date": "2026년 11월",
+            "title": "모니터링 도구",
+            "body": "GCS Rating, Discord 봇, 로스터 감시, 팀에 보내는 요청 추적 기능을 선보였습니다."
+          },
+          "broadcast": {
+            "date": "2026년 12월",
+            "title": "방송",
+            "body": "대진표 위젯과 자체 CDN에서 제공하는 게임 이미지를 선보였습니다."
+          }
+        },
+        "toolsEyebrow": "내부 도구",
+        "toolsTitle": "더 잘 일하기 위해 만든 것들.",
+        "toolsLead": "작은 팀이 씬 전체를 다루려면 반복 작업에 알맞은 도구가 있어야 합니다. 결정은 언제나 사람이 내립니다.",
+        "needLabel": "필요했던 것",
+        "watch": {
+          "tag": "로스터 감시",
+          "title": "Roster Watch: 팀 변동을 더 이상 놓치지 않습니다.",
+          "need": "영입과 이적 소식은 수십 개의 계정에서 여러 언어로 X에 발표됩니다. 모두 직접 읽는 방식은 오래 버틸 수 없습니다.",
+          "note": "자동으로 바뀌는 것은 없습니다. AI가 표시하면 사람이 확인하고 페이지를 수정합니다.",
+          "aiLink": "AI 사용 방식",
+          "steps": {
+            "collect": {
+              "title": "수집",
+              "body": "하루에 한 번, 추적 중인 팀 계정의 새 트윗을 가져옵니다."
+            },
+            "filter": {
+              "title": "규칙 기반 분류",
+              "body": "다른 게임, 홍보, 명백한 잡음은 AI를 호출하지 않고 걸러냅니다."
+            },
+            "classify": {
+              "title": "AI 분류",
+              "body": "나머지는 언급된 사람과 함께 로스터, 확인 필요, 주제 무관의 세 묶음으로 나눕니다."
+            },
+            "translate": {
+              "title": "번역",
+              "body": "검토할 트윗은 필요한 경우 영어로 번역합니다."
+            },
+            "review": {
+              "title": "사람의 검증",
+              "body": "스태프가 카드를 살펴보고, 페이지를 갱신하거나 분류를 바로잡습니다."
+            },
+            "publish": {
+              "title": "전달",
+              "body": "검증된 변경 사항은 웹훅으로 파트너와 구독 중인 Discord 채널에 전송됩니다."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests: 커뮤니티가 고치고, 스태프가 확인합니다.",
+          "need": "실수를 가장 먼저 발견하는 사람은 선수, 팀, 팬입니다. Discord에 묻혀 버리는 메시지보다 나은 방법이 필요했습니다.",
+          "note": "항목마다 따로 판단하므로, 다른 항목이 거절되어도 좋은 수정은 사라지지 않습니다.",
+          "steps": {
+            "suggest": {
+              "title": "제안",
+              "body": "로그인한 사용자가 팀이나 선수 페이지에서 프로필, 소셜 계정, 로스터, 로고, 사진의 변경을 제안합니다."
+            },
+            "diff": {
+              "title": "비교",
+              "body": "요청은 변경 전과 후로 저장됩니다. 웹사이트에는 아직 아무것도 반영되지 않습니다."
+            },
+            "review": {
+              "title": "검토",
+              "body": "스태프가 항목별로 승인하거나 거절하며, 전용 스레드에서 요청자와 대화할 수 있습니다."
+            },
+            "apply": {
+              "title": "반영",
+              "body": "승인된 내용이 적용되고, 요청자는 자신의 계정에서 처리 상태를 확인합니다."
+            }
+          }
+        },
+        "requests": {
+          "tag": "팀에 보내는 요청",
+          "title": "Team Requests: 정보는 출처에서 직접 얻습니다.",
+          "need": "빠진 로고나 의심스러운 로스터는 팀에 메시지를 보내면 해결되는 경우가 많습니다. 누구에게 써야 하는지 알고, 같은 연락을 두 번 하지 않는다면 말입니다.",
+          "note": "대기 중인 요청과 완료된 요청을 공유하여, 여러 사람이 같은 팀에 연락하지 않도록 합니다.",
+          "steps": {
+            "suggest": {
+              "title": "찾기",
+              "body": "최근에 경기를 했지만 아직 연락하지 않은 팀을 도구가 추천합니다."
+            },
+            "check": {
+              "title": "확인",
+              "body": "로고, 소셜 계정, 로스터, 그리고 로스터에 없는데 출전한 사람을 확인합니다."
+            },
+            "message": {
+              "title": "작성",
+              "body": "확인할 사항과 현재 로스터를 바탕으로 메시지를 준비합니다."
+            },
+            "track": {
+              "title": "후속 확인",
+              "body": "요청은 처리될 때까지 대기 상태로 남습니다."
+            }
+          }
+        },
+        "othersTitle": "작업실에 있는 다른 도구",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Riot은 e스포츠 서킷 밖의 경기를 3개월만 보관합니다. 저희 중계 서버가 이를 저장하고, 다시 시작한 경기를 하나로 이어 붙입니다."
+          },
+          "liquipedia": {
+            "title": "Liquipedia 연동",
+            "body": "대회와 프로필 가져오기, 그리고 이적, 대회, 경기를 위해 누구나 쓸 수 있는 위키코드 내보내기입니다."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "대진표를 생성하고 순위를 매기며 표시하는 자체 엔진으로, MIT 라이선스로 공개합니다."
+          },
+          "duplicates": {
+            "title": "중복과 병합",
+            "body": "같은 사람이나 팀의 페이지 두 개를 찾아내고 이력을 잃지 않고 병합합니다."
+          }
+        },
+        "dataEyebrow": "공개 데이터",
+        "dataTitle": "씬의 데이터는 씬의 것이기도 합니다.",
+        "dataLead": "누구나 저희 수치를 확인하고, 재사용하고, 이를 바탕으로 무언가를 만들 수 있기를 바랍니다. 하고 싶은 일에 따라 세 가지 방법이 있습니다.",
+        "available": "이용 가능",
+        "coming": "출시 예정",
+        "access": {
+          "portal": {
+            "title": "OpenData 포털",
+            "body": "브라우저에서 둘러보고, 검색하고, 필터링하고, 정렬한 뒤 JSON으로 내려받으세요. 코드는 한 줄도 필요 없습니다.",
+            "link": "포털 열기"
+          },
+          "api": {
+            "title": "공개 API",
+            "body": "웹사이트, 봇, 분석에 연결할 때 사용합니다. GC Stats 계정이 있으면 누구나 몇 초 만에 무료 키를 만들 수 있습니다.",
+            "link": "문서 읽기"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "일상 언어로 질문하거나 쿼리를 직접 작성하면 표나 차트를 얻을 수 있습니다. 다시 만드는 중입니다."
+          }
+        },
+        "datasetsTitle": "포털의 데이터셋 6종",
+        "datasets": {
+          "tournaments": {
+            "title": "대회",
+            "body": "일정, 지역, 등급, 상금, 주최 조직."
+          },
+          "teams": {
+            "title": "팀",
+            "body": "국가, 로스터 인원, 경기, 소셜 계정."
+          },
+          "players": {
+            "title": "선수와 스태프",
+            "body": "국가, 현재 팀과 역할, 소셜 계정."
+          },
+          "matches": {
+            "title": "경기",
+            "body": "대회, 단계, 팀, 점수, 일정."
+          },
+          "maps": {
+            "title": "맵",
+            "body": "점수, 승자, 진영별 라운드."
+          },
+          "scoreboards": {
+            "title": "스코어보드",
+            "body": "요원, ACS, ADR, KAST, 클러치, 멀티킬."
+          }
+        },
+        "codeTitle": "요청 한 번이면 충분합니다",
+        "codeLabel": "GC Stats API 요청 예시",
+        "webhooksTitle": "파트너용 웹훅",
+        "webhooksBody": "API를 반복해서 조회할 필요 없이, 파트너 키는 경기, 대회, 팀, 선수, 로스터가 바뀌면 서명된 호출을 받습니다. 전송에 실패하면 다시 시도합니다.",
+        "rulesTitle": "개방하되, 선은 분명하게",
+        "rulesBody": "이미 공개된 데이터만 제공하며 계정, 연락처, 비공개 항목은 없습니다. 도박, 허위 정보, 혐오, 불법 플랫폼에서의 재사용은 엄격히 금지되며, 접속이 몰릴 때는 웹사이트가 우선합니다.",
+        "impactEyebrow": "커뮤니티",
+        "impactTitle": "유용하게, 그리고 커뮤니티에 귀 기울이며.",
+        "impactLead": "GC Stats는 씬을 움직이는 사람들을 위해, 그들과 함께 만들어집니다.",
+        "impact": {
+          "casters": {
+            "title": "캐스터",
+            "body": "팀 이력으로 캐스팅을 준비하고, 위젯으로 방송을 꾸밉니다."
+          },
+          "prep": {
+            "title": "IGL과 코치",
+            "body": "플레이한 맵, 조합, 상대의 경향을 파악해 경기를 준비합니다."
+          },
+          "teams": {
+            "title": "팀과 선수",
+            "body": "상대를 연구하고, 성장을 확인하고, 자신을 알립니다."
+          },
+          "fans": {
+            "title": "팬",
+            "body": "대회를 따라가고, 승부 예측을 즐기고, Discord에서 결과를 받아 보세요."
+          }
+        },
+        "principlesEyebrow": "우리의 약속",
+        "principlesTitle": "자세히 들여다볼 수 있는 프로젝트.",
+        "principlesLead": "GC Stats는 비영리 커뮤니티 프로젝트입니다. 투명성은 제품의 일부입니다.",
+        "principles": {
+          "code": {
+            "title": "공개 코드",
+            "body": "코드는 GitHub에서 읽을 수 있으며, 누구나 버그를 신고하거나 개선을 제안할 수 있습니다. 사용에는 저희 라이선스가 적용됩니다."
+          },
+          "hosting": {
+            "title": "스위스 호스팅",
+            "body": "서버와 데이터베이스는 Infomaniak에, 암호화된 백업은 Exoscale에 둡니다."
+          },
+          "privacy": {
+            "title": "광고도 추적기도 없음",
+            "body": "데이터 판매도 추적 쿠키도 없으며, 웹사이트 작동에 필요한 것만 사용합니다."
+          },
+          "money": {
+            "title": "회계 공개",
+            "body": "지출과 수입은 투명성 페이지에서 확인할 수 있습니다."
+          }
+        },
+        "transparencyLink": "GC Stats 투명성 페이지 보기",
+        "githubLink": "GitHub에서 코드 보기",
+        "nextEyebrow": "앞으로",
+        "nextTitle": "V2는 결승선이 아닙니다.",
+        "nextLead": "GC Stats를 계속 발전시키고, 사용하는 사람들과 함께 개선하고자 합니다.",
+        "nextBody": "새 기능은 받은 의견을 고려하여 스태프가 논의하고 투표로 정합니다. 중요한 결정이나 확신이 서지 않을 때는 Discord나 X에서 커뮤니티의 의견을 묻습니다.",
+        "joinTitle": "함께하고 싶으신가요?",
+        "join": {
+          "fix": {
+            "title": "페이지 고치기",
+            "body": "모든 팀 페이지와 선수 페이지에 “수정 제안” 버튼이 있습니다."
+          },
+          "publish": {
+            "title": "글 발행하기",
+            "body": "언론 매체와 독립 작가는 뉴스 섹션에 참여할 수 있습니다."
+          },
+          "build": {
+            "title": "데이터로 만들기",
+            "body": "공개 키를 만들거나, 웹훅을 받으려면 파트너 키를 요청하세요."
+          },
+          "contribute": {
+            "title": "코드에 기여하기",
+            "body": "저장소에서 문제를 신고하고, 제안하고, 풀 리퀘스트를 열어 주세요."
+          }
+        },
+        "ctaTitle": "데이터를 직접 확인하세요.",
+        "ctaBody": "잘못되었거나 빠진 것, 또는 아이디어가 있나요? 메일을 보내 주세요.",
+        "listenTitle": "필요한 것이 있나요? 언제든 도와드립니다.",
+        "listenBody": "캐스터와 조직에서 새 기능을 요청해 왔고, 저희는 이를 만들어 출시했습니다. 경기 준비, 방송 제작, 대회 운영에 부족한 것이 있다면 알려 주세요. 저희가 만들 수 있습니다.",
+        "listenLink": "Discord에서 이야기하기",
+        "roadmapEyebrow": "2027 로드맵",
+        "roadmapTitle": "2027년을 위해 준비하는 것.",
+        "roadmapLead": "올해의 작업 계획입니다. 순서와 내용은 여러분의 의견에 따라 바뀔 수 있습니다.",
+        "planned": "예정",
+        "studying": "검토 중",
+        "roadmap": {
+          "explorer": {
+            "title": "Data Explorer의 귀환",
+            "body": "저희 데이터를 활용하는 간단한 방법입니다."
+          },
+          "lol": {
+            "title": "리그 오브 레전드로 확장",
+            "body": "GC Stats를 두 번째 게임에도 선보입니다."
+          },
+          "widgets": {
+            "title": "더 많은 위젯",
+            "body": "밴픽, 경기 결과, 게임 내 오버레이 등."
+          },
+          "twitch": {
+            "title": "Twitch 봇",
+            "body": "다음 경기, 현재 팀 등을 채팅에서 바로 보여 줍니다."
+          },
+          "vods": {
+            "title": "VOD 허브",
+            "body": "맵, 팀, 대회별로 VOD를 찾으세요. 중계권사와의 협의에 달려 있습니다."
+          },
+          "livedata": {
+            "title": "Live Data",
+            "body": "점수, 라운드, 킬, 경제까지 진행 중인 경기를 실시간으로 확인하세요."
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "발로란트 Game Changers를 위한 스카우팅 플랫폼입니다. 선수는 팀을, 팀은 선수를 찾습니다.",
+        "aboutEyebrow": "프로젝트",
+        "aboutTitle": "팀을 찾는 일이 운에 달려서는 안 됩니다.",
+        "aboutBody": "GC Scouting은 Game Changers 선수와 팀이 찾는 대상을 게시하는 플랫폼입니다. 팀(LFT), 선수(LFP), 스태프(LFS), 조직(LFO) 공고를 올릴 수 있습니다. Discord 서버와 소셜 미디어에 흩어지지 않고 모든 것이 한곳에 모입니다.",
+        "aboutBody2": "GC Stats의 자연스러운 다음 단계입니다. 대회 데이터는 이미 누가 어디에서 뛰는지 잘 보여 주며, GC Scouting은 이를 사람을 잇는 방법으로 바꿉니다. 공개 페이지 두 개와 공고 작성 양식, 꼭 필요한 것만 있습니다.",
+        "goalEyebrow": "우리의 목표",
+        "goalTitle": "씬에 더 쉽게 들어올 수 있게.",
+        "goalBody": "모든 Game Changers 선수와 팀이 간단하게 눈에 띌 수 있도록 하는 것이 목표입니다. 공고 작성은 1분이면 충분하며, 알맞은 프로필을 찾는 누구나 읽고, 정렬하고, 필터링할 수 있습니다.",
+        "goalBody2": "공고에는 랭크, 역할, 요원, 언어, 지역, 가능 시간 등 중요한 정보가 표시됩니다. 필터는 원하는 대로 설정할 수 있고 다음 방문에도 기억되므로, 자신과 관련 있는 것만 볼 수 있습니다.",
+        "goalBody3": "공고는 10일 후 만료되므로, 목록에는 오래전에 마감된 제안이 아니라 지금 실제로 찾고 있는 사람만 남습니다.",
+        "objectivesEyebrow": "지향점",
+        "objectivesTitle": "공고 하나하나를 통해 추구하는 것.",
+        "objectives": {
+          "simple": {
+            "title": "단순하게",
+            "body": "몇 개의 페이지와 하나의 양식. 복잡한 계정 절차도, 사람 찾기를 방해하는 기능도 없습니다."
+          },
+          "reliable": {
+            "title": "믿을 수 있는 프로필",
+            "body": "인증된 프로필과 GC Stats에서 가져온 데이터로, 선수에 대해 읽는 내용이 사실임을 보장합니다."
+          },
+          "free": {
+            "title": "무료 유지",
+            "body": "누구에게나 무료이며, 유료 노출도 돈에 따른 공고 순위도 없습니다."
+          },
+          "community": {
+            "title": "씬에 귀 기울이기",
+            "body": "관련 선수 및 팀과 함께 만들고, 그들의 의견으로 개선합니다."
+          }
+        },
+        "featuresEyebrow": "기능",
+        "featuresTitle": "딱 맞는 상대를 찾는 데 필요한 모든 것.",
+        "featuresBody": "플랫폼이 지금 제공하는 것과 앞으로 선보일 것입니다.",
+        "features": {
+          "types": {
+            "title": "네 가지 공고 유형",
+            "body": "LFT, LFP, LFS, LFO, 각 유형에 알맞은 입력 항목이 있습니다."
+          },
+          "filters": {
+            "title": "필터와 정렬",
+            "body": "지역, 언어, 랭크, 역할 등. 필터는 사용 중인 기기에 저장됩니다."
+          },
+          "tierlist": {
+            "title": "요원 티어 리스트",
+            "body": "선수는 자신의 요원을 티어 리스트로 보여 주어 한눈에 읽을 수 있습니다."
+          },
+          "bot": {
+            "title": "Discord 알림",
+            "body": "선택한 필터에 따라 봇이 새 공고를 서버에 게시합니다."
+          }
+        },
+        "ctaTitle": "팀이나 선수를 찾고 있나요?",
+        "ctaBody": "웹사이트에서 공고를 올리거나 둘러보세요.",
+        "visit": "scouting.gc-stats.app 방문하기",
+        "join": "Discord 참여하기",
+        "reworkTitle": "프로젝트를 전면 개편하는 중입니다.",
+        "reworkBody": "GC Scouting을 처음부터 다시 만들고 있습니다. 현재 웹사이트에 보이는 내용은 바뀔 예정이며, 그동안 일부 기능은 사용할 수 없거나 다르게 작동할 수 있습니다."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "우리의 스폰서",
+    "title": "저희를 믿어 주는 곳.",
+    "lead": "Osthelia가 무료이자 독립적으로 유지되도록 도와주는 분들과 조직에 감사드립니다.",
+    "tier": "파트너",
+    "logoAlt": "{name} 로고",
+    "visit": "{name} 웹사이트 방문하기",
+    "bandTitle": "저희의 독립을 돕고 싶으신가요?",
+    "bandBody": "파트너십이든 기부든, 모든 도움 덕분에 커뮤니티에 비용을 지우지 않을 수 있습니다.",
+    "becomePartner": "파트너 되기",
+    "empty": "아직 스폰서가 없습니다. Osthelia의 첫 번째 후원자가 되어 주세요.",
+    "support": "후원하기"
+  },
+  "contact": {
+    "eyebrow": "문의",
+    "title": "함께 더 나은 것을 만들어요.",
+    "lead": "아이디어가 있거나, 돕고 싶거나, 저희가 틀렸다고 말하고 싶으신가요? 저희도 아직 많은 것을 알아 가는 중이고, 그것이 바로 핵심입니다.",
+    "byEmail": "이메일로",
+    "form": {
+      "name": "이름",
+      "namePlaceholder": "이름을 입력하세요",
+      "email": "이메일",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "주제",
+      "subjectPlaceholder": "주제를 선택하세요",
+      "subjects": {
+        "projects": "우리의 프로젝트",
+        "partnership": "파트너십",
+        "volunteering": "자원봉사",
+        "other": "기타 문의"
+      },
+      "message": "메시지",
+      "messagePlaceholder": "무엇이든 들려주세요…",
+      "messageHint": "최소 20자.",
+      "required": "<star>*</star> 표시된 항목은 필수입니다. 입력한 정보는 답변에만 사용됩니다.",
+      "submit": "메시지 보내기",
+      "sending": "보내는 중…",
+      "errorSummary": "보내기 전에 {count, plural, other {#개 항목을}} 수정해 주세요.",
+      "errors": {
+        "name": "이름을 입력해 주세요.",
+        "nameTooLong": "이름은 200자 이하여야 합니다.",
+        "emailRequired": "이메일 주소를 입력해 주세요.",
+        "emailInvalid": "올바르지 않은 이메일 주소입니다 (예: name@domain.com).",
+        "emailTooLong": "이메일 주소는 320자 이하여야 합니다.",
+        "subject": "주제를 선택해 주세요.",
+        "message": "메시지는 20자 이상이어야 합니다.",
+        "messageTooLong": "메시지는 1000자 이하여야 합니다."
+      },
+      "rateLimited": "짧은 시간에 너무 많은 메시지를 보냈습니다. 몇 분 후 다시 시도해 주세요.",
+      "sendFailed": "메시지를 보내지 못했습니다. 잠시 후 다시 시도하거나 이메일로 직접 보내 주세요.",
+      "successTitle": "메시지를 보냈습니다",
+      "successBody": "감사합니다! 곧 답변드리겠습니다.",
+      "another": "다른 메시지 보내기",
+      "honeypot": "비워 두세요"
+    },
+    "discord": "Discord",
+    "discordValue": "서버 참여하기"
+  },
+  "footer": {
+    "title": "바닥글",
+    "tagline": "커뮤니티와 함께 만드는 독립 이니셔티브. 더 나은 e스포츠를 위해.",
+    "association": "단체",
+    "projects": "프로젝트",
+    "information": "정보",
+    "social": "소셜",
+    "contact": "문의",
+    "recruitment": "모집 / 기여",
+    "legal": "법적 고지",
+    "aiUsage": "AI 사용",
+    "privacy": "개인정보 보호",
+    "copyright": "© {year} Osthelia. 더 나은 e스포츠를 위해.",
+    "support": "후원하기",
+    "finance": "재정",
+    "ecology": "환경"
+  },
+  "comingSoon": {
+    "eyebrow": "곧 공개",
+    "title": "이 페이지는 곧 공개됩니다.",
+    "body": "웹사이트 개편의 일환으로 만들고 있습니다.",
+    "back": "홈으로 돌아가기"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "body": "존재하지 않거나 이동된 페이지입니다."
+  },
+  "support": {
+    "title": "Osthelia 후원하기",
+    "lead": "Osthelia는 여러분 덕분에 무료이자 독립적으로 유지됩니다. 편한 플랫폼을 선택하세요.",
+    "close": "닫기",
+    "unavailable": "곧 제공",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "단체를 위해 만들어진 플랫폼을 통해 비영리 단체에 기부합니다.",
+      "fee": "수수료 없음"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "약정 없는 일시 기부 또는 월 정기 기부.",
+      "fee": "2.90% + 0.35€"
+    }
+  },
+  "team": {
+    "eyebrow": "단체",
+    "title": "팀",
+    "lead": "여가 시간에 e스포츠에 대한 애정으로 Osthelia와 프로젝트를 이끌어 가는 자원봉사자들입니다.",
+    "categories": {
+      "executive": "집행부",
+      "communication": "홍보",
+      "editors": "e스포츠 에디터"
+    },
+    "roles": {
+      "president": "회장",
+      "coPresident": "공동 회장",
+      "communityManager": "커뮤니티 매니저",
+      "valorantEditor": "발로란트 에디터",
+      "lolEditor": "LoL 에디터"
+    },
+    "socialsOf": "{name}의 링크",
+    "joinTitle": "함께하고 싶으신가요?",
+    "joinBody": "Osthelia는 커뮤니티가 만듭니다. 손을 보태고 싶다면 아마 당신을 위한 자리가 있을 것입니다.",
+    "joinCta": "모집과 기여",
+    "bios": {
+      "lacy": "여전히 백수입니다.",
+      "miraeuw": "휴식 중인 GC 선수.\nTSK의 Valorant 매니저.",
+      "mamy-qoqo": "HellySport GC의 IGL이자 e스포츠 멘탈 퍼포먼스 코치."
+    }
+  },
+  "recruitment": {
+    "eyebrow": "단체",
+    "title": "모집",
+    "lead": "Osthelia는 자원봉사자들이 운영합니다. 우리가 믿는 e스포츠를 함께 만들고 싶다면 아마 당신을 위한 자리가 있을 것입니다.",
+    "expectations": {
+      "eyebrow": "바라는 점",
+      "title": "이력서는 필요 없지만, 의욕은 필요합니다.",
+      "lead": "배경과 상관없이, 저희 활동에 공감하는 분을 찾습니다.",
+      "items": {
+        "passion": {
+          "title": "열정",
+          "body": "e스포츠에 열정이 있고 기여하고 싶은 마음."
+        },
+        "values": {
+          "title": "우리의 가치",
+          "body": "포용, 윤리, 공평, 투명성, 환경, 개인정보 보호: 이 가치에 공감하고, 일하는 방식에서 드러나야 합니다."
+        },
+        "pace": {
+          "title": "각자의 속도에 맞는 참여",
+          "body": "모두 Osthelia 밖의 삶이 있는 자원봉사자입니다. 바라는 것은 투입 시간이 아니라 책임감과 소통입니다."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "지원 방법",
+      "title": "몇 줄이면 되는 간단한 지원.",
+      "lead": "양식이나 Discord 중 편한 방법을 이용하세요. 자유 지원은 언제나 환영합니다.",
+      "steps": {
+        "choose": {
+          "title": "포지션 고르기",
+          "body": "아래 목록에서 모집 중인 포지션을 찾거나, 목록에 없는 역할을 제안하세요."
+        },
+        "write": {
+          "title": "자기소개",
+          "body": "어떤 사람인지, 무엇이 동기가 되는지, 무엇을 기여하고 싶은지 알려 주세요. 몇 줄이면 충분합니다."
+        },
+        "talk": {
+          "title": "대화하기",
+          "body": "빠르게 연락드려 이야기를 나눈 뒤, 팀과 프로젝트를 소개합니다."
+        }
+      },
+      "bandTitle": "연락할 곳",
+      "bandBody": "양식({email}(으)로 전송)을 이용하거나 Discord 서버에서 직접 연락하세요.",
+      "mail": "이메일로 지원하기",
+      "discord": "Discord 참여하기"
+    },
+    "form": {
+      "title": "지원하기",
+      "position": "포지션",
+      "spontaneous": "자유 지원",
+      "message": "자기소개",
+      "messagePlaceholder": "어떤 사람인지, 무엇이 동기가 되는지, 무엇을 기여하고 싶은지…",
+      "submit": "지원서 보내기",
+      "sendFailed": "지원서를 보내지 못했습니다. 잠시 후 다시 시도하거나 {email}(으)로 메일을 보내 주세요.",
+      "successTitle": "지원서를 보냈습니다",
+      "successBody": "감사합니다! 곧 연락드리겠습니다.",
+      "done": "닫기",
+      "errors": {
+        "position": "더 이상 모집하지 않는 포지션입니다. 다른 포지션을 선택해 주세요.",
+        "messageTooLong": "메시지는 {max}자 이하여야 합니다."
+      }
+    },
+    "positions": {
+      "eyebrow": "모집 중인 포지션",
+      "title": "지금 찾고 있는 역할.",
+      "lead": "아래는 현재 모집 중인 포지션입니다. 맞는 것이 없나요? 그래도 연락해 주세요.",
+      "empty": "현재 모집 중인 포지션은 없지만, 자유 지원은 환영합니다.",
+      "unavailable": "포지션 목록을 불러오지 못했습니다. 잠시 후 다시 시도하거나 직접 메일을 보내 주세요.",
+      "readMore": "더 보기",
+      "close": "닫기",
+      "apply": "지원하기",
+      "applyMail": "이메일로 지원하기",
+      "applyDiscord": "Discord에서 지원하기",
+      "areas": {
+        "development": "개발",
+        "design": "디자인",
+        "communication": "홍보",
+        "editorial": "글쓰기와 취재",
+        "community": "커뮤니티와 운영 관리"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "단체",
+    "title": "투명성",
+    "lead": "Osthelia가 어떻게 개발되고, 호스팅되고, 자금을 마련하는지 알려 드립니다. 코드, 인프라, 모든 1유로가 공개됩니다.",
+    "dev": {
+      "title": "개발",
+      "body": "프로젝트의 소스 코드는 공개되어 있으며 GitHub에서 볼 수 있습니다. 누구나 살펴보고, 버그를 신고하거나 개선을 제안할 수 있습니다.",
+      "body2": "추가 사항이나 새 기능은 커뮤니티 의견을 고려하여 팀이 논의하고 투표한 뒤 결정합니다.",
+      "link": "소스 코드 보기"
+    },
+    "funding": {
+      "title": "자금",
+      "body": "Osthelia는 비영리 단체입니다. 광고나 데이터 재판매 없이 기부와 파트너의 후원으로 운영됩니다.",
+      "body2": "지출은 서버, 도메인, 도구 등 프로젝트 운영에만 쓰입니다."
+    },
+    "data": {
+      "title": "수집하는 데이터",
+      "body": "사이트 운영과 관련된 이유 없이는 어떤 데이터도 수집하지 않습니다. 저장하는 개인정보의 자세한 내용은 개인정보 처리방침에 나와 있습니다."
+    },
+    "hosting": {
+      "eyebrow": "인프라",
+      "title": "호스팅",
+      "lead": "몇 곳의 업체가 저희 서비스를 운영합니다. 수집한 데이터를 결코 재판매하지 않으며, 누가 무엇을 호스팅하는지 그대로 알려 드립니다.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "클라우드, 메일, 도메인",
+        "body": "스위스 업체입니다. Public Cloud 서버, 이메일, 내부 파일, 도메인 관리를 맡고 있습니다."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "전 세계 서버에 정적 파일과 이미지를 캐시하여 저희 서버의 부하를 덜어 줍니다. IP 주소를 수집하지 않도록 설정되어 있습니다."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "외부 백업",
+        "body": "데이터베이스와 파일을 매일 암호화하여 백업하고 스위스에 저장합니다. 각 백업은 30일 동안 변경할 수 없으며 이후 삭제됩니다."
+      },
+      "why": {
+        "title": "Infomaniak과 스위스를 선택한 이유",
+        "p1": "개인정보 보호 측면에서 스위스는 탄탄한 법적 틀을 제공합니다. 연방 개인정보 보호법이 개인정보의 수집과 이용을 엄격히 규제하며, 미국 법이나 유럽연합의 감시법 적용을 받지 않습니다. 서버, 메일, 파일을 Infomaniak에 두면 광고나 재판매 없이 커뮤니티의 데이터가 그 보호를 받습니다.",
+        "p2": "환경 측면에서 Infomaniak은 데이터 센터를 재생 에너지 전력으로 운영하고, 서버의 열을 건물 난방에 재활용합니다. 발자국을 줄이고 이를 공개적으로 밝히는 호스팅 업체야말로 저희가 지지하고 싶은 곳입니다.",
+        "noteTitle": "Lacy, Osthelia 회장",
+        "n1": "Infomaniak은 개인정보 보호, 환경, 고객 존중 등 제 가치관 일부를 함께하는 스위스 호스팅 업체입니다.",
+        "n2": "저는 이미 kDrive와 VPS를 쓰고 있고, 예전에는 NAS도 사용했습니다. Osthelia도 이곳과 함께하는 것이 저에게는 중요했습니다. 가능한 한 많은 서비스를 여기에 배포하려 하며, 몇몇은 비용이 조금 더 들더라도 그럴 가치가 있다고 생각합니다.",
+        "n3": "저는 이런 말을 하는 대가를 전혀 받지 않으며, 오히려 정반대입니다. Google이나 Microsoft에서는 드라이브와 메일이 무료일 테지만, Infomaniak에는 사용자 1인당 월 1.90유로를 내고 있습니다.",
+        "n4": "이 선택을 설명하고, 무엇보다 Infomaniak을 이야기하는 것이 중요하다고 생각했습니다. 잘 알려지지 않았지만 알려질 가치가 있는 업체이기 때문입니다. 무료 메일함이나 OneDrive 구독은 실제로 돈을 더 내지 않고도 이곳으로 옮길 수 있고, 서비스 품질은 똑같이 좋으면서 당신과 당신의 개인정보, 우리 지구를 최소한으로라도 존중받을 수 있으니 더욱 그렇습니다."
+      }
+    },
+    "finance": {
+      "eyebrow": "재정",
+      "title": "모든 1유로를 투명하게",
+      "lead": "모든 수입과 지출은 공개 장부에 게시됩니다.",
+      "income": "총수입",
+      "expense": "총지출",
+      "balance": "잔액",
+      "ledger": "입출금 장부",
+      "unavailable": "장부를 일시적으로 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+      "count": "{count, plural, =0 {내역 없음} other {내역 #건}}",
+      "period": {
+        "label": "표시 기간",
+        "months": "최근 {count}개월",
+        "all": "전체"
+      },
+      "pagination": {
+        "label": "장부 페이지 이동",
+        "previous": "이전 페이지",
+        "next": "다음 페이지",
+        "status": "{total}페이지 중 {page}페이지"
+      },
+      "receipt": "영수증",
+      "incomeEntry": "수입:",
+      "expenseEntry": "지출:",
+      "categories": {
+        "infrastructure": "인프라",
+        "software": "소프트웨어와 라이선스",
+        "donation": "기부"
+      },
+      "from": "보낸 곳: {name}",
+      "to": "받는 곳: {name}",
+      "balanceInfo": {
+        "label": "계정 잔액에서 지불, 합계에 포함되지 않음",
+        "text": "업체에 미리 충전해 둔 잔액에서 지불한 항목입니다. 투명성을 위해 표시하지만, 지출이나 잔액에는 다시 계산하지 않습니다 (충전액이 이미 반영되었습니다)."
+      },
+      "link": "재정 상세 보기",
+      "monthIncome": "{month} 수입",
+      "monthExpense": "{month} 지출",
+      "latest": "최근 내역"
+    },
+    "ecology": {
+      "eyebrow": "환경",
+      "title": "우리의 탄소 발자국",
+      "lead": "서버와 AI 사용으로 발생하는 배출량의 추정치입니다.",
+      "none": "아직 추정치가 없습니다.",
+      "link": "환경 상세 보기",
+      "unavailable": "추정치를 일시적으로 이용할 수 없습니다. 곧 다시 시도해 주세요.",
+      "yearGross": "{year}년, 업체 조치 미반영",
+      "yearNet": "{year}년, 업체 조치 반영",
+      "lastMonth": "{month}, 조치 미반영",
+      "breakdown": "{year}년 배출량의 출처"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "대시보드",
+      "manage": "관리",
+      "overview": "개요",
+      "sponsors": "스폰서",
+      "positions": "포지션",
+      "finance": "재정",
+      "backToSite": "사이트로 돌아가기",
+      "cdn": "CDN",
+      "news": "소식",
+      "carbon": "탄소"
+    },
+    "settings": {
+      "title": "설정",
+      "open": "설정 열기",
+      "lead": "이 브라우저에만 적용됩니다.",
+      "theme": "테마",
+      "themeLight": "밝게",
+      "themeDark": "어둡게",
+      "themeSystem": "시스템",
+      "language": "언어",
+      "timezone": "시간대",
+      "timezoneAuto": "자동 ({zone})",
+      "timezoneNow": "현재 시각",
+      "density": "화면 표시",
+      "sidebarDensity": "사이드바",
+      "densityNormal": "보통",
+      "densityCompact": "좁게",
+      "densityNormalHint": "여유 있는 간격으로 읽기 편합니다.",
+      "densityCompactHint": "간격을 좁혀 한 화면에 더 많은 줄을 표시합니다."
+    },
+    "overview": {
+      "title": "개요",
+      "lead": "단체의 현황을 한눈에 봅니다.",
+      "balance": "잔액",
+      "income": "수입",
+      "expenses": "지출",
+      "sponsors": "스폰서",
+      "recent": "최근 항목",
+      "recentLead": "가장 최근의 내역 5건입니다.",
+      "sponsorsTitle": "스폰서"
+    },
+    "error": {
+      "title": "데이터를 불러오지 못했습니다",
+      "body": "데이터베이스가 응답하지 않습니다. 실행 중인지 확인한 후 다시 시도해 주세요.",
+      "retry": "다시 시도"
+    },
+    "common": {
+      "actions": "작업",
+      "edit": "편집",
+      "delete": "삭제",
+      "editItem": "{name} 편집",
+      "deleteItem": "{name} 삭제",
+      "moreInfo": "자세한 정보",
+      "search": "검색",
+      "choose": "선택",
+      "add": "추가",
+      "save": "저장",
+      "saving": "저장 중...",
+      "added": "추가했습니다.",
+      "saved": "변경 사항을 저장했습니다.",
+      "deleted": "삭제했습니다.",
+      "deleteFailed": "삭제하지 못했습니다.",
+      "requiredNote": "빨간 별표가 있는 항목은 필수입니다."
+    },
+    "delete": {
+      "title": "삭제 확인",
+      "body": "\"{name}\" 항목이 영구적으로 삭제됩니다.",
+      "cancel": "취소",
+      "confirm": "삭제",
+      "deleting": "삭제 중..."
+    },
+    "formAlert": {
+      "fields": "올바르지 않은 항목이 있습니다. 수정한 후 다시 시도해 주세요.",
+      "disabled": "이 서버에서는 대시보드가 비활성화되어 있습니다.",
+      "notFound": "더 이상 존재하지 않는 항목입니다. 페이지를 새로고침해 주세요.",
+      "failed": "저장하지 못했습니다. 잠시 후 다시 시도해 주세요."
+    },
+    "errors": {
+      "required": "필수 항목입니다.",
+      "tooLong": "텍스트가 너무 깁니다.",
+      "invalidUrl": "http:// 또는 https://로 시작하는 전체 주소를 입력하세요.",
+      "invalidChoice": "목록에서 값을 선택하세요.",
+      "invalidAmount": "소수점 이하 두 자리까지의 양수 금액을 입력하세요 (예: 12.50).",
+      "invalidDate": "올바른 날짜를 입력하세요.",
+      "invalidSlug": "이름에는 문자나 숫자가 하나 이상 있어야 합니다.",
+      "duplicate": "이미 존재하는 값입니다.",
+      "invalidEmail": "올바른 이메일 주소를 입력하세요 (예: name@domain.com).",
+      "vatTooHigh": "부가세는 금액보다 클 수 없습니다.",
+      "currencyPair": "원래 통화와 금액을 함께 입력하세요.",
+      "needsAdvancer": "누가 비용을 먼저 부담했는지 입력하세요.",
+      "invalidFileType": "지원하지 않는 형식입니다. PDF, PNG, JPEG 또는 WebP를 사용하세요.",
+      "fileTooLarge": "파일이 10 MB를 초과합니다.",
+      "notAnonymized": "저장하기 전에 영수증을 익명 처리하세요.",
+      "uploadFailed": "영수증을 업로드하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      "invalidImage": "지원하지 않는 형식이거나 읽을 수 없는 이미지입니다. PNG, JPEG 또는 WebP를 사용하세요.",
+      "invalidLogo": "지원하지 않는 형식이거나 읽을 수 없는 이미지입니다. SVG, PNG, JPEG 또는 WebP를 사용하세요.",
+      "logoTooSmall": "이미지의 가장 긴 변이 1000픽셀 이상이어야 합니다.",
+      "logoUploadFailed": "로고를 업로드하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      "cdnUnavailable": "CDN이 설정되지 않아 로고를 업로드할 수 없습니다.",
+      "imageUploadFailed": "이미지를 업로드하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      "invalidFactor": "양수를 입력하세요 (예: 0.6).",
+      "invalidPeriod": "종료일은 시작일 이후여야 하며, 기간은 3년 이내여야 합니다.",
+      "invalidPercent": "0에서 1000 사이의 백분율을 입력하세요."
+    },
+    "sponsors": {
+      "title": "스폰서",
+      "lead": "홈페이지에 표시되는 파트너입니다.",
+      "addTitle": "스폰서 추가",
+      "editTitle": "스폰서 편집",
+      "empty": "아직 스폰서가 없습니다.",
+      "searchPlaceholder": "스폰서 검색",
+      "columns": {
+        "name": "이름",
+        "href": "링크",
+        "description": "설명"
+      },
+      "fields": {
+        "name": "이름",
+        "href": "웹사이트 링크",
+        "logo": "로고",
+        "description": "설명"
+      },
+      "hints": {
+        "logo": "SVG, PNG, JPEG 또는 WebP, 최대 10 MB. 로고가 없으면 머리글자가 표시됩니다.",
+        "description": "Markdown을 지원합니다 (굵게, 목록, 링크)."
+      },
+      "removeLogo": "로고 제거",
+      "keepLogo": "현재 로고 유지"
+    },
+    "positions": {
+      "title": "포지션",
+      "lead": "모집 페이지에 표시되는 포지션입니다. 마감된 포지션은 여기에 남지만 더 이상 공개되지 않습니다.",
+      "addTitle": "포지션 추가",
+      "editTitle": "포지션 편집",
+      "empty": "아직 포지션이 없습니다.",
+      "searchPlaceholder": "포지션 검색",
+      "allAreas": "모든 분야",
+      "allStatuses": "모든 상태",
+      "columns": {
+        "title": "제목",
+        "area": "분야",
+        "status": "상태"
+      },
+      "fields": {
+        "title": "제목",
+        "description": "설명",
+        "area": "분야",
+        "status": "상태"
+      },
+      "hints": {
+        "status": "모집 중인 포지션만 사이트에 표시됩니다.",
+        "description": "Markdown을 지원합니다 (굵게, 목록, 링크)."
+      },
+      "statuses": {
+        "open": "모집 중",
+        "closed": "마감"
+      },
+      "areas": {
+        "development": "개발",
+        "design": "디자인",
+        "communication": "홍보",
+        "editorial": "글쓰기와 취재",
+        "community": "커뮤니티와 운영 관리"
+      }
+    },
+    "finance": {
+      "title": "재정",
+      "lead": "투명성 페이지에 표시되는 수입과 지출입니다.",
+      "addTitle": "항목 추가",
+      "editTitle": "항목 편집",
+      "empty": "아직 항목이 없습니다.",
+      "searchPlaceholder": "항목 검색",
+      "allTypes": "모든 유형",
+      "allCategories": "모든 분류",
+      "columns": {
+        "date": "날짜",
+        "label": "항목명",
+        "type": "유형",
+        "category": "분류",
+        "amount": "금액",
+        "counterparty": "업체 또는 기부자",
+        "paymentMethod": "결제",
+        "receipt": "영수증",
+        "pieceNumber": "증빙 번호"
+      },
+      "fields": {
+        "date": "날짜",
+        "type": "유형",
+        "category": "분류",
+        "amount": "금액 (유로, 세금 포함)",
+        "label": "항목명",
+        "description": "설명",
+        "donor": "기부자",
+        "provider": "업체",
+        "party": "업체 또는 기부자",
+        "paymentMethod": "결제 수단",
+        "project": "프로젝트",
+        "receipt": "영수증",
+        "documentNumber": "업체 청구서 번호",
+        "documentDate": "문서 날짜",
+        "vat": "그중 부가세",
+        "originalCurrency": "원래 통화",
+        "originalAmount": "원래 금액",
+        "advancedBy": "선지불한 사람",
+        "reimbursementStatus": "환급",
+        "taxReceiptNumber": "세금 영수증 번호"
+      },
+      "hints": {
+        "amount": "항상 양수로 입력하며, 방향은 유형이 정합니다. 모든 세금을 포함한 금액을 입력하세요.",
+        "date": "결제일이며, 공개 장부에 표시되는 날짜입니다.",
+        "party": "목록에서 선택하거나, 없는 사람이나 회사라면 이름을 직접 입력하세요.",
+        "receipt": "전체 파일은 비공개로 보관됩니다. 공개 장부에는 익명 처리된 버전만 표시됩니다.",
+        "documentDate": "결제일과 다른 경우 청구서에 적힌 날짜입니다.",
+        "vat": "총액에 포함된 부가세 금액입니다. 알 수 없거나 부가세가 없으면 비워 두세요.",
+        "originalCurrency": "유로가 아닌 통화로 결제한 경우에 사용합니다.",
+        "advancedBy": "사비로 결제한 구성원의 이름입니다.",
+        "taxReceiptNumber": "기부자에게 발급한 세금 영수증(Cerfa)의 일련번호입니다.",
+        "documentNumber": "받은 청구서에 적힌 번호입니다. 내부 증빙 번호(예: 2026-0001)는 문서 날짜의 연도별로 자동 부여됩니다.",
+        "paymentMethod": "이미 지불한 크레딧(충전액)에서 차감하는 지출입니다. 공개 장부에는 표시되지만 지출과 잔액에는 포함되지 않습니다."
+      },
+      "types": {
+        "income": "수입",
+        "expense": "지출"
+      },
+      "categories": {
+        "infrastructure": "인프라",
+        "software": "소프트웨어와 라이선스",
+        "donation": "기부"
+      },
+      "sections": {
+        "entry": "항목",
+        "payment": "결제",
+        "receipt": "영수증",
+        "accounting": "회계 정보"
+      },
+      "paymentMethods": {
+        "card": "은행 카드",
+        "transfer": "계좌 이체",
+        "direct_debit": "자동 이체",
+        "cash": "현금",
+        "cheque": "수표",
+        "paypal": "PayPal",
+        "other": "기타",
+        "account_balance": "계정 잔액"
+      },
+      "projects": {
+        "association": "단체",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "없음",
+        "pending": "환급 예정",
+        "reimbursed": "환급 완료"
+      },
+      "allPaymentMethods": "모든 결제 수단",
+      "noCurrency": "유로만",
+      "openReceipt": "{name}의 영수증 열기",
+      "receipt": {
+        "choose": "파일 선택",
+        "replace": "파일 교체",
+        "stored": "저장된 영수증",
+        "missing": "없음",
+        "anonymize": "익명 처리",
+        "review": "검토",
+        "remove": "파일 제거",
+        "anonymized": "{count, plural, =0 {익명 처리됨, 가림 없음} other {익명 처리됨, 가림 #개}}",
+        "toAnonymize": "익명 처리 필요",
+        "rules": "PDF, PNG, JPEG 또는 WebP, 최대 10 MB.",
+        "invalidFileType": "지원하지 않는 형식입니다. PDF, PNG, JPEG 또는 WebP를 사용하세요.",
+        "fileTooLarge": "파일이 10 MB를 초과합니다."
+      },
+      "redactor": {
+        "title": "영수증 확인",
+        "lead": "문서에서 읽은 정보가 강조 표시되고 오른쪽에 나열됩니다. 필요하면 수정하세요. 양식은 바로 갱신됩니다. 그런 다음 숨길 정보(이름, 주소, IBAN, 카드 번호)마다 상자를 그리세요. 상자를 클릭하면 제거됩니다. 가린 영역은 공개 버전에서 영구적으로 지워집니다.",
+        "failed": "파일을 읽을 수 없습니다. 보호되었거나 손상된 파일이 아닌지 확인하세요.",
+        "tooLong": "문서가 너무 길어 전체를 확인할 수 없습니다 (최대 8페이지). 나누거나 더 짧은 버전을 보내 주세요.",
+        "removeMask": "이 가림 제거",
+        "undo": "실행 취소",
+        "clear": "모두 지우기",
+        "count": "{count, plural, =0 {가림 없음} other {가림 #개}}",
+        "apply": "공개 버전 확정",
+        "applying": "생성 중...",
+        "scanningFile": "문서를 읽고 분석하는 중...",
+        "detected": "감지됨",
+        "panelTitle": "영수증 정보",
+        "panelLead": "항목에 마우스를 올리면 어디에서 읽었는지 표시됩니다. 양식의 빈 항목만 채웠습니다.",
+        "scanning": "분석 중...",
+        "found": "{count, plural, other {#개 항목 감지됨}}",
+        "nothingFound": "감지된 것이 없습니다. 사진이나 스캔본이 아닌 텍스트가 있는 PDF만 읽을 수 있으니 여기에서 직접 입력하세요."
+      },
+      "manageParties": "업체와 기부자"
+    },
+    "select": {
+      "placeholder": "선택",
+      "search": "검색...",
+      "empty": "결과가 없습니다.",
+      "idle": "입력하여 검색하세요.",
+      "loading": "불러오는 중...",
+      "custom": "기타...",
+      "customPlaceholder": "값 입력",
+      "backToList": "목록으로 돌아가기",
+      "openLink": "링크 열기"
+    },
+    "lastUpdated": {
+      "label": "{time} 업데이트",
+      "justNow": "방금",
+      "never": "업데이트한 적 없음"
+    },
+    "widgets": {
+      "previous": "이전 페이지",
+      "next": "다음 페이지",
+      "sponsors": {
+        "partner": "파트너",
+        "empty": "아직 스폰서가 없습니다."
+      }
+    },
+    "parties": {
+      "title": "업체와 기부자",
+      "lead": "단체가 비용을 지불하거나 돈을 받는 개인과 회사로, 모든 항목에서 재사용됩니다.",
+      "addTitle": "업체 또는 기부자 추가",
+      "editTitle": "정보 편집",
+      "empty": "아직 등록된 정보가 없습니다.",
+      "searchPlaceholder": "업체 또는 기부자 검색",
+      "allKinds": "모든 유형",
+      "columns": {
+        "name": "이름",
+        "kind": "유형",
+        "publicName": "공개 이름",
+        "contact": "연락처"
+      },
+      "fields": {
+        "kind": "유형",
+        "name": "명칭",
+        "firstName": "이름",
+        "lastName": "성",
+        "nickname": "닉네임",
+        "donorType": "구분",
+        "website": "웹사이트",
+        "email": "이메일",
+        "address": "우편 주소",
+        "taxId": "법적 식별 번호",
+        "showNamePublicly": "이름 공개"
+      },
+      "hints": {
+        "nickname": "공개 장부에서 이름과 성의 첫 글자 대신 표시됩니다.",
+        "taxId": "SIRET, 부가세 번호 또는 기타 법적 식별 번호.",
+        "address": "세금 영수증 발급에 필요합니다.",
+        "showNamePublicly": "끄면 이 기부자의 기부는 공개 장부에 익명으로 표시됩니다."
+      },
+      "kinds": {
+        "provider": "업체",
+        "donor": "기부자"
+      },
+      "donorTypes": {
+        "individual": "개인",
+        "company": "회사"
+      },
+      "alwaysPublic": "항상 공개",
+      "anonymous": "익명"
+    },
+    "file": {
+      "choose": "이미지 선택",
+      "change": "변경",
+      "remove": "파일 제거"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "cdn.osthelia.org에서 제공하는 게임 이미지와 프로젝트 로고입니다. 교체한 파일은 최대 30일까지 캐시에 남을 수 있습니다.",
+      "notConfigured": "저장소가 설정되지 않았습니다. S3 변수를 설정하고 서버를 다시 시작하세요.",
+      "unreachable": "저장소가 응답하지 않습니다. S3 자격 증명을 확인하고 페이지를 새로고침하세요.",
+      "section": "섹션",
+      "category": "분류",
+      "categories": {
+        "agents": "요원",
+        "maps": "맵",
+        "utilities": "요원 스킬",
+        "weapons": "무기",
+        "wins": "라운드 종료",
+        "champions": "챔피언",
+        "roles": "역할군",
+        "scoreboard": "스코어보드"
+      },
+      "addTitle": "요소 추가 또는 교체",
+      "editTitle": "{name}의 이미지 교체",
+      "editLead": "선택한 이미지만 교체됩니다.",
+      "replace": "교체",
+      "confirmReplaceTitle": "이미지 교체",
+      "confirmReplaceBody": "\"{name}\" 항목이 이미 있습니다. 선택한 이미지가 CDN의 이미지를 덮어씁니다.",
+      "fields": {
+        "name": "이름"
+      },
+      "hints": {
+        "name": "공백과 악센트 기호 없이 파일 이름이 여기에서 만들어집니다.",
+        "nameNested": "jett/ability1처럼 폴더와 파일을 슬래시로 구분합니다."
+      },
+      "fileName": "파일 이름: {name}",
+      "existing": "\"{name}\" 항목이 이미 있어 이미지가 교체됩니다.",
+      "slots": {
+        "icon": "아이콘",
+        "artwork": "아트워크",
+        "splash": "맵 이미지",
+        "minimap": "미니맵",
+        "image": "이미지"
+      },
+      "slotHints": {
+        "icon": "WebP로 변환, 최대 256픽셀.",
+        "artwork": "WebP로 변환, 최대 1600픽셀.",
+        "splash": "아이콘(640픽셀)과 아트워크(1920픽셀)를 생성합니다.",
+        "minimap": "위에서 내려다본 화면, 최대 1024픽셀.",
+        "image": "원본 크기 그대로 WebP로 변환."
+      },
+      "folders": {
+        "icon": "아이콘",
+        "artwork": "아트워크",
+        "minimap": "미니맵"
+      },
+      "openFile": "열기: {name}",
+      "missingFile": "누락된 파일: {name}",
+      "columns": {
+        "name": "이름",
+        "files": "이미지",
+        "status": "상태",
+        "updatedAt": "마지막 업데이트"
+      },
+      "status": {
+        "all": "모든 상태",
+        "complete": "완료",
+        "incomplete": "미완료"
+      },
+      "searchPlaceholder": "이름 검색",
+      "empty": "아직 파일이 없습니다.",
+      "sync": {
+        "title": "자동 업데이트",
+        "lead": "게임의 공개 API에서 이미지를 가져옵니다.",
+        "check": "새 콘텐츠 확인",
+        "checking": "확인 중...",
+        "importMissing": "누락 항목 가져오기 ({count})",
+        "updateAll": "모두 업데이트",
+        "upToDate": "게임의 {total}개 요소 중 누락된 것이 없습니다.",
+        "missingList": "가져올 항목: {names}",
+        "progress": "{total}개 중 {done}개 완료, 작업 중: {name}",
+        "done": "{count, plural, other {#개 요소를 업데이트했습니다.}}",
+        "partial": "{count, plural, other {#개 요소가 실패했습니다.}}",
+        "checkFailed": "확인하지 못했습니다. 게임 API 또는 저장소가 응답하지 않습니다.",
+        "failedList": "실패: {names}",
+        "confirmTitle": "모두 업데이트",
+        "confirmBody": "게임의 {count}개 요소 이미지가 직접 추가한 것을 포함해 CDN의 이미지를 교체합니다."
+      },
+      "logos": {
+        "tab": "로고",
+        "addTitle": "로고 업데이트",
+        "lead": "이미지는 250, 500, 1000픽셀의 WebP로 변환됩니다. 빨간 별표가 있는 항목은 필수입니다.",
+        "fields": {
+          "owner": "프로젝트",
+          "variant": "버전",
+          "file": "로고"
+        },
+        "hints": {
+          "variant": "밝은 배경에는 검은색, 어두운 배경에는 흰색을 사용합니다.",
+          "file": "SVG 또는 1000픽셀 이상의 이미지. 정사각형이 아닌 이미지에는 투명한 여백이 추가됩니다."
+        },
+        "variants": {
+          "black": "검은색",
+          "white": "흰색"
+        },
+        "upload": "게시",
+        "converting": "변환 중...",
+        "confirmTitle": "로고 교체",
+        "confirmBody": "{name}의 온라인 로고({variant} 버전)가 사용되는 모든 곳에서 교체됩니다.",
+        "columns": {
+          "owner": "프로젝트",
+          "variant": "버전",
+          "sizes": "해상도"
+        },
+        "searchPlaceholder": "프로젝트 검색"
+      }
+    },
+    "news": {
+      "title": "소식",
+      "lead": "단체가 영어로만 작성하는 글입니다. 초안은 여기에서만 볼 수 있으며, 미등록 글은 링크로 읽을 수 있지만 목록에는 표시되지 않습니다.",
+      "addTitle": "글 추가",
+      "editTitle": "글 편집",
+      "empty": "아직 글이 없습니다.",
+      "searchPlaceholder": "글 검색",
+      "allStatuses": "모든 상태",
+      "allVisibilities": "모든 공개 범위",
+      "columns": {
+        "title": "제목",
+        "status": "상태",
+        "visibility": "공개 범위",
+        "home": "홈페이지",
+        "publishedAt": "게시일"
+      },
+      "fields": {
+        "status": "상태",
+        "visibility": "공개 범위",
+        "showOnHome": "홈페이지",
+        "title": "제목",
+        "excerpt": "요약",
+        "content": "본문"
+      },
+      "hints": {
+        "visibility": "공개 글은 소식 페이지 목록에 표시됩니다. 미등록 글은 링크로만 읽을 수 있습니다.",
+        "showOnHome": "공개 글만 홈페이지에 표시할 수 있습니다. 홈페이지에는 이렇게 지정한 최신 글 3개가 표시되며, 나머지는 소식 페이지에만 남습니다.",
+        "excerpt": "카드와 검색 결과에 표시되는 짧은 글입니다.",
+        "content": "서식 있는 텍스트입니다. 게시일은 글이 처음 게시될 때 정해집니다."
+      },
+      "statuses": {
+        "draft": "초안",
+        "published": "게시됨"
+      },
+      "visibilities": {
+        "public": "공개",
+        "unlisted": "미등록"
+      },
+      "home": {
+        "yes": "표시",
+        "no": "숨김"
+      },
+      "editor": {
+        "bold": "굵게",
+        "italic": "기울임",
+        "underline": "밑줄",
+        "strike": "취소선",
+        "h2": "제목",
+        "h3": "부제목",
+        "bulletList": "글머리 기호 목록",
+        "orderedList": "번호 목록",
+        "blockquote": "인용",
+        "divider": "구분선",
+        "link": "링크",
+        "image": "이미지 삽입",
+        "code": "코드 블록",
+        "linkHint": "링크를 제거하려면 비워 두세요. http://, https:// 또는 mailto:로 시작하는 주소를 사용하세요.",
+        "cancel": "취소",
+        "apply": "적용"
+      },
+      "preview": "미리보기",
+      "previewItem": "{name} 미리보기"
+    },
+    "carbon": {
+      "title": "탄소 발자국",
+      "lead": "인프라와 LLM 사용의 CO₂e 추정치로, 월별 및 연도별로 표시합니다 (UTC 날짜).",
+      "annualTitle": "연간 보고서",
+      "monthlyTitle": "월간 보고서",
+      "collectorsTitle": "수집 상태",
+      "addTitle": "배출 계수 추가",
+      "editTitle": "계수 편집",
+      "empty": "아직 수집된 것이 없습니다.",
+      "emptyFactors": "저장된 계수가 없습니다.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "일부 사용량이 계산되지 않았습니다. 다음에 대한 계수가 없습니다: {list}.",
+      "anySource": "모든 출처 (기본값)",
+      "allSources": "모든 출처",
+      "allYears": "모든 연도",
+      "allMetrics": "모든 지표",
+      "columns": {
+        "year": "연도",
+        "month": "월",
+        "source": "출처",
+        "total": "합계",
+        "provider": "그중 업체 제공 수치",
+        "collector": "수집기",
+        "state": "상태",
+        "coveredUntil": "데이터 기준일",
+        "lastRun": "마지막 실행",
+        "metric": "지표",
+        "grams": "gCO₂e",
+        "validFrom": "적용 시작",
+        "reference": "참조",
+        "label": "이름",
+        "periodFrom": "시작",
+        "periodTo": "종료",
+        "kind": "유형",
+        "percent": "상쇄 비율",
+        "category": "사용 종류",
+        "day": "날짜"
+      },
+      "fields": {
+        "source": "출처",
+        "metric": "지표",
+        "grams": "CO₂e 그램",
+        "validFrom": "적용 시작",
+        "reference": "참조",
+        "label": "이름",
+        "periodFrom": "기간 시작",
+        "periodTo": "기간 종료",
+        "kilograms": "CO₂e 킬로그램",
+        "kind": "유형",
+        "percent": "상쇄 비율 (%)",
+        "validTo": "적용 종료",
+        "titleFr": "프랑스어 설명",
+        "titleEn": "영어 설명",
+        "url": "출처 링크",
+        "category": "사용 종류",
+        "day": "날짜",
+        "titleTranslation": "설명 ({language})"
+      },
+      "hints": {
+        "source": "특정 출처에 설정한 계수는 기본값을 대체합니다.",
+        "grams": "지표가 가리키는 수량 기준입니다 (예: 토큰 100만 개당).",
+        "kind": "합계에서는 상쇄만 차감합니다.",
+        "percent": "200은 배출량을 두 배로 상쇄한다는 뜻입니다.",
+        "validTo": "조치가 진행 중이면 비워 두세요.",
+        "titleTranslation": "비워 둔 언어에는 영어 설명이 표시됩니다."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "vCPU 1개·1시간당",
+        "ram_gb_hour": "RAM 1 GB·1시간당",
+        "storage_gb_hour": "저장 공간, 1000 GB·1시간당",
+        "llm_input_token": "입력 토큰 100만 개당",
+        "llm_cached_token": "캐시 토큰 100만 개당",
+        "llm_output_token": "출력 토큰 100만 개당",
+        "co2_g": "업체 제공 수치",
+        "instance_hour": "인스턴스 시간",
+        "load_balancer_hour": "로드 밸런서 1개·1시간당",
+        "network_gb": "네트워크, 전송 1 GB당",
+        "drive_gb_hour": "Drive, 1000 GB·1시간당"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, 인스턴스",
+        "infomaniak-storage": "Infomaniak, 저장 공간",
+        "exoscale-report": "Exoscale, 영향 보고서",
+        "s3-buckets": "OVHcloud와 Hetzner, 저장 공간",
+        "infomaniak-lb": "Infomaniak, 로드 밸런서와 트래픽",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, CDN 트래픽"
+      },
+      "states": {
+        "off": "설정 안 됨",
+        "error": "실패",
+        "ok": "정상",
+        "waiting": "대기 중"
+      },
+      "addInvoiceTitle": "청구서 수치 추가",
+      "editInvoiceTitle": "청구서 수치 편집",
+      "invoiceLead": "청구서에 인쇄되어 있지만 자동으로 수집되지 않는 수치를 위한 것입니다 (웹 호스팅, 메일).",
+      "emptyInvoices": "입력된 청구서 수치가 없습니다.",
+      "kinds": {
+        "offset": "상쇄",
+        "renewable": "재생 에너지 전력",
+        "heat": "폐열 재활용",
+        "other": "기타"
+      },
+      "addActionTitle": "업체 조치 추가",
+      "editActionTitle": "조치 편집",
+      "emptyActions": "저장된 조치가 없습니다.",
+      "allKinds": "모든 유형",
+      "categories": {
+        "compute": "서버",
+        "storage": "저장 공간",
+        "network": "네트워크",
+        "ai": "인공지능",
+        "suite": "kSuite (메일, Drive)",
+        "reported": "기타 업체 제공 수치"
+      },
+      "errors": {
+        "http": "업체가 상태 코드 {status}(으)로 응답했습니다.",
+        "timeout": "업체가 제때 응답하지 않았습니다.",
+        "unknown": "수집에 실패했습니다. 자세한 내용은 오류 추적에서 확인하세요."
+      },
+      "addMilestoneTitle": "주요 날짜 추가",
+      "editMilestoneTitle": "주요 날짜 편집",
+      "emptyMilestones": "아직 주요 날짜가 없습니다.",
+      "translations": "다른 언어"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "안내",
+    "title": "법적 고지",
+    "lead": "이 사이트의 발행인, 호스팅 업체, 콘텐츠 이용 조건을 안내합니다.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "발행인",
+        "paragraphs": ["osthelia.org 웹사이트는 1901년 7월 1일 프랑스 법률의 적용을 받는 비영리 단체 Osthelia가 발행합니다.", "발행 책임자: Alice Alleman."],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "호스팅",
+        "paragraphs": [
+          "사이트, 데이터베이스, 서버 로그는 Infomaniak Network SA(Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), 스위스에서 호스팅합니다.",
+          "외부 백업은 암호화하여 취리히와 제네바의 Exoscale에 저장합니다. 이미지와 로고 같은 공개 파일은 IP 주소를 수집하지 않도록 설정한 Bunny.net CDN을 통해 전달합니다."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "지식 재산권",
+        "paragraphs": [
+          "사이트의 전체 구조와 고유 콘텐츠(글, 시각 자료, 로고, 브랜드 정체성)는 달리 명시하지 않는 한 Osthelia에 속합니다. 사전 허가 없이 전부 또는 일부를 복제하거나 게시하는 것은 금지됩니다.",
+          "Osthelia의 일부 프로젝트는 코드나 데이터의 일부 또는 전부를 제공합니다. 명시적으로 밝힌 경우 각 프로젝트의 조건이 이 고지보다 우선합니다."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "제3자 콘텐츠",
+        "paragraphs": [
+          "저희 프로젝트에 표시되는 팀, 대회, 선수, 게임의 로고, 이름, 이미지는 각 저작자 또는 권리자의 소유입니다. 정보 제공과 설명 목적으로만 사용하며, Osthelia는 이에 대한 어떠한 권리도 주장하지 않습니다.",
+          "저희 사이트에 표시된 콘텐츠의 권리를 보유하고 있으며 삭제나 변경을 원하시면, 해당 페이지를 알려 주세요. 요청을 처리하겠습니다."
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "개인정보",
+        "paragraphs": [
+          "처리하는 데이터, 처리 이유, 보관 기간은 개인정보 처리방침에 설명되어 있습니다. GDPR에 따라 해당 문서에 적힌 주소로 요청하여 본인의 데이터를 열람, 정정, 삭제할 수 있습니다. 프랑스 개인정보 보호 기관인 CNIL에 민원을 제기할 수도 있습니다."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "외부 링크",
+        "paragraphs": [
+          "이 사이트에는 제3자 사이트(소셜 네트워크, 파트너 프로젝트) 링크가 있습니다. Osthelia는 이를 통제하지 않으며, 해당 콘텐츠나 운영 방식에 대해 어떠한 책임도 지지 않습니다."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "문의",
+        "paragraphs": ["이 고지에 관해 궁금한 점이 있으면 메일을 보내 주세요."],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "안내",
+    "title": "개인정보 처리방침",
+    "lead": "이 사이트에서 무엇을, 왜, 얼마 동안 수집하는지 안내합니다. 꼭 필요한 최소한만 수집합니다.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "호스팅",
+        "paragraphs": [
+          "사이트, 데이터베이스, 서버 로그는 스위스의 Infomaniak에서 호스팅합니다. 외부 백업은 암호화하여 취리히와 제네바의 Exoscale에 저장합니다. 공개 파일(이미지, 로고)은 IP 주소를 수집하지 않도록 설정한 Bunny.net CDN을 거칩니다."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "방문 기록과 통계",
+        "paragraphs": [
+          "사이트 방문 통계는 서버에서만 측정합니다. 브라우저에 추적기가 없으며 추적 쿠키도 없습니다.",
+          "방문 수를 세기 위해 서버는 IP 주소와 브라우저 정보를 암호화된 식별값으로 바꿉니다. 이 값은 매일 바뀌며 3일 후 삭제됩니다. 합계만 보관하며, 사람과 봇은 따로 셉니다.",
+          "트래픽을 파악하고 봇과 악용으로부터 사이트를 보호하기 위해, 서버는 모든 요청(IP 주소, 요청한 페이지, 브라우저, 날짜)과 IP 주소에서 추정한 국가 및 통신사를 14일 동안 기록합니다. 이 기록에서 산출한 전체 수치에는 IP 주소가 포함되지 않습니다."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "문의 및 지원 양식",
+        "paragraphs": [
+          "문의 양식을 이용하면 입력한 이름, 이메일 주소, 주제, 메시지를 받습니다. 답변에만 사용하고, 공유하거나 재판매하지 않으며, 요청 처리에 필요한 기간보다 오래 보관하지 않습니다.",
+          "지원 양식은 입력한 이름, 이메일 주소, 포지션, 메시지를 집행부에 전달합니다. 지원서 검토에만 사용합니다."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "글꼴과 제3자 서비스",
+        "paragraphs": [
+          "글꼴은 저희 사이트에서 직접 제공하므로 브라우저가 글꼴 제공업체에 접속하지 않습니다. 광고, 분석 서비스, 소셜 네트워크 위젯은 불러오지 않습니다. Discord, X, GitHub 및 기타 플랫폼 링크는 클릭할 때만 사이트를 벗어나며, 그 이후에는 해당 플랫폼의 개인정보 처리방침이 적용됩니다."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "계정",
+        "paragraphs": ["이 사이트에는 공개 계정 시스템이 없습니다. GC Stats 같은 프로젝트의 계정에는 해당 프로젝트 사이트의 개인정보 처리방침이 적용됩니다."]
+      },
+      {
+        "id": "cookies",
+        "title": "쿠키",
+        "paragraphs": ["이 사이트는 광고나 프로파일링 쿠키를 사용하지 않습니다. 언어 설정을 기억하는 쿠키처럼 꼭 필요한 기술적 쿠키만 사용할 수 있습니다."]
+      },
+      {
+        "id": "retention",
+        "title": "데이터 보관",
+        "paragraphs": [
+          "접속 로그는 14일 후 삭제됩니다. 문의 및 지원 양식으로 보낸 메시지는 처리에 필요한 기간 동안만 보관합니다. 언제든지 데이터의 정정이나 삭제를 요청할 수 있습니다."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "이용자의 권리 (GDPR)",
+        "paragraphs": [
+          "GDPR에 따라 본인의 개인정보를 열람, 정정, 삭제하고 처리에 반대할 권리가 있습니다. 프랑스 개인정보 보호 기관인 CNIL에 민원을 제기할 수도 있습니다.",
+          "요청 사항이 있으면 메일을 보내 주세요."
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "안내",
+    "title": "AI 사용",
+    "lead": "AI를 어떻게 사용하는지 투명하게 알려 드립니다.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "우리의 원칙",
+        "paragraphs": [
+          "Osthelia는 더 윤리적이고 인간적인 e스포츠를 만들기 위해 존재합니다. AI는 작업을 돕는 도구로만 사용하며, 결코 사람을 대신하게 하지 않습니다."
+        ],
+        "items": [
+          "AI는 보조 도구입니다. 결정을 내리지 않으며, 어떤 작업도 완전 자동으로 수행하지 않습니다.",
+          "생성형 AI는 금지합니다.",
+          "AI를 사용하는 곳은 이 페이지에 분명히 밝힙니다.",
+          "AI는 결코 사람의 일을 대신하지 않습니다."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "코드 속의 AI",
+        "paragraphs": ["AI는 다음 작업을 보조하며, 결과는 매번 사람이 검토합니다."],
+        "items": ["소스 코드: 코드 자체에 대한 간헐적인 보조.", "코드 주석.", "코드 리뷰.", "번역.", "소스 코드 보안 검토."]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats와 GC Scouting: 모니터링",
+        "paragraphs": [
+          "GC Stats에서는 AI가 팀의 공개 트윗에 발표된 로스터 변동을 찾아내도록 돕습니다. 작동 방식은 다음과 같습니다.",
+          "GC Scouting에도 곧 적용할 예정입니다. 선수의 \"팀 구함\"(LFT)과 \"선수 구함\"(LFP) 게시물에 같은 방식을 적용해 한곳에서 볼 수 있게 할 계획입니다. 아직 운영 전이며, 시작되면 이 페이지를 갱신하겠습니다."
+        ],
+        "items": [
+          "수집: 하루에 한 번, 팔로우하는 팀 계정의 새 트윗을 가져옵니다.",
+          "규칙 기반 분류: 다른 게임, 홍보, 명백한 잡음은 AI를 호출하지 않고 걸러냅니다.",
+          "AI 분류: 나머지는 언급된 사람과 함께 세 묶음(로스터, 확인 필요, 주제 무관)으로 나눕니다.",
+          "번역: 검토할 트윗은 필요한 경우 영어로 번역합니다.",
+          "사람의 검증: 스태프가 카드를 살펴보고, 페이지를 갱신하거나 분류를 바로잡습니다.",
+          "배포: 검증된 변경 사항은 파트너와 구독 중인 Discord 채널에 전송됩니다."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "질문",
+        "paragraphs": ["AI 사용 방식에 대해 질문이나 우려가 있으면 메일을 보내 주세요."],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "마지막 업데이트: {date}",
+    "writeUs": "{email}(으)로 메일 보내기",
+    "privacyLink": "개인정보 처리방침 읽기"
+  },
+  "news": {
+    "eyebrow": "소식",
+    "title": "단체의 소식.",
+    "lead": "작업 중인 내용, 공지, 업데이트를 전합니다. 글은 영어로 작성됩니다.",
+    "homeTitle": "최신 소식.",
+    "homeLead": "Osthelia와 프로젝트의 최근 소식입니다.",
+    "all": "모든 소식",
+    "read": "글 읽기",
+    "readItem": "글 읽기: {title}",
+    "back": "소식으로 돌아가기",
+    "empty": "아직 소식이 없습니다. 곧 다시 방문해 주세요.",
+    "unavailable": "소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "previewNotice": "미리보기: 아직 게시되지 않은 글이며, 대시보드 접근 권한이 있는 사람만 볼 수 있습니다."
+  },
+  "financePage": {
+    "eyebrow": "투명성",
+    "title": "재정",
+    "lead": "모든 1유로를 투명하게: 단체의 모든 수입과 지출입니다."
+  },
+  "ecology": {
+    "eyebrow": "투명성",
+    "title": "환경",
+    "lead": "서버, 네트워크, kSuite, AI 사용의 탄소 발자국 추정치를 월별로 보여 줍니다.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "아직 데이터가 없습니다.",
+    "unavailable": "보고서를 일시적으로 이용할 수 없습니다. 곧 다시 시도해 주세요.",
+    "chart": {
+      "title": "시간에 따른 배출량",
+      "label": "선택한 기간의 배출량 막대 차트.",
+      "view": "보기",
+      "compare": "조치 반영과 미반영",
+      "providers": "업체별",
+      "measure": "표시 기준"
+    },
+    "table": {
+      "title": "월별 기록",
+      "month": "월",
+      "total": "합계",
+      "provider": "업체",
+      "compensated": "상쇄",
+      "share": "전체 대비 비율",
+      "change": "전월 대비 변화",
+      "download": "CSV로 다운로드"
+    },
+    "notes": {
+      "method": {
+        "title": "계산 방법",
+        "body": "서버와 로드 밸런서 시간, 저장 공간, 네트워크 트래픽, AI 토큰을 기록한 뒤 배출 계수로 환산합니다. 업체가 자체 수치(청구서, 보고서)를 제공하면 그 값을 사용합니다."
+      },
+      "limits": {
+        "title": "추정치입니다",
+        "body": "일부 계수, 특히 AI 관련 계수는 아직 잠정적입니다. 수치는 대략적인 규모를 보여 주며 앞으로 다듬을 것입니다."
+      },
+      "excluded": {
+        "title": "계산하지 않는 것",
+        "body": "팀의 컴퓨터, Discord, GitHub, 방문자의 기기는 포함하지 않습니다."
+      },
+      "offsets": {
+        "title": "조치 반영과 미반영",
+        "body": "상쇄한다고 배출이 사라지는 것은 아닙니다. 조치 미반영 수치가 여전히 우리의 발자국이며, 탄소 중립이라고 주장하지 않습니다. 재생 에너지 전력과 회수한 열은 이중 계산을 피하기 위해 차감하지 않습니다."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "조치 미반영",
+      "net": "조치 반영"
+    },
+    "breakdown": {
+      "title": "한눈에 보는 {year}년 발자국",
+      "deducted": "상쇄로 차감",
+      "byCategory": "사용 종류별",
+      "byProvider": "업체별",
+      "hours": "{year}년 인스턴스 시간: {value}",
+      "month": "이번 달: 조치 미반영 {gross}, 반영 {net}, 인스턴스 {hours}시간."
+    },
+    "detail": {
+      "title": "월별 상세",
+      "emissions": "업체별 배출량",
+      "usage": "업체별 사용량",
+      "categories": "사용 종류별 배출량"
+    },
+    "usage": {
+      "instanceHours": "인스턴스 시간",
+      "vcpuHours": "vCPU 시간",
+      "ramGbHours": "RAM GB × 시간",
+      "storageTbMonths": "저장 공간 (TB × 개월)",
+      "inputTokens": "입력 토큰",
+      "cachedTokens": "캐시 토큰",
+      "outputTokens": "출력 토큰",
+      "loadBalancerHours": "로드 밸런서 시간",
+      "driveTbMonths": "kSuite Drive (TB × 개월)",
+      "networkGb": "네트워크 트래픽 (GB)"
+    },
+    "categories": {
+      "compute": "서버",
+      "storage": "저장 공간",
+      "network": "네트워크",
+      "ai": "인공지능",
+      "suite": "kSuite (메일, Drive)",
+      "reported": "기타 업체 제공 수치"
+    },
+    "compare": {
+      "title": "두 달 비교",
+      "first": "첫 번째 달",
+      "second": "두 번째 달",
+      "measure": "기준",
+      "change": "변화"
+    },
+    "actions": {
+      "title": "업체의 노력",
+      "lead": "업체가 밝힌 내용을 출처와 함께 보여 줍니다. 수치로 확인되는 상쇄만 차감합니다.",
+      "deducted": "{percent}% 상쇄, 차감됨",
+      "notDeducted": "차감 안 함",
+      "source": "출처 보기",
+      "since": "{from}부터",
+      "period": "{from}부터 {to}까지",
+      "ended": "종료",
+      "upcoming": "예정"
+    },
+    "visits": {
+      "title": "배출량과 방문",
+      "view": "보기",
+      "totals": "합계",
+      "intensity": "방문당",
+      "emissions": "배출량 (kgCO₂e)",
+      "grams": "방문당 {value} gCO₂e",
+      "label": "저희 사이트의 방문 수와 비교한 배출량.",
+      "dates": "주요 날짜",
+      "empty": "아직 측정된 방문이 없습니다.",
+      "note": "방문자는 하루에 사이트당 한 번 셉니다. 추적기 없이 서버에서 집계합니다. 방문당 수치는 전체 발자국(AI와 kSuite 포함)을 방문 수로 나눈 값으로, 추세를 살펴보기 위한 것입니다.",
+      "real": "실제 방문자",
+      "all": "실제 방문자와 봇"
+    },
+    "period": {
+      "from": "시작",
+      "to": "종료",
+      "step": "간격",
+      "week": "주",
+      "month": "월",
+      "weekOf": "{date} 주",
+      "invalid": "시작일은 종료일보다 앞서야 합니다."
+    }
+  }
+}

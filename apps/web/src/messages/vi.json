@@ -1,0 +1,1887 @@
+{
+  "meta": {
+    "title": "Osthelia",
+    "description": "Osthelia, tổ chức phi lợi nhuận độc lập đứng sau GC Stats và GC Scouting: một nền esports tốt đẹp hơn, được xây dựng cùng cộng đồng."
+  },
+  "common": {
+    "skipToContent": "Chuyển đến nội dung",
+    "brandHome": "Osthelia, về trang chủ",
+    "support": "Ủng hộ chúng tôi",
+    "supportShort": "Ủng hộ",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "mainNav": "Điều hướng chính",
+    "mobileNav": "Điều hướng trên di động",
+    "language": "Ngôn ngữ",
+    "languageSearch": "Tìm ngôn ngữ...",
+    "languageEmpty": "Không tìm thấy ngôn ngữ nào.",
+    "loading": "Đang tải",
+    "login": "Đăng nhập"
+  },
+  "nav": {
+    "projects": "Dự án",
+    "team": "Đội ngũ",
+    "transparency": "Minh bạch",
+    "recruitment": "Tuyển dụng",
+    "news": "Tin tức"
+  },
+  "hero": {
+    "titleBefore": "Vì một nền esports tốt đẹp hơn, ",
+    "titleAccent": "được xây dựng cùng cộng đồng",
+    "titleAfter": ".",
+    "lead": "Osthelia là một sáng kiến độc lập, xây dựng những lựa chọn công bằng, đạo đức và hòa nhập hơn cho esports: miễn phí, dễ dùng và mở cho tất cả mọi người.",
+    "ctaProjects": "Khám phá các dự án",
+    "ctaSupport": "Ủng hộ chúng tôi"
+  },
+  "about": {
+    "eyebrow": "Hiệp hội",
+    "title": "Mọi thứ bắt đầu từ sự bức xúc.",
+    "lead": "Osthelia ra đời từ GC Stats, một dự án khởi nguồn từ sự bức xúc và đã lớn hơn nhiều so với dự tính.",
+    "p1": "Mọi chuyện bắt đầu từ một nhận xét: các nền tảng hiện có đã ngừng đưa tin về các giải Game Changers ở tier 2, tier 3 và thấp hơn. Không tỉ số, không thống kê, các đội thi đấu mà không để lại dấu vết nào.",
+    "p2": "GC Stats ra đời để lấp khoảng trống đó, với ba cam kết: dữ liệu công khai, một dự án phát triển cùng cộng đồng và không bỏ sót giải đấu nào, dù quy mô hay trình độ ra sao.",
+    "teamLink": "Gặp gỡ đội ngũ",
+    "stats": {
+      "projects": "Dự án đã ra mắt",
+      "second": "Nhà tài trợ",
+      "third": "Thành viên"
+    },
+    "p3": "Khi GC Stats đã hoạt động, một câu hỏi nổi lên: nếu đã sửa được điều này, chúng tôi còn có thể sửa gì nữa? Chúng tôi dần có thói quen nhận ra những điều chưa ổn trong esports, rồi đề xuất giải pháp cụ thể thay vì chỉ than phiền.",
+    "p4": "GC Scouting là bước tiếp theo tự nhiên: một nền tảng giúp người chơi tìm được đội, và đội tìm được người chơi, dựa trên dữ liệu của GC Stats. Mỗi công cụ đáp ứng một thiếu hụt có thật, được quan sát và hoàn thiện cùng những người liên quan, không chỉ riêng chúng tôi. Và tất cả vẫn miễn phí, mở cho mọi người."
+  },
+  "values": {
+    "eyebrow": "Giá trị của chúng tôi",
+    "title": "Những giá trị cơ bản, quá thường bị lãng quên.",
+    "lead": "Điều dẫn dắt mọi lựa chọn của chúng tôi, từ nguyên mẫu đầu tiên đến dòng mã cuối cùng.",
+    "items": {
+      "inclusion": {
+        "title": "Hòa nhập",
+        "body": "Giới tính, sắc tộc, xu hướng tính dục hay khuyết tật của bạn là chuyện của riêng bạn. Không ai phải tự hỏi liệu mình có thuộc về nơi này hay không."
+      },
+      "ethics": {
+        "title": "Đạo đức",
+        "body": "Chúng tôi không giả vờ rằng drama liên miên, các nền tảng cá cược và những cộng đồng được dựng lên để moi tiền là chuyện đương nhiên. Không phải thứ gì sinh lời cũng đáng làm."
+      },
+      "equity": {
+        "title": "Công bằng",
+        "body": "Việc thi đấu, học hỏi và là một phần của cộng đồng không nên phụ thuộc vào túi tiền. Không phải thứ gì cũng nên bị khóa sau tường phí."
+      },
+      "transparency": {
+        "title": "Minh bạch",
+        "body": "Đội ngũ, sổ sách và các lựa chọn của chúng tôi đều công khai. Bạn biết ai đang xây dựng Osthelia và từng euro đi về đâu."
+      },
+      "ecology": {
+        "title": "Sinh thái",
+        "body": "Công nghệ số cũng có cái giá đối với hành tinh. Vì vậy chúng tôi chọn một nhà cung cấp máy chủ cam kết giảm tác động đến khí hậu."
+      },
+      "privacy": {
+        "title": "Quyền riêng tư",
+        "body": "Chúng tôi chỉ thu thập những gì cần thiết, không theo dõi quảng cáo và không bán lại dữ liệu. Thông tin của bạn chỉ được dùng để vận hành dịch vụ, ngoài ra không gì khác."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Dự án của chúng tôi",
+    "title": "Công cụ, từng dự án một.",
+    "lead": "Osthelia không chỉ là một dự án, mà là tất cả những gì xoay quanh nó: các công cụ và không gian được dựng lên từng cái một để trở thành nền esports mà chúng tôi thực sự muốn thấy.",
+    "tags": {
+      "gcstats": "Thống kê và đưa tin",
+      "gcscouting": "Tuyển trạch"
+    },
+    "previewAlt": "Ảnh xem trước trang web {name}",
+    "logoAlt": "Logo {name}",
+    "linksLabel": "Liên kết của {name}",
+    "discover": "Khám phá {name}",
+    "links": {
+      "website": "Trang web",
+      "discord": "Discord",
+      "x": "X"
+    },
+    "descriptions": {
+      "gcstats": "Đưa tin về các giải Valorant Game Changers: tỉ số, thống kê và những câu chuyện xứng đáng được biết đến nhiều hơn.",
+      "gcscouting": "Nền tảng tuyển trạch cho Game Changers: đăng tin, tìm kiếm và xem lại lịch sử, dựa trên GC Stats."
+    },
+    "detail": {
+      "gcstats": {
+        "lead": "Nền tảng đưa tin trọn vẹn về Valorant Game Changers: kết quả, thống kê, công cụ để tạo ra chúng một cách bài bản và dữ liệu mở cho tất cả.",
+        "visit": "Truy cập gc-stats.app",
+        "write": "Viết cho đội ngũ",
+        "seeData": "Xem dữ liệu mở",
+        "factsLabel": "GC Stats qua vài con số",
+        "facts": {
+          "coverage": "giải đấu chính thức được theo dõi",
+          "languages": "ngôn ngữ trên trang web",
+          "datasets": "bộ dữ liệu mở",
+          "widgets": "widget cho truyền phát"
+        },
+        "tocLabel": "Nội dung trang",
+        "toc": {
+          "mission": "Lý do",
+          "platform": "Nền tảng",
+          "v2": "Phiên bản V2",
+          "tools": "Công cụ nội bộ",
+          "data": "Dữ liệu mở",
+          "impact": "Lắng nghe",
+          "principles": "Cam kết",
+          "next": "Sắp tới",
+          "roadmap": "Lộ trình 2027"
+        },
+        "missionEyebrow": "Lý do",
+        "missionTitle": "Game Changers xứng đáng được theo dõi, dù ở tier nào.",
+        "missionLead": "GC Stats bắt đầu từ một sự bức xúc đơn giản, và đó là dự án từ đó Osthelia lớn lên.",
+        "missionBody": "Các giải Game Changers quá hiếm khi được đưa tin. Kết quả đến muộn, các vòng loại mở thường bị bỏ sót, còn những gì có được thì rải rác và thiếu sót. Muốn chuẩn bị bình luận hay nghiên cứu đối thủ thì phải tự tay ghép nối mọi thứ.",
+        "missionBody2": "Câu trả lời của chúng tôi là theo dõi mọi giải đấu chính thức, từ sự kiện lớn nhất đến vòng loại mở nhỏ nhất, và gom tất cả về một nơi, miễn phí. Không trận đấu, đội hay người chơi nào nên bị bỏ lọt.",
+        "platformEyebrow": "Nền tảng",
+        "platformTitle": "Những gì bạn thấy trên GC Stats.",
+        "platformLead": "Hơn nhiều so với một bảng điểm.",
+        "platform": {
+          "stats": {
+            "title": "Trận đấu và thống kê",
+            "body": "Bảng điểm, round, clutch, phong độ theo từng map và chỉ số GCS Rating riêng của chúng tôi: 1.00 là mức trung bình của cùng vai trò."
+          },
+          "brackets": {
+            "title": "Nhánh đấu và bảng xếp hạng",
+            "body": "Nhánh đấu, vòng bảng và vòng Thụy Sĩ kèm luật đi tiếp và tiêu chí phụ, được tạo bởi engine của riêng chúng tôi."
+          },
+          "profiles": {
+            "title": "Đội, người chơi và ban huấn luyện",
+            "body": "Đội hình và lịch sử, thành tích, tổ chức và ghi công sản xuất cho những người đứng sau sóng phát."
+          },
+          "calendar": {
+            "title": "Lịch đấu và pick'em",
+            "body": "Lịch bạn có thể đăng ký theo dõi, theo đội hoặc giải, và dự đoán để chia sẻ với nhóm."
+          },
+          "news": {
+            "title": "Tin tức và diễn đàn",
+            "body": "Các kênh truyền thông và cây viết độc lập đăng bài cùng chúng tôi, với toàn quyền biên tập và bằng ngôn ngữ của họ."
+          },
+          "widgets": {
+            "title": "Widget",
+            "body": "Đối đầu, bản đồ nhiệt vị trí và nhánh đấu, sẵn sàng đưa vào OBS."
+          },
+          "bots": {
+            "title": "Discord và Twitch",
+            "body": "Một bot Discord theo dõi các trận đấu ngay trong máy chủ của bạn. Bot Twitch sẽ đến sau."
+          }
+        },
+        "v2Eyebrow": "Phiên bản V2",
+        "v2Title": "Chúng tôi xây lại mọi thứ để có thể tiến xa hơn.",
+        "v2Lead": "Rõ ràng hơn, nhanh hơn và được thiết kế trước hết cho người dùng.",
+        "v2Body": "V2 bắt đầu lại từ nền móng với ba ưu tiên: bạn hiểu những gì mình đọc, trang tải nhanh và mọi thao tác đều dễ chịu. Nó cũng sẵn sàng đón nhận các trò chơi khác, bắt đầu với League of Legends.",
+        "compareCaption": "Những thay đổi từ V1 sang V2",
+        "compare": {
+          "topic": "Hạng mục",
+          "before": "V1",
+          "after": "V2",
+          "rows": {
+            "site": {
+              "topic": "Trang web",
+              "before": "Laravel và một API Rust riêng",
+              "after": "Next.js và TypeScript, trong một dự án duy nhất"
+            },
+            "database": {
+              "topic": "Cơ sở dữ liệu",
+              "before": "MySQL và MariaDB",
+              "after": "PostgreSQL, với mô hình được dựng lại xoay quanh lượt tham dự giải"
+            },
+            "api": {
+              "topic": "API",
+              "before": "Có tài liệu, khóa do ban quản trị cấp",
+              "after": "Khóa công khai tự tạo, nhiều phiên bản và webhook"
+            },
+            "brackets": {
+              "topic": "Nhánh đấu",
+              "before": "Gắn liền với trang web",
+              "after": "Engine độc lập, được công bố và tái sử dụng được"
+            },
+            "opendata": {
+              "topic": "OpenData",
+              "before": "Một trang web riêng",
+              "after": "Tích hợp vào trang web, có tìm kiếm, bộ lọc và xuất dữ liệu"
+            },
+            "clarity": {
+              "topic": "Sự rõ ràng",
+              "before": "Thông tin đôi khi khó tìm",
+              "after": "Trang được cấu trúc tốt hơn, điều quan trọng hiện ra ngay"
+            },
+            "speed": {
+              "topic": "Tốc độ",
+              "before": "Trang nặng, có thể khiến bạn phải chờ",
+              "after": "Trang web nhanh hơn rõ rệt"
+            },
+            "ux": {
+              "topic": "Trải nghiệm",
+              "before": "Ưu tiên việc hiển thị dữ liệu",
+              "after": "Thực sự chăm chút trải nghiệm, trên điện thoại cũng như máy tính"
+            }
+          }
+        },
+        "timelineTitle": "Và từ đó chúng tôi chưa hề dừng lại",
+        "timeline": {
+          "foundations": {
+            "date": "Tháng 10 năm 2026",
+            "title": "Nền móng của V2",
+            "body": "Nhập và xuất Liquipedia, thêm bốn ngôn ngữ và engine nhánh đấu được tách thành gói riêng."
+          },
+          "open": {
+            "date": "Cuối tháng 10 năm 2026",
+            "title": "Mở dữ liệu",
+            "body": "Cổng OpenData trở lại, nay tích hợp vào trang web, với khóa công khai tự tạo và webhook cho đối tác."
+          },
+          "tools": {
+            "date": "Tháng 11 năm 2026",
+            "title": "Các công cụ giám sát",
+            "body": "GCS Rating, bot Discord, theo dõi đội hình và quản lý các yêu cầu gửi đến đội."
+          },
+          "broadcast": {
+            "date": "Tháng 12 năm 2026",
+            "title": "Truyền phát",
+            "body": "Widget nhánh đấu và hình ảnh trò chơi được phục vụ từ CDN của chúng tôi."
+          }
+        },
+        "toolsEyebrow": "Công cụ nội bộ",
+        "toolsTitle": "Những gì chúng tôi xây để làm việc tốt hơn.",
+        "toolsLead": "Đưa tin về cả một đấu trường với đội ngũ nhỏ chỉ khả thi khi các việc lặp lại có công cụ phù hợp. Quyết định vẫn thuộc về con người.",
+        "needLabel": "Nhu cầu",
+        "watch": {
+          "tag": "Giám sát đội hình",
+          "title": "Roster Watch: không bao giờ bỏ lỡ thay đổi đội hình.",
+          "need": "Việc gia nhập và chia tay được công bố trên X, qua hàng chục tài khoản và nhiều ngôn ngữ. Đọc hết bằng tay là không kham nổi.",
+          "note": "Không có gì được thay đổi tự động: AI gắn cờ, một người kiểm tra rồi chỉnh sửa trang.",
+          "aiLink": "Cách chúng tôi dùng AI",
+          "steps": {
+            "collect": {
+              "title": "Thu thập",
+              "body": "Mỗi ngày một lần, chúng tôi lấy các tweet mới từ tài khoản của những đội đang theo dõi."
+            },
+            "filter": {
+              "title": "Phân loại theo quy tắc",
+              "body": "Trò chơi khác, quảng cáo và nhiễu rõ ràng được loại ra mà không gọi đến AI nào."
+            },
+            "classify": {
+              "title": "Phân loại bằng AI",
+              "body": "Phần còn lại được chia làm ba nhóm: đội hình, cần kiểm tra hoặc lạc đề, kèm những người được nhắc đến."
+            },
+            "translate": {
+              "title": "Dịch thuật",
+              "body": "Các tweet cần xem xét được dịch sang tiếng Anh khi cần."
+            },
+            "review": {
+              "title": "Con người xác nhận",
+              "body": "Ban quản trị xem qua các thẻ, cập nhật trang hoặc sửa lại phân loại."
+            },
+            "publish": {
+              "title": "Phát tin",
+              "body": "Thay đổi đã xác nhận được gửi qua webhook đến đối tác và các kênh Discord đã đăng ký."
+            }
+          }
+        },
+        "changes": {
+          "tag": "Change Requests",
+          "title": "Change Requests: cộng đồng sửa, ban quản trị kiểm tra.",
+          "need": "Người phát hiện lỗi đầu tiên là người chơi, đội và người hâm mộ. Họ cần một cách tốt hơn một tin nhắn lạc mất trên Discord.",
+          "note": "Mỗi mục được đánh giá riêng: một chỉnh sửa đúng không bị mất chỉ vì mục khác bị từ chối.",
+          "steps": {
+            "suggest": {
+              "title": "Đề xuất",
+              "body": "Từ trang đội hoặc người chơi, người đã đăng nhập đề xuất thay đổi: hồ sơ, mạng xã hội, đội hình, logo hoặc ảnh."
+            },
+            "diff": {
+              "title": "So sánh",
+              "body": "Yêu cầu được lưu dưới dạng trước và sau. Trên trang web chưa có gì thay đổi."
+            },
+            "review": {
+              "title": "Xét duyệt",
+              "body": "Ban quản trị chấp thuận hoặc từ chối từng mục, và có thể trao đổi với người gửi trong một luồng riêng."
+            },
+            "apply": {
+              "title": "Áp dụng",
+              "body": "Những gì được duyệt sẽ được áp dụng, và người gửi theo dõi trạng thái yêu cầu từ tài khoản của mình."
+            }
+          }
+        },
+        "requests": {
+          "tag": "Yêu cầu gửi đến đội",
+          "title": "Team Requests: lấy thông tin tận nguồn.",
+          "need": "Logo bị thiếu hay đội hình đáng ngờ thường được giải quyết bằng cách nhắn cho đội, miễn là biết nhắn cho ai và không nhắn hai lần.",
+          "note": "Các yêu cầu đang chờ và đã xong được dùng chung, để một đội không bị nhiều người cùng liên hệ.",
+          "steps": {
+            "suggest": {
+              "title": "Phát hiện",
+              "body": "Công cụ gợi ý những đội mới thi đấu gần đây và chưa được liên hệ."
+            },
+            "check": {
+              "title": "Kiểm tra",
+              "body": "Logo, mạng xã hội, đội hình và những người đã thi đấu mà không có tên trong đó."
+            },
+            "message": {
+              "title": "Soạn tin",
+              "body": "Tin nhắn được chuẩn bị từ các điểm cần xác nhận, kèm đội hình hiện tại."
+            },
+            "track": {
+              "title": "Theo dõi",
+              "body": "Yêu cầu ở trạng thái chờ cho đến khi được xử lý."
+            }
+          }
+        },
+        "othersTitle": "Cũng đang trong xưởng",
+        "others": {
+          "relay": {
+            "title": "Riot Relay",
+            "body": "Riot chỉ giữ các trận ngoài hệ thống esports trong ba tháng. Relay của chúng tôi lưu trữ chúng và ghép nối các trận đấu lại."
+          },
+          "liquipedia": {
+            "title": "Cầu nối Liquipedia",
+            "body": "Nhập giải đấu và hồ sơ, xuất wikicode, mở cho mọi người để dùng cho chuyển nhượng, giải đấu và trận đấu."
+          },
+          "bracket": {
+            "title": "Bracket Engine",
+            "body": "Engine của chúng tôi để tạo, xếp hạng và hiển thị nhánh đấu, công bố theo giấy phép MIT."
+          },
+          "duplicates": {
+            "title": "Trùng lặp và hợp nhất",
+            "body": "Phát hiện hai trang của cùng một người hoặc đội rồi hợp nhất mà không mất lịch sử."
+          }
+        },
+        "dataEyebrow": "Dữ liệu mở",
+        "dataTitle": "Dữ liệu của đấu trường cũng thuộc về đấu trường.",
+        "dataLead": "Chúng tôi muốn ai cũng có thể kiểm chứng số liệu, tái sử dụng và xây dựng trên đó. Có ba cách tiếp cận, tùy việc bạn muốn làm.",
+        "available": "Đã có",
+        "coming": "Sắp ra mắt",
+        "access": {
+          "portal": {
+            "title": "Cổng OpenData",
+            "body": "Duyệt, tìm kiếm, lọc và sắp xếp ngay trên trình duyệt, rồi tải về dạng JSON. Không cần một dòng mã.",
+            "link": "Mở cổng"
+          },
+          "api": {
+            "title": "API công khai",
+            "body": "Để kết nối một trang web, bot hoặc phân tích. Mọi tài khoản GC Stats đều có thể tạo khóa miễn phí trong vài giây.",
+            "link": "Đọc tài liệu"
+          },
+          "explorer": {
+            "title": "Data Explorer",
+            "body": "Đặt câu hỏi bằng ngôn ngữ thường ngày, hoặc tự dựng truy vấn, rồi nhận bảng hoặc biểu đồ. Đang được xây lại."
+          }
+        },
+        "datasetsTitle": "Sáu bộ dữ liệu trên cổng",
+        "datasets": {
+          "tournaments": {
+            "title": "Giải đấu",
+            "body": "Ngày, khu vực, hạng mục, quỹ thưởng, tổ chức."
+          },
+          "teams": {
+            "title": "Đội",
+            "body": "Quốc gia, quy mô đội hình, trận đấu, mạng xã hội."
+          },
+          "players": {
+            "title": "Người chơi và ban huấn luyện",
+            "body": "Quốc gia, đội và vai trò hiện tại, mạng xã hội."
+          },
+          "matches": {
+            "title": "Trận đấu",
+            "body": "Giải, giai đoạn, đội, tỉ số, lịch thi đấu."
+          },
+          "maps": {
+            "title": "Map",
+            "body": "Tỉ số, bên thắng và round theo từng phe."
+          },
+          "scoreboards": {
+            "title": "Bảng điểm",
+            "body": "Agent, ACS, ADR, KAST, clutch, multikill."
+          }
+        },
+        "codeTitle": "Chỉ cần một request",
+        "codeLabel": "Ví dụ request đến API của GC Stats",
+        "webhooksTitle": "Webhook cho đối tác",
+        "webhooksBody": "Thay vì liên tục gọi API, khóa đối tác nhận một lời gọi có chữ ký khi trận đấu, giải, đội, người chơi hoặc đội hình thay đổi. Lần gửi thất bại sẽ được thử lại.",
+        "rulesTitle": "Mở, với giới hạn rõ ràng",
+        "rulesBody": "Chỉ những dữ liệu vốn đã công khai mới được cung cấp: không có tài khoản, thông tin liên hệ hay trường riêng tư. Nghiêm cấm tái sử dụng trên các nền tảng cờ bạc, tin giả, thù ghét hoặc phi pháp, và khi trang web quá tải thì nó được ưu tiên.",
+        "impactEyebrow": "Cộng đồng",
+        "impactTitle": "Hữu ích và lắng nghe cộng đồng.",
+        "impactLead": "GC Stats phục vụ những người giữ cho đấu trường vận hành, và được xây dựng cùng họ.",
+        "impact": {
+          "casters": {
+            "title": "Bình luận viên",
+            "body": "Chuẩn bị buổi bình luận với lịch sử các đội, và làm đẹp sóng phát bằng widget."
+          },
+          "prep": {
+            "title": "IGL và huấn luyện viên",
+            "body": "Chuẩn bị trận đấu: map đã chơi, đội hình và xu hướng của đối thủ."
+          },
+          "teams": {
+            "title": "Đội và người chơi",
+            "body": "Nghiên cứu đối thủ, theo dõi tiến bộ và được chú ý."
+          },
+          "fans": {
+            "title": "Người hâm mộ",
+            "body": "Theo dõi giải đấu, chơi pick'em và nhận kết quả trên Discord."
+          }
+        },
+        "principlesEyebrow": "Cam kết",
+        "principlesTitle": "Một dự án bạn có thể soi kỹ.",
+        "principlesLead": "GC Stats là dự án cộng đồng phi lợi nhuận. Minh bạch là một phần của sản phẩm.",
+        "principles": {
+          "code": {
+            "title": "Mã nguồn công khai",
+            "body": "Mã nguồn có thể đọc trên GitHub, nơi ai cũng có thể báo lỗi hoặc đề xuất cải tiến. Việc sử dụng vẫn tuân theo giấy phép của chúng tôi."
+          },
+          "hosting": {
+            "title": "Đặt máy chủ tại Thụy Sĩ",
+            "body": "Máy chủ và cơ sở dữ liệu tại Infomaniak, bản sao lưu mã hóa tại Exoscale."
+          },
+          "privacy": {
+            "title": "Không quảng cáo, không trình theo dõi",
+            "body": "Không bán dữ liệu, không cookie theo dõi, chỉ những gì trang web cần để hoạt động."
+          },
+          "money": {
+            "title": "Sổ sách công khai",
+            "body": "Có thể xem thu chi trên trang Minh bạch."
+          }
+        },
+        "transparencyLink": "Xem trang Minh bạch của GC Stats",
+        "githubLink": "Xem mã nguồn trên GitHub",
+        "nextEyebrow": "Sắp tới",
+        "nextTitle": "V2 chưa phải vạch đích.",
+        "nextLead": "Chúng tôi muốn tiếp tục phát triển GC Stats và cải thiện nó cùng người dùng.",
+        "nextBody": "Tính năng mới được ban quản trị thảo luận và bỏ phiếu, có tính đến phản hồi nhận được. Với quyết định lớn, hoặc khi còn phân vân, chúng tôi thăm dò ý kiến cộng đồng trên Discord hoặc X.",
+        "joinTitle": "Bạn muốn tham gia?",
+        "join": {
+          "fix": {
+            "title": "Sửa một trang",
+            "body": "Nút “Đề xuất chỉnh sửa” có trên mọi trang đội và người chơi."
+          },
+          "publish": {
+            "title": "Đăng bài viết của bạn",
+            "body": "Các kênh truyền thông và cây viết độc lập có thể tham gia mục tin tức."
+          },
+          "build": {
+            "title": "Xây dựng với dữ liệu của chúng tôi",
+            "body": "Tạo khóa công khai, hoặc xin khóa đối tác để nhận webhook."
+          },
+          "contribute": {
+            "title": "Đóng góp mã nguồn",
+            "body": "Báo lỗi, đề xuất, mở pull request trên các kho mã của chúng tôi."
+          }
+        },
+        "ctaTitle": "Hãy tự kiểm tra dữ liệu.",
+        "ctaBody": "Có gì sai, thiếu hoặc bạn có ý tưởng? Hãy viết cho chúng tôi.",
+        "listenTitle": "Cần gì đó? Chúng tôi sẵn sàng.",
+        "listenBody": "Các bình luận viên đã yêu cầu tính năng mới, các tổ chức cũng vậy, và chúng tôi đã xây dựng rồi phát hành. Nếu bạn còn thiếu gì để chuẩn bị trận đấu, sản xuất sóng phát hay tổ chức giải, hãy cho chúng tôi biết: chúng tôi có thể làm.",
+        "listenLink": "Trao đổi trên Discord",
+        "roadmapEyebrow": "Lộ trình 2027",
+        "roadmapTitle": "Những gì chúng tôi chuẩn bị cho 2027.",
+        "roadmapLead": "Công việc trong năm của chúng tôi. Thứ tự và nội dung có thể thay đổi theo phản hồi của bạn.",
+        "planned": "Đã lên kế hoạch",
+        "studying": "Đang nghiên cứu",
+        "roadmap": {
+          "explorer": {
+            "title": "Data Explorer trở lại",
+            "body": "Một cách đơn giản để dùng dữ liệu của chúng tôi."
+          },
+          "lol": {
+            "title": "Mở rộng sang League of Legends",
+            "body": "Đưa GC Stats đến trò chơi thứ hai."
+          },
+          "widgets": {
+            "title": "Thêm widget",
+            "body": "Veto, kết quả trận, lớp phủ trong game và nhiều nữa."
+          },
+          "twitch": {
+            "title": "Bot Twitch",
+            "body": "Hiển thị các trận sắp tới, đội hiện tại của bạn và hơn thế, ngay trong khung chat."
+          },
+          "vods": {
+            "title": "Kho VOD",
+            "body": "Tìm VOD theo map, đội hoặc giải. Phụ thuộc vào thỏa thuận với các đơn vị phát sóng."
+          },
+          "livedata": {
+            "title": "Live Data",
+            "body": "Theo dõi trận đấu ngay khi đang diễn ra: tỉ số, round, hạ gục và kinh tế, trực tiếp."
+          }
+        }
+      },
+      "gcscouting": {
+        "lead": "Nền tảng tuyển trạch cho Valorant Game Changers: người chơi tìm được đội, đội tìm được người chơi.",
+        "aboutEyebrow": "Dự án",
+        "aboutTitle": "Tìm đội không nên phụ thuộc vào may rủi.",
+        "aboutBody": "GC Scouting là nền tảng nơi người chơi và đội Game Changers đăng điều họ đang tìm: một đội (LFT), một người chơi (LFP), một thành viên ban huấn luyện (LFS) hoặc một tổ chức (LFO). Mọi thứ nằm ở một nơi, thay vì rải rác khắp các máy chủ Discord và mạng xã hội.",
+        "aboutBody2": "Đây là bước tiếp theo tự nhiên của GC Stats: dữ liệu giải đấu đã cho thấy rõ ai chơi ở đâu, và GC Scouting biến nó thành cách kết nối mọi người. Không gì thừa thãi: hai trang công khai và một biểu mẫu đăng tin.",
+        "goalEyebrow": "Mục tiêu",
+        "goalTitle": "Giúp việc gia nhập đấu trường dễ dàng hơn.",
+        "goalBody": "Mục tiêu của chúng tôi là mang đến cho mọi người chơi và đội Game Changers một cách đơn giản để được tìm thấy. Viết một tin chỉ mất một phút, và bất cứ ai đang tìm hồ sơ phù hợp đều có thể đọc, sắp xếp và lọc.",
+        "goalBody2": "Tin đăng hiển thị những chi tiết quan trọng: hạng, vai trò, agent, ngôn ngữ, khu vực và thời gian rảnh. Bộ lọc tùy chỉnh hoàn toàn và được ghi nhớ giữa các lần truy cập, để bạn chỉ xem những gì liên quan đến mình.",
+        "goalBody3": "Tin đăng hết hạn sau 10 ngày, nên danh sách luôn phản ánh những người thực sự đang tìm, không phải các lời mời đã được lấp từ lâu.",
+        "objectivesEyebrow": "Định hướng",
+        "objectivesTitle": "Điều chúng tôi hướng tới, qua từng tin đăng.",
+        "objectives": {
+          "simple": {
+            "title": "Giữ sự đơn giản",
+            "body": "Vài trang và một biểu mẫu. Không mê cung tài khoản, không tính năng nào cản trở việc tìm người."
+          },
+          "reliable": {
+            "title": "Hồ sơ đáng tin",
+            "body": "Hồ sơ đã xác minh và dữ liệu đến từ GC Stats, để những gì bạn đọc về một người chơi là thật."
+          },
+          "free": {
+            "title": "Luôn miễn phí",
+            "body": "Miễn phí cho mọi người, không có vị trí trả tiền và không xếp hạng tin theo tiền."
+          },
+          "community": {
+            "title": "Lắng nghe đấu trường",
+            "body": "Được xây cùng những người chơi và đội liên quan, và cải thiện nhờ phản hồi của họ."
+          }
+        },
+        "featuresEyebrow": "Tính năng",
+        "featuresTitle": "Mọi thứ để tìm đúng người hợp ý.",
+        "featuresBody": "Những gì nền tảng cung cấp hôm nay và những gì sắp đến.",
+        "features": {
+          "types": {
+            "title": "Bốn loại tin",
+            "body": "LFT, LFP, LFS và LFO, mỗi loại có các trường phù hợp với nó."
+          },
+          "filters": {
+            "title": "Bộ lọc và sắp xếp",
+            "body": "Khu vực, ngôn ngữ, hạng, vai trò và hơn thế. Bộ lọc được lưu trên thiết bị của bạn."
+          },
+          "tierlist": {
+            "title": "Tier list agent",
+            "body": "Người chơi trình bày agent của mình dưới dạng tier list, nhìn là hiểu."
+          },
+          "bot": {
+            "title": "Thông báo Discord",
+            "body": "Bot đăng tin mới vào máy chủ của bạn, theo các bộ lọc bạn chọn."
+          }
+        },
+        "ctaTitle": "Đang tìm đội hoặc người chơi?",
+        "ctaBody": "Ghé trang web để đăng hoặc xem tin.",
+        "visit": "Truy cập scouting.gc-stats.app",
+        "join": "Tham gia Discord",
+        "reworkTitle": "Dự án đang được làm lại toàn bộ.",
+        "reworkBody": "Chúng tôi đang xây lại GC Scouting từ đầu. Những gì bạn thấy trên trang web hiện tại sẽ thay đổi, và trong thời gian này một số tính năng có thể không dùng được hoặc hoạt động khác đi."
+      }
+    }
+  },
+  "sponsors": {
+    "eyebrow": "Nhà tài trợ",
+    "title": "Họ tin vào điều này.",
+    "lead": "Cảm ơn những cá nhân và tổ chức đã giúp Osthelia luôn miễn phí và độc lập.",
+    "tier": "Đối tác",
+    "logoAlt": "Logo {name}",
+    "visit": "Truy cập trang web của {name}",
+    "bandTitle": "Bạn muốn giúp chúng tôi giữ vững độc lập?",
+    "bandBody": "Hợp tác hay quyên góp, mọi sự giúp đỡ đều giúp chúng tôi không phải bắt cộng đồng trả tiền.",
+    "becomePartner": "Trở thành đối tác",
+    "empty": "Chưa có nhà tài trợ nào. Hãy là người đầu tiên ủng hộ Osthelia.",
+    "support": "Ủng hộ chúng tôi"
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Cùng xây dựng điều tốt đẹp hơn.",
+    "lead": "Bạn có ý tưởng, muốn giúp một tay, hay chỉ muốn nói rằng chúng tôi sai ở đâu đó? Chúng tôi vẫn đang tìm hiểu nhiều thứ, và đó chính là mục đích.",
+    "byEmail": "Qua email",
+    "form": {
+      "name": "Tên",
+      "namePlaceholder": "Tên của bạn",
+      "email": "Email",
+      "emailPlaceholder": "name@domain.com",
+      "subject": "Chủ đề",
+      "subjectPlaceholder": "Chọn chủ đề",
+      "subjects": {
+        "projects": "Dự án của chúng tôi",
+        "partnership": "Hợp tác",
+        "volunteering": "Tình nguyện",
+        "other": "Yêu cầu khác"
+      },
+      "message": "Nội dung",
+      "messagePlaceholder": "Hãy kể cho chúng tôi mọi điều…",
+      "messageHint": "Tối thiểu 20 ký tự.",
+      "required": "Các trường đánh dấu <star>*</star> là bắt buộc. Dữ liệu của bạn chỉ được dùng để trả lời bạn.",
+      "submit": "Gửi tin nhắn",
+      "sending": "Đang gửi…",
+      "errorSummary": "{count, plural, other {# trường cần sửa}} trước khi gửi.",
+      "errors": {
+        "name": "Vui lòng nhập tên của bạn.",
+        "nameTooLong": "Tên của bạn không được quá 200 ký tự.",
+        "emailRequired": "Vui lòng nhập địa chỉ email.",
+        "emailInvalid": "Địa chỉ email không hợp lệ (ví dụ: name@domain.com).",
+        "emailTooLong": "Địa chỉ email không được quá 320 ký tự.",
+        "subject": "Vui lòng chọn chủ đề.",
+        "message": "Nội dung phải có ít nhất 20 ký tự.",
+        "messageTooLong": "Nội dung không được quá 1000 ký tự."
+      },
+      "rateLimited": "Đã gửi quá nhiều tin trong thời gian ngắn. Vui lòng thử lại sau vài phút.",
+      "sendFailed": "Không gửi được tin nhắn. Hãy thử lại sau giây lát, hoặc gửi email trực tiếp cho chúng tôi.",
+      "successTitle": "Đã gửi tin nhắn",
+      "successBody": "Cảm ơn bạn! Chúng tôi sẽ sớm phản hồi.",
+      "another": "Gửi tin nhắn khác",
+      "honeypot": "Để trống"
+    },
+    "discord": "Discord",
+    "discordValue": "Tham gia máy chủ của chúng tôi"
+  },
+  "footer": {
+    "title": "Chân trang",
+    "tagline": "Một sáng kiến độc lập, được xây dựng cùng cộng đồng. Vì một nền esports tốt đẹp hơn.",
+    "association": "Hiệp hội",
+    "projects": "Dự án",
+    "information": "Thông tin",
+    "social": "Mạng xã hội",
+    "contact": "Liên hệ",
+    "recruitment": "Tuyển dụng / Đóng góp",
+    "legal": "Thông tin pháp lý",
+    "aiUsage": "Việc sử dụng AI",
+    "privacy": "Quyền riêng tư",
+    "copyright": "© {year} Osthelia. Vì một nền esports tốt đẹp hơn.",
+    "support": "Ủng hộ chúng tôi",
+    "finance": "Tài chính",
+    "ecology": "Sinh thái"
+  },
+  "comingSoon": {
+    "eyebrow": "Sắp có",
+    "title": "Trang này sắp ra mắt.",
+    "body": "Chúng tôi đang xây dựng nó trong đợt làm lại trang web.",
+    "back": "Về trang chủ"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang này không tồn tại hoặc đã được chuyển đi."
+  },
+  "support": {
+    "title": "Ủng hộ Osthelia",
+    "lead": "Osthelia luôn miễn phí và độc lập là nhờ bạn. Hãy chọn nền tảng phù hợp với bạn.",
+    "close": "Đóng",
+    "unavailable": "Sắp ra mắt",
+    "helloasso": {
+      "name": "HelloAsso",
+      "body": "Quyên góp cho tổ chức phi lợi nhuận, qua nền tảng dành riêng cho các hiệp hội.",
+      "fee": "Không phí"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "body": "Quyên góp một lần hoặc hằng tháng, không ràng buộc.",
+      "fee": "2,90 % + 0,35 €"
+    }
+  },
+  "team": {
+    "eyebrow": "Hiệp hội",
+    "title": "Đội ngũ",
+    "lead": "Những tình nguyện viên duy trì Osthelia và các dự án, trong thời gian rảnh và vì tình yêu dành cho esports.",
+    "categories": {
+      "executive": "Ban điều hành",
+      "communication": "Truyền thông",
+      "editors": "Biên tập viên esports"
+    },
+    "roles": {
+      "president": "Chủ tịch",
+      "coPresident": "Đồng chủ tịch",
+      "communityManager": "Quản lý cộng đồng",
+      "valorantEditor": "Biên tập viên Valorant",
+      "lolEditor": "Biên tập viên LoL"
+    },
+    "socialsOf": "Liên kết của {name}",
+    "joinTitle": "Bạn muốn gia nhập?",
+    "joinBody": "Osthelia được xây dựng bởi cộng đồng của mình. Nếu bạn muốn góp sức, chắc hẳn sẽ có chỗ cho bạn.",
+    "joinCta": "Tuyển dụng và đóng góp",
+    "bios": {
+      "lacy": "Vẫn thất nghiệp như mọi khi.",
+      "miraeuw": "Tuyển thủ GC đang tạm nghỉ.\nQuản lý Valorant của TSK.",
+      "mamy-qoqo": "IGL của HellySport GC, đồng thời là huấn luyện viên tâm lý thi đấu trong esports."
+    }
+  },
+  "recruitment": {
+    "eyebrow": "Hiệp hội",
+    "title": "Tuyển dụng",
+    "lead": "Osthelia được vận hành bởi tình nguyện viên. Nếu bạn muốn góp phần xây dựng nền esports mà chúng tôi tin tưởng, chắc hẳn sẽ có chỗ cho bạn.",
+    "expectations": {
+      "eyebrow": "Chúng tôi mong đợi gì",
+      "title": "Không cần CV, chỉ cần nhiệt huyết.",
+      "lead": "Chúng tôi tìm những người thấy mình trong việc chúng tôi làm, dù xuất thân thế nào.",
+      "items": {
+        "passion": {
+          "title": "Đam mê",
+          "body": "Bạn đam mê esports và muốn đóng góp cho nó."
+        },
+        "values": {
+          "title": "Giá trị của chúng tôi",
+          "body": "Hòa nhập, đạo đức, công bằng, minh bạch, sinh thái và quyền riêng tư: bạn chia sẻ chúng, và chúng thể hiện trong cách bạn làm việc."
+        },
+        "pace": {
+          "title": "Cam kết theo nhịp của bạn",
+          "body": "Ai cũng là tình nguyện viên và có cuộc sống ngoài Osthelia. Điều chúng tôi cần là sự đáng tin và giao tiếp, không phải số giờ."
+        }
+      }
+    },
+    "apply": {
+      "eyebrow": "Cách ứng tuyển",
+      "title": "Ứng tuyển đơn giản, chỉ vài dòng.",
+      "lead": "Dùng biểu mẫu hoặc Discord, tùy bạn thích. Ứng tuyển tự do luôn được hoan nghênh.",
+      "steps": {
+        "choose": {
+          "title": "Chọn vị trí",
+          "body": "Tìm một vị trí đang tuyển trong danh sách bên dưới, hoặc đề xuất một vai trò chưa có."
+        },
+        "write": {
+          "title": "Giới thiệu bản thân",
+          "body": "Cho chúng tôi biết bạn là ai, điều gì thúc đẩy bạn và bạn muốn mang đến gì. Vài dòng là đủ."
+        },
+        "talk": {
+          "title": "Cùng trò chuyện",
+          "body": "Chúng tôi sẽ sớm liên hệ để trò chuyện, rồi giới thiệu bạn với đội ngũ và các dự án."
+        }
+      },
+      "bandTitle": "Liên hệ chúng tôi ở đâu",
+      "bandBody": "Qua biểu mẫu (gửi đến {email}), hoặc trực tiếp trên máy chủ Discord của chúng tôi.",
+      "mail": "Ứng tuyển qua email",
+      "discord": "Tham gia Discord"
+    },
+    "form": {
+      "title": "Ứng tuyển",
+      "position": "Vị trí",
+      "spontaneous": "Ứng tuyển tự do",
+      "message": "Giới thiệu bản thân",
+      "messagePlaceholder": "Bạn là ai, điều gì thúc đẩy bạn, bạn muốn mang đến gì…",
+      "submit": "Gửi đơn ứng tuyển",
+      "sendFailed": "Không gửi được đơn ứng tuyển. Hãy thử lại sau giây lát, hoặc viết cho chúng tôi tại {email}.",
+      "successTitle": "Đã gửi đơn ứng tuyển",
+      "successBody": "Cảm ơn bạn! Chúng tôi sẽ sớm phản hồi.",
+      "done": "Đóng",
+      "errors": {
+        "position": "Vị trí này không còn tuyển nữa, vui lòng chọn vị trí khác.",
+        "messageTooLong": "Nội dung không được quá {max} ký tự."
+      }
+    },
+    "positions": {
+      "eyebrow": "Vị trí đang tuyển",
+      "title": "Những gì chúng tôi đang tìm.",
+      "lead": "Các vị trí dưới đây đang mở. Không vị trí nào hợp với bạn? Cứ viết cho chúng tôi.",
+      "empty": "Hiện chưa có vị trí nào đang mở, nhưng ứng tuyển tự do luôn được hoan nghênh.",
+      "unavailable": "Không tải được danh sách vị trí. Hãy thử lại sau giây lát, hoặc viết trực tiếp cho chúng tôi.",
+      "readMore": "Đọc thêm",
+      "close": "Đóng",
+      "apply": "Ứng tuyển",
+      "applyMail": "Ứng tuyển qua email",
+      "applyDiscord": "Ứng tuyển trên Discord",
+      "areas": {
+        "development": "Phát triển",
+        "design": "Thiết kế",
+        "communication": "Truyền thông",
+        "editorial": "Viết bài và đưa tin",
+        "community": "Cộng đồng và kiểm duyệt"
+      }
+    }
+  },
+  "transparency": {
+    "eyebrow": "Hiệp hội",
+    "title": "Minh bạch",
+    "lead": "Osthelia được phát triển, lưu trữ và tài trợ như thế nào. Mã nguồn, hạ tầng và từng euro đều công khai.",
+    "dev": {
+      "title": "Phát triển",
+      "body": "Mã nguồn các dự án của chúng tôi là mở và có trên GitHub. Ai cũng có thể xem, báo lỗi hoặc đề xuất cải tiến.",
+      "body2": "Quyết định về việc bổ sung hay tính năng mới do đội ngũ đưa ra sau khi thảo luận và bỏ phiếu, có tính đến phản hồi của cộng đồng.",
+      "link": "Xem mã nguồn"
+    },
+    "funding": {
+      "title": "Nguồn vốn",
+      "body": "Osthelia là hiệp hội phi lợi nhuận, sống nhờ quyên góp và sự hỗ trợ của đối tác, không quảng cáo và không bán lại dữ liệu.",
+      "body2": "Chi phí chỉ dành cho việc vận hành dự án: máy chủ, tên miền và công cụ."
+    },
+    "data": {
+      "title": "Dữ liệu thu thập",
+      "body": "Chúng tôi không thu thập dữ liệu nào nếu không có lý do gắn với việc vận hành trang. Chi tiết dữ liệu cá nhân được lưu nằm trong chính sách quyền riêng tư."
+    },
+    "hosting": {
+      "eyebrow": "Hạ tầng",
+      "title": "Lưu trữ",
+      "lead": "Một vài nhà cung cấp vận hành dịch vụ của chúng tôi. Đây là chính xác ai lưu trữ cái gì, và dữ liệu thu thập không bao giờ bị bán lại.",
+      "infomaniak": {
+        "name": "Infomaniak",
+        "role": "Cloud, thư và tên miền",
+        "body": "Nhà cung cấp Thụy Sĩ. Họ lưu trữ máy chủ Public Cloud, email, tệp nội bộ và quản lý tên miền của chúng tôi."
+      },
+      "bunny": {
+        "name": "Bunny.net",
+        "role": "CDN",
+        "body": "Lưu đệm tệp tĩnh và hình ảnh trên máy chủ khắp thế giới để giảm tải cho máy chủ của chúng tôi. CDN được cấu hình không thu thập địa chỉ IP nào."
+      },
+      "exoscale": {
+        "name": "Exoscale",
+        "role": "Sao lưu ngoài cơ sở",
+        "body": "Sao lưu mã hóa hằng ngày cơ sở dữ liệu và tệp, lưu tại Thụy Sĩ. Mỗi bản sao lưu không thể bị thay đổi trong 30 ngày, sau đó bị xóa."
+      },
+      "why": {
+        "title": "Vì sao chọn Infomaniak và Thụy Sĩ",
+        "p1": "Về quyền riêng tư, Thụy Sĩ có khung pháp lý bảo vệ tốt: luật liên bang về bảo vệ dữ liệu quy định chặt chẽ việc thu thập và sử dụng dữ liệu cá nhân, và nước này không chịu luật Hoa Kỳ cũng như luật giám sát của Liên minh châu Âu. Đặt máy chủ, thư và tệp tại Infomaniak giúp dữ liệu cộng đồng được bảo vệ, không quảng cáo và không bán lại.",
+        "p2": "Về sinh thái, Infomaniak cấp điện cho trung tâm dữ liệu bằng năng lượng tái tạo và tái sử dụng nhiệt từ máy chủ để sưởi ấm các tòa nhà. Một nhà cung cấp giảm dấu chân của mình, và công khai điều đó, là điều chúng tôi muốn ủng hộ.",
+        "noteTitle": "Lacy, chủ tịch Osthelia",
+        "n1": "Infomaniak là nhà cung cấp Thụy Sĩ có chung một số giá trị với tôi: quyền riêng tư, sinh thái và tôn trọng khách hàng.",
+        "n2": "Tôi đang dùng kDrive và VPS của họ, trước đây từng dùng NAS của họ. Với tôi, điều quan trọng là Osthelia cũng chạy cùng họ. Tôi cố triển khai càng nhiều dịch vụ ở đó càng tốt, và dù một vài dịch vụ đắt hơn đôi chút, tôi nghĩ vẫn đáng.",
+        "n3": "Tôi hoàn toàn không được trả tiền để nói điều này, ngược lại là khác: Drive và thư sẽ miễn phí ở Google hay Microsoft, còn ở Infomaniak tôi trả €1.90 mỗi người dùng mỗi tháng.",
+        "n4": "Tôi thấy cần giải thích lựa chọn này, và trên hết là nói về Infomaniak: một nhà cung cấp ít người biết nhưng đáng được biết đến. Càng đáng hơn khi một hộp thư miễn phí hay gói OneDrive có thể chuyển sang họ mà thực sự không tốn thêm, chất lượng tương đương, nhưng có sự tôn trọng tối thiểu dành cho bạn, quyền riêng tư của bạn và hành tinh chúng ta."
+      }
+    },
+    "finance": {
+      "eyebrow": "Tài chính",
+      "title": "Từng euro, công khai rõ ràng",
+      "lead": "Mọi khoản thu và chi đều được công bố trong sổ cái công khai.",
+      "income": "Tổng thu",
+      "expense": "Tổng chi",
+      "balance": "Số dư",
+      "ledger": "Sổ cái giao dịch",
+      "unavailable": "Sổ cái tạm thời không khả dụng, vui lòng thử lại sau giây lát.",
+      "count": "{count, plural, =0 {Không có giao dịch} other {# giao dịch}}",
+      "period": {
+        "label": "Khoảng thời gian hiển thị",
+        "months": "{count} tháng gần nhất",
+        "all": "Tất cả"
+      },
+      "pagination": {
+        "label": "Phân trang sổ cái",
+        "previous": "Trang trước",
+        "next": "Trang sau",
+        "status": "Trang {page} trên {total}"
+      },
+      "receipt": "Chứng từ",
+      "incomeEntry": "Thu:",
+      "expenseEntry": "Chi:",
+      "categories": {
+        "infrastructure": "Hạ tầng",
+        "software": "Phần mềm và giấy phép",
+        "donation": "Quyên góp"
+      },
+      "from": "Từ {name}",
+      "to": "Đến {name}",
+      "balanceInfo": {
+        "label": "Trả từ số dư tài khoản, không tính vào tổng",
+        "text": "Được trả từ số dư đã nạp sẵn với nhà cung cấp. Dòng này được hiển thị để minh bạch, nhưng không tính vào chi phí hay số dư (lần nạp đã được tính)."
+      },
+      "link": "Xem chi tiết tài chính",
+      "monthIncome": "Thu trong {month}",
+      "monthExpense": "Chi trong {month}",
+      "latest": "Giao dịch mới nhất"
+    },
+    "ecology": {
+      "eyebrow": "Sinh thái",
+      "title": "Dấu chân carbon của chúng tôi",
+      "lead": "Ước tính lượng phát thải từ máy chủ và việc dùng AI của chúng tôi.",
+      "none": "Chưa có ước tính.",
+      "link": "Xem chi tiết sinh thái",
+      "unavailable": "Ước tính tạm thời không khả dụng, vui lòng thử lại sau ít phút.",
+      "yearGross": "{year}, chưa tính hành động của nhà cung cấp",
+      "yearNet": "{year}, đã tính hành động của nhà cung cấp",
+      "lastMonth": "{month}, chưa tính hành động",
+      "breakdown": "Phát thải năm {year} đến từ đâu"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "title": "Bảng điều khiển",
+      "manage": "Quản lý",
+      "overview": "Tổng quan",
+      "sponsors": "Nhà tài trợ",
+      "positions": "Vị trí",
+      "finance": "Tài chính",
+      "backToSite": "Về trang web",
+      "cdn": "CDN",
+      "news": "Tin tức",
+      "carbon": "Carbon"
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "open": "Mở cài đặt",
+      "lead": "Chỉ áp dụng cho trình duyệt này.",
+      "theme": "Giao diện",
+      "themeLight": "Sáng",
+      "themeDark": "Tối",
+      "themeSystem": "Theo hệ thống",
+      "language": "Ngôn ngữ",
+      "timezone": "Múi giờ",
+      "timezoneAuto": "Tự động ({zone})",
+      "timezoneNow": "Giờ hiện tại",
+      "density": "Hiển thị",
+      "sidebarDensity": "Thanh bên",
+      "densityNormal": "Bình thường",
+      "densityCompact": "Thu gọn",
+      "densityNormalHint": "Khoảng cách thoải mái, dễ đọc.",
+      "densityCompactHint": "Khoảng cách hẹp hơn, nhiều hàng hơn trên màn hình."
+    },
+    "overview": {
+      "title": "Tổng quan",
+      "lead": "Tình hình hiệp hội trong nháy mắt.",
+      "balance": "Số dư",
+      "income": "Thu",
+      "expenses": "Chi",
+      "sponsors": "Nhà tài trợ",
+      "recent": "Mục mới nhất",
+      "recentLead": "Năm giao dịch gần đây nhất.",
+      "sponsorsTitle": "Nhà tài trợ"
+    },
+    "error": {
+      "title": "Không tải được dữ liệu",
+      "body": "Cơ sở dữ liệu không phản hồi. Hãy kiểm tra xem nó đang chạy, rồi thử lại.",
+      "retry": "Thử lại"
+    },
+    "common": {
+      "actions": "Thao tác",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "editItem": "Sửa {name}",
+      "deleteItem": "Xóa {name}",
+      "moreInfo": "Thêm thông tin",
+      "search": "Tìm kiếm",
+      "choose": "Chọn",
+      "add": "Thêm",
+      "save": "Lưu",
+      "saving": "Đang lưu...",
+      "added": "Đã thêm.",
+      "saved": "Đã lưu thay đổi.",
+      "deleted": "Đã xóa.",
+      "deleteFailed": "Xóa thất bại.",
+      "requiredNote": "Các trường đánh dấu sao đỏ là bắt buộc."
+    },
+    "delete": {
+      "title": "Xác nhận xóa",
+      "body": "\"{name}\" sẽ bị xóa vĩnh viễn.",
+      "cancel": "Hủy",
+      "confirm": "Xóa",
+      "deleting": "Đang xóa..."
+    },
+    "formAlert": {
+      "fields": "Một số trường không hợp lệ, hãy sửa rồi thử lại.",
+      "disabled": "Bảng điều khiển đã bị tắt trên máy chủ này.",
+      "notFound": "Mục này không còn tồn tại, hãy tải lại trang.",
+      "failed": "Lưu thất bại, hãy thử lại sau giây lát."
+    },
+    "errors": {
+      "required": "Trường này là bắt buộc.",
+      "tooLong": "Văn bản quá dài.",
+      "invalidUrl": "Nhập địa chỉ đầy đủ bắt đầu bằng http:// hoặc https://.",
+      "invalidChoice": "Chọn một giá trị trong danh sách.",
+      "invalidAmount": "Nhập số tiền dương với tối đa hai chữ số thập phân, ví dụ 12.50.",
+      "invalidDate": "Nhập ngày hợp lệ.",
+      "invalidSlug": "Tên phải chứa ít nhất một chữ cái hoặc chữ số.",
+      "duplicate": "Giá trị này đã tồn tại.",
+      "invalidEmail": "Nhập địa chỉ email hợp lệ, ví dụ name@domain.com.",
+      "vatTooHigh": "Thuế VAT không thể lớn hơn số tiền.",
+      "currencyPair": "Điền cả đơn vị tiền tệ gốc và số tiền gốc.",
+      "needsAdvancer": "Cho biết ai đã ứng tiền.",
+      "invalidFileType": "Định dạng không được hỗ trợ, hãy dùng PDF, PNG, JPEG hoặc WebP.",
+      "fileTooLarge": "Tệp lớn hơn 10 MB.",
+      "notAnonymized": "Ẩn danh chứng từ trước khi lưu.",
+      "uploadFailed": "Không tải lên được chứng từ, hãy thử lại sau giây lát.",
+      "invalidImage": "Định dạng không được hỗ trợ hoặc ảnh không đọc được, hãy dùng PNG, JPEG hoặc WebP.",
+      "invalidLogo": "Định dạng không được hỗ trợ hoặc ảnh không đọc được, hãy dùng SVG, PNG, JPEG hoặc WebP.",
+      "logoTooSmall": "Cạnh lớn nhất của ảnh phải từ 1000 pixel trở lên.",
+      "logoUploadFailed": "Không tải lên được logo, hãy thử lại sau giây lát.",
+      "cdnUnavailable": "CDN chưa được cấu hình, không thể tải logo lên.",
+      "imageUploadFailed": "Không tải lên được ảnh, hãy thử lại sau giây lát.",
+      "invalidFactor": "Nhập số dương, ví dụ 0.6.",
+      "invalidPeriod": "Ngày kết thúc phải sau ngày bắt đầu, trong vòng ba năm.",
+      "invalidPercent": "Nhập tỷ lệ phần trăm từ 0 đến 1000."
+    },
+    "sponsors": {
+      "title": "Nhà tài trợ",
+      "lead": "Các đối tác hiển thị trên trang chủ.",
+      "addTitle": "Thêm nhà tài trợ",
+      "editTitle": "Sửa nhà tài trợ",
+      "empty": "Chưa có nhà tài trợ nào.",
+      "searchPlaceholder": "Tìm nhà tài trợ",
+      "columns": {
+        "name": "Tên",
+        "href": "Liên kết",
+        "description": "Mô tả"
+      },
+      "fields": {
+        "name": "Tên",
+        "href": "Liên kết trang web",
+        "logo": "Logo",
+        "description": "Mô tả"
+      },
+      "hints": {
+        "logo": "SVG, PNG, JPEG hoặc WebP, tối đa 10 MB. Nếu không có logo, chữ cái đầu sẽ được hiển thị.",
+        "description": "Hỗ trợ Markdown (in đậm, danh sách, liên kết)."
+      },
+      "removeLogo": "Gỡ logo",
+      "keepLogo": "Giữ logo hiện tại"
+    },
+    "positions": {
+      "title": "Vị trí",
+      "lead": "Các vị trí hiển thị trên trang tuyển dụng. Vị trí đã đóng vẫn nằm ở đây nhưng không còn công khai.",
+      "addTitle": "Thêm vị trí",
+      "editTitle": "Sửa vị trí",
+      "empty": "Chưa có vị trí nào.",
+      "searchPlaceholder": "Tìm vị trí",
+      "allAreas": "Mọi lĩnh vực",
+      "allStatuses": "Mọi trạng thái",
+      "columns": {
+        "title": "Tiêu đề",
+        "area": "Lĩnh vực",
+        "status": "Trạng thái"
+      },
+      "fields": {
+        "title": "Tiêu đề",
+        "description": "Mô tả",
+        "area": "Lĩnh vực",
+        "status": "Trạng thái"
+      },
+      "hints": {
+        "status": "Chỉ các vị trí đang mở mới hiển thị trên trang.",
+        "description": "Hỗ trợ Markdown (in đậm, danh sách, liên kết)."
+      },
+      "statuses": {
+        "open": "Đang mở",
+        "closed": "Đã đóng"
+      },
+      "areas": {
+        "development": "Phát triển",
+        "design": "Thiết kế",
+        "communication": "Truyền thông",
+        "editorial": "Viết bài và đưa tin",
+        "community": "Cộng đồng và kiểm duyệt"
+      }
+    },
+    "finance": {
+      "title": "Tài chính",
+      "lead": "Các khoản thu chi hiển thị trên trang minh bạch.",
+      "addTitle": "Thêm mục",
+      "editTitle": "Sửa mục",
+      "empty": "Chưa có mục nào.",
+      "searchPlaceholder": "Tìm mục",
+      "allTypes": "Mọi loại",
+      "allCategories": "Mọi danh mục",
+      "columns": {
+        "date": "Ngày",
+        "label": "Nhãn",
+        "type": "Loại",
+        "category": "Danh mục",
+        "amount": "Số tiền",
+        "counterparty": "Nhà cung cấp hoặc bên quyên góp",
+        "paymentMethod": "Thanh toán",
+        "receipt": "Chứng từ",
+        "pieceNumber": "Số chứng từ"
+      },
+      "fields": {
+        "date": "Ngày",
+        "type": "Loại",
+        "category": "Danh mục",
+        "amount": "Số tiền tính bằng euro, đã gồm thuế",
+        "label": "Nhãn",
+        "description": "Mô tả",
+        "donor": "Bên quyên góp",
+        "provider": "Nhà cung cấp",
+        "party": "Nhà cung cấp hoặc bên quyên góp",
+        "paymentMethod": "Phương thức thanh toán",
+        "project": "Dự án",
+        "receipt": "Chứng từ",
+        "documentNumber": "Số hóa đơn của nhà cung cấp",
+        "documentDate": "Ngày chứng từ",
+        "vat": "Trong đó VAT",
+        "originalCurrency": "Đơn vị tiền tệ gốc",
+        "originalAmount": "Số tiền gốc",
+        "advancedBy": "Người ứng tiền",
+        "reimbursementStatus": "Hoàn trả",
+        "taxReceiptNumber": "Số biên lai thuế"
+      },
+      "hints": {
+        "amount": "Luôn là số dương, loại mục quyết định chiều giao dịch. Nhập số tiền đã gồm mọi loại thuế.",
+        "date": "Ngày thanh toán, là ngày hiển thị trong sổ cái công khai.",
+        "party": "Chọn trong danh sách, hoặc nhập tên tự do nếu người hoặc công ty chưa có.",
+        "receipt": "Tệp đầy đủ được giữ riêng tư. Sổ cái công khai chỉ hiển thị bản đã ẩn danh.",
+        "documentDate": "Ngày ghi trên hóa đơn, nếu khác ngày thanh toán.",
+        "vat": "Số thuế VAT đã gồm trong tổng, để trống nếu không rõ hoặc không có VAT.",
+        "originalCurrency": "Dành cho khoản thanh toán bằng tiền tệ khác euro.",
+        "advancedBy": "Tên thành viên đã tự bỏ tiền túi ra trả.",
+        "taxReceiptNumber": "Số thứ tự của biên lai thuế (Cerfa) cấp cho bên quyên góp.",
+        "documentNumber": "Số ghi trên hóa đơn nhận được. Số chứng từ nội bộ (ví dụ 2026-0001) được cấp tự động, theo năm của ngày chứng từ.",
+        "paymentMethod": "Khoản chi lấy từ số tín dụng đã trả trước (lần nạp). Nó xuất hiện trong sổ cái công khai, nhưng không tính vào chi phí hay số dư."
+      },
+      "types": {
+        "income": "Thu",
+        "expense": "Chi"
+      },
+      "categories": {
+        "infrastructure": "Hạ tầng",
+        "software": "Phần mềm và giấy phép",
+        "donation": "Quyên góp"
+      },
+      "sections": {
+        "entry": "Mục",
+        "payment": "Thanh toán",
+        "receipt": "Chứng từ",
+        "accounting": "Chi tiết kế toán"
+      },
+      "paymentMethods": {
+        "card": "Thẻ ngân hàng",
+        "transfer": "Chuyển khoản",
+        "direct_debit": "Ghi nợ trực tiếp",
+        "cash": "Tiền mặt",
+        "cheque": "Séc",
+        "paypal": "PayPal",
+        "other": "Khác",
+        "account_balance": "Số dư tài khoản"
+      },
+      "projects": {
+        "association": "Hiệp hội",
+        "gc-stats": "GC Stats",
+        "gc-scouting": "GC Scouting",
+        "playora": "Playora"
+      },
+      "reimbursement": {
+        "none": "Không",
+        "pending": "Chờ hoàn trả",
+        "reimbursed": "Đã hoàn trả"
+      },
+      "allPaymentMethods": "Mọi phương thức thanh toán",
+      "noCurrency": "Chỉ euro",
+      "openReceipt": "Mở chứng từ của {name}",
+      "receipt": {
+        "choose": "Chọn tệp",
+        "replace": "Thay tệp",
+        "stored": "Chứng từ đã lưu",
+        "missing": "Còn thiếu",
+        "anonymize": "Ẩn danh",
+        "review": "Xem lại",
+        "remove": "Gỡ tệp",
+        "anonymized": "{count, plural, =0 {Đã ẩn danh, không che} other {Đã ẩn danh, # vùng che}}",
+        "toAnonymize": "Cần ẩn danh",
+        "rules": "PDF, PNG, JPEG hoặc WebP, tối đa 10 MB.",
+        "invalidFileType": "Định dạng không được hỗ trợ, hãy dùng PDF, PNG, JPEG hoặc WebP.",
+        "fileTooLarge": "Tệp lớn hơn 10 MB."
+      },
+      "redactor": {
+        "title": "Kiểm tra chứng từ",
+        "lead": "Thông tin đọc được từ tài liệu được tô sáng và liệt kê bên phải, hãy sửa nếu cần, biểu mẫu được cập nhật trực tiếp. Sau đó vẽ khung che từng thông tin cần giấu (tên, địa chỉ, IBAN, số thẻ). Nhấp vào khung để bỏ. Vùng bị che sẽ bị xóa vĩnh viễn khỏi bản công khai.",
+        "failed": "Không đọc được tệp này. Hãy kiểm tra xem tệp có bị khóa hoặc hỏng không.",
+        "tooLong": "Tài liệu quá dài để kiểm tra toàn bộ (tối đa 8 trang). Hãy chia nhỏ hoặc gửi bản ngắn hơn.",
+        "removeMask": "Bỏ vùng che này",
+        "undo": "Hoàn tác",
+        "clear": "Xóa tất cả",
+        "count": "{count, plural, =0 {Không có vùng che} other {# vùng che}}",
+        "apply": "Xác nhận bản công khai",
+        "applying": "Đang tạo...",
+        "scanningFile": "Đang đọc và phân tích tài liệu...",
+        "detected": "Đã phát hiện",
+        "panelTitle": "Thông tin chứng từ",
+        "panelLead": "Di chuột lên một trường để xem nó được đọc ở đâu. Chỉ các trường còn trống trong biểu mẫu được điền.",
+        "scanning": "Đang phân tích...",
+        "found": "{count, plural, other {Phát hiện # mục}}",
+        "nothingFound": "Không phát hiện được gì. Việc đọc chỉ hoạt động với PDF có văn bản, không áp dụng cho ảnh chụp hay bản quét, hãy điền các trường tại đây."
+      },
+      "manageParties": "Nhà cung cấp và bên quyên góp"
+    },
+    "select": {
+      "placeholder": "Chọn",
+      "search": "Tìm kiếm...",
+      "empty": "Không có kết quả.",
+      "idle": "Nhập để tìm kiếm.",
+      "loading": "Đang tải...",
+      "custom": "Khác...",
+      "customPlaceholder": "Nhập giá trị",
+      "backToList": "Quay lại danh sách",
+      "openLink": "Mở liên kết"
+    },
+    "lastUpdated": {
+      "label": "Cập nhật {time}",
+      "justNow": "vừa xong",
+      "never": "Chưa từng cập nhật"
+    },
+    "widgets": {
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "sponsors": {
+        "partner": "Đối tác",
+        "empty": "Chưa có nhà tài trợ nào."
+      }
+    },
+    "parties": {
+      "title": "Nhà cung cấp và bên quyên góp",
+      "lead": "Những cá nhân và công ty mà hiệp hội trả tiền hoặc nhận tiền, được dùng lại trong mọi mục.",
+      "addTitle": "Thêm nhà cung cấp hoặc bên quyên góp",
+      "editTitle": "Sửa hồ sơ",
+      "empty": "Chưa có hồ sơ nào.",
+      "searchPlaceholder": "Tìm hồ sơ",
+      "allKinds": "Mọi loại",
+      "columns": {
+        "name": "Tên",
+        "kind": "Loại",
+        "publicName": "Tên công khai",
+        "contact": "Liên hệ"
+      },
+      "fields": {
+        "kind": "Loại",
+        "name": "Tên",
+        "firstName": "Tên",
+        "lastName": "Họ",
+        "nickname": "Biệt danh",
+        "donorType": "Đối tượng",
+        "website": "Trang web",
+        "email": "Email",
+        "address": "Địa chỉ bưu điện",
+        "taxId": "Mã định danh pháp lý",
+        "showNamePublicly": "Hiển thị tên công khai"
+      },
+      "hints": {
+        "nickname": "Được hiển thị thay cho tên và chữ cái đầu của họ trong sổ cái công khai.",
+        "taxId": "SIRET, mã số VAT hoặc bất kỳ mã định danh pháp lý nào.",
+        "address": "Cần cho biên lai thuế.",
+        "showNamePublicly": "Khi tắt, các khoản tặng của bên này hiển thị là ẩn danh trong sổ cái công khai."
+      },
+      "kinds": {
+        "provider": "Nhà cung cấp",
+        "donor": "Bên quyên góp"
+      },
+      "donorTypes": {
+        "individual": "Cá nhân",
+        "company": "Công ty"
+      },
+      "alwaysPublic": "Luôn hiển thị",
+      "anonymous": "Ẩn danh"
+    },
+    "file": {
+      "choose": "Chọn ảnh",
+      "change": "Đổi",
+      "remove": "Gỡ tệp"
+    },
+    "cdn": {
+      "title": "CDN",
+      "lead": "Hình ảnh trò chơi và logo dự án được phục vụ bởi cdn.osthelia.org. Tệp đã thay có thể còn lưu đệm tới 30 ngày.",
+      "notConfigured": "Chưa cấu hình lưu trữ, hãy đặt các biến S3 và khởi động lại máy chủ.",
+      "unreachable": "Lưu trữ không phản hồi, hãy kiểm tra thông tin đăng nhập S3 và tải lại trang.",
+      "section": "Phần",
+      "category": "Danh mục",
+      "categories": {
+        "agents": "Agent",
+        "maps": "Map",
+        "utilities": "Kỹ năng agent",
+        "weapons": "Vũ khí",
+        "wins": "Kiểu kết thúc round",
+        "champions": "Tướng",
+        "roles": "Vai trò",
+        "scoreboard": "Bảng điểm"
+      },
+      "addTitle": "Thêm hoặc thay một thành phần",
+      "editTitle": "Thay ảnh của {name}",
+      "editLead": "Chỉ những ảnh được chọn mới bị thay.",
+      "replace": "Thay thế",
+      "confirmReplaceTitle": "Thay ảnh",
+      "confirmReplaceBody": "\"{name}\" đã tồn tại, các ảnh được chọn sẽ ghi đè ảnh trên CDN.",
+      "fields": {
+        "name": "Tên"
+      },
+      "hints": {
+        "name": "Tên tệp lấy từ đây, không có khoảng trắng hay dấu.",
+        "nameNested": "Thư mục và tệp cách nhau bằng dấu gạch chéo, ví dụ jett/ability1."
+      },
+      "fileName": "Tên tệp: {name}",
+      "existing": "\"{name}\" đã tồn tại, ảnh của nó sẽ bị thay.",
+      "slots": {
+        "icon": "Biểu tượng",
+        "artwork": "Tranh minh họa",
+        "splash": "Ảnh map",
+        "minimap": "Bản đồ thu nhỏ",
+        "image": "Ảnh"
+      },
+      "slotHints": {
+        "icon": "Chuyển sang WebP, tối đa 256 pixel.",
+        "artwork": "Chuyển sang WebP, tối đa 1600 pixel.",
+        "splash": "Tạo biểu tượng (640 pixel) và tranh minh họa (1920 pixel).",
+        "minimap": "Góc nhìn từ trên xuống, tối đa 1024 pixel.",
+        "image": "Chuyển sang WebP, giữ nguyên kích thước gốc."
+      },
+      "folders": {
+        "icon": "icon",
+        "artwork": "artwork",
+        "minimap": "minimap"
+      },
+      "openFile": "Mở: {name}",
+      "missingFile": "Thiếu tệp: {name}",
+      "columns": {
+        "name": "Tên",
+        "files": "Ảnh",
+        "status": "Trạng thái",
+        "updatedAt": "Cập nhật lần cuối"
+      },
+      "status": {
+        "all": "Mọi trạng thái",
+        "complete": "Đầy đủ",
+        "incomplete": "Chưa đầy đủ"
+      },
+      "searchPlaceholder": "Tìm theo tên",
+      "empty": "Chưa có tệp nào.",
+      "sync": {
+        "title": "Cập nhật tự động",
+        "lead": "Nhập ảnh từ API công khai của trò chơi.",
+        "check": "Kiểm tra nội dung mới",
+        "checking": "Đang kiểm tra...",
+        "importMissing": "Nhập phần thiếu ({count})",
+        "updateAll": "Cập nhật tất cả",
+        "upToDate": "Không thiếu gì trong số {total} thành phần của trò chơi.",
+        "missingList": "Cần nhập: {names}",
+        "progress": "{done} trên {total}, đang xử lý: {name}",
+        "done": "{count, plural, other {Đã cập nhật # thành phần.}}",
+        "partial": "{count, plural, other {# thành phần thất bại.}}",
+        "checkFailed": "Kiểm tra thất bại, API trò chơi hoặc kho lưu trữ không phản hồi.",
+        "failedList": "Thất bại: {names}",
+        "confirmTitle": "Cập nhật tất cả",
+        "confirmBody": "Ảnh của {count} thành phần trong trò chơi sẽ thay thế ảnh trên CDN, kể cả ảnh được thêm thủ công."
+      },
+      "logos": {
+        "tab": "Logo",
+        "addTitle": "Cập nhật logo",
+        "lead": "Ảnh được chuyển sang WebP ở 250, 500 và 1000 pixel. Các trường đánh dấu sao đỏ là bắt buộc.",
+        "fields": {
+          "owner": "Dự án",
+          "variant": "Phiên bản",
+          "file": "Logo"
+        },
+        "hints": {
+          "variant": "Đen cho nền sáng, trắng cho nền tối.",
+          "file": "SVG, hoặc ảnh từ 1000 pixel trở lên. Ảnh không vuông sẽ được thêm lề trong suốt."
+        },
+        "variants": {
+          "black": "Đen",
+          "white": "Trắng"
+        },
+        "upload": "Xuất bản",
+        "converting": "Đang chuyển đổi...",
+        "confirmTitle": "Thay logo",
+        "confirmBody": "Logo trực tuyến của {name} (phiên bản {variant}) sẽ được thay ở mọi nơi đang sử dụng.",
+        "columns": {
+          "owner": "Dự án",
+          "variant": "Phiên bản",
+          "sizes": "Độ phân giải"
+        },
+        "searchPlaceholder": "Tìm dự án"
+      }
+    },
+    "news": {
+      "title": "Tin tức",
+      "lead": "Các bài viết của hiệp hội, chỉ bằng tiếng Anh. Bản nháp chỉ hiển thị ở đây, còn bài không liệt kê có thể đọc qua liên kết nhưng không bao giờ xuất hiện trong danh sách.",
+      "addTitle": "Thêm bài viết",
+      "editTitle": "Sửa bài viết",
+      "empty": "Chưa có bài viết nào.",
+      "searchPlaceholder": "Tìm bài viết",
+      "allStatuses": "Mọi trạng thái",
+      "allVisibilities": "Mọi chế độ hiển thị",
+      "columns": {
+        "title": "Tiêu đề",
+        "status": "Trạng thái",
+        "visibility": "Chế độ hiển thị",
+        "home": "Trang chủ",
+        "publishedAt": "Ngày đăng"
+      },
+      "fields": {
+        "status": "Trạng thái",
+        "visibility": "Chế độ hiển thị",
+        "showOnHome": "Trang chủ",
+        "title": "Tiêu đề",
+        "excerpt": "Tóm tắt",
+        "content": "Nội dung"
+      },
+      "hints": {
+        "visibility": "Bài công khai được liệt kê trên trang tin tức. Bài không liệt kê chỉ đọc được qua liên kết.",
+        "showOnHome": "Chỉ bài công khai mới có thể hiển thị trên trang chủ. Trang chủ hiển thị 3 bài mới nhất được đánh dấu, các bài khác chỉ nằm ở trang tin tức.",
+        "excerpt": "Đoạn văn ngắn hiển thị trên thẻ và trong kết quả tìm kiếm.",
+        "content": "Văn bản định dạng. Ngày đăng được đặt khi bài được xuất bản lần đầu."
+      },
+      "statuses": {
+        "draft": "Bản nháp",
+        "published": "Đã xuất bản"
+      },
+      "visibilities": {
+        "public": "Công khai",
+        "unlisted": "Không liệt kê"
+      },
+      "home": {
+        "yes": "Hiển thị",
+        "no": "Ẩn"
+      },
+      "editor": {
+        "bold": "In đậm",
+        "italic": "In nghiêng",
+        "underline": "Gạch chân",
+        "strike": "Gạch ngang",
+        "h2": "Tiêu đề",
+        "h3": "Tiêu đề phụ",
+        "bulletList": "Danh sách dấu đầu dòng",
+        "orderedList": "Danh sách đánh số",
+        "blockquote": "Trích dẫn",
+        "divider": "Đường phân cách",
+        "link": "Liên kết",
+        "image": "Chèn ảnh",
+        "code": "Khối mã",
+        "linkHint": "Để trống để gỡ liên kết. Dùng địa chỉ bắt đầu bằng http://, https:// hoặc mailto:.",
+        "cancel": "Hủy",
+        "apply": "Áp dụng"
+      },
+      "preview": "Xem trước",
+      "previewItem": "Xem trước {name}"
+    },
+    "carbon": {
+      "title": "Dấu chân carbon",
+      "lead": "Ước tính CO₂e của hạ tầng và việc dùng LLM, theo tháng và theo năm (ngày theo giờ UTC).",
+      "annualTitle": "Báo cáo năm",
+      "monthlyTitle": "Báo cáo tháng",
+      "collectorsTitle": "Trạng thái thu thập",
+      "addTitle": "Thêm hệ số phát thải",
+      "editTitle": "Sửa hệ số",
+      "empty": "Chưa thu thập được gì.",
+      "emptyFactors": "Chưa lưu hệ số nào.",
+      "kilograms": "{value} kgCO₂e",
+      "missing": "Một phần mức sử dụng chưa được tính, thiếu hệ số cho: {list}.",
+      "anySource": "Mọi nguồn (mặc định)",
+      "allSources": "Tất cả nguồn",
+      "allYears": "Tất cả các năm",
+      "allMetrics": "Tất cả chỉ số",
+      "columns": {
+        "year": "Năm",
+        "month": "Tháng",
+        "source": "Nguồn",
+        "total": "Tổng",
+        "provider": "Trong đó số liệu nhà cung cấp",
+        "collector": "Trình thu thập",
+        "state": "Tình trạng",
+        "coveredUntil": "Dữ liệu đến",
+        "lastRun": "Lần chạy cuối",
+        "metric": "Chỉ số",
+        "grams": "gCO₂e",
+        "validFrom": "Hiệu lực từ",
+        "reference": "Tài liệu tham chiếu",
+        "label": "Nhãn",
+        "periodFrom": "Bắt đầu",
+        "periodTo": "Kết thúc",
+        "kind": "Loại",
+        "percent": "Tỷ lệ bù đắp",
+        "category": "Loại sử dụng",
+        "day": "Ngày"
+      },
+      "fields": {
+        "source": "Nguồn",
+        "metric": "Chỉ số",
+        "grams": "Số gram CO₂e",
+        "validFrom": "Hiệu lực từ",
+        "reference": "Tài liệu tham chiếu",
+        "label": "Nhãn",
+        "periodFrom": "Đầu kỳ",
+        "periodTo": "Cuối kỳ",
+        "kilograms": "Số kilogam CO₂e",
+        "kind": "Loại",
+        "percent": "Tỷ lệ bù đắp (%)",
+        "validTo": "Hiệu lực đến",
+        "titleFr": "Mô tả bằng tiếng Pháp",
+        "titleEn": "Mô tả bằng tiếng Anh",
+        "url": "Liên kết nguồn",
+        "category": "Loại sử dụng",
+        "day": "Ngày",
+        "titleTranslation": "Mô tả ({language})"
+      },
+      "hints": {
+        "source": "Hệ số đặt riêng cho một nguồn sẽ thay thế hệ số mặc định.",
+        "grams": "Cho lượng được nêu trong chỉ số, ví dụ trên một triệu token.",
+        "kind": "Chỉ phần bù đắp mới được trừ khỏi tổng.",
+        "percent": "200 nghĩa là lượng phát thải được bù đắp gấp đôi.",
+        "validTo": "Để trống khi hành động còn đang diễn ra.",
+        "titleTranslation": "Ngôn ngữ để trống sẽ hiển thị mô tả tiếng Anh."
+      },
+      "sources": {
+        "infomaniak": "Infomaniak",
+        "exoscale": "Exoscale",
+        "ovh": "OVHcloud",
+        "hetzner": "Hetzner",
+        "anthropic": "Anthropic (Claude)",
+        "bunny": "Bunny.net"
+      },
+      "metrics": {
+        "vcpu_hour": "Trên mỗi vCPU và giờ",
+        "ram_gb_hour": "Trên mỗi GB RAM và giờ",
+        "storage_gb_hour": "Lưu trữ, trên mỗi 1000 GB và giờ",
+        "llm_input_token": "Trên một triệu token đầu vào",
+        "llm_cached_token": "Trên một triệu token lưu đệm",
+        "llm_output_token": "Trên một triệu token đầu ra",
+        "co2_g": "Số liệu nhà cung cấp",
+        "instance_hour": "Số giờ instance",
+        "load_balancer_hour": "Trên mỗi bộ cân bằng tải và giờ",
+        "network_gb": "Mạng, trên mỗi GB truyền tải",
+        "drive_gb_hour": "Drive, trên mỗi 1000 GB và giờ"
+      },
+      "collectors": {
+        "infomaniak-compute": "Infomaniak, instance",
+        "infomaniak-storage": "Infomaniak, lưu trữ",
+        "exoscale-report": "Exoscale, báo cáo tác động",
+        "s3-buckets": "OVHcloud và Hetzner, lưu trữ",
+        "infomaniak-lb": "Infomaniak, cân bằng tải và lưu lượng",
+        "infomaniak-kdrive": "Infomaniak, kDrive (kSuite)",
+        "bunny-cdn": "Bunny.net, lưu lượng CDN"
+      },
+      "states": {
+        "off": "Chưa cấu hình",
+        "error": "Đang lỗi",
+        "ok": "Hoạt động",
+        "waiting": "Đang chờ"
+      },
+      "addInvoiceTitle": "Thêm số liệu hóa đơn",
+      "editInvoiceTitle": "Sửa số liệu hóa đơn",
+      "invoiceLead": "Dành cho số liệu in trên hóa đơn và không được thu thập tự động (lưu trữ web, thư).",
+      "emptyInvoices": "Chưa nhập số liệu hóa đơn nào.",
+      "kinds": {
+        "offset": "Bù đắp",
+        "renewable": "Điện tái tạo",
+        "heat": "Tái sử dụng nhiệt",
+        "other": "Khác"
+      },
+      "addActionTitle": "Thêm hành động của nhà cung cấp",
+      "editActionTitle": "Sửa hành động",
+      "emptyActions": "Chưa lưu hành động nào.",
+      "allKinds": "Mọi loại",
+      "categories": {
+        "compute": "Máy chủ",
+        "storage": "Lưu trữ",
+        "network": "Mạng",
+        "ai": "Trí tuệ nhân tạo",
+        "suite": "kSuite (thư, Drive)",
+        "reported": "Số liệu khác từ nhà cung cấp"
+      },
+      "errors": {
+        "http": "Nhà cung cấp trả về mã trạng thái {status}.",
+        "timeout": "Nhà cung cấp không phản hồi kịp thời.",
+        "unknown": "Thu thập thất bại, chi tiết nằm trong hệ thống theo dõi lỗi."
+      },
+      "addMilestoneTitle": "Thêm mốc quan trọng",
+      "editMilestoneTitle": "Sửa mốc quan trọng",
+      "emptyMilestones": "Chưa có mốc quan trọng nào.",
+      "translations": "Ngôn ngữ khác"
+    }
+  },
+  "legalNotice": {
+    "eyebrow": "Thông tin",
+    "title": "Thông tin pháp lý",
+    "lead": "Ai xuất bản trang này, ai lưu trữ và nội dung được sử dụng theo điều khoản nào.",
+    "sections": [
+      {
+        "id": "editor",
+        "title": "Đơn vị xuất bản",
+        "paragraphs": [
+          "Trang web osthelia.org do Osthelia xuất bản, một hiệp hội phi lợi nhuận theo luật Pháp ngày 1 tháng 7 năm 1901.",
+          "Người chịu trách nhiệm xuất bản: Alice Alleman."
+        ],
+        "mail": "legalEditor"
+      },
+      {
+        "id": "hosting",
+        "title": "Lưu trữ",
+        "paragraphs": [
+          "Trang web, cơ sở dữ liệu và nhật ký máy chủ được lưu trữ bởi Infomaniak Network SA (Public Cloud), Rue Eugène-Marziano 25, 1227 Les Acacias (GE), Thụy Sĩ.",
+          "Bản sao lưu ngoài cơ sở được mã hóa và lưu tại Exoscale, ở Zurich và Geneva. Các tệp công khai như hình ảnh và logo được phân phối qua CDN Bunny.net, cấu hình không thu thập địa chỉ IP nào."
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Sở hữu trí tuệ",
+        "paragraphs": [
+          "Cấu trúc tổng thể của trang và nội dung gốc (văn bản, hình ảnh, logo, nhận diện thương hiệu) thuộc về Osthelia, trừ khi có ghi chú khác. Mọi hành vi sao chép hoặc trình bày, toàn bộ hay một phần, khi chưa được cho phép trước đều bị cấm.",
+          "Một số dự án của Osthelia công bố một phần hoặc toàn bộ mã nguồn hay dữ liệu. Khi được nêu rõ, điều khoản của từng dự án được ưu tiên áp dụng hơn thông báo này."
+        ]
+      },
+      {
+        "id": "thirdParty",
+        "title": "Nội dung của bên thứ ba",
+        "paragraphs": [
+          "Logo, tên và hình ảnh của đội, giải đấu, người chơi và trò chơi trên các dự án của chúng tôi thuộc về tác giả hoặc chủ sở hữu quyền tương ứng. Chúng chỉ được dùng để cung cấp thông tin và minh họa, Osthelia không đòi hỏi quyền nào đối với chúng.",
+          "Nếu bạn nắm quyền đối với nội dung hiển thị trên một trang của chúng tôi và muốn gỡ hoặc sửa, hãy viết cho chúng tôi kèm trang liên quan, chúng tôi sẽ xử lý yêu cầu."
+        ],
+        "mail": "legalThirdParty"
+      },
+      {
+        "id": "data",
+        "title": "Dữ liệu cá nhân",
+        "paragraphs": [
+          "Dữ liệu chúng tôi xử lý, lý do xử lý và thời gian lưu giữ được mô tả trong chính sách quyền riêng tư. Theo GDPR, bạn có thể truy cập, chỉnh sửa và xóa dữ liệu của mình bằng cách viết đến địa chỉ ghi trong đó. Bạn cũng có thể khiếu nại lên CNIL, cơ quan bảo vệ dữ liệu của Pháp."
+        ],
+        "link": "privacy"
+      },
+      {
+        "id": "links",
+        "title": "Liên kết ngoài",
+        "paragraphs": [
+          "Trang này có liên kết đến trang của bên thứ ba (mạng xã hội, dự án đối tác). Osthelia không kiểm soát chúng và không chịu trách nhiệm về nội dung hay cách làm của họ."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Liên hệ",
+        "paragraphs": ["Mọi thắc mắc về thông báo này, hãy viết cho chúng tôi."],
+        "mail": "legalContact"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Thông tin",
+    "title": "Chính sách quyền riêng tư",
+    "lead": "Chúng tôi thu thập gì trên trang này, vì sao và trong bao lâu. Chúng tôi giữ ở mức tối thiểu.",
+    "sections": [
+      {
+        "id": "hosting",
+        "title": "Lưu trữ",
+        "paragraphs": [
+          "Trang web, cơ sở dữ liệu và nhật ký máy chủ được lưu trữ bởi Infomaniak, tại Thụy Sĩ. Bản sao lưu ngoài cơ sở được mã hóa và lưu tại Exoscale, ở Zurich và Geneva. Tệp công khai (hình ảnh, logo) đi qua CDN Bunny.net, cấu hình không thu thập địa chỉ IP nào."
+        ]
+      },
+      {
+        "id": "logs",
+        "title": "Duyệt web và thống kê",
+        "paragraphs": [
+          "Chúng tôi chỉ đo lượng truy cập từ máy chủ của mình. Không có trình theo dõi nào trong trình duyệt của bạn và không có cookie theo dõi.",
+          "Để đếm lượt truy cập, máy chủ biến địa chỉ IP và trình duyệt thành dấu vân tay mã hóa, thay đổi mỗi ngày và bị xóa sau 3 ngày. Chỉ giữ lại số tổng, người thật và bot được đếm riêng.",
+          "Để theo dõi lưu lượng và bảo vệ trang trước bot và hành vi lạm dụng, máy chủ ghi lại mọi yêu cầu (địa chỉ IP, trang được yêu cầu, trình duyệt, ngày) trong 14 ngày, kèm quốc gia và nhà mạng suy ra từ địa chỉ IP. Số liệu tổng hợp từ các nhật ký này không chứa địa chỉ IP."
+        ]
+      },
+      {
+        "id": "contactForm",
+        "title": "Biểu mẫu liên hệ và ứng tuyển",
+        "paragraphs": [
+          "Khi bạn dùng biểu mẫu liên hệ, chúng tôi nhận tên, địa chỉ email, chủ đề và nội dung bạn nhập. Chúng chỉ được dùng để trả lời bạn, không bao giờ bị chia sẻ hay bán lại, và không được lưu lâu hơn mức cần để xử lý yêu cầu.",
+          "Biểu mẫu ứng tuyển gửi cho ban điều hành tên, địa chỉ email, vị trí và nội dung bạn nhập. Chúng chỉ được dùng để xem xét đơn của bạn."
+        ]
+      },
+      {
+        "id": "fonts",
+        "title": "Phông chữ và dịch vụ bên thứ ba",
+        "paragraphs": [
+          "Phông chữ được phục vụ từ chính trang của chúng tôi, nên trình duyệt của bạn không liên hệ với nhà cung cấp phông nào. Trang không tải quảng cáo, dịch vụ phân tích hay widget mạng xã hội. Liên kết đến Discord, X, GitHub và các nền tảng khác chỉ rời khỏi trang khi bạn nhấp vào, khi đó chính sách quyền riêng tư của họ được áp dụng."
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "Tài khoản",
+        "paragraphs": [
+          "Trang này không có hệ thống tài khoản công khai. Tài khoản của các dự án, như GC Stats, có chính sách quyền riêng tư riêng trên trang của dự án."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookie",
+        "paragraphs": [
+          "Trang này không dùng cookie quảng cáo hay lập hồ sơ. Chỉ những cookie kỹ thuật thật sự cần thiết, như cookie ghi nhớ ngôn ngữ của bạn, mới có thể được dùng."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Thời gian lưu dữ liệu",
+        "paragraphs": [
+          "Nhật ký truy cập bị xóa sau 14 ngày. Tin nhắn gửi qua biểu mẫu liên hệ và ứng tuyển chỉ được giữ trong thời gian cần để xử lý. Bạn có thể yêu cầu chỉnh sửa hoặc xóa dữ liệu của mình bất cứ lúc nào."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Quyền của bạn (GDPR)",
+        "paragraphs": [
+          "Theo GDPR, bạn có quyền truy cập, chỉnh sửa và xóa dữ liệu cá nhân, và phản đối việc xử lý chúng. Bạn cũng có thể khiếu nại lên CNIL, cơ quan bảo vệ dữ liệu của Pháp.",
+          "Mọi yêu cầu, hãy viết cho chúng tôi."
+        ],
+        "mail": "privacyRights"
+      }
+    ]
+  },
+  "aiUsage": {
+    "eyebrow": "Thông tin",
+    "title": "Việc sử dụng AI",
+    "lead": "Minh bạch về cách chúng tôi dùng AI.",
+    "sections": [
+      {
+        "id": "policy",
+        "title": "Chính sách của chúng tôi",
+        "paragraphs": [
+          "Osthelia tồn tại để xây dựng nền esports đạo đức và nhân văn hơn. Chúng tôi dùng AI như công cụ hỗ trợ công việc, không bao giờ để thay thế con người."
+        ],
+        "items": [
+          "AI là công cụ hỗ trợ: nó không bao giờ ra quyết định và không bao giờ thực hiện công việc một cách hoàn toàn tự động.",
+          "AI tạo sinh bị cấm.",
+          "Chúng tôi nói rõ AI được dùng ở đâu, ngay trên trang này.",
+          "AI không bao giờ thay thế công việc của con người."
+        ]
+      },
+      {
+        "id": "today",
+        "title": "AI trong mã nguồn của chúng tôi",
+        "paragraphs": ["AI hỗ trợ chúng tôi trong các việc sau, và lần nào cũng có người xem lại kết quả."],
+        "items": ["Mã nguồn: thỉnh thoảng hỗ trợ trên chính đoạn mã.", "Chú thích trong mã.", "Rà soát mã.", "Dịch thuật.", "Rà soát bảo mật mã nguồn."]
+      },
+      {
+        "id": "watch",
+        "title": "GC Stats và GC Scouting: việc giám sát",
+        "paragraphs": [
+          "Trên GC Stats, AI giúp chúng tôi phát hiện thay đổi đội hình được công bố trong tweet công khai của các đội. Cách hoạt động như sau.",
+          "Sắp có trên GC Scouting: chúng tôi dự định áp dụng cách làm tương tự cho các tin \"looking for team\" (LFT) và \"looking for player\" (LFP) của người chơi, để hiển thị chúng ở một nơi. Tính năng này chưa hoạt động, và trang này sẽ được cập nhật khi có."
+        ],
+        "items": [
+          "Thu thập: mỗi ngày một lần, chúng tôi lấy tweet mới từ tài khoản các đội đang theo dõi.",
+          "Phân loại theo quy tắc: trò chơi khác, quảng cáo và nhiễu rõ ràng được loại ra mà không gọi đến AI nào.",
+          "Phân loại bằng AI: phần còn lại được chia làm ba nhóm (đội hình, cần kiểm tra hoặc lạc đề), kèm những người được nhắc đến.",
+          "Dịch thuật: tweet cần xem xét được dịch sang tiếng Anh khi cần.",
+          "Con người xác nhận: ban quản trị xem qua các thẻ, cập nhật trang hoặc sửa lại phân loại.",
+          "Phân phối: thay đổi đã xác nhận được gửi đến đối tác và các kênh Discord đã đăng ký."
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Câu hỏi",
+        "paragraphs": ["Nếu bạn có câu hỏi hoặc băn khoăn về cách chúng tôi dùng AI, hãy viết cho chúng tôi."],
+        "mail": "aiQuestions"
+      }
+    ]
+  },
+  "legal": {
+    "updated": "Cập nhật lần cuối: {date}",
+    "writeUs": "Viết đến {email}",
+    "privacyLink": "Đọc chính sách quyền riêng tư"
+  },
+  "news": {
+    "eyebrow": "Tin tức",
+    "title": "Tin từ hiệp hội.",
+    "lead": "Những gì chúng tôi đang làm, thông báo và cập nhật. Bài viết được viết bằng tiếng Anh.",
+    "homeTitle": "Tin mới nhất.",
+    "homeLead": "Tin mới từ Osthelia và các dự án.",
+    "all": "Tất cả tin tức",
+    "read": "Đọc bài viết",
+    "readItem": "Đọc bài viết: {title}",
+    "back": "Quay lại tin tức",
+    "empty": "Chưa có tin nào, hãy quay lại sau nhé.",
+    "unavailable": "Không tải được tin tức. Hãy thử lại sau giây lát.",
+    "previewNotice": "Bản xem trước: bài này chưa được xuất bản, chỉ người có quyền vào bảng điều khiển mới xem được."
+  },
+  "financePage": {
+    "eyebrow": "Minh bạch",
+    "title": "Tài chính",
+    "lead": "Công khai từng euro: toàn bộ thu chi của hiệp hội."
+  },
+  "ecology": {
+    "eyebrow": "Minh bạch",
+    "title": "Sinh thái",
+    "lead": "Dấu chân carbon ước tính của máy chủ, mạng, kSuite và việc dùng AI, theo từng tháng.",
+    "kilograms": "{value} kgCO₂e",
+    "empty": "Chưa có dữ liệu.",
+    "unavailable": "Báo cáo tạm thời không khả dụng, vui lòng thử lại sau ít phút.",
+    "chart": {
+      "title": "Phát thải theo thời gian",
+      "label": "Biểu đồ cột về lượng phát thải trong giai đoạn đã chọn.",
+      "view": "Chế độ xem",
+      "compare": "Có và không tính hành động",
+      "providers": "Theo nhà cung cấp",
+      "measure": "Số đo hiển thị"
+    },
+    "table": {
+      "title": "Lịch sử theo tháng",
+      "month": "Tháng",
+      "total": "Tổng",
+      "provider": "Nhà cung cấp",
+      "compensated": "Đã bù đắp",
+      "share": "Tỷ trọng trong tổng",
+      "change": "Thay đổi so với tháng trước",
+      "download": "Tải xuống dạng CSV"
+    },
+    "notes": {
+      "method": {
+        "title": "Cách chúng tôi tính",
+        "body": "Chúng tôi ghi lại số giờ máy chủ và bộ cân bằng tải, dung lượng lưu trữ, lưu lượng mạng và token AI, rồi quy đổi bằng hệ số phát thải. Khi nhà cung cấp đưa ra số liệu riêng (hóa đơn, báo cáo), chúng tôi dùng số đó."
+      },
+      "limits": {
+        "title": "Một ước tính",
+        "body": "Nhiều hệ số vẫn là tạm thời, nhất là với AI. Các con số cho biết cỡ độ lớn và sẽ được tinh chỉnh."
+      },
+      "excluded": {
+        "title": "Những gì không được tính",
+        "body": "Máy tính của đội ngũ, Discord, GitHub và thiết bị của khách truy cập không được tính."
+      },
+      "offsets": {
+        "title": "Có hoặc không tính hành động",
+        "body": "Bù đắp không xóa đi phát thải: con số chưa tính hành động vẫn là dấu chân của chúng tôi, và chúng tôi không tự nhận là trung hòa carbon. Điện tái tạo và nhiệt thu hồi không được trừ, để tránh tính hai lần."
+      }
+    },
+    "providers": {
+      "infomaniak": "Infomaniak",
+      "exoscale": "Exoscale",
+      "ovh": "OVHcloud",
+      "hetzner": "Hetzner",
+      "anthropic": "Anthropic (Claude)",
+      "bunny": "Bunny.net"
+    },
+    "measure": {
+      "gross": "Chưa tính hành động",
+      "net": "Đã tính hành động"
+    },
+    "breakdown": {
+      "title": "Tổng quan dấu chân năm {year}",
+      "deducted": "Được trừ nhờ bù đắp",
+      "byCategory": "Theo loại sử dụng",
+      "byProvider": "Theo nhà cung cấp",
+      "hours": "Số giờ instance trong {year}: {value}",
+      "month": "Tháng hiện tại: {gross} chưa tính hành động, {net} khi đã tính, {hours} giờ instance."
+    },
+    "detail": {
+      "title": "Chi tiết một tháng",
+      "emissions": "Phát thải theo nhà cung cấp",
+      "usage": "Mức sử dụng theo nhà cung cấp",
+      "categories": "Phát thải theo loại sử dụng"
+    },
+    "usage": {
+      "instanceHours": "Số giờ instance",
+      "vcpuHours": "Số giờ vCPU",
+      "ramGbHours": "GB RAM × giờ",
+      "storageTbMonths": "Lưu trữ (TB × tháng)",
+      "inputTokens": "Token đầu vào",
+      "cachedTokens": "Token lưu đệm",
+      "outputTokens": "Token đầu ra",
+      "loadBalancerHours": "Số giờ cân bằng tải",
+      "driveTbMonths": "kSuite Drive (TB × tháng)",
+      "networkGb": "Lưu lượng mạng (GB)"
+    },
+    "categories": {
+      "compute": "Máy chủ",
+      "storage": "Lưu trữ",
+      "network": "Mạng",
+      "ai": "Trí tuệ nhân tạo",
+      "suite": "kSuite (thư, Drive)",
+      "reported": "Số liệu khác từ nhà cung cấp"
+    },
+    "compare": {
+      "title": "So sánh hai tháng",
+      "first": "Tháng thứ nhất",
+      "second": "Tháng thứ hai",
+      "measure": "Số đo",
+      "change": "Thay đổi"
+    },
+    "actions": {
+      "title": "Những gì nhà cung cấp của chúng tôi làm",
+      "lead": "Điều họ công bố, kèm nguồn. Chỉ những phần bù đắp được định lượng mới được trừ.",
+      "deducted": "Bù đắp {percent}%, đã trừ",
+      "notDeducted": "Không trừ",
+      "source": "Xem nguồn",
+      "since": "Từ {from}",
+      "period": "Từ {from} đến {to}",
+      "ended": "Đã kết thúc",
+      "upcoming": "Sắp tới"
+    },
+    "visits": {
+      "title": "Phát thải và lượt truy cập",
+      "view": "Chế độ xem",
+      "totals": "Tổng",
+      "intensity": "Theo lượt truy cập",
+      "emissions": "Phát thải (kgCO₂e)",
+      "grams": "{value} gCO₂e mỗi lượt truy cập",
+      "label": "Phát thải so với lượt truy cập các trang của chúng tôi.",
+      "dates": "Mốc quan trọng",
+      "empty": "Chưa đo được lượt truy cập nào.",
+      "note": "Mỗi khách được tính một lần mỗi ngày trên mỗi trang. Việc đếm diễn ra trên máy chủ của chúng tôi, không có trình theo dõi. Số liệu theo lượt truy cập được tính bằng cách chia toàn bộ dấu chân (gồm cả AI và kSuite) cho lượt truy cập, dùng để theo dõi xu hướng.",
+      "real": "Khách thật",
+      "all": "Khách thật và bot"
+    },
+    "period": {
+      "from": "Từ",
+      "to": "đến",
+      "step": "Khoảng chia",
+      "week": "Tuần",
+      "month": "Tháng",
+      "weekOf": "Tuần {date}",
+      "invalid": "Ngày bắt đầu phải trước ngày kết thúc."
+    }
+  }
+}

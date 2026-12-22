@@ -21,13 +21,15 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 FROM base AS deps
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/package.json
-COPY packages/dashboard-ui/package.json packages/dashboard-ui/package.json
 COPY packages/db/package.json packages/db/package.json
 # Workspace layout must exist before `npm ci` so symlinks land correctly.
-RUN npm ci
+# The builder copies the app folder even when npm hoisted everything.
+RUN npm ci && mkdir -p apps/web/node_modules
 
 FROM base AS builder
 COPY --from=deps /repo/node_modules ./node_modules
+# npm can keep a dependency under the app instead of hoisting it.
+COPY --from=deps /repo/apps/web/node_modules ./apps/web/node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 # Public origin baked into metadata, sitemap and canonical URLs.
