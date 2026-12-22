@@ -1,10 +1,11 @@
 # Osthelia ID
 
-The login and account API behind Osthelia websites. It is a server of its own, next to the Osthelia website (the root of
-this repository). The website contains the login pages (`../apps/central`) and the admin app (`../apps/admin`), and forwards
+The login and account API behind Osthelia websites. It is a server of its own, next to the Osthelia website (`../web` in
+this repository). The website contains the login pages (`../central`) and the admin app (`../admin`), and forwards
 `/o-id/*` and the OpenID discovery addresses to this server.
 
-All commands below run in this folder.
+All commands below run in this folder, and all paths start here: `apps/server` is `apps/osthelia-id/apps/server` in the
+repository.
 
 ## Layout
 
@@ -31,7 +32,7 @@ npm run dev
 ```
 
 The login pages and the admin app come from the website: set `OSTHELIA_ID_INTERNAL_URL=http://localhost:3003` in
-`apps/web/.env.local` of the root, run `npm run dev` there as well and open `http://localhost:3000/login`.
+`../web/.env.local`, run `npm run dev` in the root of the repository as well and open `http://localhost:3000/login`.
 
 | Command              | What it does                              |
 | -------------------- | ----------------------------------------- |
@@ -71,25 +72,27 @@ To make the first Osthelia admin, run `npm run admin:grant --workspace=apps/serv
 
 To change the schema:
 
-1. For Better Auth tables in `auth.ts`, edit `src/auth/options.ts` and run `npm run db:auth-schema --workspace=apps/server`. Restore the sequence default on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
+1. For Better Auth tables in `auth.ts`, edit `apps/server/src/auth/options.ts` and run `npm run db:auth-schema --workspace=apps/server`. Restore the sequence default on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
 2. Run `npm run db:generate --workspace=apps/server` and commit the new migration.
 
 ## Configuration
 
 Environment variables, listed in `.env.example`.
 
-| Variable              | Default           | Meaning                                                                                                                         |
-| --------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `PORT`                | `3000`            | Port the server listens on                                                                                                      |
-| `INTERNAL_PORT`       | `3003`            | Private listener for site servers, including their /o-id rewrites                                                               |
-| `DATABASE_URL`        | none              | PostgreSQL connection string                                                                                                    |
-| `BETTER_AUTH_SECRET`  | none              | Secret for signing cookies and tokens, at least 32 random characters                                                            |
-| `CENTRAL_URL`         | none              | The central host, such as `https://osthelia.org`: website, login, `/admin` and OIDC issuer. Its protocol is used for every host |
-| `PASSKEY_RP_ID`       | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it                         |
-| `TRUSTED_PROXIES`     | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress                      |
-| `CRON_SECRET`         | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                                        |
-| `RESEND_API_KEY`      | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console                        |
-| `SEED_ADMIN_PASSWORD` | none              | Local development: password of the seeded admin                                                                                 |
+| Variable                                     | Default           | Meaning                                                                                                                         |
+| -------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                                       | `3000`            | Port the server listens on                                                                                                      |
+| `INTERNAL_PORT`                              | `3003`            | Private listener for site servers, including their /o-id rewrites                                                               |
+| `DATABASE_URL`                               | none              | PostgreSQL connection string                                                                                                    |
+| `BETTER_AUTH_SECRET`                         | none              | Secret for signing cookies and tokens, at least 32 random characters                                                            |
+| `CENTRAL_URL`                                | none              | The central host, such as `https://osthelia.org`: website, login, `/admin` and OIDC issuer. Its protocol is used for every host |
+| `PASSKEY_RP_ID`                              | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it                         |
+| `TRUSTED_PROXIES`                            | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress                      |
+| `CRON_SECRET`                                | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                                        |
+| `RESEND_API_KEY`                             | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console                        |
+| `OSTHELIA_TERMS_URL`, `OSTHELIA_PRIVACY_URL` | none              | Links to the terms and privacy policy, shown on the login pages. Required in production; locally set both or neither            |
+| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | none              | Discord login. Set both to enable it; the same goes for `TWITCH_*` and `TWITTER_*`                                              |
+| `SEED_ADMIN_PASSWORD`                        | none              | Local development: password of the seeded admin                                                                                 |
 
 The server reads the hosts it answers on from the `site` table at startup, plus the central host. Restart it after adding a site.
 

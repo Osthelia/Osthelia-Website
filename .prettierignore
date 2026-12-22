@@ -14,7 +14,7 @@ legacy/
 design/
 
 # Osthelia ID has its own packages, checks and formatting
-osthelia-id/
+apps/osthelia-id/
 
 # Markdown is written by hand
 *.md

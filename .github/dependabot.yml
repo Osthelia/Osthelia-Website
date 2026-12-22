@@ -7,7 +7,7 @@ updates:
       interval: weekly
 
   - package-ecosystem: npm
-    directory: /osthelia-id
+    directory: /apps/osthelia-id
     schedule:
       interval: weekly
     groups:

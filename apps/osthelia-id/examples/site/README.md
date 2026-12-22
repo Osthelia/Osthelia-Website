@@ -58,7 +58,7 @@ tests of an older checkout against the server of the pull request:
   from npm.
 - With `none`, the checkout is the commit the pull request is based on, and the site installs the package built from it.
 
-To run it locally, check out the older commit into a directory (for example `git worktree add ../../old main`) and run
-`npm run e2e:compat -- --old ../../old/osthelia-id` (add `--package @osthelia/auth@1.2.3` to install a published version instead). It does
+To run it locally, check out the older commit into a directory (for example `git worktree add ../../../old main`) and run
+`npm run e2e:compat -- --old ../../../old/apps/osthelia-id` (add `--package @osthelia/auth@1.2.3` to install a published version instead). It does
 nothing when the older checkout has no example site yet. To use it to check a server change, make the change in this
 checkout and run the command against an older one.

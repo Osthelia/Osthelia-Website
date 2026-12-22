@@ -9,7 +9,7 @@ The login of the Osthelia websites. Its parts in this repository:
 
 | Path | Contents |
 | --- | --- |
-| `osthelia-id/` | The API, a server with its own packages, database and image ([README](osthelia-id/README.md)) |
+| `apps/osthelia-id` | The API, a server with its own packages, database and image ([README](apps/osthelia-id/README.md)) |
 | `apps/central` | The login, consent, passkey and error pages (plain HTML and JS) |
 | `apps/admin` | The admin app at `/admin` |
 

@@ -9,6 +9,6 @@ export default defineConfig({
   base: "/admin/",
   plugins: [preact()],
   // The types and error codes of the API, from its source.
-  resolve: { alias: { "@osthelia/id-contract": fileURLToPath(new URL("../../osthelia-id/packages/contract/src/index.ts", import.meta.url)) } },
+  resolve: { alias: { "@osthelia/id-contract": fileURLToPath(new URL("../osthelia-id/packages/contract/src/index.ts", import.meta.url)) } },
   build: { outDir: "../../web/public/admin", emptyOutDir: true, assetsInlineLimit: 0, cssCodeSplit: false },
 });
