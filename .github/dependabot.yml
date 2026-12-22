@@ -9,12 +9,30 @@ updates:
       # Better Auth's packages share one version and are upgraded together.
       better-auth:
         patterns: ["better-auth", "@better-auth/*", "auth"]
+      # One pull request for the other small updates, majors stay separate.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
     ignore:
       # typescript-eslint does not support TypeScript 7 yet (peer range <6.1).
       - dependency-name: typescript
         versions: [">=7"]
 
+  # The migration image has its own lock file.
+  - package-ecosystem: npm
+    directory: /packages/db/migrate
+    schedule:
+      interval: weekly
+
   - package-ecosystem: github-actions
     directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: [/, /apps/osthelia-id]
     schedule:
       interval: weekly
