@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { SESSION_COOKIE } from "@osthelia/id-contract";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createApp, securityTxtExpires } from "./app.ts";
+import { createApp, maxBodyBytes, securityTxtExpires } from "./app.ts";
 import { type AuthConfig, loadSites } from "./auth/auth.ts";
 import type { Db } from "./db/index.ts";
 import { site } from "./db/schema/index.ts";
@@ -68,6 +68,35 @@ function send(
 
 const post = (host: string, path: string, body: unknown, headers: Record<string, string> = {}) =>
   send(app, host, path, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", ...headers } });
+
+describe("request size", () => {
+  const padded = (bytes: number) => JSON.stringify({ email: "someone@example.test", password: "wrong-password", padding: "x".repeat(bytes) });
+  const signIn = (body: string | ReadableStream, headers = {}) =>
+    send(app, central, "/o-id/sign-in/email", {
+      method: "POST",
+      body,
+      headers: { "content-type": "application/json", ...headers },
+      duplex: "half",
+    } as RequestInit & {
+      headers: Record<string, string>;
+    });
+
+  it("refuses a body over the limit, with or without a declared length", async () => {
+    const body = padded(maxBodyBytes);
+    expect((await signIn(body, { "content-length": String(body.length) })).status).toBe(413);
+    expect((await signIn(new Blob([body]).stream())).status).toBe(413);
+  });
+
+  it("reads a body just below the limit", async () => {
+    expect((await signIn(padded(maxBodyBytes - 1024))).status).toBe(401);
+  });
+
+  it("holds on the private routes too", async () => {
+    const { internal } = createApp(await config());
+    const response = await internal.request("/internal/profiles", { method: "POST", body: padded(maxBodyBytes) });
+    expect(response.status).toBe(413);
+  });
+});
 
 describe("hosts", () => {
   it("serves every site from the site table and the central host", async () => {

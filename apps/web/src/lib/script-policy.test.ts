@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { hashPolicy } from "./script-policy";
+import { hashPolicy, noncePolicy } from "./script-policy";
 
 const hash = (code: string) => `'sha256-${createHash("sha256").update(code).digest("base64")}'`;
 
@@ -9,6 +9,10 @@ describe("policy of a prerendered page", () => {
     const policy = hashPolicy('<script src="/_next/a.js" async=""></script><script>one()</script><script id="x">two(\n"é")</script>');
     expect(policy).toContain(`script-src 'self' ${hash("one()")} ${hash('two(\n"é")')};`);
     expect(policy).not.toContain("unsafe-");
+  });
+
+  it("lets forms send to this site only", () => {
+    for (const policy of [hashPolicy(""), noncePolicy("abc")]) expect(policy).toContain("form-action 'self'");
   });
 
   it("allows the asset host when the page loads its scripts from one", () => {

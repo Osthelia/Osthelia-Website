@@ -3,6 +3,7 @@ import type { HttpBindings } from "@hono/node-server";
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
 import { type ApiError, ErrorCode } from "@osthelia/id-contract";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { allowedHosts, type AuthConfig, createAuth, protocolOf } from "./auth/auth.ts";
 import { sessionHostCheck, sessionSiteOf } from "./auth/session-site.ts";
 import { healthCheck } from "./health.ts";
@@ -19,6 +20,12 @@ const error = (code: ErrorCode, message: string): ApiError => ({ code, message }
 
 /** Renew by hand, about a year ahead, before this date passes. */
 export const securityTxtExpires = "2027-12-15T00:00:00.000Z";
+
+/**
+ * The largest request body accepted. JSON takes far more memory once parsed, so without a limit one request of a few
+ * megabytes exhausts the server's heap. The largest real requests, a site's settings or an organization, stay well below.
+ */
+export const maxBodyBytes = 256 * 1024;
 
 /** Routes that take an email address, and the username sign-in, answer no sooner than this. */
 export const minimumResponseMs = 400;
@@ -54,6 +61,8 @@ export function createApp(config: AuthConfig) {
   const proxies = proxyList(config.trustedProxies);
   const centralHost = config.centralUrl.host;
 
+  const limitBody = bodyLimit({ maxSize: maxBodyBytes });
+
   const app = new Hono<Env>();
   app.onError(onError);
   const metrics = createMetrics();
@@ -65,6 +74,7 @@ export function createApp(config: AuthConfig) {
     await next();
     c.res.headers.set("x-content-type-options", "nosniff");
   });
+  app.use("*", limitBody);
 
   // Trust only configured proxies and pass a single client IP to Better Auth.
   app.use("*", async (c, next) => {
@@ -158,6 +168,7 @@ export function createApp(config: AuthConfig) {
   // Cluster-only routes. Cron uses a separate bearer secret.
   const internal = new Hono<Env>()
     .onError(onError)
+    .use("/internal/*", limitBody)
     .post("/internal/cron", cronRoute(config.db, config.cronSecret))
     .get("/metrics", (c) => c.body(metrics.render(), 200, { "content-type": "text/plain; version=0.0.4; charset=utf-8" }))
     .route("/internal", internalApi(config.db, auth))

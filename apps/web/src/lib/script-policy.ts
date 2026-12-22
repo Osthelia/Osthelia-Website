@@ -9,6 +9,8 @@ const policy = (scripts: string) =>
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'none'",
+    // The login is on this host: markup that slips into a page must not post a password elsewhere.
+    "form-action 'self'",
     "frame-ancestors 'none'",
   ].join("; ");
 

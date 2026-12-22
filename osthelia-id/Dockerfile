@@ -17,13 +17,17 @@ COPY apps apps
 COPY packages packages
 RUN npm run build
 
-# Runtime dependencies of the server only.
+# Runtime dependencies of the server only. npm also installs drizzle-kit, an optional peer of Better Auth that the server
+# never loads: it goes, with its esbuild binaries.
 FROM manifests AS dependencies
-RUN npm ci --omit=dev --workspace=apps/server
+RUN npm ci --omit=dev --workspace=apps/server \
+  && rm -rf node_modules/drizzle-kit node_modules/@esbuild-kit node_modules/esbuild node_modules/@esbuild
 
 FROM node:${NODE_VERSION} AS runtime
 ENV NODE_ENV=production
 ENV PORT=3000
+# The Node image can lag behind Alpine's security updates.
+RUN apk upgrade --no-cache
 # Not needed at runtime.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app
