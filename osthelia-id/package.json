@@ -1,0 +1,41 @@
+{
+  "name": "osthelia-id",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/*"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/server",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "changeset": "npx --yes @changesets/cli@3.2.0",
+    "release": "npm run build --workspace=packages/auth && npx --yes @changesets/cli@3.2.0 publish",
+    "test": "vitest run",
+    "lint": "eslint . --fix && prettier . --write --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+    "lint:check": "eslint . --max-warnings=0 && prettier . --check --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+    "db:migrate": "npm run db:migrate --workspace=apps/server",
+    "db:reset": "npm run db:reset --workspace=apps/server",
+    "db:seed": "npm run db:seed --workspace=apps/server",
+    "e2e:install": "npm run e2e:install --workspace=examples/site",
+    "e2e": "npm run build --workspace=packages/auth && npm run e2e --workspace=examples/site",
+    "e2e:compat": "node scripts/e2e-compat.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

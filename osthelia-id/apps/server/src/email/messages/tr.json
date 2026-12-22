@@ -1,0 +1,32 @@
+{
+  "verifyEmail": {
+    "subject": "{site} e-posta adresini doğrula",
+    "body": "Bunun e-posta adresin olduğunu onaylamak için aşağıdaki düğmeye tıkla. Bu bağlantı 24 saat içinde sona erer.",
+    "cta": "E-postayı doğrula"
+  },
+  "resetPassword": {
+    "subject": "{site} şifreni sıfırla",
+    "body": "Yeni bir şifre seçmek için aşağıdaki düğmeye tıkla. Bu bağlantı 1 saat içinde sona erer.",
+    "cta": "Şifreyi sıfırla"
+  },
+  "existingAccount": {
+    "subject": "Zaten bir Osthelia hesabın var",
+    "body": "Birisi bu e-posta adresiyle bir {site} hesabı oluşturmaya çalıştı. Bu adresle zaten bir Osthelia hesabın var ve {site} üzerinde de çalışıyor. Bunun yerine giriş yap veya şifreni unuttuysan giriş sayfasından sıfırla. Bu sen değilsen bu e-postayı yok sayabilirsin.",
+    "cta": "Giriş yap"
+  },
+  "invitation": {
+    "subject": "{site} üzerinde {organization} davetiyesi",
+    "body": "{organization} organizasyonuna katılmaya davet edildin. Bu e-posta adresiyle giriş yap ve aşağıdaki düğmeyle daveti kabul et.",
+    "cta": "Daveti gör"
+  },
+  "changeEmail": {
+    "subject": "Yeni {site} e-posta adresini onayla",
+    "body": "Bu adresi {site} hesabında kullanmak için aşağıdaki düğmeye tıkla. E-posta adresin ancak onayladığında değişir. Bu bağlantı 24 saat içinde sona erer. Bunu sen istemediysen bu e-postayı yok sayabilirsin.",
+    "cta": "Yeni e-postayı onayla"
+  },
+  "emailChanged": {
+    "subject": "{site} hesabının e-posta adresi değiştirildi",
+    "body": "{site} hesabın artık farklı bir e-posta adresi kullanıyor ve diğer tüm cihazlarda oturum kapatıldı. Bu değişikliği sen yaptıysan bir şey yapmana gerek yok. Sen yapmadıysan hemen {site} ile iletişime geç.",
+    "cta": "Giriş yap"
+  }
+}

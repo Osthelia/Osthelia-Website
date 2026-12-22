@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796899523885,
+      "tag": "0000_spooky_praxagora",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797171445744,
+      "tag": "0001_minor_puppet_master",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797184956968,
+      "tag": "0002_two_factor_replay_and_auth_method",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797187896390,
+      "tag": "0003_remove_passkey_domain",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797262382337,
+      "tag": "0004_profile_pictures",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797271794559,
+      "tag": "0005_seed_tool_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797285519706,
+      "tag": "0006_session_site",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797441754098,
+      "tag": "0007_email_ever_verified",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797441939143,
+      "tag": "0008_username_case_insensitive",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797754324367,
+      "tag": "0009_username_plugin",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797874366987,
+      "tag": "0010_organization_member_unique",
+      "breakpoints": true
+    }
+  ]
+}

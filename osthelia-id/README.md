@@ -1,0 +1,169 @@
+# Osthelia ID
+
+The login and account API behind Osthelia websites.
+
+## Layout
+
+| Path                | Contents                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `apps/server`       | The API server (TypeScript, Hono on Node)                                                  |
+| `apps/admin`        | Static admin app                                                                           |
+| `apps/central`      | Static pages of the central host                                                           |
+| `packages/contract` | Error codes and types shared by the server and `@osthelia/auth`; internal, never published |
+| `packages/auth`     | `@osthelia/auth`, the only published package; bundles the contract                         |
+| `examples/site`     | Example Next.js site and its end-to-end tests; private, never shipped (see its README)     |
+
+## Requirements
+
+Node 26 (see `.nvmrc`). Docker for the database and the image.
+
+## Development
+
+```bash
+npm install
+cp .env.example .env
+docker compose up --detach --wait
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+| Command              | What it does                                 |
+| -------------------- | -------------------------------------------- |
+| `npm run dev`        | Server with reload on change                 |
+| `npm test`           | Tests                                        |
+| `npm run typecheck`  | Type check of all workspaces                 |
+| `npm run lint`       | Lint and format, fixing what can be fixed    |
+| `npm run lint:check` | Lint and format check, as CI runs it         |
+| `npm run build`      | Compile the server and build the static apps |
+| `npm run e2e`        | End-to-end tests of the example site         |
+
+Tests need the database from `compose.yaml` to be running. They create and drop their own databases in it.
+
+## Releasing `@osthelia/auth`
+
+Only `packages/auth` is published, with Changesets. The apps and the contract stay private.
+
+1. In a pull request that changes the package, run `npm run changeset` and commit the generated file.
+2. To release, run `npx --yes @changesets/cli@3.2.0 version`, review the version and changelog, and commit them.
+3. Run `npm run release` (builds the package, then publishes it to npm).
+
+CI builds the package, runs `npm publish --dry-run` and `npm run check:pack --workspace=packages/auth`, which packs it and checks that the contract's code and types are inside and that nothing imports the contract package or Better Auth.
+
+## Database
+
+PostgreSQL with Drizzle. The tables are in `apps/server/src/db/schema`, the migrations in `apps/server/migrations`.
+
+| Command              | What it does                                                         |
+| -------------------- | -------------------------------------------------------------------- |
+| `npm run db:migrate` | Apply pending migrations                                             |
+| `npm run db:seed`    | Two sites and the admin `admin@osthelia.localhost` (local only)      |
+| `npm run db:reset`   | Drop everything and migrate again (local only); this is the rollback |
+
+In the image, migrate with `node apps/server/dist/db/migrate.js`.
+
+To make the first Osthelia admin, run `npm run admin:grant --workspace=apps/server -- <userId>` (in the image: `node apps/server/dist/scripts/grant-osthelia-admin.js <userId>`). Later admins are added through the admin API. The admin API only answers on the central host, to admins whose session was signed in with 2FA or a passkey.
+
+To change the schema:
+
+1. For Better Auth tables in `auth.ts`, edit `src/auth/options.ts` and run `npm run db:auth-schema --workspace=apps/server`. Restore the sequence default on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
+2. Run `npm run db:generate --workspace=apps/server` and commit the new migration.
+
+## Configuration
+
+Environment variables, listed in `.env.example`.
+
+| Variable              | Default           | Meaning                                                                                                    |
+| --------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| `PORT`                | `3000`            | Port the server listens on                                                                                 |
+| `INTERNAL_PORT`       | `3003`            | Private listener for site servers, including their /o-id rewrites                                          |
+| `DATABASE_URL`        | none              | PostgreSQL connection string                                                                               |
+| `BETTER_AUTH_SECRET`  | none              | Secret for signing cookies and tokens, at least 32 random characters                                       |
+| `CENTRAL_URL`         | none              | The central host, such as `https://auth.osthelia.org`. Its protocol is used for every host                 |
+| `PASSKEY_RP_ID`       | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it    |
+| `TRUSTED_PROXIES`     | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress |
+| `CRON_SECRET`         | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                   |
+| `RESEND_API_KEY`      | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console   |
+| `SEED_ADMIN_PASSWORD` | none              | Local development: password of the seeded admin                                                            |
+
+The server reads the hosts it answers on from the `site` table at startup, plus the central host. Restart it after adding a site.
+
+## Image
+
+```bash
+docker build --tag osthelia-id .
+```
+
+```bash
+docker run --rm --network host --env-file .env osthelia-id node apps/server/dist/db/migrate.js
+```
+
+```bash
+docker run --rm --network host --env-file .env osthelia-id
+```
+
+The image runs the compiled server with a 96 MB heap limit and contains the built admin and central files under `public/`. The server does not serve them yet.
+
+## Internal API
+
+Route ingress traffic only to port 3000. Site servers use port 3003 for both
+`/o-id/*` rewrites and `/internal/*` calls. Locally the private listener binds to
+127.0.0.1. In production apply [the network policy](apps/server/k8s/network-policy.yaml)
+in the server namespace with a policy-enforcing CNI. Label server pods
+`app.kubernetes.io/name=osthelia-id`. Label the Traefik namespace and the Traefik
+pods `osthelia.org/id-ingress=true` (with the Traefik Helm chart, through
+`deployment.podLabels`): only they reach port 3000. Label both the authorized site
+namespaces and their server pods `osthelia.org/id-client=true`: only they reach
+port 3003. Keep each label off every other pod and namespace. Kubelet probes come
+from the node, which most CNIs let through; allow the node addresses if yours
+does not. Check for other policies granting access, since rules are additive.
+Update the policy if the ports change.
+
+Generate a separate random service key per site with `openssl rand -hex 32`.
+Store the key in the site's server secrets and its lowercase SHA-256 hex digest
+(without a trailing newline in the input) in `site.service_key_hash`. Grant only
+the required entries in `site.service_scopes`. Send `Authorization: Bearer <key>`
+on internal calls. Key and scope changes take effect on the next request.
+
+- `GET /internal/session` requires `sessions:read` and accepts the signed session
+  cookie in `Cookie`. It returns a `SessionResponse` or JSON `null` when signed out.
+- `POST /internal/profiles` requires `profiles:read` and accepts up to 100 user IDs.
+- `POST /internal/users/:id/revoke-sessions` requires `sessions:revoke` and ends all
+  of the user's sessions. It answers `USER_NOT_FOUND` for users who never used the site.
+- `POST /internal/organizations/:id/members` (`{ user_id, role }`),
+  `PATCH /internal/organizations/:id/members/:userId` (`{ role }`) and
+  `DELETE /internal/organizations/:id/members/:userId` require `organizations:members`.
+  They return the organization with its members, send the member webhooks and write the
+  member's account activity. An organization always keeps an owner: removing or demoting
+  its last owner answers `ORGANIZATION_OWNERSHIP_REQUIRED`.
+
+## Proxies
+
+The server reads the host, protocol and client address of a request from
+`X-Forwarded-Host`, `X-Forwarded-Proto` and `X-Forwarded-For`, but only when the
+connection comes from an address in `TRUSTED_PROXIES`. From anyone else it drops
+them and goes by the `Host` header and the connection's own address. Anyone who can
+connect from a trusted address can claim any host and client address, which bypasses
+the per-client rate limits and fills the activity log with made-up addresses. So:
+
+- Set `TRUSTED_PROXIES` to the addresses of the Traefik pods and the site server
+  pods, and nothing else. In practice that is the pod network's range, which is why
+  the network policy above must only let Traefik and the site servers connect.
+- Traefik must overwrite the `X-Forwarded-*` headers a client sends, never pass
+  them on. That is its default: leave `forwardedHeaders.insecure` off and list in
+  `forwardedHeaders.trustedIPs` only a load balancer in front of Traefik that sets
+  the headers itself. Traefik then sets `X-Forwarded-For` to the client's address,
+  and `X-Forwarded-Host` and `X-Forwarded-Proto` to what the client asked for.
+- Each site's `/o-id` rewrite must set `X-Forwarded-Host` to the site's own host and
+  `X-Forwarded-Proto` to its protocol, as Traefik sent them or from the site's
+  configuration. It must not pass on an `X-Forwarded-Host` that came from anywhere
+  else. It must pass on `X-Forwarded-For` as Traefik sent it, or with the address
+  it received the request from added at the end, never replace it with something
+  the client sent.
+
+The client is the last `X-Forwarded-For` address that is not in `TRUSTED_PROXIES`,
+or the first one when all of them are. A request from a trusted address with
+forwarded headers but no valid client address in `X-Forwarded-For` is refused with
+`400 MISSING_CLIENT_ADDRESS`: otherwise every client behind that proxy would share
+one rate limit. A request from a trusted address without any forwarded headers is
+taken as that address's own.

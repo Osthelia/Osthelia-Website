@@ -1,0 +1,9 @@
+{
+  "name": "@osthelia/id-central",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"fs.cpSync('src', 'dist', { recursive: true })\""
+  }
+}

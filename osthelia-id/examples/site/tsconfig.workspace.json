@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Inside this repository the package is read from its source, so the typecheck needs no build first.
+    "customConditions": ["@osthelia/source"]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "verifyEmail": {
+    "subject": "Verifikasi alamat email {site} Anda",
+    "body": "Klik tombol di bawah untuk memastikan ini adalah alamat email Anda. Tautan ini kedaluwarsa dalam 24 jam.",
+    "cta": "Verifikasi email"
+  },
+  "resetPassword": {
+    "subject": "Atur ulang kata sandi {site} Anda",
+    "body": "Klik tombol di bawah untuk memilih kata sandi baru. Tautan ini kedaluwarsa dalam 1 jam.",
+    "cta": "Atur ulang kata sandi"
+  },
+  "existingAccount": {
+    "subject": "Anda sudah memiliki akun Osthelia",
+    "body": "Seseorang mencoba membuat akun {site} dengan alamat email ini. Anda sudah memiliki akun Osthelia dengan alamat ini, dan akun itu juga berfungsi di {site}. Silakan masuk, atau atur ulang kata sandi Anda dari halaman masuk jika Anda lupa. Jika ini bukan Anda, abaikan email ini.",
+    "cta": "Masuk"
+  },
+  "invitation": {
+    "subject": "Undangan untuk bergabung dengan {organization} di {site}",
+    "body": "Anda diundang untuk bergabung dengan {organization}. Masuk dengan alamat email ini dan terima undangan dengan tombol di bawah.",
+    "cta": "Lihat undangan"
+  },
+  "changeEmail": {
+    "subject": "Konfirmasi alamat email {site} baru Anda",
+    "body": "Klik tombol di bawah untuk menggunakan alamat ini pada akun {site} Anda. Alamat email Anda baru berubah setelah Anda mengonfirmasinya. Tautan ini kedaluwarsa dalam 24 jam. Jika Anda tidak memintanya, abaikan email ini.",
+    "cta": "Konfirmasi email baru"
+  },
+  "emailChanged": {
+    "subject": "Alamat email akun {site} Anda telah diubah",
+    "body": "Akun {site} Anda sekarang menggunakan alamat email lain, dan semua perangkat lain telah dikeluarkan. Jika Anda yang melakukan perubahan ini, Anda tidak perlu melakukan apa pun. Jika bukan, segera hubungi {site}.",
+    "cta": "Masuk"
+  }
+}

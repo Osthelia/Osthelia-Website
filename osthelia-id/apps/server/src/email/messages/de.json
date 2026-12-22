@@ -1,0 +1,32 @@
+{
+  "verifyEmail": {
+    "subject": "Bestätigen Sie Ihre {site}-E-Mail-Adresse",
+    "body": "Klicken Sie auf die Schaltfläche unten, um zu bestätigen, dass dies Ihre E-Mail-Adresse ist. Dieser Link läuft in 24 Stunden ab.",
+    "cta": "E-Mail bestätigen"
+  },
+  "resetPassword": {
+    "subject": "Setzen Sie Ihr {site}-Passwort zurück",
+    "body": "Klicken Sie auf die Schaltfläche unten, um ein neues Passwort zu wählen. Dieser Link läuft in 1 Stunde ab.",
+    "cta": "Passwort zurücksetzen"
+  },
+  "existingAccount": {
+    "subject": "Sie haben bereits ein Osthelia-Konto",
+    "body": "Jemand hat versucht, mit dieser E-Mail-Adresse ein {site}-Konto zu erstellen. Sie haben bereits ein Osthelia-Konto mit dieser Adresse, und es funktioniert auch auf {site}. Melden Sie sich stattdessen an, oder setzen Sie Ihr Passwort auf der Anmeldeseite zurück, falls Sie es vergessen haben. Wenn Sie das nicht waren, können Sie diese E-Mail ignorieren.",
+    "cta": "Anmelden"
+  },
+  "invitation": {
+    "subject": "Einladung zu {organization} auf {site}",
+    "body": "Sie wurden eingeladen, {organization} beizutreten. Melden Sie sich mit dieser E-Mail-Adresse an und nehmen Sie die Einladung mit der Schaltfläche unten an.",
+    "cta": "Einladung ansehen"
+  },
+  "changeEmail": {
+    "subject": "Bestätigen Sie Ihre neue {site}-E-Mail-Adresse",
+    "body": "Klicken Sie auf die Schaltfläche unten, um diese Adresse für Ihr {site}-Konto zu verwenden. Ihre E-Mail-Adresse ändert sich erst, wenn Sie sie bestätigen. Dieser Link läuft in 24 Stunden ab. Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.",
+    "cta": "Neue E-Mail bestätigen"
+  },
+  "emailChanged": {
+    "subject": "Die E-Mail-Adresse Ihres {site}-Kontos wurde geändert",
+    "body": "Ihr {site}-Konto verwendet jetzt eine andere E-Mail-Adresse, und alle anderen Geräte wurden abgemeldet. Wenn Sie die Änderung vorgenommen haben, müssen Sie nichts tun. Wenn nicht, wenden Sie sich sofort an {site}.",
+    "cta": "Anmelden"
+  }
+}

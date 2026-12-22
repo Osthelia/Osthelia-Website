@@ -1,0 +1,32 @@
+{
+  "verifyEmail": {
+    "subject": "I-verify ang iyong {site} email address",
+    "body": "I-click ang button sa ibaba para kumpirmahing sa iyo ang email address na ito. Mag-e-expire ang link na ito sa loob ng 24 na oras.",
+    "cta": "I-verify ang email"
+  },
+  "resetPassword": {
+    "subject": "I-reset ang iyong {site} password",
+    "body": "I-click ang button sa ibaba para pumili ng bagong password. Mag-e-expire ang link na ito sa loob ng 1 oras.",
+    "cta": "I-reset ang password"
+  },
+  "existingAccount": {
+    "subject": "May Osthelia account ka na",
+    "body": "May sumubok gumawa ng {site} account gamit ang email address na ito. May Osthelia account ka na gamit ito, at gumagana rin ito sa {site}. Mag-sign in na lang, o i-reset ang iyong password mula sa sign-in page kung nakalimutan mo ito. Kung hindi ikaw ito, maaari mong balewalain ang email na ito.",
+    "cta": "Mag-sign in"
+  },
+  "invitation": {
+    "subject": "Imbitasyon na sumali sa {organization} sa {site}",
+    "body": "Naimbitahan kang sumali sa {organization}. Mag-sign in gamit ang email address na ito at tanggapin ang imbitasyon gamit ang button sa ibaba.",
+    "cta": "Tingnan ang imbitasyon"
+  },
+  "changeEmail": {
+    "subject": "Kumpirmahin ang iyong bagong {site} email address",
+    "body": "I-click ang button sa ibaba para gamitin ang address na ito sa iyong {site} account. Magbabago lang ang iyong email address kapag nakumpirma mo ito. Mag-e-expire ang link na ito sa loob ng 24 na oras. Kung hindi mo ito hiniling, maaari mong balewalain ang email na ito.",
+    "cta": "Kumpirmahin ang bagong email"
+  },
+  "emailChanged": {
+    "subject": "Napalitan ang email address ng iyong {site} account",
+    "body": "Ibang email address na ang ginagamit ng iyong {site} account, at na-sign out ang lahat ng iba pang device. Kung ikaw ang gumawa nito, wala ka nang kailangang gawin. Kung hindi ikaw, makipag-ugnayan agad sa {site}.",
+    "cta": "Mag-sign in"
+  }
+}

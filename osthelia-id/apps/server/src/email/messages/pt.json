@@ -1,0 +1,32 @@
+{
+  "verifyEmail": {
+    "subject": "Verifique seu endereço de e-mail do {site}",
+    "body": "Clique no botão abaixo para confirmar que este é o seu endereço de e-mail. Este link expira em 24 horas.",
+    "cta": "Verificar e-mail"
+  },
+  "resetPassword": {
+    "subject": "Redefina sua senha do {site}",
+    "body": "Clique no botão abaixo para escolher uma nova senha. Este link expira em 1 hora.",
+    "cta": "Redefinir senha"
+  },
+  "existingAccount": {
+    "subject": "Você já tem uma conta Osthelia",
+    "body": "Alguém tentou criar uma conta do {site} com este endereço de e-mail. Você já tem uma conta Osthelia com ele, e ela também funciona no {site}. Entre na sua conta ou, se esqueceu a senha, redefina-a na página de login. Se não foi você, pode ignorar este e-mail.",
+    "cta": "Entrar"
+  },
+  "invitation": {
+    "subject": "Convite para entrar em {organization} no {site}",
+    "body": "Você foi convidado a entrar em {organization}. Entre com este endereço de e-mail e aceite o convite no botão abaixo.",
+    "cta": "Ver convite"
+  },
+  "changeEmail": {
+    "subject": "Confirme seu novo endereço de e-mail do {site}",
+    "body": "Clique no botão abaixo para usar este endereço na sua conta do {site}. Seu endereço de e-mail só muda depois que você confirmar. Este link expira em 24 horas. Se não foi você que pediu, pode ignorar este e-mail.",
+    "cta": "Confirmar novo e-mail"
+  },
+  "emailChanged": {
+    "subject": "O endereço de e-mail da sua conta do {site} foi alterado",
+    "body": "Sua conta do {site} agora usa outro endereço de e-mail, e todos os outros dispositivos foram desconectados. Se foi você que fez a alteração, não precisa fazer nada. Se não foi, entre em contato com o {site} imediatamente.",
+    "cta": "Entrar"
+  }
+}

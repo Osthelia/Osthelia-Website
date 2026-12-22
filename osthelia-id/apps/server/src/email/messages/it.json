@@ -1,0 +1,32 @@
+{
+  "verifyEmail": {
+    "subject": "Verifica il tuo indirizzo email {site}",
+    "body": "Clicca sul pulsante qui sotto per confermare che questo è il tuo indirizzo email. Questo link scade tra 24 ore.",
+    "cta": "Verifica email"
+  },
+  "resetPassword": {
+    "subject": "Reimposta la tua password {site}",
+    "body": "Clicca sul pulsante qui sotto per scegliere una nuova password. Questo link scade tra 1 ora.",
+    "cta": "Reimposta password"
+  },
+  "existingAccount": {
+    "subject": "Hai già un account Osthelia",
+    "body": "Qualcuno ha provato a creare un account {site} con questo indirizzo email. Hai già un account Osthelia con questo indirizzo, e funziona anche su {site}. Accedi invece, oppure reimposta la password dalla pagina di accesso se l'hai dimenticata. Se non sei stato tu, puoi ignorare questa email.",
+    "cta": "Accedi"
+  },
+  "invitation": {
+    "subject": "Invito a unirti a {organization} su {site}",
+    "body": "Sei stato invitato a unirti a {organization}. Accedi con questo indirizzo e-mail e accetta l'invito con il pulsante qui sotto.",
+    "cta": "Vedi l'invito"
+  },
+  "changeEmail": {
+    "subject": "Conferma il tuo nuovo indirizzo email {site}",
+    "body": "Clicca sul pulsante qui sotto per usare questo indirizzo per il tuo account {site}. Il tuo indirizzo email cambia solo dopo la conferma. Questo link scade tra 24 ore. Se non l'hai richiesto tu, puoi ignorare questa email.",
+    "cta": "Conferma nuova email"
+  },
+  "emailChanged": {
+    "subject": "L'indirizzo email del tuo account {site} è stato cambiato",
+    "body": "Il tuo account {site} ora usa un altro indirizzo email, ed è stata effettuata la disconnessione da tutti gli altri dispositivi. Se hai fatto tu questa modifica, non devi fare nulla. Altrimenti, contatta subito {site}.",
+    "cta": "Accedi"
+  }
+}

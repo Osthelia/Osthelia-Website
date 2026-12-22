@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow_ref }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: osthelia
+          POSTGRES_PASSWORD: osthelia
+          POSTGRES_DB: osthelia_id
+        ports: ["5435:5432"]
+        options: --health-cmd "pg_isready --username=osthelia" --health-interval 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint and format
+        run: npm run lint:check
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Build packages
+        run: npm run build
+
+      - name: Package dry run
+        run: npm publish --dry-run --workspace=packages/auth
+
+      - name: Check the packed tarball
+        run: npm run check:pack --workspace=packages/auth

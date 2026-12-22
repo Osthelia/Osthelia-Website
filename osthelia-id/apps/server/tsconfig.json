@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "erasableSyntaxOnly": true,
+    // Type-check against the contract's source, so development needs no build first.
+    "customConditions": ["@osthelia/source"],
+    "noEmit": true
+  },
+  "include": ["src"]
+}

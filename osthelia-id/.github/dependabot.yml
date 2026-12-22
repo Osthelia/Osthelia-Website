@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Better Auth's packages share one version and are upgraded together.
+      better-auth:
+        patterns: ["better-auth", "@better-auth/*", "auth"]
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (peer range <6.1).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
