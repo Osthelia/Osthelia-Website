@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title data-i18n="consentTitle">Allow access · Osthelia ID</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="intro">
+        <h1 data-i18n="consentHeading">Allow access?</h1>
+        <p data-i18n="consentIntro">Check what this app is asking for.</p>
+      </header>
+      <main class="card">
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="consent-step" hidden>
+          <p><strong id="client"></strong> <span data-i18n="wantsTo">wants to:</span></p>
+          <ul id="scopes"></ul>
+          <div class="stack">
+            <button id="allow" class="primary" type="button" data-i18n="allow">Allow</button>
+            <button id="deny" class="secondary" type="button" data-i18n="deny">Deny</button>
+          </div>
+        </div>
+      </main>
+      <footer id="legal" class="legal" hidden>
+        <a id="terms" href="/" data-i18n="terms">Terms</a>
+        <a id="privacy" href="/" data-i18n="privacy">Privacy policy</a>
+      </footer>
+    </div>
+    <script type="module" src="/assets/legal.js"></script>
+    <script type="module" src="/assets/consent.js"></script>
+  </body>
+</html>

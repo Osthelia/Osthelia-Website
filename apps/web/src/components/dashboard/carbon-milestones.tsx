@@ -21,6 +21,7 @@ import { FormField } from "./form-field";
 import { RowActions } from "./row-actions";
 import { TitleTranslations } from "./title-translations";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const check = (values: CarbonMilestoneInput) => {
   const result = validateCarbonMilestone(values);
@@ -72,6 +73,7 @@ function MilestoneForm({ milestone, onDone }: { milestone?: CarbonMilestoneRow; 
 export function CarbonMilestones({ milestones }: { milestones: CarbonMilestoneRow[] }) {
   const t = useTranslations("dashboard.carbon");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const locale = useLocale();
   const [editing, setEditing] = useState<CarbonMilestoneRow | null>(null);
   const [deleting, setDeleting] = useState<CarbonMilestoneRow | null>(null);
@@ -105,7 +107,7 @@ export function CarbonMilestones({ milestones }: { milestones: CarbonMilestoneRo
     const result = await removeCarbonMilestone(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

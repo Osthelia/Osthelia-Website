@@ -36,6 +36,7 @@ import { PartySelect } from "./party-select";
 import { EMPTY_RECEIPT, ReceiptField, type ReceiptDraft } from "./receipt-field";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 export type FinanceListItem = FinanceEntryRow & { partyName: string | null };
 
@@ -317,6 +318,7 @@ function FinanceForm({ entry, parties, onDone }: { entry?: FinanceListItem; part
 export function FinanceManager({ entries, parties }: { entries: FinanceListItem[]; parties: PartyRow[] }) {
   const t = useTranslations("dashboard.finance");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const locale = useLocale();
   const [editing, setEditing] = useState<FinanceListItem | null>(null);
   const [deleting, setDeleting] = useState<FinanceListItem | null>(null);
@@ -437,7 +439,7 @@ export function FinanceManager({ entries, parties }: { entries: FinanceListItem[
     const result = await removeFinanceEntry(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

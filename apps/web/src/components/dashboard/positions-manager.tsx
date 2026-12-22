@@ -24,6 +24,7 @@ import { FormAlert } from "./form-alert";
 import { FormField } from "./form-field";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const STATUSES = ["open", "closed"] as const;
 
@@ -109,6 +110,7 @@ function PositionForm({ position, onDone }: { position?: PositionRow; onDone: ()
 export function PositionsManager({ positions }: { positions: PositionRow[] }) {
   const t = useTranslations("dashboard.positions");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const [editing, setEditing] = useState<PositionRow | null>(null);
   const [deleting, setDeleting] = useState<PositionRow | null>(null);
   const [deletePending, setDeletePending] = useState(false);
@@ -151,7 +153,7 @@ export function PositionsManager({ positions }: { positions: PositionRow[] }) {
     const result = await removePosition(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

@@ -1,0 +1,18 @@
+# PostgreSQL for local development and tests.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: osthelia
+      POSTGRES_PASSWORD: osthelia
+      POSTGRES_DB: osthelia_id
+    ports: ["127.0.0.1:5435:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username=osthelia", "--dbname=osthelia_id"]
+      interval: 2s
+      retries: 15
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:
+  db:

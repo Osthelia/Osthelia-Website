@@ -1,0 +1,115 @@
+# The server in apps/osthelia-id. The image is built from the root, for the shared lock file.
+name: Osthelia ID images
+
+# On main: CI first, then `ghcr.io/osthelia/osthelia-id` is built, scanned, pushed (tag = commit SHA) and staging is bumped in the
+# GitOps repository (GITOPS_BUMP and GITOPS_DEPLOY_KEY, as in images.yml). Pull requests only run osthelia-id-ci.yml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/osthelia-id-ci.yml
+
+  image:
+    name: Build and push image
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/osthelia/osthelia-id
+      TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/osthelia-id/Dockerfile
+          load: true
+          tags: ${{ env.IMAGE }}:${{ env.TAG }}
+          cache-from: type=gha,scope=osthelia-id
+          cache-to: type=gha,mode=max,scope=osthelia-id
+
+      - name: Scan image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ env.TAG }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Push image
+        run: docker push "${IMAGE}:${TAG}"
+
+  # Inline steps instead of the reusable workflow: this repository is public and cannot call a workflow
+  # from the private Osthelia/GitOps repository.
+  # Needs the `osthelia-id` line in apps/staging/kustomization.yaml of the GitOps repository.
+  gitops:
+    name: Bump staging
+    needs: image
+    if: github.event_name == 'push' && vars.GITOPS_BUMP == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: gitops-bump
+      cancel-in-progress: false
+    steps:
+      - name: Checkout GitOps repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Osthelia/GitOps
+          ref: main
+          ssh-key: ${{ secrets.GITOPS_DEPLOY_KEY }}
+
+      - name: Set tag
+        env:
+          TAG: ${{ github.sha }}
+          FILE: apps/staging/kustomization.yaml
+        run: |
+          set -euo pipefail
+          for IMAGE in osthelia-id; do
+            grep -qE "name: ghcr\.io/osthelia/${IMAGE}," "$FILE" \
+              || { echo "::error::${IMAGE} not found in ${FILE}"; exit 1; }
+            sed -i -E "s#(name: ghcr\.io/osthelia/${IMAGE},[[:space:]]*newTag:)[^}]*#\1 \"${TAG}\" #" "$FILE"
+            grep -E "name: ghcr\.io/osthelia/${IMAGE}," "$FILE"
+          done
+
+      - name: Commit and push
+        env:
+          TAG: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(staging): osthelia-id -> ${TAG:0:7}"
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          echo "::error::push failed after 3 attempts"
+          exit 1

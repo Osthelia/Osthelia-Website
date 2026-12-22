@@ -21,6 +21,7 @@ import { FormAlert } from "./form-alert";
 import { FormField } from "./form-field";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const check = (values: CarbonInvoiceInput) => {
   const result = validateCarbonInvoice(values);
@@ -105,6 +106,7 @@ function InvoiceForm({ invoice, onDone }: { invoice?: CarbonInvoiceRow; onDone: 
 export function CarbonInvoices({ invoices }: { invoices: CarbonInvoiceRow[] }) {
   const t = useTranslations("dashboard.carbon");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const format = useFormatter();
   const [editing, setEditing] = useState<CarbonInvoiceRow | null>(null);
   const [deleting, setDeleting] = useState<CarbonInvoiceRow | null>(null);
@@ -141,7 +143,7 @@ export function CarbonInvoices({ invoices }: { invoices: CarbonInvoiceRow[] }) {
     const result = await removeCarbonInvoice(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

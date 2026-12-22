@@ -1,0 +1,95 @@
+# Osthelia ID with the example site in examples/site.
+name: Osthelia ID end-to-end tests
+
+on:
+  pull_request:
+
+concurrency:
+  group: e2e-${{ github.workflow_ref }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  same-commit:
+    name: Example site and server from this commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: osthelia
+          POSTGRES_PASSWORD: osthelia
+          POSTGRES_DB: osthelia_id
+        ports: ["5435:5432"]
+        options: --health-cmd "pg_isready --username=osthelia" --health-interval 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: apps/osthelia-id/.nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install the browser
+        run: npm exec --workspace=examples/site -- playwright install --with-deps chromium
+
+      # Builds @osthelia/auth, then Playwright starts the server (migrated and seeded on its own database), builds the
+      # example site and runs the tests.
+      - name: End-to-end tests
+        run: npm run e2e
+
+  compatibility:
+    name: Older example site and tests against the server of this commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: osthelia
+          POSTGRES_PASSWORD: osthelia
+          POSTGRES_DB: osthelia_id
+        ports: ["5435:5432"]
+        options: --health-cmd "pg_isready --username=osthelia" --health-interval 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: apps/osthelia-id/.nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install the browser's system packages
+        run: npm exec --workspace=examples/site -- playwright install-deps chromium
+
+      # The oldest version of @osthelia/auth that sites still use is named in this file (`none` until the first
+      # release). With a version, the older site and tests come from its release tag. Without one, from the commit the
+      # pull request is based on.
+      - name: Find the older checkout
+        id: oldest
+        run: |
+          version="$(tr -d '[:space:]' < examples/site/oldest-supported-version)"
+          if [ "$version" = "none" ] || [ -z "$version" ]; then
+            echo "ref=${{ github.event.pull_request.base.sha }}" >> "$GITHUB_OUTPUT"
+            echo "package=" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=@osthelia/auth@$version" >> "$GITHUB_OUTPUT"
+            echo "package=@osthelia/auth@$version" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.oldest.outputs.ref }}
+          path: old
+
+      - name: Older tests against this server
+        env:
+          PACKAGE: ${{ steps.oldest.outputs.package }}
+        run: npm run e2e:compat -- --old old ${PACKAGE:+--package "$PACKAGE"}

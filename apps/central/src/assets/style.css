@@ -1,0 +1,373 @@
+/* Tokens are the GC-Stats site's: dark by default, its light theme when the browser asks for light. */
+:root {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface-2: #111111;
+  --hover: #1f1f1f;
+  --text: #f2f2f2;
+  --n50: #fafafa;
+  --n200: #e5e5e5;
+  --n400: #a1a1a1;
+  --n500: #737373;
+  --n600: #525252;
+  --n700: #404040;
+  --n800: #262626;
+  --accent: #d6b8ff;
+  --accent-hover: #c4a0f5;
+  --accent-active: #b088eb;
+  --accent-text: #0e0e0e;
+  --danger: #e08585;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f7;
+    --surface: #ffffff;
+    --surface-2: #f0f0f2;
+    --hover: #eef0f3;
+    --text: #16171a;
+    --n50: #18181b;
+    --n200: #35353a;
+    --n400: #5c5c62;
+    --n500: #75757c;
+    --n600: #8f8f96;
+    --n700: #aeaeb4;
+    --n800: #dcdce0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5rem 1.5rem 7rem;
+}
+
+.intro {
+  max-width: 420px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0 0 0.5rem;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--n50);
+}
+
+.intro p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--n400);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--n800);
+  border-radius: 14px;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--n50);
+}
+
+.card p {
+  margin: 0 0 1.25rem;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--n400);
+}
+
+form,
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.providers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--n400);
+}
+
+.required {
+  color: #ef4444;
+}
+
+input {
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--n50);
+  background: var(--surface-2);
+  border: 1px solid var(--n700);
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus {
+  border-color: rgb(228 174 34 / 0.6);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-inline-end: 2.5rem;
+}
+
+.password button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  padding: 0;
+  color: var(--n400);
+  background: none;
+  border: 0;
+  border-radius: 0 9px 9px 0;
+  cursor: pointer;
+}
+
+.password button:hover {
+  color: var(--accent);
+}
+
+.password svg {
+  width: 16px;
+  height: 16px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.provider,
+.passkey,
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.provider {
+  padding: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+}
+
+.provider svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.provider.x svg {
+  width: 18px;
+  height: 18px;
+}
+
+.provider.discord {
+  background: #5865f2;
+}
+.provider.discord:hover:enabled {
+  background: #4752c4;
+}
+.provider.discord:active:enabled {
+  background: #3c45a5;
+}
+.provider.twitch {
+  background: #9146ff;
+}
+.provider.twitch:hover:enabled {
+  background: #772ce8;
+}
+.provider.twitch:active:enabled {
+  background: #651fd1;
+}
+.provider.x {
+  background: #000;
+}
+.provider.x:hover:enabled {
+  background: #171717;
+}
+.provider.x:active:enabled {
+  background: #262626;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 1.25rem 0;
+  font-size: 12.5px;
+  color: var(--n500);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--n800);
+}
+
+.primary {
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 0;
+  border-radius: 9px;
+}
+
+.primary:hover:enabled {
+  background: var(--accent-hover);
+}
+
+.primary:active:enabled {
+  background: var(--accent-active);
+}
+
+.passkey,
+.secondary {
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--n200);
+  background: none;
+  border: 1px solid var(--n700);
+  border-radius: 9px;
+}
+
+.passkey:hover:enabled,
+.secondary:hover:enabled {
+  background: var(--hover);
+  border-color: var(--n600);
+}
+
+.passkey svg {
+  width: 17px;
+  height: 17px;
+}
+
+.link {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--n400);
+  background: none;
+  border: 0;
+}
+
+.link:hover {
+  color: var(--n50);
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.card p.error {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+ul {
+  margin: 0 0 1.25rem;
+  padding-inline-start: 1.25rem;
+  font-size: 14px;
+  color: var(--n200);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.legal {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 12.5px;
+}
+
+.legal a {
+  color: var(--n500);
+  text-decoration: none;
+}
+
+.legal a:hover {
+  color: var(--n50);
+}

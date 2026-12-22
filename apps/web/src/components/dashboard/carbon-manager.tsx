@@ -28,6 +28,7 @@ import { FormAlert } from "./form-alert";
 import { FormField } from "./form-field";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 export type CollectorStatus = { name: string; configured: boolean; coveredUntil: Date | null; lastRunAt: Date | null; error: string | null };
 
@@ -116,6 +117,7 @@ type Props = {
 export function CarbonManager({ rows, missing, factors, invoices, actions, collectors, milestones }: Props) {
   const t = useTranslations("dashboard.carbon");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const format = useFormatter();
   const [editing, setEditing] = useState<CarbonFactorRow | null>(null);
   const [deleting, setDeleting] = useState<CarbonFactorRow | null>(null);
@@ -222,7 +224,7 @@ export function CarbonManager({ rows, missing, factors, invoices, actions, colle
     const result = await removeCarbonFactor(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

@@ -26,6 +26,7 @@ import { FormField } from "./form-field";
 import { Logo } from "./logo";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const check = (values: PartyInput) => {
   const result = validateParty(values);
@@ -150,6 +151,7 @@ function PartyForm({ party, onDone }: { party?: PartyRow; onDone: () => void }) 
 export function PartiesManager({ parties }: { parties: PartyRow[] }) {
   const t = useTranslations("dashboard.parties");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const [editing, setEditing] = useState<PartyRow | null>(null);
   const [deleting, setDeleting] = useState<PartyRow | null>(null);
   const [deletePending, setDeletePending] = useState(false);
@@ -228,7 +230,7 @@ export function PartiesManager({ parties }: { parties: PartyRow[] }) {
     const result = await removeParty(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

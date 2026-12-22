@@ -1,0 +1,42 @@
+{
+  "verifyEmail": {
+    "subject": "Zweryfikuj adres e-mail w {site}",
+    "body": "Kliknij przycisk poniżej, aby potwierdzić, że to Twój adres e-mail. Link wygasa za 24 godziny.",
+    "cta": "Zweryfikuj e-mail"
+  },
+  "resetPassword": {
+    "subject": "Zresetuj hasło do {site}",
+    "body": "Kliknij przycisk poniżej, aby ustawić nowe hasło. Link wygasa za 1 godzinę.",
+    "cta": "Zresetuj hasło"
+  },
+  "existingAccount": {
+    "subject": "Masz już konto Osthelia",
+    "body": "Ktoś próbował utworzyć konto {site} przy użyciu tego adresu e-mail. Masz już konto Osthelia z tym adresem i działa ono również w {site}. Zaloguj się, a jeśli nie pamiętasz hasła, zresetuj je na stronie logowania. Jeśli to nie Ty, zignoruj tę wiadomość.",
+    "cta": "Zaloguj się"
+  },
+  "invitation": {
+    "subject": "Zaproszenie do {organization} w serwisie {site}",
+    "body": "Zaproszono Cię do {organization}. Zaloguj się tym adresem e-mail i przyjmij zaproszenie przyciskiem poniżej.",
+    "cta": "Zobacz zaproszenie"
+  },
+  "changeEmail": {
+    "subject": "Potwierdź nowy adres e-mail w {site}",
+    "body": "Kliknij przycisk poniżej, aby używać tego adresu w swoim koncie {site}. Adres e-mail zmieni się dopiero po potwierdzeniu. Link wygasa za 24 godziny. Jeśli to nie Ty o to prosiłeś, zignoruj tę wiadomość.",
+    "cta": "Potwierdź nowy e-mail"
+  },
+  "confirmEmailChange": {
+    "subject": "Zatwierdź nowy adres e-mail konta {site}",
+    "body": "Złożono prośbę o przeniesienie Twojego konta {site} na adres {newEmail}. Kliknij przycisk, aby zatwierdzić, a następnie potwierdź z nowego adresu. Link wygasa po 24 godzinach. Jeśli to nie Ty, nie klikaj i zmień hasło.",
+    "cta": "Zatwierdź zmianę"
+  },
+  "emailChanged": {
+    "subject": "Adres e-mail Twojego konta {site} został zmieniony",
+    "body": "Twoje konto {site} używa teraz innego adresu e-mail, a wszystkie inne urządzenia zostały wylogowane. Jeśli to Ty wprowadziłeś tę zmianę, nie musisz nic robić. Jeśli nie, natychmiast skontaktuj się z {site}.",
+    "cta": "Zaloguj się"
+  },
+  "usernameChanged": {
+    "subject": "Twoja nazwa użytkownika w {site} została zmieniona",
+    "body": "Logowanie odbywa się teraz przez Osthelia, gdzie nazwa użytkownika musi mieć co najmniej 3 znaki. Twoja nazwa {previousUsername} to teraz {username}. Możesz ją zmienić w ustawieniach konta.",
+    "cta": "Zaloguj się"
+  }
+}

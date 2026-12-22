@@ -2,7 +2,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { SupportProvider } from "@/components/site/support-dialog";
-import { isDashboardEnabled } from "@/lib/dashboard/access";
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -14,7 +13,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <a className="skip" href="#contenu">
         {t("skipToContent")}
       </a>
-      <Header showLogin={isDashboardEnabled()} />
+      <Header showLogin={!!process.env.OSTHELIA_ID_INTERNAL_URL} />
       <main id="contenu">{children}</main>
       <Footer />
     </SupportProvider>

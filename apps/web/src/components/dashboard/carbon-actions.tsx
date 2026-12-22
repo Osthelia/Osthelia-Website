@@ -23,6 +23,7 @@ import { FormField } from "./form-field";
 import { RowActions } from "./row-actions";
 import { TitleTranslations } from "./title-translations";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const check = (values: CarbonActionInput) => {
   const result = validateCarbonAction(values);
@@ -99,6 +100,7 @@ function ActionForm({ action, onDone }: { action?: CarbonActionRow; onDone: () =
 export function CarbonActions({ actions }: { actions: CarbonActionRow[] }) {
   const t = useTranslations("dashboard.carbon");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const locale = useLocale();
   const [editing, setEditing] = useState<CarbonActionRow | null>(null);
   const [deleting, setDeleting] = useState<CarbonActionRow | null>(null);
@@ -148,7 +150,7 @@ export function CarbonActions({ actions }: { actions: CarbonActionRow[] }) {
     const result = await removeCarbonAction(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

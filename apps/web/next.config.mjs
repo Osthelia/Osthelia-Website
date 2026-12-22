@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import createNextIntlPlugin from "next-intl/plugin";
+import * as ostheliaId from "./osthelia-id.mjs";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -31,10 +32,18 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          // Pages get a policy with a nonce from src/proxy.ts instead, this covers what the proxy skips.
+          { key: "Content-Security-Policy", value: "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" },
         ],
       },
+      ...ostheliaId.headers,
     ];
+  },
+  async redirects() {
+    return ostheliaId.redirects;
+  },
+  async rewrites() {
+    return { beforeFiles: ostheliaId.rewrites };
   },
 };
 

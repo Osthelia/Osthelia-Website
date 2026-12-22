@@ -4,20 +4,21 @@ import { useState, useTransition, type FormEvent } from "react";
 import type { ActionResult } from "@/actions/dashboard";
 import type { FieldErrors } from "@/lib/dashboard/validation";
 
-type Options<V> = {
+type Options<V, R extends ActionResult> = {
   initial: V;
   /** Same validator as the server, for instant feedback. The server stays the source of truth. */
   validate: (values: V) => FieldErrors;
-  submit: (values: V) => Promise<ActionResult>;
-  onSuccess: () => void;
+  submit: (values: V) => Promise<R>;
+  onSuccess: (result: R) => void;
 };
 
 /** Controlled form state: client validation, server action call, precise per field errors from both. */
-export function useServerForm<V extends object>({ initial, validate, submit, onSuccess }: Options<V>) {
+export function useServerForm<V extends object, R extends ActionResult = ActionResult>({ initial, validate, submit, onSuccess }: Options<V, R>) {
   const [values, setValues] = useState<V>(initial);
   const [tried, setTried] = useState(false);
   const [serverErrors, setServerErrors] = useState<FieldErrors>({});
-  const [failure, setFailure] = useState<"disabled" | "notFound" | "failed" | null>(null);
+  const [failure, setFailure] = useState<Extract<ActionResult, { ok: false }>["reason"] | null>(null);
+  const [rejected, setRejected] = useState<R | null>(null);
   const [pending, startTransition] = useTransition();
 
   const errors: FieldErrors = tried ? { ...validate(values), ...serverErrors } : {};
@@ -36,21 +37,24 @@ export function useServerForm<V extends object>({ initial, validate, submit, onS
     setTried(false);
     setServerErrors({});
     setFailure(null);
+    setRejected(null);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setTried(true);
     setFailure(null);
+    setRejected(null);
     if (Object.keys(validate(values)).length > 0) return;
 
     startTransition(async () => {
       try {
         const result = await submit(values);
         if (result.ok) {
-          onSuccess();
+          onSuccess(result);
           return;
         }
+        setRejected(result);
         setServerErrors(result.errors ?? {});
         setFailure(result.errors ? null : result.reason);
       } catch {
@@ -59,5 +63,5 @@ export function useServerForm<V extends object>({ initial, validate, submit, onS
     });
   }
 
-  return { values, set, errors, pending, failure, reset, handleSubmit };
+  return { values, set, errors, pending, failure, rejected, reset, handleSubmit };
 }

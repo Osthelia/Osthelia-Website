@@ -16,8 +16,9 @@
     "node": ">=24"
   },
   "workspaces": [
+    "packages/*",
     "apps/*",
-    "packages/*"
+    "examples/*"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
@@ -29,7 +30,12 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "check": "npm run lint:check && npm run typecheck && npm test",
-    "check:fix": "npm run lint && npm run typecheck && npm test"
+    "check:fix": "npm run lint && npm run typecheck && npm test",
+    "changeset": "npx --yes @changesets/cli@3.2.0",
+    "release": "npm run build --workspace=packages/auth && npx --yes @changesets/cli@3.2.0 publish",
+    "e2e:install": "npm run e2e:install --workspace=examples/site",
+    "e2e": "npm run build --workspace=packages/auth && npm run e2e --workspace=examples/site",
+    "e2e:compat": "node examples/site/scripts/e2e-compat.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

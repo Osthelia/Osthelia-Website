@@ -1,0 +1,42 @@
+{
+  "verifyEmail": {
+    "subject": "Xác minh địa chỉ email {site} của bạn",
+    "body": "Nhấp vào nút bên dưới để xác nhận đây là địa chỉ email của bạn. Liên kết này hết hạn sau 24 giờ.",
+    "cta": "Xác minh email"
+  },
+  "resetPassword": {
+    "subject": "Đặt lại mật khẩu {site} của bạn",
+    "body": "Nhấp vào nút bên dưới để chọn mật khẩu mới. Liên kết này hết hạn sau 1 giờ.",
+    "cta": "Đặt lại mật khẩu"
+  },
+  "existingAccount": {
+    "subject": "Bạn đã có tài khoản Osthelia",
+    "body": "Có người đã thử tạo tài khoản {site} bằng địa chỉ email này. Bạn đã có tài khoản Osthelia với email này và nó cũng dùng được trên {site}. Hãy đăng nhập, hoặc đặt lại mật khẩu từ trang đăng nhập nếu bạn quên. Nếu không phải bạn, hãy bỏ qua email này.",
+    "cta": "Đăng nhập"
+  },
+  "invitation": {
+    "subject": "Lời mời tham gia {organization} trên {site}",
+    "body": "Bạn được mời tham gia {organization}. Đăng nhập bằng địa chỉ email này và chấp nhận lời mời bằng nút bên dưới.",
+    "cta": "Xem lời mời"
+  },
+  "changeEmail": {
+    "subject": "Xác nhận địa chỉ email {site} mới của bạn",
+    "body": "Nhấp vào nút bên dưới để dùng địa chỉ này cho tài khoản {site} của bạn. Địa chỉ email của bạn chỉ thay đổi sau khi bạn xác nhận. Liên kết này hết hạn sau 24 giờ. Nếu bạn không yêu cầu, hãy bỏ qua email này.",
+    "cta": "Xác nhận email mới"
+  },
+  "confirmEmailChange": {
+    "subject": "Phê duyệt địa chỉ email mới cho tài khoản {site} của bạn",
+    "body": "Có yêu cầu chuyển tài khoản {site} của bạn sang {newEmail}. Nhấn nút bên dưới để phê duyệt, sau đó xác nhận từ địa chỉ mới. Liên kết này hết hạn sau 24 giờ. Nếu không phải bạn, đừng nhấn và hãy đổi mật khẩu.",
+    "cta": "Phê duyệt thay đổi"
+  },
+  "emailChanged": {
+    "subject": "Địa chỉ email của tài khoản {site} đã được thay đổi",
+    "body": "Tài khoản {site} của bạn giờ dùng một địa chỉ email khác, và mọi thiết bị khác đã bị đăng xuất. Nếu bạn đã thực hiện thay đổi này, bạn không cần làm gì cả. Nếu không phải bạn, hãy liên hệ {site} ngay.",
+    "cta": "Đăng nhập"
+  },
+  "usernameChanged": {
+    "subject": "Tên người dùng {site} của bạn đã được thay đổi",
+    "body": "Việc đăng nhập giờ thực hiện qua Osthelia, nơi tên người dùng cần ít nhất 3 ký tự. Tên người dùng {previousUsername} của bạn nay là {username}. Bạn có thể đổi trong phần cài đặt tài khoản.",
+    "cta": "Đăng nhập"
+  }
+}

@@ -69,6 +69,11 @@ jobs:
         with:
           context: .
           target: ${{ matrix.target }}
+          # Repository variables, baked into the pages at build time.
+          build-args: |
+            NEXT_PUBLIC_PAYPAL_URL=${{ vars.NEXT_PUBLIC_PAYPAL_URL }}
+            NEXT_PUBLIC_HELLOASSO_URL=${{ vars.NEXT_PUBLIC_HELLOASSO_URL }}
+            NEXT_PUBLIC_BLUESKY_URL=${{ vars.NEXT_PUBLIC_BLUESKY_URL }}
           load: true
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
           cache-from: type=gha,scope=${{ matrix.image }}

@@ -27,6 +27,7 @@ import { FormField } from "./form-field";
 import { RichTextEditor } from "./rich-text-editor";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const check = (values: NewsInput) => {
   const result = validateNews(values);
@@ -135,6 +136,7 @@ function NewsForm({ article, onDone }: { article?: NewsRow; onDone: () => void }
 export function NewsManager({ news }: { news: NewsRow[] }) {
   const t = useTranslations("dashboard.news");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const [editing, setEditing] = useState<NewsRow | null>(null);
   const [deleting, setDeleting] = useState<NewsRow | null>(null);
   const [deletePending, setDeletePending] = useState(false);
@@ -207,7 +209,7 @@ export function NewsManager({ news }: { news: NewsRow[] }) {
     const result = await removeNews(deleting.id).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

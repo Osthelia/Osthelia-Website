@@ -1,0 +1,42 @@
+{
+  "verifyEmail": {
+    "subject": "Verifica tu dirección de correo de {site}",
+    "body": "Haz clic en el botón de abajo para confirmar que esta es tu dirección de correo. Este enlace caduca en 24 horas.",
+    "cta": "Verificar correo"
+  },
+  "resetPassword": {
+    "subject": "Restablece tu contraseña de {site}",
+    "body": "Haz clic en el botón de abajo para elegir una nueva contraseña. Este enlace caduca en 1 hora.",
+    "cta": "Restablecer contraseña"
+  },
+  "existingAccount": {
+    "subject": "Ya tienes una cuenta de Osthelia",
+    "body": "Alguien intentó crear una cuenta de {site} con esta dirección de correo. Ya tienes una cuenta de Osthelia con ella, y también funciona en {site}. Inicia sesión, o restablece tu contraseña desde la página de inicio de sesión si la olvidaste. Si no fuiste tú, puedes ignorar este correo.",
+    "cta": "Iniciar sesión"
+  },
+  "invitation": {
+    "subject": "Invitación para unirte a {organization} en {site}",
+    "body": "Te han invitado a unirte a {organization}. Inicia sesión con esta dirección de correo y acepta la invitación con el botón de abajo.",
+    "cta": "Ver invitación"
+  },
+  "changeEmail": {
+    "subject": "Confirma tu nueva dirección de correo de {site}",
+    "body": "Haz clic en el botón de abajo para usar esta dirección en tu cuenta de {site}. Tu dirección de correo solo cambia cuando la confirmes. Este enlace caduca en 24 horas. Si no lo pediste, puedes ignorar este correo.",
+    "cta": "Confirmar nuevo correo"
+  },
+  "confirmEmailChange": {
+    "subject": "Aprueba la nueva dirección de correo de tu cuenta de {site}",
+    "body": "Se ha solicitado cambiar tu cuenta de {site} a {newEmail}. Haz clic en el botón para aprobarlo y después confirma desde la nueva dirección. Este enlace caduca en 24 horas. Si no has sido tú, no hagas clic y cambia tu contraseña.",
+    "cta": "Aprobar el cambio"
+  },
+  "emailChanged": {
+    "subject": "Se cambió la dirección de correo de tu cuenta de {site}",
+    "body": "Tu cuenta de {site} ahora usa otra dirección de correo, y se cerró la sesión en todos los demás dispositivos. Si hiciste este cambio, no tienes que hacer nada. Si no fuiste tú, contacta con {site} de inmediato.",
+    "cta": "Iniciar sesión"
+  },
+  "usernameChanged": {
+    "subject": "Tu nombre de usuario de {site} ha cambiado",
+    "body": "El inicio de sesión ahora pasa por Osthelia, donde los nombres de usuario necesitan al menos 3 caracteres. Tu nombre de usuario {previousUsername} ahora es {username}. Puedes cambiarlo en los ajustes de tu cuenta.",
+    "cta": "Iniciar sesión"
+  }
+}

@@ -42,7 +42,7 @@ import { NEWS_IMAGE_MAX, newsImageKey, sponsorLogoKey } from "@/lib/cdn/catalog"
 import { checkImage, toSponsorLogo, toWebp } from "@/lib/cdn/images";
 import { bucketUrl, deleteObject, isCdnConfigured, putWebp } from "@/lib/cdn/storage";
 import { receiptFolderName } from "@/lib/finance";
-import { isDashboardEnabled } from "@/lib/dashboard/access";
+import { getDashboardWriteAccess } from "@/lib/dashboard/access";
 import { checkUpload, extensionFor, ORIGINAL_MIMES, PUBLIC_MIMES, sha256, type CheckedFile } from "@/lib/receipts/files";
 import { newsImageKeys, sanitizeNewsContent } from "@/lib/news-content";
 import { reportError } from "@/lib/monitoring/report-error";
@@ -70,11 +70,12 @@ import {
   type CarbonMilestoneInput,
 } from "@/lib/dashboard/validation";
 
-export type ActionResult = { ok: true } | { ok: false; reason: "disabled" | "notFound" | "failed"; errors?: FieldErrors };
+export type ActionResult = { ok: true } | { ok: false; reason: "disabled" | "stale" | "notFound" | "failed"; errors?: FieldErrors };
 
 /** Every exported action goes through here, so none can forget the access check. */
 async function dashboardAction(run: () => Promise<ActionResult>): Promise<ActionResult> {
-  if (!isDashboardEnabled()) return { ok: false, reason: "disabled" };
+  const access = await getDashboardWriteAccess();
+  if (access !== "allowed") return { ok: false, reason: access === "stale" ? "stale" : "disabled" };
   return run();
 }
 
@@ -197,12 +198,13 @@ export async function saveNews(id: string | null, input: Partial<NewsInput>): Pr
   });
 }
 
-export type NewsImageResult = { ok: true; url: string } | { ok: false; error: ErrorCode };
+export type NewsImageResult = { ok: true; url: string } | { ok: false; error: ErrorCode; stale?: boolean };
 
 /** Uploads a picture inserted in an article. The form data holds "image" (file). */
 export async function uploadNewsImage(formData: FormData): Promise<NewsImageResult> {
   // Same access check as dashboardAction, with its own result type.
-  if (!isDashboardEnabled()) return { ok: false, error: "imageUploadFailed" };
+  const access = await getDashboardWriteAccess();
+  if (access !== "allowed") return { ok: false, error: "imageUploadFailed", stale: access === "stale" };
   const file = formData.get("image");
   if (!(file instanceof File)) return { ok: false, error: "required" };
   if (!isCdnConfigured()) return { ok: false, error: "cdnUnavailable" };

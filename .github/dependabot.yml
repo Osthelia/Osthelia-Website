@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # The website, the login pages and Osthelia ID.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Better Auth's packages share one version and are upgraded together.
+      better-auth:
+        patterns: ["better-auth", "@better-auth/*", "auth"]
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (peer range <6.1).
+      - dependency-name: typescript
+        versions: [">=7"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

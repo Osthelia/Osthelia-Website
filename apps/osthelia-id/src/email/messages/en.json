@@ -1,0 +1,42 @@
+{
+  "verifyEmail": {
+    "subject": "Verify your {site} email address",
+    "body": "Click the button below to confirm this is your email address. This link expires in 24 hours.",
+    "cta": "Verify email"
+  },
+  "resetPassword": {
+    "subject": "Reset your {site} password",
+    "body": "Click the button below to choose a new password. This link expires in 1 hour.",
+    "cta": "Reset password"
+  },
+  "existingAccount": {
+    "subject": "You already have an Osthelia account",
+    "body": "Someone tried to create a {site} account with this email address. You already have an Osthelia account with it, and it works on {site} too. Sign in instead, or reset your password from the sign-in page if you forgot it. If this wasn't you, you can ignore this email.",
+    "cta": "Sign in"
+  },
+  "invitation": {
+    "subject": "You're invited to join {organization} on {site}",
+    "body": "You were invited to join {organization}. Sign in with this email address and accept the invitation with the button below.",
+    "cta": "View invitation"
+  },
+  "changeEmail": {
+    "subject": "Confirm your new {site} email address",
+    "body": "Click the button below to use this address for your {site} account. Your email address only changes once you confirm it. This link expires in 24 hours. If you didn't ask for this, you can ignore this email.",
+    "cta": "Confirm new email"
+  },
+  "confirmEmailChange": {
+    "subject": "Approve the new email address of your {site} account",
+    "body": "Someone asked to move your {site} account to {newEmail}. Click the button below to approve it, then confirm from the new address. This link expires in 24 hours. If it wasn't you, do not click it, and change your password.",
+    "cta": "Approve the change"
+  },
+  "emailChanged": {
+    "subject": "The email address of your {site} account was changed",
+    "body": "Your {site} account now uses a different email address, and every other device was signed out. If you made this change, you don't need to do anything. If you didn't, contact {site} right away.",
+    "cta": "Sign in"
+  },
+  "usernameChanged": {
+    "subject": "Your {site} username was changed",
+    "body": "Sign in now goes through Osthelia, where usernames need at least 3 characters. Your username {previousUsername} is now {username}. You can change it in your account settings.",
+    "cta": "Sign in"
+  }
+}

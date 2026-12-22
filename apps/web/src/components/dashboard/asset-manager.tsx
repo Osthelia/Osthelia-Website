@@ -25,6 +25,7 @@ import { FormField } from "./form-field";
 import { LastUpdated } from "./last-updated";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 export type AssetRow = { name: string; updatedAt: string; files: Record<string, CdnFile | undefined> };
 
@@ -138,6 +139,7 @@ function AssetForm({ category, names, asset, onDone }: { category: Category; nam
 export function AssetManager({ category, assets }: { category: Category; assets: AssetRow[] }) {
   const t = useTranslations("dashboard.cdn");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const [editing, setEditing] = useState<AssetRow | null>(null);
   const [deleting, setDeleting] = useState<AssetRow | null>(null);
   const [deletePending, setDeletePending] = useState(false);
@@ -209,7 +211,7 @@ export function AssetManager({ category, assets }: { category: Category; assets:
     const result = await removeAsset(category.id, deleting.name).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

@@ -1,3 +1,4 @@
+import { requireDashboardAccess } from "@/lib/dashboard/access";
 import { ArrowDownLeft, ArrowUpRight, Handshake, Scale, type LucideIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -19,6 +20,7 @@ function hostname(href: string): string {
 }
 
 export default async function DashboardOverviewPage() {
+  await requireDashboardAccess();
   const t = await getTranslations("dashboard");
   const finance = await getTranslations("dashboard.finance");
   const locale = await getLocale();

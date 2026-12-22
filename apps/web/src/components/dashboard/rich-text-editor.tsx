@@ -7,6 +7,7 @@ import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, Code, ImageIcon, Italic, Link2, List, ListOrdered, Loader2, Minus, Quote, Strikethrough, UnderlineIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useSignInAgainToast } from "./sign-in-again";
 import { useRef, useState, type ReactNode } from "react";
 import { uploadNewsImage } from "@/actions/dashboard";
 import { IMAGE_MIMES } from "@/lib/cdn/catalog";
@@ -55,6 +56,7 @@ type Props = { id: string; content: string; onChange: (html: string) => void; in
 export function RichTextEditor({ id, content, onChange, invalid }: Props) {
   const t = useTranslations("dashboard.news.editor");
   const errors = useTranslations("dashboard.errors");
+  const signInAgain = useSignInAgainToast();
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -86,6 +88,7 @@ export function RichTextEditor({ id, content, onChange, invalid }: Props) {
     const result = await uploadNewsImage(body).catch(() => null);
     setUploading(false);
     if (result?.ok) editor?.chain().focus().setImage({ src: result.url }).run();
+    else if (result && !result.ok && result.stale) signInAgain();
     else setImageError(errors(result && !result.ok ? result.error : "imageUploadFailed"));
   }
 

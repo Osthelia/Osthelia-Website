@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: osthelia-id
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: osthelia-id
+  policyTypes:
+    - Ingress
+  ingress:
+    # Public port: the ingress controller (Traefik) only.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              osthelia.org/id-ingress: "true"
+          podSelector:
+            matchLabels:
+              osthelia.org/id-ingress: "true"
+      ports:
+        - protocol: TCP
+          port: 3000
+    # Internal port: the site servers, for their /o-id rewrites and the internal API.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              osthelia.org/id-client: "true"
+          podSelector:
+            matchLabels:
+              osthelia.org/id-client: "true"
+      ports:
+        - protocol: TCP
+          port: 3003

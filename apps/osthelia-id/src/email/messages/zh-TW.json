@@ -1,0 +1,42 @@
+{
+  "verifyEmail": {
+    "subject": "驗證您的 {site} 電子郵件地址",
+    "body": "點選下方按鈕確認這是您的電子郵件地址，此連結將於 24 小時後失效。",
+    "cta": "驗證電子郵件"
+  },
+  "resetPassword": {
+    "subject": "重置您的 {site} 密碼",
+    "body": "點選下方按鈕設定新密碼，此連結將於 1 小時後失效。",
+    "cta": "重置密碼"
+  },
+  "existingAccount": {
+    "subject": "您已經有 Osthelia 帳號",
+    "body": "有人嘗試使用此電子郵件地址建立 {site} 帳號。您已經有使用此地址的 Osthelia 帳號，而且也能在 {site} 使用。請直接登入，若忘記密碼，可在登入頁面重置。若這不是您本人的操作，請忽略此郵件。",
+    "cta": "登入"
+  },
+  "invitation": {
+    "subject": "您受邀加入 {site} 上的 {organization}",
+    "body": "您受邀加入 {organization}。請使用此電子郵件地址登入，並點選下方按鈕接受邀請。",
+    "cta": "查看邀請"
+  },
+  "changeEmail": {
+    "subject": "確認您的新 {site} 電子郵件地址",
+    "body": "點選下方按鈕，將此地址用於您的 {site} 帳號。電子郵件地址只有在您確認後才會變更。此連結將於 24 小時後失效。若這不是您本人的請求，請忽略此郵件。",
+    "cta": "確認新電子郵件"
+  },
+  "confirmEmailChange": {
+    "subject": "核准你的 {site} 帳號新電子郵件地址",
+    "body": "有人要求將你的 {site} 帳號改用 {newEmail}。點擊下方按鈕核准，然後在新信箱中確認。此連結將在 24 小時後失效。如果不是你本人操作，請勿點擊，並變更密碼。",
+    "cta": "核准變更"
+  },
+  "emailChanged": {
+    "subject": "您的 {site} 帳號電子郵件地址已變更",
+    "body": "您的 {site} 帳號現在使用另一個電子郵件地址，其他所有裝置均已登出。若是您本人進行的變更，無需任何操作。若不是，請立即聯絡 {site}。",
+    "cta": "登入"
+  },
+  "usernameChanged": {
+    "subject": "你的 {site} 使用者名稱已變更",
+    "body": "現在透過 Osthelia 登入，使用者名稱至少需要 3 個字元。你的使用者名稱 {previousUsername} 已改為 {username}。你可以在帳號設定中修改。",
+    "cta": "登入"
+  }
+}

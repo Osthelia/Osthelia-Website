@@ -16,6 +16,16 @@ jobs:
     name: Lint, typecheck, tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      # The tests of Osthelia ID create their own databases in it.
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: osthelia
+          POSTGRES_PASSWORD: osthelia
+          POSTGRES_DB: osthelia_id
+        ports: ["5435:5432"]
+        options: --health-cmd "pg_isready --username=osthelia" --health-interval 2s --health-retries 15
     env:
       NEXT_TELEMETRY_DISABLED: 1
     steps:
