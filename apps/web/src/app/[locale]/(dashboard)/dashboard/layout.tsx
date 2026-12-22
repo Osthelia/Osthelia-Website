@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { AppSidebar } from "@/components/dashboard/app-sidebar";
 import { SettingsMenu } from "@/components/dashboard/settings-menu";
@@ -28,7 +29,7 @@ export default async function DashboardLayout({ children, params }: { children: 
     <ThemeProvider>
       <UiLabelsProvider labels={uiLabels[locale as AppLocale]}>
         <DashboardSettingsProvider>
-          <script dangerouslySetInnerHTML={{ __html: themeInitScript + densityInitScript }} />
+          <script nonce={(await headers()).get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: themeInitScript + densityInitScript }} />
           <div className="dui-root min-h-svh bg-background text-foreground">
             <SidebarProvider>
               <AppSidebar />

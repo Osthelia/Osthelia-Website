@@ -6,6 +6,7 @@ import type { NextFetchEvent, NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { recordVisit } from "./lib/carbon/count-visits";
 import { forwardToOstheliaId, isOstheliaIdPath } from "./lib/osthelia-id";
+import { noncePolicy, prerenderedPolicy } from "./lib/script-policy";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -13,7 +14,16 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   if (isOstheliaIdPath(request.nextUrl.pathname)) return forwardToOstheliaId(request);
   // Runs after the response, a visit never slows a page down.
   if (request.method === "GET") event.waitUntil(recordVisit(request.headers));
-  return intlMiddleware(request);
+
+  const nonce = crypto.randomUUID();
+  const policy = noncePolicy(nonce);
+  // next-intl passes the request headers on to the page.
+  request.headers.set("x-nonce", nonce);
+  request.headers.set("Content-Security-Policy", policy);
+  const response = intlMiddleware(request);
+  const page = new URL(response.headers.get("x-middleware-rewrite") ?? request.url).pathname;
+  response.headers.set("Content-Security-Policy", prerenderedPolicy(page) ?? policy);
+  return response;
 }
 
 export const config = {
