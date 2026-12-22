@@ -811,7 +811,8 @@ describe("sign-in lockout", () => {
     const spread = () => signIn(email, "wrong-password");
     await Promise.all(Array.from({ length: maxFailedSignInsPerAccount }, spread));
     expect((await signIn(email)).status).toBe(429);
-  });
+    // Over a hundred password hashes, too slow for the default timeout on CI.
+  }, 30_000);
 
   it("is not extended by the attempts it refuses", async () => {
     const email = await registered();
