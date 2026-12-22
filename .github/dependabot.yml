@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # The website, the login pages, the admin app and Osthelia ID.
+  # The website, the login pages and Osthelia ID.
   - package-ecosystem: npm
     directory: /
     schedule:

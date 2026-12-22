@@ -61,6 +61,7 @@ test("passkeys: add, rename, sign in with it, remove", async ({ page }) => {
 
   const section = page.getByRole("region", { name: "Passkeys" });
   await section.getByLabel("New passkey name").fill("Laptop");
+  await section.getByLabel("Password to add a passkey").fill(password);
   await section.getByRole("button", { name: "Add a passkey" }).click();
   const row = section.getByRole("listitem");
   await expect(row.getByLabel("Passkey name")).toHaveValue("Laptop");
@@ -83,6 +84,7 @@ test("the passkey reset notice adds a passkey and closes", async ({ page }) => {
   await addVirtualAuthenticator(page);
   await registerAndVerify(page, { email: uniqueEmail("notice") });
   await page.goto("/passkey-notice");
+  await page.getByLabel("Password to add a passkey").fill(password);
   await page.getByRole("button", { name: "Add a passkey" }).click();
   await expect(page.getByText("Notice dismissed")).toBeVisible();
   await page.goto("/settings");

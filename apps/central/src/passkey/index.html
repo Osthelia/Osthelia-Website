@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Passkey · Osthelia ID</title>
+    <title data-i18n="passkeyTitle">Passkey · Osthelia ID</title>
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
     <div class="page">
       <header class="intro">
-        <h1>Log in with a passkey</h1>
-        <p>Use the passkey you saved for your Osthelia account.</p>
+        <h1 data-i18n="passkeyHeading">Log in with a passkey</h1>
+        <p data-i18n="passkeyIntro">Use the passkey you saved for your Osthelia account.</p>
       </header>
       <main class="card">
         <div id="passkey-step" class="stack" hidden>
@@ -22,20 +22,20 @@
               <circle cx="7.5" cy="15.5" r="5.5" />
               <path d="M21 2l-9.6 9.6" />
               <path d="M15.5 7.5l3 3L22 7l-3-3" /></svg
-            ><span>Continue with a passkey</span>
+            ><span data-i18n="passkeyContinue">Continue with a passkey</span>
           </button>
         </div>
 
         <div id="done-step" class="stack" hidden>
           <p id="done-error" class="error" role="alert" hidden></p>
-          <p>You are signed in as <strong id="who"></strong>.</p>
-          <button id="continue" class="primary" type="button" hidden>Continue</button>
-          <button id="sign-out" class="secondary" type="button">Log out</button>
+          <p><span data-i18n="signedInAs">You are signed in as</span> <strong id="who"></strong></p>
+          <button id="continue" class="primary" type="button" data-i18n="continue" hidden>Continue</button>
+          <button id="sign-out" class="secondary" type="button" data-i18n="logOut">Log out</button>
         </div>
       </main>
       <footer id="legal" class="legal" hidden>
-        <a id="terms" href="/">Terms</a>
-        <a id="privacy" href="/">Privacy policy</a>
+        <a id="terms" href="/" data-i18n="terms">Terms</a>
+        <a id="privacy" href="/" data-i18n="privacy">Privacy policy</a>
       </footer>
     </div>
     <script type="module" src="/assets/legal.js"></script>

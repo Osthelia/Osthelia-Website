@@ -12,7 +12,7 @@ import { queueAccountChange, socialProviderIds } from "./social.ts";
 
 // Anyone can register someone else's address and sign in. Until the address is confirmed, the account gets
 // nothing that would let that person back in after its owner takes it over. Linking is checked in the social callback.
-const protectedPaths = new Set(["/passkey/generate-register-options", "/passkey/verify-registration", "/two-factor/enable"]);
+const protectedPaths = new Set(["/passkey/generate-register-options", "/passkey/verify-registration", "/two-factor/enable", "/set-password"]);
 
 // Any write that verifies the email also records that the account was verified once.
 const markEverVerified = async (data: Record<string, unknown>) => {

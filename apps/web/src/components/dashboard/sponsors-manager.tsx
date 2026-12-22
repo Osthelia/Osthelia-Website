@@ -23,6 +23,7 @@ import { FormField } from "./form-field";
 import { Logo } from "./logo";
 import { RowActions } from "./row-actions";
 import { useServerForm } from "./use-server-form";
+import { useDeleteFailed } from "./sign-in-again";
 
 const EMPTY: SponsorInput = { name: "", href: "", logo: null, removeLogo: false, description: "" };
 
@@ -112,6 +113,7 @@ function SponsorForm({ sponsor, onDone }: { sponsor?: SponsorRow; onDone: () => 
 export function SponsorsManager({ sponsors }: { sponsors: SponsorRow[] }) {
   const t = useTranslations("dashboard.sponsors");
   const common = useTranslations("dashboard.common");
+  const deleteFailed = useDeleteFailed();
   const [editing, setEditing] = useState<SponsorRow | null>(null);
   const [deleting, setDeleting] = useState<SponsorRow | null>(null);
   const [deletePending, setDeletePending] = useState(false);
@@ -158,7 +160,7 @@ export function SponsorsManager({ sponsors }: { sponsors: SponsorRow[] }) {
     const result = await removeSponsor(deleting.slug).catch(() => null);
     setDeletePending(false);
     if (result?.ok) toast.success(common("deleted"));
-    else toast.error(common("deleteFailed"));
+    else deleteFailed(result);
     setDeleting(null);
   }
 

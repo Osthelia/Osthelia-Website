@@ -115,6 +115,7 @@ async function logSignIn(db: Db, ctx: HookContext) {
 const emailChangePaths = new Set(["/verify-email", "/change-email"]);
 const auditedActions = new Map<string, ActivityType>([
   ["/change-password", "password.changed"],
+  ["/set-password", "password.changed"],
   ["/two-factor/generate-backup-codes", "two_factor.backup_codes_regenerated"],
   ["/admin/oauth2/create-client", "admin.oauth_client.created"],
   ["/admin/oauth2/update-client", "admin.oauth_client.updated"],

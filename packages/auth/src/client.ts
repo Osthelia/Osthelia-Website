@@ -51,6 +51,9 @@ export interface SessionData {
   session: { id: string; userId: string; expiresAt: string; token: string };
 }
 
+/** Confirms an action that needs more than a session: the password, or a code from the authenticator app. */
+export type Confirmation = { password?: string; code?: string };
+
 /** The answer to a sign-in. With `twoFactorRedirect`, continue with a `twoFactor.verify…` call. */
 export type SignInData =
   { twoFactorRedirect: true; twoFactorMethods?: string[] } | { twoFactorRedirect?: false; redirect?: boolean; url?: string; token: string; user: SessionUser };
@@ -159,12 +162,13 @@ export interface OstheliaClient {
   requestPasswordReset: Call<{ email: string; redirectTo?: string }, Success>;
   resetPassword: Call<{ newPassword: string; token: string }, Success>;
   changePassword: Call<{ currentPassword: string; newPassword: string; revokeOtherSessions?: boolean }, { token: string | null; user: SessionUser }>;
-  changeEmail: Call<{ newEmail: string; callbackURL?: string }, Success>;
-  /** Sets a password on an account that has none. */
-  setPassword: Call<{ newPassword: string }, Success>;
+  /** Needs the password or a current code. Accounts with neither must have signed in within the last 10 minutes. */
+  changeEmail: Call<{ newEmail: string; callbackURL?: string } & Confirmation, Success>;
+  /** Sets a password on an account that has none. Needs a code if it has 2FA, else a sign-in from the last 10 minutes. */
+  setPassword: Call<{ newPassword: string; code?: string }, { status: boolean }>;
   listAccounts: CallWithoutInput<LinkedAccountData[]>;
   /** Links a social account to the signed-in user; the browser leaves the page. */
-  linkSocial: Call<{ provider: SocialProvider; callbackURL?: string; errorCallbackURL?: string }, { url: string; redirect: boolean }>;
+  linkSocial: Call<{ provider: SocialProvider; callbackURL?: string; errorCallbackURL?: string } & Confirmation, { url: string; redirect: boolean }>;
   unlinkAccount: Call<{ providerId: string; accountId?: string }, Success>;
   twoFactor: {
     enable: Call<{ password?: string }, { totpURI: string; backupCodes: string[] }>;
@@ -215,6 +219,8 @@ export interface OstheliaClient {
     activity: (input?: { before?: string; limit?: number }) => Promise<Result<AccountActivityPage>>;
     /** Needs a recent sign-in. Accounts with a password or 2FA also send their password or a code. */
     export: (input?: Reauthentication) => Promise<Result<AccountExport>>;
+    /** Allows `passkey.addPasskey` for a few minutes. Accounts with neither a password nor 2FA skip it. */
+    confirm: Call<Reauthentication, Success>;
     /** Needs a recent sign-in, like `export`. */
     delete: Call<Reauthentication & { confirm: true }, Success>;
   };
@@ -266,6 +272,7 @@ export function createOstheliaClient({ locale, basePath = "/o-id" }: OstheliaCli
       revokeSessions: (body) => request("/account/sessions/revoke", { method: "POST", body }),
       activity: (query) => request("/account/activity", { method: "GET", query }),
       export: (body) => (body ? request("/account/export", { method: "POST", body }) : request("/account/export", { method: "GET" })),
+      confirm: (body) => request("/account/confirm", { method: "POST", body }),
       delete: (body) => request("/account/delete", { method: "POST", body }),
     },
   };

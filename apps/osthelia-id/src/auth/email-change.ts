@@ -1,8 +1,9 @@
 import type { BetterAuthOptions, BetterAuthPlugin } from "better-auth";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, like, ne } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
-import { session } from "../db/schema/index.ts";
+import { session, verification } from "../db/schema/index.ts";
 import { queueUserEvent } from "../webhooks/queue.ts";
+import { revokeOAuthTokens } from "./oauth-tokens.ts";
 
 /**
  * The old and the new address in the token of an email change link, or nothing for any other token. Only read, not
@@ -18,6 +19,11 @@ export function emailChangeOf(token: unknown): { from: string; to: string } | un
   } catch {
     return undefined;
   }
+}
+
+/** Password reset links sent to the previous address must stop working once the email changes. */
+export async function revokeResetLinks(db: Pick<Db, "delete">, userId: string) {
+  await db.delete(verification).where(and(eq(verification.value, userId), like(verification.identifier, "reset-password:%")));
 }
 
 /**
@@ -37,6 +43,8 @@ export const emailChangeFollowUp = (db: Db, notifyOldAddress: (to: { email: stri
                 const change = emailChangeOf(ctx.query?.token);
                 if (!change || updated.email !== change.to) return;
 
+                await revokeResetLinks(db, updated.id);
+                await revokeOAuthTokens(db, { userId: updated.id });
                 const kept = ctx.context.session?.session.id;
                 const revoked = await db
                   .delete(session)

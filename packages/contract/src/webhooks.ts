@@ -23,6 +23,8 @@ export interface WebhookPayloads {
   "user.updated": { user: Profile };
   "user.deleted": { user_id: string };
   "sessions.revoked": { user_id: string };
+  /** Sent to sites with `groups:read`, which then read the current groups. */
+  "user.groups_changed": { user_id: string };
   "account.linked": { user: Profile; account: LinkedAccount };
   "account.unlinked": { user: Profile; account: LinkedAccount };
   "organization.created": { organization: Organization };

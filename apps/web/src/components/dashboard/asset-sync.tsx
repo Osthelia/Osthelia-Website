@@ -2,6 +2,7 @@
 
 import { DownloadCloud, Loader2, RefreshCw, SearchCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useSignInAgainToast } from "./sign-in-again";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { planSync, syncAsset } from "@/actions/cdn";
@@ -16,6 +17,7 @@ type Item = { name: string; label: string; missing: boolean };
 /** Fills a category from the API of the game, one element at a time. */
 export function AssetSync({ category }: { category: CategoryId }) {
   const t = useTranslations("dashboard.cdn.sync");
+  const signInAgain = useSignInAgainToast();
   const router = useRouter();
   const [items, setItems] = useState<Item[] | null>(null);
   const [checking, setChecking] = useState(false);
@@ -43,6 +45,7 @@ export function AssetSync({ category }: { category: CategoryId }) {
     const result = await planSync(category).catch(() => null);
     setChecking(false);
     if (result?.ok) setItems(result.items);
+    else if (result?.reason === "stale") signInAgain();
     else setError(true);
   }
 
@@ -54,6 +57,11 @@ export function AssetSync({ category }: { category: CategoryId }) {
       setProgress({ done: index, total: targets.length, current: item.label });
       const result = await syncAsset(category, item.name, force).catch(() => null);
       if (!result?.ok) failures.push(item.label);
+      // Every other file would be refused too.
+      if (result && !result.ok && result.reason === "stale") {
+        signInAgain();
+        break;
+      }
     }
     router.refresh();
     if (stopped.current) return;

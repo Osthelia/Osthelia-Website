@@ -104,6 +104,7 @@ test.describe("signed in", () => {
     await twoFactor.getByRole("button", { name: "Generate new backup codes" }).click();
     await expect(twoFactor.getByRole("list", { name: "New backup codes" })).toBeVisible();
 
+    await page.getByRole("region", { name: "Passkeys" }).getByLabel("Password to add a passkey").fill(password);
     await page.getByRole("region", { name: "Passkeys" }).getByRole("button", { name: "Add a passkey" }).click();
     await expect(page.getByRole("region", { name: "Passkeys" }).getByRole("listitem")).toHaveCount(1);
     const data = page.getByRole("region", { name: "Your data" });

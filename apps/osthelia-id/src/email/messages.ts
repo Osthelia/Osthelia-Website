@@ -18,7 +18,8 @@ import zh from "./messages/zh.json" with { type: "json" };
 
 // Email texts: one file per language in `messages/`, the same languages as GC-Stats.
 // Texts use next-intl's ICU message syntax, so they can be copied between the two without changes.
-// Placeholders: `{site}`, the site's name; invitations also use `{organization}`.
+// Placeholders: `{site}`, the site's name; invitations also use `{organization}`,
+// username changes `{previousUsername}` and `{username}`, email change approvals `{newEmail}`.
 
 export interface EmailText {
   subject: string;
@@ -26,7 +27,8 @@ export interface EmailText {
   cta: string;
 }
 
-export type EmailKind = "verifyEmail" | "resetPassword" | "existingAccount" | "invitation" | "changeEmail" | "emailChanged";
+export type EmailKind =
+  "verifyEmail" | "resetPassword" | "existingAccount" | "invitation" | "changeEmail" | "confirmEmailChange" | "emailChanged" | "usernameChanged";
 
 export type EmailMessages = Record<EmailKind, EmailText>;
 

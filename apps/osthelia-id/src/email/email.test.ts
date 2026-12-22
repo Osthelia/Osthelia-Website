@@ -108,11 +108,23 @@ describe("messages", () => {
   });
 
   it("have every email kind, each with a subject, a body and a button text", () => {
-    expect(Object.keys(english).sort()).toEqual(["changeEmail", "emailChanged", "existingAccount", "invitation", "resetPassword", "verifyEmail"]);
+    expect(Object.keys(english).sort()).toEqual([
+      "changeEmail",
+      "confirmEmailChange",
+      "emailChanged",
+      "existingAccount",
+      "invitation",
+      "resetPassword",
+      "usernameChanged",
+      "verifyEmail",
+    ]);
     expect(Object.keys(flatten(english)).sort()).toEqual([
       "changeEmail.body",
       "changeEmail.cta",
       "changeEmail.subject",
+      "confirmEmailChange.body",
+      "confirmEmailChange.cta",
+      "confirmEmailChange.subject",
       "emailChanged.body",
       "emailChanged.cta",
       "emailChanged.subject",
@@ -125,6 +137,9 @@ describe("messages", () => {
       "resetPassword.body",
       "resetPassword.cta",
       "resetPassword.subject",
+      "usernameChanged.body",
+      "usernameChanged.cta",
+      "usernameChanged.subject",
       "verifyEmail.body",
       "verifyEmail.cta",
       "verifyEmail.subject",

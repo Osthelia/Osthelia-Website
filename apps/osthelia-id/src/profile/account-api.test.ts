@@ -323,6 +323,39 @@ describe("export and deletion", () => {
     return created;
   }
 
+  it("let an account without a password set one, after a recent sign-in", async () => {
+    const own = await createUser("without_password");
+    const set = async (cookie: string, body: object) => (await request("set-password", cookie, body)).json();
+    expect(await set(own.cookie, { newPassword: password })).toMatchObject({ code: ErrorCode.EMAIL_NOT_VERIFIED });
+    await db.update(user).set({ emailVerified: true }).where(eq(user.id, own.id));
+
+    await db
+      .update(session)
+      .set({ createdAt: new Date(Date.now() - 11 * 60_000) })
+      .where(eq(session.id, own.sessionId));
+    expect(await set(own.cookie, { newPassword: password })).toMatchObject({ code: ErrorCode.SESSION_NOT_FRESH });
+
+    const fresh = await createSession(own.id);
+    await db.delete(rateLimit);
+    expect(await set(fresh.cookie, { newPassword: "short" })).toMatchObject({ code: "PASSWORD_TOO_SHORT" });
+    expect(await set(fresh.cookie, { newPassword: password })).toEqual({ status: true });
+    expect(await set(fresh.cookie, { newPassword: "another-password" })).toMatchObject({ code: "PASSWORD_ALREADY_SET" });
+    // The new password now confirms the other actions.
+    expect((await request("account/export", fresh.cookie, { password })).status).toBe(200);
+    expect(await db.$count(accountActivity, eq(accountActivity.type, "password.changed"))).toBe(1);
+  });
+
+  it("ask an account with 2FA and no password for a code before setting one", async () => {
+    const own = await withTwoFactor("code_only");
+    await db.delete(account).where(eq(account.userId, own.id));
+    await db.update(user).set({ emailVerified: true }).where(eq(user.id, own.id));
+    const set = async (body: object) => (await request("set-password", own.cookie, { newPassword: password, ...body })).json();
+
+    expect(await set({})).toMatchObject({ code: ErrorCode.REAUTHENTICATION_REQUIRED });
+    expect(await set({ code: await totp(-10) })).toMatchObject({ code: ErrorCode.INVALID_CODE });
+    expect(await set({ code: await totp() })).toEqual({ status: true });
+  });
+
   it("need the password of an account that has one", async () => {
     const own = await withPassword("with_password");
     expect(await (await request("account/export", own.cookie)).json()).toMatchObject({ code: ErrorCode.REAUTHENTICATION_REQUIRED });

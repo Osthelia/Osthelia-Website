@@ -24,9 +24,19 @@
     "body": "Nhấp vào nút bên dưới để dùng địa chỉ này cho tài khoản {site} của bạn. Địa chỉ email của bạn chỉ thay đổi sau khi bạn xác nhận. Liên kết này hết hạn sau 24 giờ. Nếu bạn không yêu cầu, hãy bỏ qua email này.",
     "cta": "Xác nhận email mới"
   },
+  "confirmEmailChange": {
+    "subject": "Phê duyệt địa chỉ email mới cho tài khoản {site} của bạn",
+    "body": "Có yêu cầu chuyển tài khoản {site} của bạn sang {newEmail}. Nhấn nút bên dưới để phê duyệt, sau đó xác nhận từ địa chỉ mới. Liên kết này hết hạn sau 24 giờ. Nếu không phải bạn, đừng nhấn và hãy đổi mật khẩu.",
+    "cta": "Phê duyệt thay đổi"
+  },
   "emailChanged": {
     "subject": "Địa chỉ email của tài khoản {site} đã được thay đổi",
     "body": "Tài khoản {site} của bạn giờ dùng một địa chỉ email khác, và mọi thiết bị khác đã bị đăng xuất. Nếu bạn đã thực hiện thay đổi này, bạn không cần làm gì cả. Nếu không phải bạn, hãy liên hệ {site} ngay.",
+    "cta": "Đăng nhập"
+  },
+  "usernameChanged": {
+    "subject": "Tên người dùng {site} của bạn đã được thay đổi",
+    "body": "Việc đăng nhập giờ thực hiện qua Osthelia, nơi tên người dùng cần ít nhất 3 ký tự. Tên người dùng {previousUsername} của bạn nay là {username}. Bạn có thể đổi trong phần cài đặt tài khoản.",
     "cta": "Đăng nhập"
   }
 }

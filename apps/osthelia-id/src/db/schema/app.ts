@@ -131,3 +131,15 @@ export const webhookDelivery = pgTable(
   },
   (table) => [index("webhook_delivery_status_next_attempt_at_idx").on(table.status, table.nextAttemptAt)],
 );
+
+/** What was copied from GC-Stats. Rows outlive a deletion, so that another import doesn't bring it back. */
+export const gcsImport = pgTable(
+  "gcs_import",
+  {
+    kind: text("kind", { enum: ["user", "organization"] }).notNull(),
+    sourceId: text("source_id").notNull(),
+    /** When the account was told about its new username. */
+    notifiedAt: time("notified_at"),
+  },
+  (table) => [primaryKey({ columns: [table.kind, table.sourceId] })],
+);

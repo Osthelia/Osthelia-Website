@@ -57,20 +57,22 @@ export function ProfileSection() {
 export function EmailSection() {
   const { changeEmail, pending, error } = useCredentials();
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [sent, setSent] = useState(false);
   return (
     <Section title="Email">
       <form
         onSubmit={submit(async () => {
-          const result = await changeEmail({ newEmail: email, callbackURL: "/settings" });
+          const result = await changeEmail({ newEmail: email, password: password || undefined, callbackURL: "/settings" });
           setSent(!result.error);
         })}
       >
         <Field label="New email" type="email" autoComplete="email" value={email} onChange={setEmail} required />
+        <Field label="Password to change the email" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
         <button type="submit" disabled={pending}>
           Change email
         </button>
-        {sent && <output>Check your new address for the confirmation link</output>}
+        {sent && <output>Check your inbox for the link</output>}
       </form>
       <ErrorMessage error={error} />
     </Section>
@@ -81,6 +83,7 @@ export function PasswordSection() {
   const { changePassword, setPassword, pending, error } = useCredentials();
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
+  const [code, setCode] = useState("");
   const [done, setDone] = useState(false);
   return (
     <Section title="Password">
@@ -97,8 +100,9 @@ export function PasswordSection() {
         </button>
         {done && <output>Password changed</output>}
       </form>
+      <Field label="Two-factor code to set a password" autoComplete="one-time-code" value={code} onChange={setCode} />
       <p>
-        <button type="button" onClick={() => void setPassword({ newPassword: next })} disabled={pending || !next}>
+        <button type="button" onClick={() => void setPassword({ newPassword: next, code: code || undefined })} disabled={pending || !next}>
           Set a password (accounts without one)
         </button>
       </p>
@@ -182,6 +186,7 @@ function PasskeyRow({ id, name, rename, remove }: { id: string; name: string; re
 
 export function PasskeysSection() {
   const { passkeys, add, rename, remove, pending, error } = usePasskeys();
+  const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   return (
     <Section title="Passkeys">
@@ -196,8 +201,9 @@ export function PasskeysSection() {
           />
         ))}
       </ul>
-      <form onSubmit={submit(() => add({ name: name || undefined }))}>
+      <form onSubmit={submit(() => add({ name: name || undefined, password: password || undefined }))}>
         <Field label="New passkey name" value={name} onChange={setName} />
+        <Field label="Password to add a passkey" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
         <button type="submit" disabled={pending}>
           Add a passkey
         </button>
@@ -211,6 +217,7 @@ const providers: SocialProvider[] = ["discord", "twitch", "twitter"];
 
 export function LinkedAccountsSection() {
   const { accounts, link, unlink, pending, error } = useLinkedAccounts();
+  const [password, setPassword] = useState("");
   return (
     <Section title="Linked accounts">
       <ul aria-label="Linked accounts">
@@ -225,10 +232,11 @@ export function LinkedAccountsSection() {
           </li>
         ))}
       </ul>
+      <Field label="Password to link an account" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
       <ul aria-label="Accounts to link">
         {providers.map((provider) => (
           <li key={provider}>
-            <button type="button" onClick={() => void link({ provider, callbackURL: "/settings" })} disabled={pending}>
+            <button type="button" onClick={() => void link({ provider, password: password || undefined, callbackURL: "/settings" })} disabled={pending}>
               Link {provider}
             </button>
           </li>

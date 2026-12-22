@@ -24,9 +24,19 @@
     "body": "I-click ang button sa ibaba para gamitin ang address na ito sa iyong {site} account. Magbabago lang ang iyong email address kapag nakumpirma mo ito. Mag-e-expire ang link na ito sa loob ng 24 na oras. Kung hindi mo ito hiniling, maaari mong balewalain ang email na ito.",
     "cta": "Kumpirmahin ang bagong email"
   },
+  "confirmEmailChange": {
+    "subject": "Aprubahan ang bagong email address ng iyong {site} account",
+    "body": "May humiling na ilipat ang iyong {site} account sa {newEmail}. I-click ang button sa ibaba para aprubahan, pagkatapos ay kumpirmahin mula sa bagong address. Mag-e-expire ang link sa loob ng 24 oras. Kung hindi ikaw ito, huwag i-click at palitan ang iyong password.",
+    "cta": "Aprubahan ang pagbabago"
+  },
   "emailChanged": {
     "subject": "Napalitan ang email address ng iyong {site} account",
     "body": "Ibang email address na ang ginagamit ng iyong {site} account, at na-sign out ang lahat ng iba pang device. Kung ikaw ang gumawa nito, wala ka nang kailangang gawin. Kung hindi ikaw, makipag-ugnayan agad sa {site}.",
     "cta": "Mag-sign in"
+  },
+  "usernameChanged": {
+    "subject": "Binago ang iyong username sa {site}",
+    "body": "Dumadaan na sa Osthelia ang pag sign in, at kailangang may hindi bababa sa 3 karakter ang username. Ang username mong {previousUsername} ay {username} na ngayon. Maaari mo itong baguhin sa mga setting ng account mo.",
+    "cta": "Mag sign in"
   }
 }

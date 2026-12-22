@@ -24,9 +24,19 @@
     "body": "Clique no botão abaixo para usar este endereço na sua conta do {site}. Seu endereço de e-mail só muda depois que você confirmar. Este link expira em 24 horas. Se não foi você que pediu, pode ignorar este e-mail.",
     "cta": "Confirmar novo e-mail"
   },
+  "confirmEmailChange": {
+    "subject": "Aprove o novo endereço de email da sua conta {site}",
+    "body": "Foi pedido que a sua conta {site} passe para {newEmail}. Clique no botão para aprovar e depois confirme a partir do novo endereço. Este link expira em 24 horas. Se não foi você, não clique e altere a sua palavra-passe.",
+    "cta": "Aprovar a alteração"
+  },
   "emailChanged": {
     "subject": "O endereço de e-mail da sua conta do {site} foi alterado",
     "body": "Sua conta do {site} agora usa outro endereço de e-mail, e todos os outros dispositivos foram desconectados. Se foi você que fez a alteração, não precisa fazer nada. Se não foi, entre em contato com o {site} imediatamente.",
     "cta": "Entrar"
+  },
+  "usernameChanged": {
+    "subject": "O seu nome de utilizador em {site} foi alterado",
+    "body": "O início de sessão passa agora pela Osthelia, onde os nomes de utilizador precisam de pelo menos 3 caracteres. O seu nome {previousUsername} passa a ser {username}. Pode alterá-lo nas definições da conta.",
+    "cta": "Iniciar sessão"
   }
 }

@@ -1,4 +1,5 @@
-import { busy, call, currentUser, oauthQuery, show } from "./api.js";
+import { t } from "./i18n.js";
+import { busy, call, currentUser, hasHashFlag, oauthQuery, show } from "./api.js";
 import { signInWithPasskey } from "./passkey.js";
 import { finishSignIn, showSignedIn } from "./session.js";
 
@@ -8,12 +9,12 @@ const $ = (id) => document.getElementById(id);
 const steps = { password: $("password-step"), code: $("code-step"), done: $("done-step") };
 
 const messages = {
-  wrongLogin: "Wrong email or password.",
-  tooMany: "Too many attempts. Please wait a few minutes and try again.",
-  unknown: "Something went wrong. Please try again.",
-  invalidCode: "That code isn't valid. Please try again.",
-  email: "Please enter your email address.",
-  password: "Please enter a password.",
+  wrongLogin: t("wrongLogin"),
+  tooMany: t("tooMany"),
+  unknown: t("genericError"),
+  invalidCode: t("invalidCode"),
+  email: t("emailMissing"),
+  password: t("passwordMissing"),
 };
 
 const knownCodes = {
@@ -90,7 +91,7 @@ $("toggle-password").addEventListener("click", (event) => {
   $("eye").hidden = visible;
   $("eye-off").hidden = !visible;
   event.currentTarget.setAttribute("aria-pressed", String(visible));
-  event.currentTarget.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+  event.currentTarget.setAttribute("aria-label", visible ? t("hidePassword") : t("showPassword"));
 });
 
 let recoveryCode = false;
@@ -106,27 +107,39 @@ $("switch-code").addEventListener("click", () => {
   recoveryCode = !recoveryCode;
   clearErrors();
   $("code").value = "";
-  $("code-description").textContent = recoveryCode ? "Enter one of your recovery codes." : "Enter the 6-digit code from your authenticator app.";
-  $("code-label").textContent = recoveryCode ? "Recovery code" : "Code";
+  $("code-description").textContent = recoveryCode ? t("recoveryDescription") : t("codeDescription");
+  $("code-label").textContent = recoveryCode ? t("recoveryCode") : t("code");
   $("code").inputMode = recoveryCode ? "text" : "numeric";
   $("code").autocomplete = recoveryCode ? "off" : "one-time-code";
   if (recoveryCode) $("code").removeAttribute("maxlength");
   else $("code").maxLength = 6;
-  $("switch-code").textContent = recoveryCode ? "Use your authenticator app instead" : "Use a recovery code instead";
+  $("switch-code").textContent = recoveryCode ? t("useApp") : t("useRecovery");
   $("code").focus();
 });
 
 $("passkey").addEventListener("click", () => submit($("passkey"), "password", signInWithPasskey));
 
+// Providers come back to this page, which then has to know that the visitor was going to the dashboard.
+const toDashboard = ["dashboard", "dashboard-reauth", "dashboard-return"].some(hasHashFlag);
+// The authorization request is kept, for the code step of an account with 2FA.
+const loginURL = oauthQuery ? `${location.origin}/login?${oauthQuery}` : "/login";
+const callbackURL = toDashboard ? `${location.origin}/login#dashboard-return` : loginURL;
+
 for (const button of document.querySelectorAll("[data-provider]")) {
   button.addEventListener("click", () => {
     const provider = button.dataset.provider;
-    submit(button, "password", () => call("/sign-in/social", { body: { provider, callbackURL: "/login", ...query } }));
+    submit(button, "password", () => call("/sign-in/social", { body: { provider, callbackURL, ...query } }));
   });
 }
 
-const user = await currentUser();
-if (user) {
+// A social sign-in of an account with 2FA comes back here without a session, to ask for the code.
+const needsCode = hasHashFlag("two-factor");
+const user = needsCode || hasHashFlag("dashboard-reauth") ? null : await currentUser();
+if (needsCode) {
+  showStep("code");
+} else if (user && hasHashFlag("dashboard-return")) {
+  location.assign("/dashboard");
+} else if (user) {
   showStep("done");
   showSignedIn(user, options);
 } else {

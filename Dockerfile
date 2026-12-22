@@ -21,7 +21,6 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 FROM base AS deps
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/package.json
-COPY apps/admin/package.json apps/admin/package.json
 COPY apps/central/package.json apps/central/package.json
 COPY packages/db/package.json packages/db/package.json
 # Workspace layout must exist before `npm ci` so symlinks land correctly.
@@ -37,6 +36,11 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Public origin baked into metadata, sitemap and canonical URLs.
 ARG NEXT_PUBLIC_SITE_URL=https://osthelia.org
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+# Support links, empty = hidden or "coming soon" (see .env.example).
+ARG NEXT_PUBLIC_PAYPAL_URL=
+ARG NEXT_PUBLIC_HELLOASSO_URL=
+ARG NEXT_PUBLIC_BLUESKY_URL=
+ENV NEXT_PUBLIC_PAYPAL_URL=${NEXT_PUBLIC_PAYPAL_URL} NEXT_PUBLIC_HELLOASSO_URL=${NEXT_PUBLIC_HELLOASSO_URL} NEXT_PUBLIC_BLUESKY_URL=${NEXT_PUBLIC_BLUESKY_URL}
 # Optional CDN host for /_next/static. Empty = assets served by the app itself.
 ARG ASSET_PREFIX=
 ENV ASSET_PREFIX=${ASSET_PREFIX}

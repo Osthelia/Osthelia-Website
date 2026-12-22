@@ -6,6 +6,7 @@ import { and, asc, count, eq, gt } from "drizzle-orm";
 import * as z from "zod";
 import type { Db } from "../db/index.ts";
 import { group, oauthClient, passkey, session, user, userGroup } from "../db/schema/index.ts";
+import { queueGroupsChanged } from "../webhooks/queue.ts";
 import { recordActivity } from "./activity.ts";
 import { hasStrongAuth } from "./two-factor.ts";
 
@@ -100,8 +101,13 @@ export function groupsApi(db: Db) {
       }),
       deleteGroup: createAuthEndpoint("/admin/groups/delete", { method: "POST", body: groupInput, use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const admin = ctx.context.session.user.id;
-        const [deleted] = await db.delete(group).where(eq(group.id, ctx.body.group_id)).returning({ id: group.id });
-        if (!deleted) throw noGroup();
+        await db.transaction(async (tx) => {
+          // Before the delete, which takes the memberships with it.
+          const members = await tx.select({ userId: userGroup.userId }).from(userGroup).where(eq(userGroup.groupId, ctx.body.group_id));
+          const [deleted] = await tx.delete(group).where(eq(group.id, ctx.body.group_id)).returning({ id: group.id });
+          if (!deleted) throw noGroup();
+          for (const { userId } of members) await queueGroupsChanged(tx, userId);
+        });
         await recordActivity(db, ctx, "admin.group.deleted", null, admin);
         return ctx.json({ status: true });
       }),
@@ -138,7 +144,10 @@ export function groupsApi(db: Db) {
           .onConflictDoNothing()
           .returning({ userId: userGroup.userId });
         // Adding a member again changes nothing, so it isn't logged again.
-        if (added.length > 0) await recordActivity(db, ctx, "admin.group.member_added", target.id, admin);
+        if (added.length > 0) {
+          await recordActivity(db, ctx, "admin.group.member_added", target.id, admin);
+          await queueGroupsChanged(db, target.id);
+        }
         return ctx.json({ status: true });
       }),
       removeGroupMember: createAuthEndpoint(
@@ -151,7 +160,10 @@ export function groupsApi(db: Db) {
             .delete(userGroup)
             .where(and(eq(userGroup.groupId, ctx.body.group_id), eq(userGroup.userId, ctx.body.user_id)))
             .returning({ userId: userGroup.userId });
-          if (removed.length > 0) await recordActivity(db, ctx, "admin.group.member_removed", ctx.body.user_id, admin);
+          if (removed.length > 0) {
+            await recordActivity(db, ctx, "admin.group.member_removed", ctx.body.user_id, admin);
+            await queueGroupsChanged(db, ctx.body.user_id);
+          }
           return ctx.json({ status: true });
         },
       ),

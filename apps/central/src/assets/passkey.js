@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { call, oauthQuery } from "./api.js";
 
 /**
@@ -6,7 +7,7 @@ import { call, oauthQuery } from "./api.js";
  */
 export async function signInWithPasskey() {
   if (!window.PublicKeyCredential?.parseRequestOptionsFromJSON) {
-    return { error: "This browser can't sign in with a passkey. Use another sign-in method.", code: "PASSKEY_UNSUPPORTED" };
+    return { error: t("passkeyUnsupported"), code: "PASSKEY_UNSUPPORTED" };
   }
   const options = await call("/passkey/generate-authenticate-options", { method: "GET" });
   if (options.error) return options;
@@ -15,9 +16,9 @@ export async function signInWithPasskey() {
   try {
     credential = await navigator.credentials.get({ publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(options.data) });
   } catch {
-    return { error: "The passkey sign-in was cancelled." };
+    return { error: t("passkeyCancelled") };
   }
-  if (!credential) return { error: "The passkey sign-in was cancelled." };
+  if (!credential) return { error: t("passkeyCancelled") };
 
   const { clientExtensionResults: _ignored, ...response } = credential.toJSON();
   return call("/passkey/verify-authentication", { body: { response, ...(oauthQuery && { oauth_query: oauthQuery }) } });

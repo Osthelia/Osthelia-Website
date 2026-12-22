@@ -14,6 +14,24 @@ Each handler gets the event's `data` and the whole event. Its `occurred_at` (ISO
 change happened and stays the same on retries, so a handler can skip a snapshot older than the last one it applied.
 Changes made in the same request can share a millisecond.
 
+## Social sign-in and two-factor authentication
+
+A social sign-in of an account with 2FA signs nobody in: the browser lands on the site's `login` page (from
+`page_urls`, else `/login`) with `#two-factor` in the URL. `useSignIn()` reads it and starts at the `twoFactor` step,
+so that page must use it.
+
+## Email changes and linked accounts
+
+`changeEmail` and `linkSocial` need the `password` or a two-factor `code`, else they answer
+`REAUTHENTICATION_REQUIRED`. Accounts with neither must have signed in within the last 10 minutes, else
+`SESSION_NOT_FRESH`. A confirmed address approves an email change before the new one gets its link.
+
+`setPassword`, for accounts without one, takes a two-factor `code` when they have 2FA, else needs a sign-in from the last
+10 minutes.
+
+Adding a passkey needs the same: pass `password` or `code` to `usePasskeys().add` or
+`usePasskeyResetNotice().addPasskey`. With the plain client, call `account.confirm` before `passkey.addPasskey`.
+
 ## Organizations
 
 `createOstheliaServer()` from `@osthelia/auth/server` changes organizations with the site's service key. Each call

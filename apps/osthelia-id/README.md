@@ -1,7 +1,7 @@
 # Osthelia ID
 
 The login and account API behind Osthelia websites. It is a server of its own, next to the Osthelia website (`../web` in
-this repository). The website contains the login pages (`../central`) and the admin app (`../admin`), and forwards
+this repository). The website contains the dashboard, serves the login pages (`../central`), and forwards
 `/o-id/*` and the OpenID discovery addresses to this server.
 
 It is a workspace of this repository: `npm install` in the root installs everything. Commands below run in this folder and
@@ -31,7 +31,7 @@ npm run db:seed
 npm run dev
 ```
 
-The login pages and the admin app come from the website: set `OSTHELIA_ID_INTERNAL_URL=http://localhost:3003` in
+The login pages and the dashboard come from the website: set `OSTHELIA_ID_INTERNAL_URL=http://localhost:3003` in
 `../web/.env.local`, run `npm run dev` in the root of the repository as well and open `http://localhost:3000/login`.
 
 | Command             | What it does                                                                      |
@@ -68,7 +68,38 @@ PostgreSQL with Drizzle. The tables are in `src/db/schema`, the migrations in `m
 
 In the image, migrate with `node apps/osthelia-id/dist/db/migrate.js`.
 
-To make the first Osthelia admin, run `npm run admin:grant -- <userId>` (in the image: `node apps/osthelia-id/dist/scripts/grant-osthelia-admin.js <userId>`). Later admins are added through the admin API. The admin API only answers on the central host, to admins whose session was signed in with 2FA or a passkey.
+To make the first Osthelia admin, run `npm run admin:grant -- <userId>` (in the image: `node apps/osthelia-id/dist/scripts/grant-osthelia-admin.js <userId>`). Later admins are added through the admin API. Both refuse an account without 2FA or a passkey. The admin API only answers on the central host, to admins whose session was signed in with 2FA or a passkey.
+
+## Account protection
+
+- A social sign-in of an account with 2FA creates no session: it goes to the login page with `#two-factor`, which asks
+  for the code. Trusted devices skip it, as after a password.
+- `/change-email` and `/link-social` take the `password` or a two-factor `code`. Accounts with neither need a sign-in
+  from the last 10 minutes. A confirmed address approves an email change before the new one gets its link.
+- `/set-password`, for accounts without a password, takes a two-factor `code` when they have 2FA, else a sign-in from
+  the last 10 minutes. The email must be confirmed.
+- Adding a passkey takes the same, sent to `/account/confirm` first. It holds for 5 minutes, for that session only.
+- OAuth tokens, `offline_access` included, end with the sessions: password reset or change, signing out everywhere,
+  revoked sessions, email change and admin revocation.
+- Password sign-in is blocked for 15 minutes after 10 failures from one client, or 100 on one account.
+  Locks are always temporary: refused attempts don't extend them.
+
+## Importing GC-Stats accounts
+
+`npm run import:gcs` copies the accounts and organizations of GC-Stats, with the same IDs, and turns its global roles into
+groups (`gc-stats:<role>`). It reads the GC-Stats database
+without writing to it, and needs `GCS_DATABASE_URL` and `GCS_AUTH_SECRET` (its `AUTH_SECRET`) next to the usual
+`DATABASE_URL`, `BETTER_AUTH_SECRET` and `CENTRAL_URL`. The site `gc-stats` must exist.
+
+| Command                                    | What it does                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| `npm run import:gcs`                       | Dry run: prints the report, writes nothing                               |
+| `npm run import:gcs -- --apply`            | Imports, unless the report lists a problem                               |
+| `npm run import:gcs -- --apply --notify`   | Imports, then emails the accounts whose username changed (needs Resend) |
+
+In the image, run `node apps/osthelia-id/dist/scripts/import-gc-stats.js`. Running it again skips what was already
+imported, including accounts and organizations deleted since, and `--notify` emails each account only once. It needs `--apply`. Passkeys and sessions are not copied,
+and of the provider tokens only Discord's, so the server membership check works without a new sign-in.
 
 To change the schema:
 
@@ -85,7 +116,7 @@ Environment variables, listed in `.env.example`.
 | `INTERNAL_PORT`                              | `3003`            | Private listener for site servers, including their /o-id rewrites                                                               |
 | `DATABASE_URL`                               | none              | PostgreSQL connection string                                                                                                    |
 | `BETTER_AUTH_SECRET`                         | none              | Secret for signing cookies and tokens, at least 32 random characters                                                            |
-| `CENTRAL_URL`                                | none              | The central host, such as `https://osthelia.org`: website, login, `/admin` and OIDC issuer. Its protocol is used for every host |
+| `CENTRAL_URL`                                | none              | The central host, such as `https://osthelia.org`: website, login, `/dashboard` and OIDC issuer. Its protocol is used for every host |
 | `PASSKEY_RP_ID`                              | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it                         |
 | `TRUSTED_PROXIES`                            | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress                      |
 | `CRON_SECRET`                                | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                                        |
@@ -146,6 +177,16 @@ on internal calls. Key and scope changes take effect on the next request.
   They return the organization with its members, send the member webhooks and write the
   member's account activity. An organization always keeps an owner: removing or demoting
   its last owner answers `ORGANIZATION_OWNERSHIP_REQUIRED`.
+
+- `GET /internal/users/:id/discord?guild_id=` requires `discord:read`. It answers `{ discord_id, guild_member }`, to know
+  who can get a Discord direct message. `guild_member` is null when it can't be told, for instance for a Discord account
+  linked without the `guilds` scope. Tokens never leave this server, and the messages are sent by Osthelia Hub.
+- `GET /internal/users/:id/discord/guilds` requires `discord:read`. It answers `{ discord_id, guilds }` with the servers and
+  the user's permissions in each, cached for a minute. Both Discord routes answer `USER_NOT_FOUND` for users who never
+  used the site.
+
+- `GET /internal/users/:id/groups` requires `groups:read`. It answers `{ groups }` with the user's groups whose slug starts
+  with the site's slug and `:`. Sites with the scope get the `user.groups_changed` webhook.
 
 ## Proxies
 

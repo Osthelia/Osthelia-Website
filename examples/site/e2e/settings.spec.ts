@@ -41,17 +41,19 @@ test("a username is saved and is taken for other accounts", async ({ page }) => 
   await expect(profile.getByLabel("Username")).toHaveValue(username);
 });
 
-test("the email change asks for a confirmation sent to the new address, and tells the old one", async ({ page }) => {
+test("the email change is approved from the old address, confirmed from the new one, and announced", async ({ page }) => {
   const email = uniqueEmail("old");
   await registerAndVerify(page, { email });
   const next = uniqueEmail("new");
   const section = page.getByRole("region", { name: "Email" });
   await section.getByLabel("New email").fill(next);
+  await section.getByLabel("Password to change the email").fill(password);
   await section.getByRole("button", { name: "Change email" }).click();
-  await expect(section.getByText("Check your new address")).toBeVisible();
+  await expect(section.getByText("Check your inbox")).toBeVisible();
   await page.reload();
   await expect(page.getByTestId("profile-email")).toHaveText(email);
 
+  await page.goto((await waitForEmail(email, "Approve the new")).link);
   const { link } = await waitForEmail(next, "Confirm your new");
   await page.goto(link);
   await expect(page.getByTestId("signed-in")).toHaveText(`Signed in as ${next}`);

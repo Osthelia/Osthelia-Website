@@ -1,3 +1,4 @@
+import { requireDashboardAccess } from "@/lib/dashboard/access";
 import { CircleAlert } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CdnManager } from "@/components/dashboard/cdn-manager";
@@ -7,6 +8,7 @@ import { isCdnConfigured, listObjects } from "@/lib/cdn/storage";
 import { reportError } from "@/lib/monitoring/report-error";
 
 export default async function DashboardCdnPage() {
+  await requireDashboardAccess();
   const t = await getTranslations("dashboard.cdn");
   let problem: "notConfigured" | "unreachable" | null = isCdnConfigured() ? null : "notConfigured";
   let objects: Map<string, string> | null = null;

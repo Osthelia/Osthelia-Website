@@ -24,9 +24,19 @@
     "body": "Bu adresi {site} hesabında kullanmak için aşağıdaki düğmeye tıkla. E-posta adresin ancak onayladığında değişir. Bu bağlantı 24 saat içinde sona erer. Bunu sen istemediysen bu e-postayı yok sayabilirsin.",
     "cta": "Yeni e-postayı onayla"
   },
+  "confirmEmailChange": {
+    "subject": "{site} hesabınızın yeni e-posta adresini onaylayın",
+    "body": "{site} hesabınızın {newEmail} adresine taşınması istendi. Onaylamak için aşağıdaki düğmeye tıklayın, ardından yeni adresten doğrulayın. Bu bağlantının süresi 24 saat içinde dolar. Bunu siz istemediyseniz tıklamayın ve parolanızı değiştirin.",
+    "cta": "Değişikliği onayla"
+  },
   "emailChanged": {
     "subject": "{site} hesabının e-posta adresi değiştirildi",
     "body": "{site} hesabın artık farklı bir e-posta adresi kullanıyor ve diğer tüm cihazlarda oturum kapatıldı. Bu değişikliği sen yaptıysan bir şey yapmana gerek yok. Sen yapmadıysan hemen {site} ile iletişime geç.",
+    "cta": "Giriş yap"
+  },
+  "usernameChanged": {
+    "subject": "{site} kullanıcı adın değiştirildi",
+    "body": "Giriş artık Osthelia üzerinden yapılıyor ve kullanıcı adları en az 3 karakter olmalı. {previousUsername} olan kullanıcı adın artık {username}. Hesap ayarlarından değiştirebilirsin.",
     "cta": "Giriş yap"
   }
 }

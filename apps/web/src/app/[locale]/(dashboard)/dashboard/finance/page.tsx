@@ -1,3 +1,4 @@
+import { requireDashboardAccess } from "@/lib/dashboard/access";
 import { Contact } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FinanceManager } from "@/components/dashboard/finance-manager";
@@ -7,6 +8,7 @@ import { PageTitle } from "@/components/dashboard/page-title";
 import { listFinanceEntries, listParties } from "@/db/queries";
 
 export default async function DashboardFinancePage() {
+  await requireDashboardAccess();
   const t = await getTranslations("dashboard.finance");
   const [entries, parties] = await Promise.all([listFinanceEntries(), listParties()]);
   return (

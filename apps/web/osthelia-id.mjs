@@ -1,4 +1,4 @@
-// The login pages and the admin app of Osthelia ID (apps/central, apps/admin) are built into public/ as static files and
+// The login pages of Osthelia ID (apps/central) are built into public/ as static files and
 // served here under a strict policy. Their API, /o-id, is a server of its own: src/proxy.ts forwards to it.
 
 /** Own scripts and styles only, nothing inline, no framing, requests to this origin only. */
@@ -14,7 +14,7 @@ export const pagesPolicy = [
 ].join("; ");
 
 // Keep in step with the matcher in src/proxy.ts, which has to be a literal.
-export const pages = ["admin", "login", "consent", "passkey", "error"];
+export const pages = ["login", "consent", "passkey", "error"];
 
 const pageHeaders = [
   { key: "Content-Security-Policy", value: pagesPolicy },

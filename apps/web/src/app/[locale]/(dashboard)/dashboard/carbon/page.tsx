@@ -1,3 +1,4 @@
+import { requireDashboardAccess } from "@/lib/dashboard/access";
 import { getTranslations } from "next-intl/server";
 import { CarbonManager } from "@/components/dashboard/carbon-manager";
 import { PageTitle } from "@/components/dashboard/page-title";
@@ -6,6 +7,7 @@ import { COLLECTORS } from "@/lib/carbon/collect";
 import { buildReport, invoicedUsage } from "@/lib/carbon/report";
 
 export default async function DashboardCarbonPage() {
+  await requireDashboardAccess();
   const t = await getTranslations("dashboard.carbon");
   const [actions, usage, factors, states, invoices, milestones] = await Promise.all([
     listCarbonActions(),

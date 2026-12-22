@@ -42,10 +42,10 @@ export function pickLocale(request: { localeHeader?: string | null; acceptLangua
 }
 
 /** The texts in the chosen language, or in English when there are none for it, and the language they are in. */
-function textFor(kind: EmailKind, locale: string, siteName: string, organizationName = "") {
+function textFor(kind: EmailKind, locale: string, siteName: string, extra: Record<string, string> = {}) {
   const language = [locale, locale.split("-")[0]!].find((candidate) => candidate in messages) ?? fallbackLocale;
   const text = messages[language]![kind];
-  const values = { site: siteName, organization: organizationName };
+  const values = { site: siteName, ...extra };
   return { language, text: { subject: fill(text.subject, values), body: fill(text.body, values), cta: fill(text.cta, values) } };
 }
 
@@ -64,7 +64,7 @@ export function createSiteEmails({ sites, centralHost, sendEmail }: { sites: Sit
   const centralSite = sites.find((site) => site.slug === centralSiteSlug);
   if (centralSite) byHost.set(centralHost, centralSite);
 
-  async function send(kind: EmailKind, page: string, to: Recipient, request: Request | undefined, token?: string, organizationName?: string) {
+  async function send(kind: EmailKind, page: string, to: Recipient, request: Request | undefined, token?: string, values?: Record<string, string>) {
     // Server-side calls without a request act for the central host.
     const host = request ? requestHost(request) : centralHost;
     const site = byHost.get(host);
@@ -76,7 +76,7 @@ export function createSiteEmails({ sites, centralHost, sendEmail }: { sites: Sit
       site.defaultLocale,
     );
     const link = pageLink(site, page, locale, token);
-    const { language, text } = textFor(kind, locale, site.name, organizationName);
+    const { language, text } = textFor(kind, locale, site.name, values);
     const email = renderEmail(site.name, site.emailBranding, text, link, language);
     await sendEmail({ from: `${site.name} <${site.emailFrom}>`, to: to.email, ...email });
   }
@@ -86,12 +86,18 @@ export function createSiteEmails({ sites, centralHost, sendEmail }: { sites: Sit
     resetPassword: (to: Recipient, token: string, request?: Request) => send("resetPassword", "resetPassword", to, request, token),
     /** The link carries the invitation's ID as `token`. */
     invitation: (to: Recipient, invitationId: string, organizationName: string, request?: Request) =>
-      send("invitation", "organizationInvitation", to, request, invitationId, organizationName),
+      send("invitation", "organizationInvitation", to, request, invitationId, { organization: organizationName }),
     /** Sent instead of a confirmation when someone registers with an email that already has an account. */
     existingAccount: (to: Recipient, request?: Request) => send("existingAccount", "login", to, request),
     /** The confirmation link for a new address, sent to that address. It opens the site's verification page. */
     changeEmail: (to: Recipient, token: string, request?: Request) => send("changeEmail", "verifyEmail", to, request, token),
+    /** Asks the current address to approve a change before the new address gets its link. */
+    confirmEmailChange: (to: Recipient, newEmail: string, token: string, request?: Request) =>
+      send("confirmEmailChange", "verifyEmail", to, request, token, { newEmail }),
     /** Tells the old address that the account's address was changed. */
     emailChanged: (to: Recipient, request?: Request) => send("emailChanged", "login", to, request),
+    /** Tells an imported account that its username had to change. */
+    usernameChanged: (to: Recipient, previousUsername: string, username: string, request?: Request) =>
+      send("usernameChanged", "login", to, request, undefined, { previousUsername, username }),
   };
 }

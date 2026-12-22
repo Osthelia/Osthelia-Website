@@ -2,11 +2,12 @@ import { base32 } from "@better-auth/utils/base32";
 import { createOTP } from "@better-auth/utils/otp";
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthMiddleware, getAuthoritativeSessionFromCtx } from "better-auth/api";
+import { ErrorCode } from "@osthelia/id-contract";
 import { constantTimeEqual, generateRandomString, symmetricDecrypt } from "better-auth/crypto";
 import { TWO_FACTOR_ERROR_CODES } from "better-auth/plugins";
 import { and, eq, isNull, lt, or } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
-import { passkey, twoFactor, user } from "../db/schema/index.ts";
+import { ostheliaAdmin, passkey, twoFactor, user, userGroup } from "../db/schema/index.ts";
 
 type HookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
 
@@ -45,6 +46,12 @@ export async function hasStrongAuth(db: Db, userId: string, authMethod: string |
   if (authMethod === "passkey") return (await db.$count(passkey, eq(passkey.userId, userId))) > 0;
   const [found] = await db.select({ enabled: user.twoFactorEnabled }).from(user).where(eq(user.id, userId));
   return found?.enabled === true;
+}
+
+/** Whether the account has 2FA or a passkey at all, which admins and group members need before they get their rights. */
+export async function hasEnrolledFactor(db: Pick<Db, "select" | "$count">, userId: string) {
+  const [found] = await db.select({ enabled: user.twoFactorEnabled }).from(user).where(eq(user.id, userId));
+  return found?.enabled === true || (await db.$count(passkey, eq(passkey.userId, userId))) > 0;
 }
 
 /** The user a TOTP code is checked for, found the way the two-factor plugin finds it: the session, else the sign-in challenge. */
@@ -103,12 +110,44 @@ async function claimTotpStep(db: Db, ctx: HookContext) {
   if ((await claimTotpCode(db, ctx, userId, code)) === "used") throw APIError.from("UNAUTHORIZED", TWO_FACTOR_ERROR_CODES.INVALID_CODE);
 }
 
-/** Our additions to the two-factor plugin: TOTP replay protection and forgiving backup code input. */
+// Every route that adds, reveals or removes a sign-in factor.
+const factorPaths = new Set([
+  "/passkey/generate-register-options",
+  "/passkey/verify-registration",
+  "/passkey/delete-passkey",
+  "/two-factor/enable",
+  "/two-factor/disable",
+  "/two-factor/get-totp-uri",
+  "/two-factor/generate-backup-codes",
+]);
+
+/**
+ * Admins and group members who already have a factor must have signed in with it to change their factors. Otherwise a
+ * password alone would be enough to add a passkey and gain their rights.
+ */
+async function requireStrongFactorChange(db: Db, ctx: HookContext) {
+  const current = await getAuthoritativeSessionFromCtx(ctx);
+  if (!current) return;
+  const userId = current.user.id;
+  const privileged = (await db.$count(ostheliaAdmin, eq(ostheliaAdmin.userId, userId))) > 0 || (await db.$count(userGroup, eq(userGroup.userId, userId))) > 0;
+  if (!privileged) return;
+  if ((await hasEnrolledFactor(db, userId)) && !(await hasStrongAuth(db, userId, current.session.authMethod as string | null | undefined))) {
+    throw new APIError("FORBIDDEN", { code: ErrorCode.TWO_FACTOR_REQUIRED, message: "Sign in with two-factor authentication or a passkey" });
+  }
+}
+
+/** Our additions to the two-factor plugin: protected factor changes, TOTP replay protection and forgiving backup code input. */
 export const twoFactorGuards = (db: Db) =>
   ({
     id: "osthelia-two-factor",
     hooks: {
       before: [
+        {
+          matcher: (ctx) => factorPaths.has(ctx.path ?? ""),
+          handler: createAuthMiddleware(async (ctx) => {
+            await requireStrongFactorChange(db, ctx);
+          }),
+        },
         {
           matcher: (ctx) => ctx.path === "/two-factor/verify-totp",
           handler: createAuthMiddleware(async (ctx) => {

@@ -1,9 +1,18 @@
 import { type AccountSession, ErrorCode, type PictureChoice, type Profile, type SocialProvider } from "@osthelia/id-contract";
 import type { BetterAuthPlugin, GenericEndpointContext } from "better-auth";
-import { APIError, createAuthEndpoint, freshSessionMiddleware, sensitiveSessionMiddleware } from "better-auth/api";
+import {
+  APIError,
+  createAuthEndpoint,
+  createAuthMiddleware,
+  freshSessionMiddleware,
+  getAuthoritativeSessionFromCtx,
+  sensitiveSessionMiddleware,
+} from "better-auth/api";
+import { BASE_ERROR_CODES } from "better-auth";
 import { deleteSessionCookie } from "better-auth/cookies";
 import { and, eq, gt, inArray, like, or } from "drizzle-orm";
 import * as z from "zod";
+import { revokeOAuthTokens } from "../auth/oauth-tokens.ts";
 import { claimTotpCode } from "../auth/two-factor.ts";
 import { usernameProblem, usernameProblems, usernameTaken } from "../auth/username.ts";
 import { type Db, isUniqueViolation, type Transaction } from "../db/index.ts";
@@ -176,10 +185,13 @@ async function exportAccount(db: Db, id: string, passkeyRpId: string) {
 
 /** Ends the user's sessions, or only the one with this ID, and tells the user's sites. */
 export async function revokeSessions(tx: Transaction, userId: string, id?: string) {
+  // Before the delete, which unlinks the tokens from their session.
+  if (id !== undefined) await revokeOAuthTokens(tx, { sessionId: id });
   const rows = await tx
     .delete(session)
     .where(and(eq(session.userId, userId), id === undefined ? undefined : eq(session.id, id)))
     .returning({ id: session.id });
+  if (id === undefined) await revokeOAuthTokens(tx, { userId });
   if (rows.length) await queueUserEvent(tx, { type: "sessions.revoked", data: { user_id: userId } });
   return rows;
 }
@@ -196,39 +208,54 @@ export async function deleteUser(tx: Transaction, id: string) {
   await tx.delete(user).where(eq(user.id, id));
 }
 
-type SessionContext = GenericEndpointContext & {
-  context: { session: { user: { id: string }; session: { createdAt: Date } } };
-};
+type CurrentSession = { user: { id: string }; session: { createdAt: Date } };
 
 const reauthentication = z.strictObject({ password: z.string().min(1).max(1024).optional(), code: z.string().min(1).max(64).optional() });
+const newPasswordInput = z.strictObject({ newPassword: z.string(), code: z.string().min(1).max(64).optional() });
 /** How recently an account without a password or 2FA must have signed in to export or delete it. */
 export const recentSignInMs = 10 * 60 * 1000;
 
-/**
- * Export and deletion need more than a session, which script on any site page could use. Accounts with a password
- * or 2FA confirm with the password or a current authenticator code; the others must have signed in very recently.
- */
-async function reauthenticate(db: Db, ctx: SessionContext, { password, code }: z.infer<typeof reauthentication>) {
-  const { user: current, session: own } = ctx.context.session;
+/** Built-in routes that add a way into the account, so they are confirmed like export and deletion. */
+const confirmedPaths = new Set(["/change-email", "/link-social"]);
+
+// A passkey is a way into the account too. Its routes take no password, so it is confirmed just before.
+const passkeyPaths = new Set(["/passkey/generate-register-options", "/passkey/verify-registration"]);
+const confirmationMs = 5 * 60 * 1000;
+const confirmationOf = (sessionId: string) => `confirmed-${sessionId}`;
+
+/** The password hash and 2FA state, which decide how the user can confirm an action. */
+async function confirmationMethods(db: Db, userId: string) {
   const [credential] = await db
     .select({ hash: account.password })
     .from(account)
-    .where(and(eq(account.userId, current.id), eq(account.providerId, "credential")));
-  const hash = credential?.hash ?? undefined;
-  const [{ twoFactorEnabled } = { twoFactorEnabled: false }] = await db
-    .select({ twoFactorEnabled: user.twoFactorEnabled })
-    .from(user)
-    .where(eq(user.id, current.id));
+    .where(and(eq(account.userId, userId), eq(account.providerId, "credential")));
+  const [found] = await db.select({ enabled: user.twoFactorEnabled }).from(user).where(eq(user.id, userId));
+  return { hash: credential?.hash ?? undefined, twoFactorEnabled: found?.enabled === true };
+}
 
-  if (!hash && !twoFactorEnabled) {
-    if (Date.now() - new Date(own.createdAt).getTime() >= recentSignInMs) {
-      throw new APIError("FORBIDDEN", { code: ErrorCode.SESSION_NOT_FRESH, message: "Sign in again to continue" });
-    }
-    return;
+/** For accounts with neither a password nor 2FA. */
+function requireRecentSignIn(own: CurrentSession["session"]) {
+  if (Date.now() - new Date(own.createdAt).getTime() >= recentSignInMs) {
+    throw new APIError("FORBIDDEN", { code: ErrorCode.SESSION_NOT_FRESH, message: "Sign in again to continue" });
   }
-  if (password === undefined && code === undefined) {
-    throw new APIError("FORBIDDEN", { code: ErrorCode.REAUTHENTICATION_REQUIRED, message: "Confirm with your password or a two-factor code" });
-  }
+}
+
+const confirmationRequired = () =>
+  new APIError("FORBIDDEN", { code: ErrorCode.REAUTHENTICATION_REQUIRED, message: "Confirm with your password or a two-factor code" });
+
+/**
+ * These actions need more than a session, which script on any site page could use. Accounts with a password
+ * or 2FA confirm with the password or a current authenticator code; the others must have signed in very recently.
+ */
+async function reauthenticate(
+  db: Db,
+  ctx: Pick<GenericEndpointContext, "context">,
+  { user: current, session: own }: CurrentSession,
+  { password, code }: z.infer<typeof reauthentication>,
+) {
+  const { hash, twoFactorEnabled } = await confirmationMethods(db, current.id);
+  if (!hash && !twoFactorEnabled) return requireRecentSignIn(own);
+  if (password === undefined && code === undefined) throw confirmationRequired();
   if (password !== undefined && !(hash && (await ctx.context.password.verify({ hash, password })))) {
     throw new APIError("BAD_REQUEST", { code: ErrorCode.INVALID_PASSWORD, message: "Invalid password" });
   }
@@ -241,7 +268,33 @@ export function accountApi(db: Db, passkeyRpId: string) {
   return {
     id: "osthelia-account",
     // Each request can try a password or code.
-    rateLimit: [{ pathMatcher: (path) => path === "/account/export" || path === "/account/delete", window: 10, max: 3 }],
+    rateLimit: [{ pathMatcher: (path) => ["/account/export", "/account/delete", "/account/confirm", "/set-password"].includes(path), window: 10, max: 3 }],
+    hooks: {
+      before: [
+        {
+          matcher: (ctx) => confirmedPaths.has(ctx.path ?? ""),
+          handler: createAuthMiddleware(async (ctx) => {
+            const current = await getAuthoritativeSessionFromCtx(ctx);
+            // Without a session the route refuses on its own.
+            if (!current) return;
+            const input = reauthentication.safeParse({ password: ctx.body?.password, code: ctx.body?.code });
+            if (!input.success) throw badInput(input.error);
+            await reauthenticate(db, ctx, current, input.data);
+          }),
+        },
+        {
+          matcher: (ctx) => passkeyPaths.has(ctx.path ?? ""),
+          handler: createAuthMiddleware(async (ctx) => {
+            const current = await getAuthoritativeSessionFromCtx(ctx);
+            if (!current) return;
+            const { hash, twoFactorEnabled } = await confirmationMethods(db, current.user.id);
+            if (!hash && !twoFactorEnabled) return requireRecentSignIn(current.session);
+            const confirmed = await ctx.context.internalAdapter.findVerificationValue(confirmationOf(current.session.id));
+            if (!confirmed || confirmed.expiresAt <= new Date()) throw confirmationRequired();
+          }),
+        },
+      ],
+    },
     endpoints: {
       readProfile: createAuthEndpoint("/profile", { method: "GET", use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const [profile] = await readProfiles(db, [ctx.context.session.user.id]);
@@ -295,11 +348,41 @@ export function accountApi(db: Db, passkeyRpId: string) {
           return ctx.json({ success: true });
         },
       ),
+      // Better Auth only offers this to the server. Accounts that have no password confirm with a code or a recent sign-in.
+      setAccountPassword: createAuthEndpoint("/set-password", { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] }, async (ctx) => {
+        const input = newPasswordInput.safeParse(ctx.body);
+        if (!input.success) throw badInput(input.error);
+        const { newPassword, code } = input.data;
+        const { minPasswordLength, maxPasswordLength } = ctx.context.password.config;
+        if (newPassword.length < minPasswordLength) throw APIError.from("BAD_REQUEST", BASE_ERROR_CODES.PASSWORD_TOO_SHORT);
+        if (newPassword.length > maxPasswordLength) throw APIError.from("BAD_REQUEST", BASE_ERROR_CODES.PASSWORD_TOO_LONG);
+        const userId = ctx.context.session.user.id;
+        const credential = await ctx.context.internalAdapter.findCredentialAccount(userId);
+        if (credential?.password) throw APIError.from("BAD_REQUEST", BASE_ERROR_CODES.PASSWORD_ALREADY_SET);
+        await reauthenticate(db, ctx, ctx.context.session, { code });
+        const hash = await ctx.context.password.hash(newPassword);
+        if (credential) await ctx.context.internalAdapter.updateAccount(credential.id, { password: hash });
+        else await ctx.context.internalAdapter.linkAccount({ userId, providerId: "credential", accountId: userId, password: hash });
+        return ctx.json({ status: true });
+      }),
+      /** Allows adding a passkey with this session for a few minutes. */
+      confirmAccount: createAuthEndpoint("/account/confirm", { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] }, async (ctx) => {
+        const input = reauthentication.safeParse(ctx.body ?? {});
+        if (!input.success) throw badInput(input.error);
+        const current = ctx.context.session;
+        await reauthenticate(db, ctx, current, input.data);
+        await ctx.context.internalAdapter.createVerificationValue({
+          identifier: confirmationOf(current.session.id),
+          value: current.user.id,
+          expiresAt: new Date(Date.now() + confirmationMs),
+        });
+        return ctx.json({ success: true });
+      }),
       // GET is enough for accounts without a password or 2FA; the others send their password or code with POST.
       exportAccount: createAuthEndpoint("/account/export", { method: ["GET", "POST"], body: z.unknown(), use: [freshSessionMiddleware] }, async (ctx) => {
         const input = reauthentication.safeParse(ctx.body ?? {});
         if (!input.success) throw badInput(input.error);
-        await reauthenticate(db, ctx, input.data);
+        await reauthenticate(db, ctx, ctx.context.session, input.data);
         ctx.setHeader("cache-control", noStore["cache-control"]);
         ctx.setHeader("content-disposition", 'attachment; filename="osthelia-account.json"');
         return ctx.json(await exportAccount(db, ctx.context.session.user.id, passkeyRpId));
@@ -307,7 +390,7 @@ export function accountApi(db: Db, passkeyRpId: string) {
       deleteAccount: createAuthEndpoint("/account/delete", { method: "POST", body: z.unknown(), use: [freshSessionMiddleware] }, async (ctx) => {
         const input = reauthentication.extend({ confirm: z.literal(true) }).safeParse(ctx.body);
         if (!input.success) throw badInput(input.error);
-        await reauthenticate(db, ctx, input.data);
+        await reauthenticate(db, ctx, ctx.context.session, input.data);
         const id = ctx.context.session.user.id;
         await db.transaction((tx) => deleteUser(tx, id));
         deleteSessionCookie(ctx);

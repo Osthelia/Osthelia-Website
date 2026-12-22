@@ -5,8 +5,7 @@ node_modules/
 dist/
 build/
 .next/
-# Built from apps/admin and apps/central
-apps/web/public/admin/
+# Built from apps/central
 apps/web/public/assets/
 apps/web/public/login/
 apps/web/public/consent/

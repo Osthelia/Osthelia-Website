@@ -24,9 +24,19 @@
     "body": "Klicken Sie auf die Schaltfläche unten, um diese Adresse für Ihr {site}-Konto zu verwenden. Ihre E-Mail-Adresse ändert sich erst, wenn Sie sie bestätigen. Dieser Link läuft in 24 Stunden ab. Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.",
     "cta": "Neue E-Mail bestätigen"
   },
+  "confirmEmailChange": {
+    "subject": "Bestätige die neue E-Mail-Adresse deines {site}-Kontos",
+    "body": "Es wurde beantragt, dein {site}-Konto auf {newEmail} umzustellen. Klicke auf die Schaltfläche, um die Änderung zu genehmigen, und bestätige sie dann über die neue Adresse. Dieser Link läuft in 24 Stunden ab. Falls du das nicht warst, klicke nicht darauf und ändere dein Passwort.",
+    "cta": "Änderung genehmigen"
+  },
   "emailChanged": {
     "subject": "Die E-Mail-Adresse Ihres {site}-Kontos wurde geändert",
     "body": "Ihr {site}-Konto verwendet jetzt eine andere E-Mail-Adresse, und alle anderen Geräte wurden abgemeldet. Wenn Sie die Änderung vorgenommen haben, müssen Sie nichts tun. Wenn nicht, wenden Sie sich sofort an {site}.",
+    "cta": "Anmelden"
+  },
+  "usernameChanged": {
+    "subject": "Dein Benutzername bei {site} wurde geändert",
+    "body": "Die Anmeldung läuft jetzt über Osthelia, und Benutzernamen brauchen mindestens 3 Zeichen. Dein Benutzername {previousUsername} heißt jetzt {username}. Du kannst ihn in deinen Kontoeinstellungen ändern.",
     "cta": "Anmelden"
   }
 }

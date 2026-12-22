@@ -18,17 +18,23 @@ import {
 import { checkImage, toLogoSizes, toWebp } from "@/lib/cdn/images";
 import { fetchOk, listSource, type SourceItem } from "@/lib/cdn/sources";
 import { deleteObject, isCdnConfigured, listObjects, putWebp } from "@/lib/cdn/storage";
-import { isDashboardEnabled } from "@/lib/dashboard/access";
+import { getDashboardWriteAccess } from "@/lib/dashboard/access";
 import { str, type FieldErrors } from "@/lib/dashboard/validation";
 import { reportError } from "@/lib/monitoring/report-error";
 
 type Failure = Extract<ActionResult, { ok: false }>;
 
 const DISABLED: Failure = { ok: false, reason: "disabled" };
+const STALE: Failure = { ok: false, reason: "stale" };
 const FAILED: Failure = { ok: false, reason: "failed" };
 const NOT_FOUND: Failure = { ok: false, reason: "notFound" };
 
-const isOpen = () => isDashboardEnabled() && isCdnConfigured();
+/** Why the CDN can't be changed right now, or null when it can. */
+async function refusal(): Promise<Failure | null> {
+  const access = await getDashboardWriteAccess();
+  if (access === "stale") return STALE;
+  return access === "allowed" && isCdnConfigured() ? null : DISABLED;
+}
 
 const invalid = (errors: FieldErrors): Failure => ({ ok: false, reason: "failed", errors });
 
@@ -52,7 +58,8 @@ const hasName = (objects: Map<string, string>, category: Category, name: string)
  * Without "replace" the name must be new. "target" is the exact name of a listed element being edited.
  */
 export async function saveAsset(formData: FormData): Promise<ActionResult> {
-  if (!isOpen()) return DISABLED;
+  const refused = await refusal();
+  if (refused) return refused;
   const category = getCategory(formData.get("category"));
   if (!category) return NOT_FOUND;
   const rawName = str(formData.get("name"));
@@ -89,7 +96,8 @@ export async function saveAsset(formData: FormData): Promise<ActionResult> {
 }
 
 export async function removeAsset(categoryId: string, name: string): Promise<ActionResult> {
-  if (!isOpen()) return DISABLED;
+  const refused = await refusal();
+  if (refused) return refused;
   const category = getCategory(categoryId);
   if (!category || typeof name !== "string" || !name) return NOT_FOUND;
   try {
@@ -124,7 +132,8 @@ export type SyncPlan = { ok: true; items: { name: string; label: string; missing
 
 /** Compares the game API with the CDN. */
 export async function planSync(categoryId: string): Promise<SyncPlan> {
-  if (!isOpen()) return DISABLED;
+  const refused = await refusal();
+  if (refused) return refused;
   const category = getCategory(categoryId);
   if (!category?.synced) return NOT_FOUND;
   try {
@@ -142,7 +151,8 @@ export async function planSync(categoryId: string): Promise<SyncPlan> {
  * With `force` the files already on the CDN are replaced. The page is refreshed by the caller at the end.
  */
 export async function syncAsset(categoryId: string, name: string, force: boolean): Promise<ActionResult> {
-  if (!isOpen()) return DISABLED;
+  const refused = await refusal();
+  if (refused) return refused;
   const category = getCategory(categoryId);
   if (!category?.synced) return NOT_FOUND;
   try {
@@ -165,7 +175,8 @@ export async function syncAsset(categoryId: string, name: string, force: boolean
 
 /** Converts a logo to every size. The form data holds "owner", "variant" and "file". */
 export async function saveLogo(formData: FormData): Promise<ActionResult> {
-  if (!isOpen()) return DISABLED;
+  const refused = await refusal();
+  if (refused) return refused;
   const input = { owner: str(formData.get("owner")), variant: str(formData.get("variant")), file: asFile(formData.get("file")) };
   const errors: FieldErrors = validateLogo(input);
   if (Object.keys(errors).length > 0 || !input.file) return invalid(errors);

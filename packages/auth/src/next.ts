@@ -1,5 +1,5 @@
 export interface OstheliaOptions {
-  /** Osthelia ID's in-cluster URL, for example `http://osthelia-id:3000`. */
+  /** Osthelia ID's in-cluster URL, for example `http://osthelia-id:3003`. */
   internalUrl: string | undefined;
 }
 

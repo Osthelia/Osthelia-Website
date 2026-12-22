@@ -1,3 +1,5 @@
+import { t } from "./i18n.js";
+
 // The part of the URL after `?`. For a sign-in that began at an app it carries the signed authorization request,
 // which every sign-in call sends back as `oauth_query` so the server can resume that request.
 export const oauthQuery = location.search.slice(1);
@@ -13,11 +15,14 @@ export async function call(path, { method = "POST", body } = {}) {
     });
     const data = await response.json().catch(() => null);
     if (response.ok) return { data };
-    return { error: data?.message ?? data?.error_description ?? "Something went wrong. Try again.", code: data?.code };
+    return { error: data?.message ?? data?.error_description ?? t("genericError"), code: data?.code };
   } catch {
-    return { error: "Could not reach Osthelia ID. Check your connection and try again." };
+    return { error: t("networkError") };
   }
 }
+
+/** Whether the hash of the URL carries `flag`. Several flags are joined with `&`. */
+export const hasHashFlag = (flag) => location.hash.slice(1).split("&").includes(flag);
 
 /** The signed-in user, or null. */
 export async function currentUser() {

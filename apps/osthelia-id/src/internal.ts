@@ -5,6 +5,8 @@ import { Hono, type MiddlewareHandler } from "hono";
 import { getCookie } from "hono/cookie";
 import type { Auth } from "./auth/auth.ts";
 import type { Db } from "./db/index.ts";
+import { discordRoutes } from "./discord/internal.ts";
+import { groupSlugs } from "./auth/groups.ts";
 import * as z from "zod";
 import { accountActivity, site, user, userSite } from "./db/schema/index.ts";
 import { organizationApi } from "./organizations/internal.ts";
@@ -71,6 +73,20 @@ export function internalApi(db: Db, auth: Auth) {
     };
 
   api.post("/profiles", scoped("profiles:read"), bulkProfileLookup(db));
+  const discord = discordRoutes(db, auth);
+  api.get("/users/:id/discord", scoped("discord:read"), discord.membership);
+  api.get("/users/:id/discord/guilds", scoped("discord:read"), discord.guilds);
+  // A site only learns the groups named after it: "<slug>:...".
+  api.get("/users/:id/groups", scoped("groups:read"), async (c) => {
+    const id = userId.safeParse(c.req.param("id"));
+    const [caller] = await db
+      .select({ slug: site.slug })
+      .from(site)
+      .where(eq(site.serviceKeyHash, c.get("keyHash")));
+    if (!caller) return c.json(invalidKey, 401);
+    const groups = id.success ? await groupSlugs(db, id.data) : [];
+    return c.json({ groups: groups.filter((slug) => slug.startsWith(`${caller.slug}:`)) });
+  });
   api.route("/organizations", organizationApi(db, auth, scoped));
 
   // "Sign out everywhere" from a site's own admin panel. A site may only do this for users who have used it.

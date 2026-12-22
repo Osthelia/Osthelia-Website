@@ -4,8 +4,8 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/ui/page-head";
 import { getLiveNewsBySlug, getNewsBySlug } from "@/db/queries";
-import { isDashboardEnabled } from "@/lib/dashboard/access";
 import { Link } from "@/i18n/navigation";
+import { hasDashboardAccess } from "@/lib/dashboard/access";
 import { reportError } from "@/lib/monitoring/report-error";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -13,12 +13,12 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 // Articles are edited in the dashboard, so the page is rendered on each request.
 export const dynamic = "force-dynamic";
 
-/** A live article, or an unpublished one (draft, scheduled) when the dashboard is open to the visitor. */
+/** A live article, or an unpublished one (draft, scheduled) when the visitor has access to the dashboard. */
 async function loadArticle(slug: string) {
   try {
     const live = await getLiveNewsBySlug(slug);
     if (live) return { article: live, preview: false };
-    const article = isDashboardEnabled() ? await getNewsBySlug(slug) : null;
+    const article = (await hasDashboardAccess()) ? await getNewsBySlug(slug) : null;
     return article ? { article, preview: true } : null;
   } catch (error) {
     reportError("[news] could not load the article", error);

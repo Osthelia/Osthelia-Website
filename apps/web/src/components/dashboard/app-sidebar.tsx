@@ -1,6 +1,22 @@
 "use client";
 
-import { ArrowUpRight, Briefcase, HandCoins, Handshake, Images, LayoutDashboard, Leaf, Newspaper, type LucideIcon } from "lucide-react";
+import {
+  Activity,
+  ArrowUpRight,
+  Briefcase,
+  Globe,
+  HandCoins,
+  Handshake,
+  Images,
+  KeyRound,
+  LayoutDashboard,
+  Leaf,
+  Newspaper,
+  ShieldCheck,
+  UserRound,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
@@ -28,10 +44,24 @@ const ITEMS: { href: string; key: "overview" | "sponsors" | "news" | "positions"
   { href: "/dashboard/carbon", key: "carbon", icon: Leaf },
 ];
 
+const IDENTITY_ITEMS: { href: string; key: "accounts" | "admins" | "groups" | "sites" | "clients" | "activity"; icon: LucideIcon }[] = [
+  { href: "/dashboard/accounts", key: "accounts", icon: UserRound },
+  { href: "/dashboard/admins", key: "admins", icon: ShieldCheck },
+  { href: "/dashboard/groups", key: "groups", icon: UsersRound },
+  { href: "/dashboard/sites", key: "sites", icon: Globe },
+  { href: "/dashboard/clients", key: "clients", icon: KeyRound },
+  { href: "/dashboard/activity", key: "activity", icon: Activity },
+];
+
 export function AppSidebar() {
   const t = useTranslations("dashboard.nav");
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
+  const identity = useTranslations("dashboard.identity");
+  const groups = [
+    { label: t("manage"), items: ITEMS.map((item) => ({ ...item, title: t(item.key) })) },
+    { label: identity("navTitle"), items: IDENTITY_ITEMS.map((item) => ({ ...item, title: identity(`nav.${item.key}`) })) },
+  ];
 
   return (
     <Sidebar collapsible="icon" variant="floating">
@@ -52,27 +82,29 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarCollapsibleGroup label={t("manage")}>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {ITEMS.map(({ href, key, icon: Icon }) => {
-                const active = href === "/dashboard" ? pathname === href : pathname.startsWith(href);
-                return (
-                  <SidebarMenuItem key={href}>
-                    <SidebarMenuButton asChild isActive={active} tooltip={t(key)}>
-                      <Link href={href} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)}>
-                        <SidebarMenuIcon>
-                          <Icon />
-                        </SidebarMenuIcon>
-                        <span>{t(key)}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarCollapsibleGroup>
+        {groups.map(({ label, items }) => (
+          <SidebarCollapsibleGroup key={label} label={label}>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {items.map(({ href, title, icon: Icon }) => {
+                  const active = href === "/dashboard" ? pathname === href : pathname.startsWith(href);
+                  return (
+                    <SidebarMenuItem key={href}>
+                      <SidebarMenuButton asChild isActive={active} tooltip={title}>
+                        <Link href={href} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)}>
+                          <SidebarMenuIcon>
+                            <Icon />
+                          </SidebarMenuIcon>
+                          <span>{title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarCollapsibleGroup>
+        ))}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>

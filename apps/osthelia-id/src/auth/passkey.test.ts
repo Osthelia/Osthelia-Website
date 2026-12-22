@@ -1,10 +1,10 @@
 import { createHash, generateKeyPairSync, type KeyObject, randomBytes, randomUUID, sign } from "node:crypto";
-import { makeSignature } from "better-auth/crypto";
+import { hashPassword, makeSignature } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../app.ts";
 import type { Db } from "../db/index.ts";
-import { accountActivity, passkey as passkeyTable, session as sessionTable, site, user as userTable } from "../db/schema/index.ts";
+import { account, accountActivity, passkey as passkeyTable, session as sessionTable, site, user as userTable } from "../db/schema/index.ts";
 import { createTestDatabase } from "../db/test-database.ts";
 import { type AuthConfig, loadSites } from "./auth.ts";
 
@@ -326,6 +326,42 @@ describe("unconfirmed email", () => {
     const verified = await browser.request<{ code: string }>("/passkey/verify-registration", { response, name: "Laptop" });
     expect(verified).toMatchObject({ status: 403, data: { code: "EMAIL_NOT_VERIFIED" } });
     expect(await db.select().from(passkeyTable).where(eq(passkeyTable.userId, user.id))).toEqual([]);
+  });
+});
+
+describe("adding a passkey", () => {
+  const password = "correct-horse-battery";
+
+  it("needs the password of an account that has one, not only a session", async () => {
+    const { user, browser } = await signedIn(gcStats);
+    await db
+      .insert(account)
+      .values({ id: randomUUID(), userId: user.id, providerId: "credential", accountId: user.id, password: await hashPassword(password) });
+    const options = () => browser.request<{ code?: string }>("/passkey/generate-register-options");
+
+    expect(await options()).toMatchObject({ status: 403, data: { code: "REAUTHENTICATION_REQUIRED" } });
+    expect(await browser.request("/account/confirm", { password: "wrong-password" })).toMatchObject({ status: 400, data: { code: "INVALID_PASSWORD" } });
+    expect(await options()).toMatchObject({ status: 403 });
+
+    expect((await browser.request("/account/confirm", { password })).status).toBe(200);
+    expect((await register(browser)).verified.status).toBe(200);
+
+    // The confirmation belongs to one session.
+    const ctx = await instance.auth.$context;
+    const other = await ctx.internalAdapter.createSession(user.id, false, { siteId: config.sites.find((entry) => entry.host === gcStats)!.id });
+    const stolen = new Browser(gcStats);
+    stolen.cookies.set(sessionCookie, encodeURIComponent(`${other.token}.${await makeSignature(other.token, secret)}`));
+    expect((await stolen.request("/passkey/generate-register-options")).status).toBe(403);
+  });
+
+  it("needs a recent sign-in from an account with neither a password nor 2FA", async () => {
+    const { user, browser } = await signedIn(gcStats);
+    await db
+      .update(sessionTable)
+      .set({ createdAt: new Date(Date.now() - 11 * 60_000) })
+      .where(eq(sessionTable.userId, user.id));
+
+    expect(await browser.request("/passkey/generate-register-options")).toMatchObject({ status: 403, data: { code: "SESSION_NOT_FRESH" } });
   });
 });
 

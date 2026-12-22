@@ -17,11 +17,12 @@ import {
   twoFactor,
   user,
   userSite,
+  verification,
   webhookDelivery,
 } from "../db/schema/index.ts";
 import type { Email } from "../email/send.ts";
 import { createTestDatabase } from "../db/test-database.ts";
-import { adminFreshAgeMs } from "./admin-api.ts";
+import { ADMIN_FRESH_AGE_MS } from "@osthelia/id-contract";
 import { grantOstheliaAdmin } from "./grant-admin.ts";
 
 const siteHost = "gc-stats.test";
@@ -209,7 +210,7 @@ describe("access", () => {
         .update(session)
         .set({ createdAt: new Date(Date.now() - ms) })
         .where(eq(session.userId, admin.id));
-    await signedInAt(adminFreshAgeMs + 60_000);
+    await signedInAt(ADMIN_FRESH_AGE_MS + 60_000);
     for (const [path, body] of adminRoutes) {
       const response = await request(path, admin.cookie, body);
       if (body) {
@@ -223,7 +224,7 @@ describe("access", () => {
     expect(await db.$count(oauthClient)).toBe(clients);
     expect(await db.$count(accountActivity)).toBe(0);
 
-    await signedInAt(adminFreshAgeMs - 60_000);
+    await signedInAt(ADMIN_FRESH_AGE_MS - 60_000);
     expect((await request("/admin/admins/add", admin.cookie, { user_id: admin.id })).status).toBe(200);
     expect((await request("/oauth2/create-client", admin.cookie, newClient)).status).toBe(201);
   });
@@ -324,8 +325,21 @@ describe("account email", () => {
     expect(sent[0]!.text).toContain("https://osthelia.test/verify-email?token=");
     expect(await db.select().from(webhookDelivery)).toMatchObject([
       { event: "user.updated", payload: { data: { user: { id: target.id, email: email.toLowerCase() } } } },
+      { event: "sessions.revoked", payload: { data: { user_id: target.id } } },
     ]);
     expect(await db.select().from(accountActivity)).toMatchObject([{ type: "admin.user.email_changed", userId: target.id, actorUserId: admin.id }]);
+  });
+
+  it("ends the sessions and voids the reset links sent to the old address", async () => {
+    const admin = await createUser("totp", { admin: true });
+    const target = await createUser("password");
+    await db.insert(verification).values({ id: randomUUID(), identifier: "reset-password:old", value: target.id, expiresAt: new Date(Date.now() + 60_000) });
+
+    const changed = await request("/admin/users/change-email", admin.cookie, { user_id: target.id, email: `${randomUUID()}@example.test` });
+
+    expect(changed.status).toBe(200);
+    expect(await db.$count(session, eq(session.userId, target.id))).toBe(0);
+    expect(await db.$count(verification, eq(verification.identifier, "reset-password:old"))).toBe(0);
   });
 
   it("rejects an email another account uses, a bad email and an unknown user", async () => {
@@ -346,10 +360,36 @@ describe("account email", () => {
   });
 });
 
+describe("sign-in factors", () => {
+  it("needs a strong session before an enrolled admin's factors can change", async () => {
+    const enrolled = await createUser("passkey", { admin: true });
+    const weak = await sessionCookie(enrolled.id, "password");
+
+    for (const [path, body] of [["/passkey/generate-register-options"], ["/passkey/delete-passkey", { id: "x" }]] as const) {
+      const response = await request(path, weak, body);
+      expect(response.status, path).toBe(403);
+      expect(await response.json()).toMatchObject({ code: ErrorCode.TWO_FACTOR_REQUIRED });
+    }
+    expect((await request("/passkey/generate-register-options", enrolled.cookie)).status).toBe(200);
+  });
+
+  it("lets other accounts, and admins without a factor yet, add one", async () => {
+    const member = await createUser("passkey");
+    const admin = await createUser("password", { admin: true });
+
+    expect((await request("/passkey/generate-register-options", await sessionCookie(member.id, "password"))).status).toBe(200);
+    expect((await request("/passkey/generate-register-options", admin.cookie)).status).toBe(200);
+  });
+});
+
 describe("admins", () => {
   it("adds, lists and removes admins, logging each change once", async () => {
     const admin = await createUser("totp", { admin: true });
-    const target = await createUser(null);
+    const target = await createUser("passkey");
+    const unprotected = await createUser(null);
+    expect(await (await request("/admin/admins/add", admin.cookie, { user_id: unprotected.id })).json()).toMatchObject({
+      code: ErrorCode.ADMIN_TWO_FACTOR_REQUIRED,
+    });
 
     expect((await request("/admin/admins/add", admin.cookie, { user_id: target.id })).status).toBe(200);
     expect((await request("/admin/admins/add", admin.cookie, { user_id: target.id })).status).toBe(200);
@@ -367,7 +407,8 @@ describe("admins", () => {
   });
 
   it("grants the first admin from the script once, without an acting user", async () => {
-    const target = await createUser(null);
+    const target = await createUser("totp");
+    await expect(grantOstheliaAdmin(db, (await createUser(null)).id)).rejects.toThrow("needs 2FA or a passkey");
     expect(await grantOstheliaAdmin(db, target.id)).toBe(true);
     expect(await grantOstheliaAdmin(db, target.id)).toBe(false);
     await expect(grantOstheliaAdmin(db, randomUUID())).rejects.toThrow("No user");
@@ -525,5 +566,22 @@ describe("OAuth clients", () => {
       { type: "admin.oauth_client.secret_rotated", actorUserId: second.id, metadata: { client_id: clientId } },
       { type: "admin.oauth_client.deleted", actorUserId: first.id, metadata: { client_id: clientId } },
     ]);
+  });
+
+  it("clears the post-logout redirect URIs and the scopes when they are emptied", async () => {
+    const admin = await createUser("totp", { admin: true });
+    const created = await request("/admin/oauth-clients/create", admin.cookie, {
+      redirect_uris: ["https://client.test/callback"],
+      post_logout_redirect_uris: ["https://client.test/bye"],
+      scope: "openid",
+    });
+    const { client_id: clientId } = (await created.json()) as { client_id: string };
+
+    const update = { client_name: "Cleared", post_logout_redirect_uris: [], scope: "" };
+    const updated = await request("/admin/oauth-clients/update", admin.cookie, { client_id: clientId, update });
+
+    expect(updated.status).toBe(200);
+    const [stored] = await db.select().from(oauthClient).where(eq(oauthClient.clientId, clientId));
+    expect(stored).toMatchObject({ name: "Cleared", postLogoutRedirectUris: null, scopes: null });
   });
 });

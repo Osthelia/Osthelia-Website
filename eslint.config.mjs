@@ -47,8 +47,8 @@ export default defineConfig(
       "react-hooks/exhaustive-deps": "error",
     },
   },
-  // Pages of Osthelia ID, which run in the browser. The admin app is Preact.
-  { files: ["apps/admin/src/**/*.{ts,tsx}", "apps/central/**/*.{js,ts}"], languageOptions: { globals: globals.browser } },
+  // Pages of Osthelia ID, which run in the browser.
+  { files: ["apps/central/**/*.{js,ts}"], languageOptions: { globals: globals.browser } },
   {
     files: ["apps/web/**/*.{ts,tsx}"],
     plugins: { "@next/next": nextPlugin },

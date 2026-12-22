@@ -1,5 +1,5 @@
 import { getFinanceEntry } from "@/db/queries";
-import { isDashboardEnabled } from "@/lib/dashboard/access";
+import { hasDashboardAccess } from "@/lib/dashboard/access";
 import { readReceiptFile } from "@/lib/receipts/storage";
 import { reportError } from "@/lib/monitoring/report-error";
 
@@ -11,7 +11,7 @@ function contentDisposition(name: string): string {
 
 /** Full receipt of an entry, for the dashboard only. Never cached, never public. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  if (!isDashboardEnabled()) return new Response("Not found", { status: 404 });
+  if (!(await hasDashboardAccess())) return new Response("Not found", { status: 404 });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("Not found", { status: 404 });
   try {

@@ -24,9 +24,19 @@
     "body": "Klik tombol di bawah untuk menggunakan alamat ini pada akun {site} Anda. Alamat email Anda baru berubah setelah Anda mengonfirmasinya. Tautan ini kedaluwarsa dalam 24 jam. Jika Anda tidak memintanya, abaikan email ini.",
     "cta": "Konfirmasi email baru"
   },
+  "confirmEmailChange": {
+    "subject": "Setujui alamat email baru untuk akun {site} kamu",
+    "body": "Ada permintaan untuk memindahkan akun {site} kamu ke {newEmail}. Klik tombol di bawah untuk menyetujuinya, lalu konfirmasi dari alamat baru. Tautan ini berlaku 24 jam. Jika bukan kamu, jangan diklik dan ganti kata sandimu.",
+    "cta": "Setujui perubahan"
+  },
   "emailChanged": {
     "subject": "Alamat email akun {site} Anda telah diubah",
     "body": "Akun {site} Anda sekarang menggunakan alamat email lain, dan semua perangkat lain telah dikeluarkan. Jika Anda yang melakukan perubahan ini, Anda tidak perlu melakukan apa pun. Jika bukan, segera hubungi {site}.",
+    "cta": "Masuk"
+  },
+  "usernameChanged": {
+    "subject": "Nama pengguna {site} Anda telah diubah",
+    "body": "Proses masuk kini melalui Osthelia, dan nama pengguna harus minimal 3 karakter. Nama pengguna Anda {previousUsername} sekarang menjadi {username}. Anda dapat mengubahnya di pengaturan akun.",
     "cta": "Masuk"
   }
 }

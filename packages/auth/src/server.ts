@@ -1,5 +1,7 @@
 import {
   type ApiError,
+  type DiscordGuilds,
+  type DiscordMembership,
   ErrorCode,
   type Organization,
   type OrganizationRole,
@@ -19,7 +21,7 @@ import {
 export * from "@osthelia/id-contract";
 
 export interface OstheliaServerOptions {
-  /** Osthelia ID's in-cluster URL, for example `http://osthelia-id.osthelia.svc.cluster.local:3000`. */
+  /** Osthelia ID's in-cluster URL, for example `http://osthelia-id.osthelia.svc.cluster.local:3003`. */
   internalUrl: string;
   /** The service key registered for this site. */
   serviceKey: string;
@@ -59,6 +61,7 @@ const handlerNames = {
   "user.updated": "onUserUpdated",
   "user.deleted": "onUserDeleted",
   "sessions.revoked": "onSessionsRevoked",
+  "user.groups_changed": "onUserGroupsChanged",
   "account.linked": "onAccountLinked",
   "account.unlinked": "onAccountUnlinked",
   "organization.created": "onOrganizationCreated",
@@ -247,6 +250,23 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
       async byIds(ids: readonly string[]): Promise<Profile[]> {
         return (await call<{ users: Profile[] }>("POST", "/profiles", { ids })).users;
       },
+    },
+
+    groups: {
+      /** The user's groups named after this site (`<site slug>:...`). Needs the `groups:read` scope. */
+      ofUser: (userId: string) => call<{ groups: string[] }>("GET", `/users/${encodeURIComponent(userId)}/groups`, undefined),
+    },
+
+    discord: {
+      /** The servers of the user's linked Discord account, with their permissions. Needs the `discord:read` scope. */
+      guilds: (userId: string) => call<DiscordGuilds>("GET", `/users/${encodeURIComponent(userId)}/discord/guilds`, undefined),
+
+      /**
+       * The user's linked Discord account and whether it is in the server `guildId`, to know who can get a direct
+       * message. Needs the `discord:read` scope.
+       */
+      membership: (userId: string, guildId: string) =>
+        call<DiscordMembership>("GET", `/users/${encodeURIComponent(userId)}/discord?guild_id=${encodeURIComponent(guildId)}`, undefined),
     },
 
     organizations: {

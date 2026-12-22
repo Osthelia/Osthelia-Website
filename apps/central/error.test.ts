@@ -16,6 +16,9 @@ async function openErrorPage(search: string) {
   return { card: document.getElementById("error-card")!, message: document.getElementById("error")!.textContent };
 }
 
+// The English texts, whatever the language of the machine.
+Object.defineProperty(navigator, "languages", { configurable: true, value: ["en"] });
+
 describe("central error page", () => {
   it("shows no error without one in the URL", async () => {
     expect((await openErrorPage("")).card.hidden).toBe(true);

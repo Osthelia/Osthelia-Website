@@ -24,9 +24,19 @@
     "body": "Haz clic en el botón de abajo para usar esta dirección en tu cuenta de {site}. Tu dirección de correo solo cambia cuando la confirmes. Este enlace caduca en 24 horas. Si no lo pediste, puedes ignorar este correo.",
     "cta": "Confirmar nuevo correo"
   },
+  "confirmEmailChange": {
+    "subject": "Aprueba la nueva dirección de correo de tu cuenta de {site}",
+    "body": "Se ha solicitado cambiar tu cuenta de {site} a {newEmail}. Haz clic en el botón para aprobarlo y después confirma desde la nueva dirección. Este enlace caduca en 24 horas. Si no has sido tú, no hagas clic y cambia tu contraseña.",
+    "cta": "Aprobar el cambio"
+  },
   "emailChanged": {
     "subject": "Se cambió la dirección de correo de tu cuenta de {site}",
     "body": "Tu cuenta de {site} ahora usa otra dirección de correo, y se cerró la sesión en todos los demás dispositivos. Si hiciste este cambio, no tienes que hacer nada. Si no fuiste tú, contacta con {site} de inmediato.",
+    "cta": "Iniciar sesión"
+  },
+  "usernameChanged": {
+    "subject": "Tu nombre de usuario de {site} ha cambiado",
+    "body": "El inicio de sesión ahora pasa por Osthelia, donde los nombres de usuario necesitan al menos 3 caracteres. Tu nombre de usuario {previousUsername} ahora es {username}. Puedes cambiarlo en los ajustes de tu cuenta.",
     "cta": "Iniciar sesión"
   }
 }

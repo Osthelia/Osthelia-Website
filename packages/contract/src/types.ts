@@ -169,3 +169,27 @@ export interface AdminOAuthClient {
   internal: boolean;
   created_at: string | null;
 }
+
+/** Answer of `GET /internal/users/:id/discord`, for Discord direct messages. */
+export interface DiscordMembership {
+  /** The linked Discord account, or null without one. */
+  discord_id: string | null;
+  /** Whether it is in the server asked about. Null when unknown: the user has to sign in with Discord again. */
+  guild_member: boolean | null;
+}
+
+export interface DiscordGuild {
+  id: string;
+  name: string;
+  icon: string | null;
+  owner: boolean;
+  /** The user's permissions in the server, as Discord's bit set in a string. */
+  permissions: string;
+}
+
+/** Answer of `GET /internal/users/:id/discord/guilds`. */
+export interface DiscordGuilds {
+  discord_id: string | null;
+  /** Null when unknown, or without a linked account. */
+  guilds: DiscordGuild[] | null;
+}

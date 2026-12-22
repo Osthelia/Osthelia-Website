@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { ErrorCode, type Organization, type OrganizationRole, type SocialLink } from "@osthelia/id-contract";
 import { APIError } from "better-auth/api";
 import type { OrganizationOptions } from "better-auth/plugins";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
 import { member, organization } from "../db/schema/index.ts";
 import { queueOrganizationEvent } from "../webhooks/queue.ts";
@@ -93,7 +93,11 @@ type DeletionDb = Pick<Db, "select" | "insert" | "delete">;
  * member of is deleted with the account.
  */
 export async function leaveOrganizations(db: DeletionDb, userId: string) {
-  const memberships = await db.select({ organizationId: member.organizationId, role: member.role }).from(member).where(eq(member.userId, userId));
+  const own = () => db.select({ organizationId: member.organizationId, role: member.role }).from(member).where(eq(member.userId, userId));
+  // Locks the organizations, in a stable order, so that concurrent member changes can't leave one without an owner.
+  const ids = (await own()).map(({ organizationId }) => organizationId);
+  if (ids.length) await db.select({ id: organization.id }).from(organization).where(inArray(organization.id, ids)).orderBy(asc(organization.id)).for("update");
+  const memberships = await own();
   const others = new Map<string, { members: number; owners: number }>();
   for (const { organizationId } of memberships) {
     const rest = await db.select({ role: member.role }).from(member).where(eq(member.organizationId, organizationId));

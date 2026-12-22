@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { makeSignature } from "better-auth/crypto";
+import { hashPassword, makeSignature } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { createApp } from "../app.ts";
 import type { Db } from "../db/index.ts";
-import { account, accountActivity, rateLimit, site as siteTable, user, userSite, webhookDelivery } from "../db/schema/index.ts";
+import { account, accountActivity, rateLimit, session, site as siteTable, user, userSite, webhookDelivery } from "../db/schema/index.ts";
 import { createTestDatabase } from "../db/test-database.ts";
 import type { SocialCredentials } from "./social.ts";
 
@@ -12,6 +12,7 @@ const site = "https://gc-stats.test";
 const siteId = "site-id";
 const central = "https://auth.osthelia.test";
 const secret = "test-only-secret-0123456789abcdef0123456789";
+const localPassword = "correct-horse-battery";
 const credentials = { clientId: "test-client", clientSecret: "test-secret" };
 let db: Db;
 let drop: () => Promise<void>;
@@ -69,9 +70,17 @@ function cookies(response: Response) {
 }
 
 async function start(provider: keyof SocialCredentials, { cookie = "", origin = site }: { cookie?: string; origin?: string } = {}) {
+  // Tests link more often than the rate limit allows.
+  if (cookie) await db.delete(rateLimit);
   const response = await post(
     cookie ? "link-social" : "sign-in/social",
-    { provider, callbackURL: `${origin}/settings`, errorCallbackURL: `${origin}/settings?tab=accounts`, scopes: provider === "discord" ? ["guilds"] : [] },
+    {
+      provider,
+      ...(cookie && { password: localPassword }),
+      callbackURL: `${origin}/settings`,
+      errorCallbackURL: `${origin}/settings?tab=accounts`,
+      scopes: provider === "discord" ? ["guilds"] : [],
+    },
     cookie,
     origin,
   );
@@ -111,7 +120,7 @@ function mockDiscord(id: string, email: string, username = "handle", verified = 
 async function localSession(email: string, username?: string, emailVerified = false) {
   const id = randomUUID();
   await db.insert(user).values({ id, name: "Local user", email, username, emailVerified });
-  await db.insert(account).values({ id: randomUUID(), userId: id, providerId: "credential", accountId: id, password: "unused-test-hash" });
+  await db.insert(account).values({ id: randomUUID(), userId: id, providerId: "credential", accountId: id, password: await hashPassword(localPassword) });
   const ctx = await auth.$context;
   const session = await ctx.internalAdapter.createSession(id, false, { siteId });
   const sig = await makeSignature(session.token, secret);
@@ -125,13 +134,26 @@ async function getSession(cookie: string) {
   return session;
 }
 
-it("requests only Discord identify and email, with callbacks on both hosts", async () => {
+it("keeps the scopes of the latest sign-in and returns to a callback with a hash", async () => {
+  mockDiscord("100001", "scopes@example.test");
+  await callback("discord", await start("discord"));
+  await db.update(account).set({ providerScope: "identify" });
+
+  const callbackURL = `${central}/login#dashboard-return`;
+  const response = await post("sign-in/social", { provider: "discord", callbackURL }, "", central);
+  const { url } = (await response.json()) as { url: string };
+  const redirected = await callback("discord", { url: new URL(url), cookie: cookies(response) });
+  expect(redirected.headers.get("location")).toBe(callbackURL);
+  expect(await db.select({ scope: account.providerScope }).from(account)).toEqual([{ scope: "identify,email" }]);
+});
+
+it("requests only Discord identify, email and guilds, with callbacks on both hosts", async () => {
   mockDiscord("100000", "two-hosts@example.test");
   for (const origin of [site, central]) {
     const flow = await start("discord", { origin });
     const { url } = flow;
     expect(url.origin).toBe("https://discord.com");
-    expect(url.searchParams.get("scope")?.split(" ").sort()).toEqual(["email", "identify"]);
+    expect(url.searchParams.get("scope")?.split(" ").sort()).toEqual(["email", "guilds", "identify"]);
     expect(url.searchParams.get("redirect_uri")).toBe(`${origin}/o-id/callback/discord`);
     expect((await callback("discord", flow)).headers.get("location")).toBe(`${origin}/settings`);
   }
@@ -144,7 +166,8 @@ it.each(["discord", "twitch", "twitter"] as const)("ignores extra %s scopes from
     ["link-social", local.cookie],
   ] as const) {
     const scopeOf = async (scopes?: string[]) => {
-      const response = await post(path, { provider, callbackURL: `${site}/settings`, ...(scopes && { scopes }) }, cookie);
+      await db.delete(rateLimit);
+      const response = await post(path, { provider, password: localPassword, callbackURL: `${site}/settings`, ...(scopes && { scopes }) }, cookie);
       expect(response.status, path).toBe(200);
       return new URL(((await response.json()) as { url: string }).url).searchParams.get("scope");
     };
@@ -190,6 +213,39 @@ it("generates a unique username and returns current linked accounts with the ses
   ]);
 });
 
+it("asks for the password before linking an account", async () => {
+  const local = await localSession("link-password@example.test", undefined, true);
+  const link = (body: object) => post("link-social", { provider: "discord", callbackURL: `${site}/settings`, ...body }, local.cookie);
+
+  expect(await (await link({})).json()).toMatchObject({ code: "REAUTHENTICATION_REQUIRED" });
+  expect(await (await link({ password: "wrong-password" })).json()).toMatchObject({ code: "INVALID_PASSWORD" });
+  expect((await link({ password: localPassword })).status).toBe(200);
+});
+
+it("asks for the second factor after a social sign-in, instead of signing in", async () => {
+  const local = await localSession("social-2fa@example.test", undefined, true);
+  await db.insert(account).values({ id: randomUUID(), userId: local.id, providerId: "discord", accountId: "100020" });
+  await db.update(user).set({ twoFactorEnabled: true }).where(eq(user.id, local.id));
+  await db.delete(session);
+  mockDiscord("100020", "social-2fa@example.test");
+
+  for (const [origin, callbackURL, expected] of [
+    [site, `${site}/settings`, `${site}/login#two-factor`],
+    [central, `${central}/login?client_id=app&sig=abc`, `${central}/login?client_id=app&sig=abc#two-factor`],
+    [central, `${central}/login#dashboard-return`, `${central}/login#dashboard-return&two-factor`],
+  ] as const) {
+    const started = await post("sign-in/social", { provider: "discord", callbackURL }, "", origin);
+    const { url } = (await started.json()) as { url: string };
+    const response = await callback("discord", { url: new URL(url), cookie: cookies(started) });
+
+    expect(response.headers.get("location")).toBe(expected);
+    expect(cookies(response)).toContain("__Host-osthelia.two_factor=");
+    expect(await (await app.request(`${origin}/o-id/get-session`, { headers: { cookie: cookies(response) } })).json()).toBeNull();
+    expect(await db.$count(session, eq(session.userId, local.id))).toBe(0);
+    await db.delete(rateLimit);
+  }
+});
+
 it("requires explicit linking even if Discord verified the password account's email", async () => {
   const email = "password-user@example.test";
   const local = await localSession(email);
@@ -217,7 +273,7 @@ it("requires explicit linking even if Discord verified the password account's em
   expect((await getSession(local.cookie)).user).toMatchObject({ emailVerified: false, linked_accounts: [] });
 
   const flow = await start("discord", { cookie: local.cookie });
-  expect(flow.url.searchParams.get("scope")?.split(" ").sort()).toEqual(["email", "identify"]);
+  expect(flow.url.searchParams.get("scope")?.split(" ").sort()).toEqual(["email", "guilds", "identify"]);
   const linked = await callback("discord", flow);
   expect(linked.headers.get("location")).toBe(`${site}/settings`);
   expect((await getSession(local.cookie)).user).toMatchObject({

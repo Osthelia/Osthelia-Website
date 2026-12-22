@@ -3,10 +3,10 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { LOCALE_HEADER } from "@osthelia/id-contract";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, minimumResponseMs } from "./app.ts";
 import { emailRateLimit, loadSites } from "./auth/auth.ts";
-import { maxFailedSignIns, signInLockMs } from "./auth/sign-in-lockout.ts";
+import { maxFailedSignIns, maxFailedSignInsPerAccount, signInLockMs } from "./auth/sign-in-lockout.ts";
 import type { Db } from "./db/index.ts";
 import {
   account,
@@ -104,7 +104,18 @@ const newUsername = () => `user_${++counter}`;
 
 const register = (host: string, email: string, fields: Record<string, unknown> = {}, headers: Record<string, string> = {}) =>
   send(host, "/sign-up/email", { body: { name: "Ada", email, password, username: newUsername(), ...fields }, headers });
-const signIn = (email: string, withPassword = password) => send(gcStats, "/sign-in/email", { body: { email, password: withPassword } });
+const signIn = (email: string, withPassword = password, headers: Record<string, string> = {}) =>
+  send(gcStats, "/sign-in/email", { body: { email, password: withPassword }, headers });
+
+/** Failed sign-ins from one client, three at a time, each batch past the per-client rate limit. */
+async function failFrom(client: string, times: number, attempt: (headers: Record<string, string>) => Response | Promise<Response>) {
+  const responses: Response[] = [];
+  for (let left = times; left > 0; left -= 3) {
+    vi.setSystemTime(Date.now() + 11_000);
+    responses.push(...(await Promise.all(Array.from({ length: Math.min(left, 3) }, () => attempt({ "x-forwarded-for": client })))));
+  }
+  return responses;
+}
 const sessionCookie = (response: Response) =>
   response.headers
     .getSetCookie()
@@ -268,7 +279,7 @@ describe("confirmation link", () => {
 describe("email change", () => {
   const newSession = async (email: string) => sessionCookie(await signIn(email));
   const changeEmail = (cookie: string, newEmail: string) =>
-    send(gcStats, "/change-email", { body: { newEmail, callbackURL: "/settings" }, headers: { cookie } });
+    send(gcStats, "/change-email", { body: { newEmail, password, callbackURL: "/settings" }, headers: { cookie } });
   const openLink = (email: Email, headers: Record<string, string> = {}) =>
     send(gcStats, `/verify-email?token=${linkIn(email).searchParams.get("token")}`, { method: "GET", headers });
   const sessionIds = async (userId: string) => (await db.select({ id: session.id }).from(session).where(eq(session.userId, userId))).map(({ id }) => id);
@@ -286,11 +297,16 @@ describe("email change", () => {
 
     const requested = await changeEmail(cookie, next);
     expect(requested.status, await requested.clone().text()).toBe(200);
+    // The current address approves first; only then does the new one get its link.
+    const approval = await waitForEmails(email, 2);
+    expect(approval.subject).toBe("Approve the new email address of your GC-Stats account");
+    expect(approval.text).toContain(next);
+    expect(emailsTo(next)).toEqual([]);
+    expect((await openLink(approval, { cookie })).status).toBe(200);
     expect((await userByEmail(email)).id).toBe(id);
     const confirmation = await waitForEmails(next, 1);
     expect(confirmation).toMatchObject({ from: "GC-Stats <no-reply@gc-stats.test>", subject: "Confirm your new GC-Stats email address" });
     expect(pageOf(linkIn(confirmation))).toBe("https://gc-stats.test/en/verify-email");
-    expect(emailsTo(email)).toHaveLength(1);
 
     expect((await openLink(confirmation, { cookie })).status).toBe(200);
     expect(await userByEmail(next)).toMatchObject({ id, emailVerified: true, emailEverVerified: true });
@@ -300,7 +316,7 @@ describe("email change", () => {
     expect(await (await send(gcStats, "/get-session", { method: "GET", headers: { cookie } })).json()).toMatchObject({ user: { email: next } });
     expect(await (await send(gcStats, "/get-session", { method: "GET", headers: { cookie: other } })).json()).toBeNull();
 
-    const notice = await waitForEmails(email, 2);
+    const notice = await waitForEmails(email, 3);
     expect(notice).toMatchObject({ from: "GC-Stats <no-reply@gc-stats.test>", subject: "The email address of your GC-Stats account was changed" });
     expect(linkIn(notice).href).toBe("https://gc-stats.test/en/login");
     expect(await db.select({ type: accountActivity.type }).from(accountActivity).where(eq(accountActivity.userId, id))).toContainEqual({
@@ -311,10 +327,20 @@ describe("email change", () => {
     expect((await signIn(email)).status).toBe(401);
   });
 
+  it("asks for the password or a code before sending anything", async () => {
+    const { email, cookie } = await confirmedAccount();
+    const request = (body: object) => send(gcStats, "/change-email", { body: { newEmail: newEmail(), ...body }, headers: { cookie } });
+
+    expect(await (await request({})).json()).toMatchObject({ code: "REAUTHENTICATION_REQUIRED" });
+    expect(await (await request({ password: "wrong-password" })).json()).toMatchObject({ code: "INVALID_PASSWORD" });
+    expect(emailsTo(email)).toHaveLength(1);
+  });
+
   it("ends every session when the link is opened without one", async () => {
-    const { id, cookie } = await confirmedAccount();
+    const { id, email, cookie } = await confirmedAccount();
     const next = newEmail();
     await changeEmail(cookie, next);
+    await openLink(await waitForEmails(email, 2));
 
     expect((await openLink(await waitForEmails(next, 1))).status).toBe(200);
     expect((await userByEmail(next)).id).toBe(id);
@@ -349,7 +375,7 @@ describe("email change", () => {
   it("is limited to 3 a minute per client, since it emails the address it is given", async () => {
     const { cookie } = await confirmedAccount();
     const client = nextClient();
-    const again = () => send(gcStats, "/change-email", { body: { newEmail: newEmail() }, headers: { cookie, "x-forwarded-for": client } });
+    const again = () => send(gcStats, "/change-email", { body: { newEmail: newEmail(), password }, headers: { cookie, "x-forwarded-for": client } });
 
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
@@ -425,6 +451,23 @@ describe("accounts whose email was never confirmed", () => {
 
   const confirm = (email: string, headers: Record<string, string> = {}) =>
     send(gcStats, `/verify-email?token=${linkIn(emailsTo(email)[0]!).searchParams.get("token")}`, { method: "GET", headers });
+
+  it.each([
+    ["/revoke-sessions", {}],
+    ["/revoke-other-sessions", {}],
+    ["/account/sessions/revoke", { all: true }],
+    ["/change-password", { currentPassword: password, newPassword: "a-new-password", revokeOtherSessions: true }],
+  ])("ends the OAuth tokens with the sessions on %s", async (path, body) => {
+    const email = await registered();
+    await db.update(user).set({ emailVerified: true, emailEverVerified: true }).where(eq(user.email, email));
+    const cookie = sessionCookie(await signIn(email));
+    await signIn(email);
+    const id = await plant(email);
+    await db.update(user).set({ twoFactorEnabled: false }).where(eq(user.id, id));
+
+    expect((await send(gcStats, path, { body, headers: { cookie } })).status).toBe(200);
+    expect(await leftOver(id)).toMatchObject({ refreshTokens: 0, accessTokens: 0 });
+  });
 
   it("lose what was added before, and every session, when the owner confirms the address", async () => {
     const email = await registered();
@@ -508,7 +551,8 @@ describe("accounts whose email was never confirmed", () => {
     await send(gcStats, "/request-password-reset", { body: { email } });
     const token = linkIn(await waitForEmails(email, 1)).searchParams.get("token");
     expect((await send(gcStats, "/reset-password", { body: { token, newPassword: "the-owners-password" } })).status).toBe(200);
-    expect(await leftOver(id)).toMatchObject(planted);
+    // Everything stays, except the OAuth tokens, which a reset always ends.
+    expect(await leftOver(id)).toMatchObject({ ...planted, refreshTokens: 0, accessTokens: 0 });
   });
 });
 
@@ -664,19 +708,34 @@ describe("username sign-in", () => {
   it("shares the lockout with the email sign-in of the same account", async () => {
     const email = await registered();
     const username = await usernameOf(email);
-    await Promise.all(Array.from({ length: maxFailedSignIns / 2 }, () => signIn(email, "wrong-password")));
-    await Promise.all(Array.from({ length: maxFailedSignIns / 2 }, () => signInByName(username, "wrong-password")));
+    const client = nextClient();
+    const from = { "x-forwarded-for": client };
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      await failFrom(client, maxFailedSignIns / 2, (headers) => signIn(email, "wrong-password", headers));
+      await failFrom(client, maxFailedSignIns / 2, (headers) => signInByName(username, "wrong-password", headers));
+      vi.setSystemTime(Date.now() + 11_000);
 
-    for (const locked of [await signInByName(username), await signIn(email)]) {
-      expect(locked.status).toBe(429);
-      expect(await locked.json()).toMatchObject({ code: "RATE_LIMITED" });
+      for (const locked of [await signInByName(username, password, from), await signIn(email, password, from)]) {
+        expect(locked.status).toBe(429);
+        expect(await locked.json()).toMatchObject({ code: "RATE_LIMITED" });
+      }
+    } finally {
+      vi.useRealTimers();
     }
   });
 
   it("locks a username nobody has the same way", async () => {
     const unknown = newUsername();
-    await Promise.all(Array.from({ length: maxFailedSignIns }, () => signInByName(unknown, "wrong-password")));
-    expect((await signInByName(unknown)).status).toBe(429);
+    const client = nextClient();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      await failFrom(client, maxFailedSignIns, (headers) => signInByName(unknown, "wrong-password", headers));
+      vi.setSystemTime(Date.now() + 11_000);
+      expect((await signInByName(unknown, password, { "x-forwarded-for": client })).status).toBe(429);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
@@ -709,15 +768,26 @@ describe("sign-in", () => {
 });
 
 describe("sign-in lockout", () => {
-  const fail = (email: string, times: number) => Promise.all(Array.from({ length: times }, () => signIn(email, "wrong-password")));
-  const at = (ms: number) => vi.useFakeTimers({ toFake: ["Date"], now: ms });
+  let client: string;
+  beforeEach(() => {
+    client = nextClient();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const fail = (email: string, times: number) => failFrom(client, times, (headers) => signIn(email, "wrong-password", headers));
+  /** A sign-in with the right password from the failing client, past its rate limit. */
+  const retry = (email: string) => {
+    vi.setSystemTime(Date.now() + 11_000);
+    return signIn(email, password, { "x-forwarded-for": client });
+  };
 
   it("locks known and unknown addresses alike after 10 failures, ignoring email case", async () => {
     const email = await registered();
     const failures = [...(await fail(email.toUpperCase(), maxFailedSignIns / 2)), ...(await fail(email, maxFailedSignIns / 2))];
 
     expect(failures.map((response) => response.status)).toEqual(Array(maxFailedSignIns).fill(401));
-    const locked = await signIn(email);
+    const locked = await retry(email);
     expect(locked.status).toBe(429);
     const body = await locked.json();
     expect(body).toMatchObject({ code: "RATE_LIMITED" });
@@ -726,36 +796,54 @@ describe("sign-in lockout", () => {
 
     const unknown = newEmail();
     await fail(unknown, maxFailedSignIns);
-    const lockedUnknown = await signIn(unknown);
+    const lockedUnknown = await retry(unknown);
     expect(lockedUnknown.status).toBe(locked.status);
     expect(await lockedUnknown.json()).toEqual(body);
+  });
+
+  it("locks only the client that fails, until the failures of all clients reach the account's limit", async () => {
+    const email = await registered();
+
+    await fail(email, maxFailedSignIns);
+    expect((await retry(email)).status).toBe(429);
+    expect((await signIn(email)).status).toBe(200);
+
+    const spread = () => signIn(email, "wrong-password");
+    await Promise.all(Array.from({ length: maxFailedSignInsPerAccount }, spread));
+    expect((await signIn(email)).status).toBe(429);
+  });
+
+  it("is not extended by the attempts it refuses", async () => {
+    const email = await registered();
+
+    await fail(email, maxFailedSignIns);
+    vi.setSystemTime(Date.now() + signInLockMs - 60_000);
+    expect((await retry(email)).status).toBe(429);
+    vi.setSystemTime(Date.now() + 60_000);
+    expect((await retry(email)).status).toBe(200);
   });
 
   it("starts over after a successful sign-in", async () => {
     const email = await registered();
 
     await fail(email, maxFailedSignIns - 1);
-    expect((await signIn(email)).status).toBe(200);
+    expect((await retry(email)).status).toBe(200);
     await fail(email, maxFailedSignIns - 1);
-    expect((await signIn(email)).status).toBe(200);
+    expect((await retry(email)).status).toBe(200);
   });
 
   it("ends 15 minutes after the last failure, and doesn't add up failures that far apart", async () => {
     const email = await registered();
-    try {
-      at(Date.now());
-      await fail(email, maxFailedSignIns);
-      expect((await signIn(email)).status).toBe(429);
-      at(Date.now() + signInLockMs + 1000);
-      expect((await signIn(email)).status).toBe(200);
 
-      await fail(email, maxFailedSignIns - 1);
-      at(Date.now() + signInLockMs + 1000);
-      await fail(email, 1);
-      expect((await signIn(email)).status).toBe(200);
-    } finally {
-      vi.useRealTimers();
-    }
+    await fail(email, maxFailedSignIns);
+    expect((await retry(email)).status).toBe(429);
+    vi.setSystemTime(Date.now() + signInLockMs + 1000);
+    expect((await retry(email)).status).toBe(200);
+
+    await fail(email, maxFailedSignIns - 1);
+    vi.setSystemTime(Date.now() + signInLockMs + 1000);
+    await fail(email, 1);
+    expect((await retry(email)).status).toBe(200);
   });
 });
 

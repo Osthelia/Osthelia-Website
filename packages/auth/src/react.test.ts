@@ -74,6 +74,7 @@ function mockClient(overrides: Record<string, unknown> = {}) {
       sessions: vi.fn(() => ok([{ id: "s1" }])),
       revokeSessions: fn(),
       export: vi.fn(() => ok({ profile: {} })),
+      confirm: fn(),
       delete: fn(),
     },
     ...overrides,
@@ -98,6 +99,15 @@ describe("hooks", () => {
     expect(client.signIn.email).toHaveBeenCalledWith({ email: "a@example.com", password: "pw" });
     expect(result.current.user).toMatchObject({ id: "u1" });
     expect(result.current.step).toBe("credentials");
+  });
+
+  it("useSignIn starts at the 2FA step after a social sign-in that asks for a code", async () => {
+    const { location } = globalThis as unknown as { location: { hash: string } };
+    location.hash = "#two-factor";
+    const { wrapper } = mockClient();
+    const { result } = renderHook(() => useSignIn(), { wrapper });
+    await waitFor(() => expect(result.current.step).toBe("twoFactor"));
+    location.hash = "";
   });
 
   it("useSignIn moves to the 2FA step and finishes with a code", async () => {
@@ -212,6 +222,19 @@ describe("hooks", () => {
     await act(() => result.current.revoke("s1"));
     expect(client.account.sessions).toHaveBeenCalledOnce();
     expect(result.current.error?.code).toBe("SESSION_NOT_FOUND");
+  });
+
+  it("usePasskeys confirms the password before adding, and stops when it is refused", async () => {
+    const { client, wrapper } = mockClient();
+    const { result } = renderHook(() => usePasskeys(), { wrapper });
+    await act(() => result.current.add({ name: "Laptop", password: "pw" }));
+    expect(client.account.confirm).toHaveBeenCalledWith({ password: "pw" });
+    expect(client.passkey.addPasskey).toHaveBeenCalledWith({ name: "Laptop" });
+
+    vi.mocked(client.account.confirm).mockImplementationOnce(() => fail("INVALID_PASSWORD"));
+    await act(() => result.current.add({ password: "wrong" }));
+    expect(client.passkey.addPasskey).toHaveBeenCalledOnce();
+    expect(result.current.error?.code).toBe("INVALID_PASSWORD");
   });
 
   it("useAccountData exports and deletes with confirmation", async () => {

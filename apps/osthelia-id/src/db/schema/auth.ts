@@ -72,6 +72,7 @@ export const account = pgTable(
       .notNull(),
     providerUsername: text("provider_username"),
     providerImage: text("provider_image"),
+    providerScope: text("provider_scope"),
   },
   (table) => [index("account_userId_idx").on(table.userId), uniqueIndex("account_provider_identity_idx").on(table.providerId, table.accountId)],
 );

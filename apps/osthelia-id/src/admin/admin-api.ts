@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import {
+  ADMIN_FRESH_AGE_MS,
   type AdminOAuthClient,
   type AdminSite,
   type AdminUser,
@@ -21,7 +22,8 @@ import { deleteSessionCookie } from "better-auth/cookies";
 import { and, desc, eq, ilike, ne, or, sql } from "drizzle-orm";
 import * as z from "zod";
 import { recordActivity } from "../auth/activity.ts";
-import { hasStrongAuth } from "../auth/two-factor.ts";
+import { revokeResetLinks } from "../auth/email-change.ts";
+import { hasEnrolledFactor, hasStrongAuth } from "../auth/two-factor.ts";
 import { type Db, isUniqueViolation, type Transaction } from "../db/index.ts";
 import { oauthClient, ostheliaAdmin, site, twoFactor, user } from "../db/schema/index.ts";
 import { isSecureUrl } from "../host.ts";
@@ -51,13 +53,10 @@ async function requireStrongAdmin(db: Db, centralUrl: URL, ctx: HookContext) {
   if ((ctx.request?.method ?? ctx.method) !== "GET") requireFreshAdminSession(current.session.createdAt);
 }
 
-/** How recently an admin must have signed in to change anything. Reads work for the session's whole life. */
-export const adminFreshAgeMs = 60 * 60 * 1000;
-
 /** Refuses a change from a session signed in more than an hour ago: the admin signs in again first. */
 export function requireFreshAdminSession(createdAt: unknown) {
   const signedInAt = createdAt instanceof Date || typeof createdAt === "string" ? new Date(createdAt).getTime() : NaN;
-  if (!(Date.now() - signedInAt < adminFreshAgeMs)) {
+  if (!(Date.now() - signedInAt < ADMIN_FRESH_AGE_MS)) {
     throw new APIError("FORBIDDEN", { code: ErrorCode.SESSION_NOT_FRESH, message: "Sign in again to make changes" });
   }
 }
@@ -234,7 +233,7 @@ const emailTaken = () => new APIError("UNPROCESSABLE_ENTITY", { code: ErrorCode.
 
 const siteInput = z.strictObject({ id: text(128).min(1) });
 
-/** The admin API for the admin app on the central host. Every change is logged with the acting admin. */
+/** The admin API for the dashboard on the central host. Every change is logged with the acting admin. */
 export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
   return {
     id: "osthelia-admin",
@@ -307,8 +306,9 @@ export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
         { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] },
         async (ctx) => {
           const { user_id: id, email } = parse(changeEmailInput, ctx.body);
+          let revoked: { id: string }[];
           try {
-            await db.transaction(async (tx) => {
+            revoked = await db.transaction(async (tx) => {
               await lockUser(tx, id);
               const [other] = await tx
                 .select({ id: user.id })
@@ -318,6 +318,8 @@ export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
               await tx.update(user).set({ email, emailVerified: false, updatedAt: new Date() }).where(eq(user.id, id));
               await queueProfileUpdate(tx, id);
               await recordActivity(tx, ctx, "admin.user.email_changed", id, ctx.context.session.user.id);
+              await revokeResetLinks(tx, id);
+              return revokeSessions(tx, id);
             });
           } catch (error) {
             if (isUniqueViolation(error, "user_email_unique")) throw emailTaken();
@@ -326,6 +328,7 @@ export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
           // The new address is unverified until its owner confirms it, with the usual email.
           const changed = await ctx.context.internalAdapter.findUserById(id);
           if (changed) await sendVerificationEmailFn(ctx, changed);
+          if (revoked.some((row) => row.id === ctx.context.session.session.id)) deleteSessionCookie(ctx);
           return ctx.json({ success: true });
         },
       ),
@@ -344,6 +347,10 @@ export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
         const actor = ctx.context.session.user.id;
         await db.transaction(async (tx) => {
           await lockUser(tx, id);
+          // Without a factor, whoever has the password could set one up and get the rights.
+          if (!(await hasEnrolledFactor(tx, id))) {
+            throw new APIError("BAD_REQUEST", { code: ErrorCode.ADMIN_TWO_FACTOR_REQUIRED, message: "The user needs 2FA or a passkey to become an admin" });
+          }
           const added = await tx.insert(ostheliaAdmin).values({ userId: id, addedBy: actor }).onConflictDoNothing().returning({ id: ostheliaAdmin.userId });
           if (added.length) await recordActivity(tx, ctx, "admin.admin.added", id, actor);
         });
@@ -453,7 +460,24 @@ export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
         { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] },
         async (ctx) => {
           const input = parse(updateClientInput, ctx.body);
-          return ctx.json((await clients.update(input, ctx.headers!)) as Record<string, unknown>);
+          // The plugin rejects empty values, so emptied fields are cleared here, once it has accepted the change.
+          const update = { ...input.update };
+          const cleared: Partial<typeof oauthClient.$inferInsert> = {};
+          if (Array.isArray(update.post_logout_redirect_uris) && update.post_logout_redirect_uris.length === 0) {
+            delete update.post_logout_redirect_uris;
+            cleared.postLogoutRedirectUris = null;
+          }
+          if (update.scope === "") {
+            delete update.scope;
+            cleared.scopes = null;
+          }
+          const updated = (await clients.update({ client_id: input.client_id, update }, ctx.headers!)) as Record<string, unknown>;
+          if (Object.keys(cleared).length) {
+            await db.update(oauthClient).set(cleared).where(eq(oauthClient.clientId, input.client_id));
+            if ("postLogoutRedirectUris" in cleared) delete updated.post_logout_redirect_uris;
+            if ("scopes" in cleared) delete updated.scope;
+          }
+          return ctx.json(updated);
         },
       ),
       adminDeleteClient: createAuthEndpoint(

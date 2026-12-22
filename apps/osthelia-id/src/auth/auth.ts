@@ -25,6 +25,8 @@ import { createPasswordVerify } from "./password.ts";
 import { sessionSiteOf } from "./session-site.ts";
 import { signInLockout } from "./sign-in-lockout.ts";
 import { type SocialCredentials, socialAuth } from "./social.ts";
+import { socialTwoFactor } from "./social-two-factor.ts";
+import { revokeOAuthTokens } from "./oauth-tokens.ts";
 import { authMethodFor, hasStrongAuth, twoFactorGuards } from "./two-factor.ts";
 import { clearNeverVerifiedAccount, isRegistrant, unverifiedEmailGuards } from "./unverified-email.ts";
 import { usernameHooks } from "./username.ts";
@@ -113,6 +115,8 @@ export const emailRateLimit = { window: 60, max: 3 };
 export const invitationRateLimit = { window: 60, max: 10 };
 
 const revocationPaths = new Set(["/revoke-session", "/revoke-sessions", "/revoke-other-sessions", "/change-password", "/reset-password"]);
+// Of those, the ones that sign the user out everywhere.
+const signOutEverywherePaths = new Set(["/revoke-sessions", "/revoke-other-sessions", "/change-password"]);
 
 /** Client and resource management is for Osthelia admins only. */
 const isOstheliaAdmin = (db: Db) => async (userId: string | undefined) => {
@@ -128,6 +132,14 @@ export function createAuth(config: AuthConfig) {
   const emails = createSiteEmails({ sites, centralHost: centralUrl.host, sendEmail });
   const isAdmin = isOstheliaAdmin(db);
   const sessionSite = sessionSiteOf(sites, centralUrl);
+  // The login page on the host of the request.
+  const loginPage = (baseURL: string) => {
+    const { origin, host } = new URL(baseURL);
+    const site = sites.find((candidate) => candidate.host === host);
+    const template = host === centralUrl.host ? undefined : site?.pageUrls.login;
+    const path = template ? new URL(template.replaceAll("{locale}", encodeURIComponent(site!.defaultLocale))).pathname : "/login";
+    return new URL(path, origin);
+  };
   const options = schemaOptions(
     passkeyOptions(config),
     {
@@ -166,6 +178,7 @@ export function createAuth(config: AuthConfig) {
   const auth = betterAuth({
     ...options,
     ...social,
+    hooks: { ...social.hooks, after: socialTwoFactor(loginPage) },
     // `/token` hands every session an issuer-signed JWT, and `/list-sessions` shows the raw tokens of all of the user's
     // sessions. Nothing needs either; the account API lists sessions without their tokens.
     disabledPaths: [...social.disabledPaths, "/token", "/list-sessions"],
@@ -198,6 +211,9 @@ export function createAuth(config: AuthConfig) {
       ...social.databaseHooks,
       session: {
         delete: {
+          before: async (removed, ctx) => {
+            if (ctx && revocationPaths.has(ctx.path)) await revokeOAuthTokens(db, { sessionId: removed.id });
+          },
           after: async (removed, ctx) => {
             if (!ctx || !revocationPaths.has(ctx.path) || removed.expiresAt <= new Date()) return;
             // Bulk revocations call this hook once per session, including concurrent deletes.
@@ -208,6 +224,8 @@ export function createAuth(config: AuthConfig) {
               queuedRevocations.set(operation, queued);
             }
             await queued;
+            // Also the tokens of sessions that had already ended.
+            if (signOutEverywherePaths.has(ctx.path)) await revokeOAuthTokens(db, { userId: removed.userId });
           },
         },
         create: {
@@ -242,6 +260,7 @@ export function createAuth(config: AuthConfig) {
       onExistingUserSignUp: ({ user }, request) => emails.existingAccount(user, request),
       sendResetPassword: ({ user, token }, request) => emails.resetPassword(user, token, request),
       onPasswordReset: async ({ user }, request) => {
+        await revokeOAuthTokens(db, { userId: user.id });
         await recordActivity(db, activityContext(request), "password.changed", user.id, user.id);
         await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: true });
       },
@@ -258,7 +277,14 @@ export function createAuth(config: AuthConfig) {
         emailChangeOf(token) ? emails.changeEmail(user, token, request) : emails.verifyEmail(user, token, request),
     },
     // The link goes to the new address, and the address only changes once it is opened.
-    user: { ...social.user, changeEmail: { enabled: true } },
+    user: {
+      ...social.user,
+      changeEmail: {
+        enabled: true,
+        // A verified address approves the change before the new one gets its link.
+        sendChangeEmailConfirmation: ({ user, newEmail, token }, request) => emails.confirmEmailChange(user, newEmail, token, request),
+      },
+    },
     // Sessions are stored in the database (the default without secondary storage).
     rateLimit: {
       ...options.rateLimit,
@@ -266,7 +292,13 @@ export function createAuth(config: AuthConfig) {
       // Registering an address that has an account emails it, and an email change emails the new address: they get
       // the limit Better Auth gives its own routes that email an address from the request (password reset,
       // verification). Invitations email any address too.
-      customRules: { "/sign-up/email": emailRateLimit, "/change-email": emailRateLimit, "/organization/invite-member": invitationRateLimit },
+      customRules: {
+        "/sign-up/email": emailRateLimit,
+        "/change-email": emailRateLimit,
+        // Each request can try a password or code.
+        "/link-social": { window: 10, max: 3 },
+        "/organization/invite-member": invitationRateLimit,
+      },
     },
     // Errors land on the site's own page (its root, with `error` in the query), not on Better Auth's HTML error page
     // under /o-id. Better Auth does the same in production; this makes every environment behave alike. Unexpected

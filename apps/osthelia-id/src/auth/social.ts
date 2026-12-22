@@ -37,7 +37,8 @@ async function generateUsername(base: string, isTaken: (username: string) => Pro
 // Carry the handle from the provider's raw profile to its account row.
 const providerFields = {
   disableIdTokenSignIn: true,
-  getAccountFields: (_tokens: unknown, profile: { emailVerified: boolean; providerUsername?: unknown; image?: string }) => ({
+  getAccountFields: (tokens: { scopes?: string[] }, profile: { emailVerified: boolean; providerUsername?: unknown; image?: string }) => ({
+    providerScope: tokens.scopes?.join(","),
     providerImage: httpsPicture(profile.image),
     providerUsername: typeof profile.providerUsername === "string" ? profile.providerUsername.trim().slice(0, 100) || undefined : undefined,
   }),
@@ -137,6 +138,8 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
       discord: discord && {
         ...discord,
         ...providerFields,
+        // For the server membership check behind Discord direct messages (discord/internal.ts).
+        scope: ["guilds"],
         mapProfileToUser: ({ username, verified }) => ({ providerUsername: username, emailVerified: verified === true }),
       },
       twitch: twitch && {

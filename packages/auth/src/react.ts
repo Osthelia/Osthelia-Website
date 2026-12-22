@@ -13,6 +13,7 @@ import type {
   Reauthentication,
   Result,
   SessionData,
+  Confirmation,
   SessionUser,
   SignInData,
 } from "./client.ts";
@@ -92,12 +93,18 @@ function useActions(loaded: { reload: () => Promise<unknown> }, call: ReturnType
 
 export type SignInStep = "credentials" | "twoFactor";
 
-/** The login block: password, passkey and social sign-in, and the 2FA step after a password sign-in. */
+/** The login block: password, passkey and social sign-in, and the 2FA step after a password or social sign-in. */
 export function useSignIn() {
   const client = useOstheliaClient();
   const { pending, error, run } = useCall();
   const [step, setStep] = useState<SignInStep>("credentials");
   const [user, setUser] = useState<SessionUser | null>(null);
+  // A social sign-in of an account with 2FA comes back to the login page with this in the hash.
+  useEffect(() => {
+    // Typed here: the package is built without the DOM types.
+    const { location } = globalThis as { location?: { hash: string } };
+    if (location?.hash.slice(1).split("&").includes("two-factor")) setStep("twoFactor");
+  }, []);
 
   const finish = (result: Result<SignInData | { user: SessionUser }>) => {
     if (result.error) return result;
@@ -108,7 +115,7 @@ export function useSignIn() {
   const sign = async (call: () => Promise<Result<SignInData | { user: SessionUser }>>) => finish(await run(call));
 
   return {
-    /** `twoFactor` after a password sign-in for an account with 2FA: ask for a code, then call `verifyTotp` or `verifyBackupCode`. */
+    /** `twoFactor` after a password or social sign-in for an account with 2FA: ask for a code, then call `verifyTotp` or `verifyBackupCode`. */
     step,
     /** Set once the user is signed in. Send them on to where they were going. */
     user,
@@ -233,11 +240,11 @@ export function useCredentials() {
   return {
     pending,
     error,
-    /** The new address is confirmed through a link sent to it. */
-    changeEmail: (input: { newEmail: string; callbackURL?: string }) => run(() => client.changeEmail(input)),
+    /** A confirmed address approves the change first, then the new one is confirmed through a link sent to it. */
+    changeEmail: (input: { newEmail: string; callbackURL?: string } & Confirmation) => run(() => client.changeEmail(input)),
     changePassword: (input: { currentPassword: string; newPassword: string; revokeOtherSessions?: boolean }) => run(() => client.changePassword(input)),
     /** For accounts that have no password yet, such as those created through Discord. */
-    setPassword: (input: { newPassword: string }) => run(() => client.setPassword(input)),
+    setPassword: (input: { newPassword: string; code?: string }) => run(() => client.setPassword(input)),
   };
 }
 
@@ -273,6 +280,17 @@ export function useTwoFactor() {
   };
 }
 
+/** Confirms the password or code when one is given, then asks the browser for the passkey. */
+async function addConfirmedPasskey(client: OstheliaClient, { password, code, ...input }: NewPasskey & Confirmation = {}) {
+  if (password !== undefined || code !== undefined) {
+    const confirmed = await client.account.confirm({ password, code });
+    if (confirmed.error) return confirmed;
+  }
+  return client.passkey.addPasskey(input);
+}
+
+type NewPasskey = { name?: string; authenticatorAttachment?: "platform" | "cross-platform" };
+
 export function usePasskeys() {
   const client = useOstheliaClient();
   const loaded = useLoaded<PasskeyData[]>(() => client.passkey.listUserPasskeys());
@@ -282,8 +300,8 @@ export function usePasskeys() {
     passkeys: loaded.data,
     pending: loaded.pending || call.pending,
     error: call.error ?? loaded.error,
-    /** Asks the browser to create a passkey. */
-    add: (input?: { name?: string; authenticatorAttachment?: "platform" | "cross-platform" }) => act(() => client.passkey.addPasskey(input)),
+    /** Asks the browser to create a passkey. Needs the password or a two-factor code, if the account has one. */
+    add: (input?: NewPasskey & Confirmation) => act(() => addConfirmedPasskey(client, input)),
     rename: (input: { id: string; name: string }) => act(() => client.passkey.updatePasskey(input)),
     remove: (input: { id: string }) => act(() => client.passkey.deletePasskey(input)),
   };
@@ -307,8 +325,8 @@ export function usePasskeyResetNotice({ applies, onDismiss }: { applies: boolean
     error,
     dismiss,
     /** Adds a new passkey and closes the notice. */
-    addPasskey: async (input?: { name?: string }) => {
-      const result = await run(() => client.passkey.addPasskey(input));
+    addPasskey: async (input?: { name?: string } & Confirmation) => {
+      const result = await run(() => addConfirmedPasskey(client, input));
       if (!result.error) dismiss();
       return result;
     },
@@ -325,7 +343,7 @@ export function useLinkedAccounts() {
     pending: loaded.pending || call.pending,
     error: call.error ?? loaded.error,
     /** The browser leaves the page for the provider. */
-    link: (input: { provider: SocialProvider; callbackURL?: string; errorCallbackURL?: string }) => call.run(() => client.linkSocial(input)),
+    link: (input: { provider: SocialProvider; callbackURL?: string; errorCallbackURL?: string } & Confirmation) => call.run(() => client.linkSocial(input)),
     unlink: (input: { providerId: string; accountId?: string }) => act(() => client.unlinkAccount(input)),
   };
 }

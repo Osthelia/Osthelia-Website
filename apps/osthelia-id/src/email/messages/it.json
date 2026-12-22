@@ -24,9 +24,19 @@
     "body": "Clicca sul pulsante qui sotto per usare questo indirizzo per il tuo account {site}. Il tuo indirizzo email cambia solo dopo la conferma. Questo link scade tra 24 ore. Se non l'hai richiesto tu, puoi ignorare questa email.",
     "cta": "Conferma nuova email"
   },
+  "confirmEmailChange": {
+    "subject": "Approva il nuovo indirizzo email del tuo account {site}",
+    "body": "È stato richiesto di spostare il tuo account {site} su {newEmail}. Clicca sul pulsante per approvare, poi conferma dal nuovo indirizzo. Questo link scade tra 24 ore. Se non sei stato tu, non cliccare e cambia la password.",
+    "cta": "Approva la modifica"
+  },
   "emailChanged": {
     "subject": "L'indirizzo email del tuo account {site} è stato cambiato",
     "body": "Il tuo account {site} ora usa un altro indirizzo email, ed è stata effettuata la disconnessione da tutti gli altri dispositivi. Se hai fatto tu questa modifica, non devi fare nulla. Altrimenti, contatta subito {site}.",
+    "cta": "Accedi"
+  },
+  "usernameChanged": {
+    "subject": "Il tuo nome utente su {site} è cambiato",
+    "body": "L'accesso ora passa da Osthelia, dove i nomi utente richiedono almeno 3 caratteri. Il tuo nome utente {previousUsername} ora è {username}. Puoi cambiarlo nelle impostazioni del tuo account.",
     "cta": "Accedi"
   }
 }

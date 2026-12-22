@@ -17,7 +17,8 @@
     "db:migrate": "node --env-file-if-exists=.env src/db/migrate.ts",
     "db:reset": "node --env-file-if-exists=.env src/db/reset.ts",
     "db:seed": "node --env-file-if-exists=.env src/db/seed.ts",
-    "admin:grant": "node --env-file-if-exists=.env src/scripts/grant-osthelia-admin.ts"
+    "admin:grant": "node --env-file-if-exists=.env src/scripts/grant-osthelia-admin.ts",
+    "import:gcs": "node --conditions=@osthelia/source --env-file-if-exists=.env src/scripts/import-gc-stats.ts"
   },
   "dependencies": {
     "@better-auth/oauth-provider": "1.7.30",

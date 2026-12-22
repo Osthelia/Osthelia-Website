@@ -81,6 +81,8 @@ export const schemaOptions = (passkeyOptions?: PasskeyOptions, issuer?: IssuerOp
       additionalFields: {
         providerUsername: { type: "string", required: false },
         providerImage: { type: "string", required: false, returned: false },
+        // The scopes of the latest sign-in: Better Auth only updates `scope` when an account is linked.
+        providerScope: { type: "string", required: false, returned: false },
       },
     },
     rateLimit: { storage: "database" },
