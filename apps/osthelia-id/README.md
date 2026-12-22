@@ -54,7 +54,7 @@ Only `packages/auth` is published, with Changesets. Everything else stays privat
 2. To release, run `npx --yes @changesets/cli@3.2.0 version`, review the version and changelog, and commit them.
 3. Run `npm run release` (builds the package, then publishes it to npm).
 
-CI builds the package, runs `npm publish --dry-run` and `npm run check:pack --workspace=packages/auth`, which packs it and checks that the contract's code and types are inside and that nothing imports the contract package or Better Auth.
+CI builds the package, runs `npm pack --dry-run` and `npm run check:pack --workspace=packages/auth`, which packs it and checks that the contract's code and types are inside and that nothing imports the contract package or Better Auth.
 
 ## Database
 

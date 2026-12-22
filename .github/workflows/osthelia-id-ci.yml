@@ -43,7 +43,7 @@ jobs:
         run: npm run build --workspace=packages/contract --workspace=packages/auth --workspace=apps/osthelia-id
 
       - name: Package dry run
-        run: npm publish --dry-run --workspace=packages/auth
+        run: npm pack --dry-run --workspace=packages/auth
 
       - name: Check the packed tarball
         run: npm run check:pack --workspace=packages/auth
