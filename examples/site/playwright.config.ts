@@ -20,7 +20,7 @@ export default defineConfig({
   // (for example from another commit).
   webServer: [
     {
-      command: "node ../../scripts/e2e-server.ts",
+      command: "node scripts/e2e-server.ts",
       url: `http://127.0.0.1:${serverPort}/health`,
       reuseExistingServer: true,
       timeout: 120_000,

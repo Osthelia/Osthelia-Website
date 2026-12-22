@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const packageDir = join(import.meta.dirname, "../packages/auth");
+const packageDir = join(import.meta.dirname, "..");
 const work = mkdtempSync(join(tmpdir(), "auth-pack-"));
 
 try {

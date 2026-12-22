@@ -1,41 +1,44 @@
 {
-  "name": "osthelia-id",
+  "name": "@osthelia/id-server",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "packages/*",
-    "apps/*",
-    "examples/*"
-  ],
   "engines": {
     "node": ">=26"
   },
   "scripts": {
-    "dev": "npm run dev --workspace=apps/server",
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "changeset": "npx --yes @changesets/cli@3.2.0",
-    "release": "npm run build --workspace=packages/auth && npx --yes @changesets/cli@3.2.0 publish",
+    "dev": "node --conditions=@osthelia/source --watch --env-file-if-exists=.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --max-old-space-size=96 --env-file-if-exists=.env dist/index.js",
+    "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "lint": "eslint . --fix && prettier . --write --ignore-path .gitignore --ignore-path .prettierignore",
-    "lint:check": "eslint . --max-warnings=0 && prettier . --check --ignore-path .gitignore --ignore-path .prettierignore",
-    "db:migrate": "npm run db:migrate --workspace=apps/server",
-    "db:reset": "npm run db:reset --workspace=apps/server",
-    "db:seed": "npm run db:seed --workspace=apps/server",
-    "e2e:install": "npm run e2e:install --workspace=examples/site",
-    "e2e": "npm run build --workspace=packages/auth && npm run e2e --workspace=examples/site",
-    "e2e:compat": "node scripts/e2e-compat.ts"
+    "db:auth-schema": "auth generate --config auth-schema.config.ts --output src/db/schema/auth.ts --yes",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env src/db/migrate.ts",
+    "db:reset": "node --env-file-if-exists=.env src/db/reset.ts",
+    "db:seed": "node --env-file-if-exists=.env src/db/seed.ts",
+    "admin:grant": "node --env-file-if-exists=.env src/scripts/grant-osthelia-admin.ts"
+  },
+  "dependencies": {
+    "@better-auth/oauth-provider": "1.7.30",
+    "@better-auth/passkey": "1.7.30",
+    "@better-auth/utils": "0.5.3",
+    "@hono/node-server": "^2.1.12",
+    "@osthelia/id-contract": "*",
+    "bcryptjs": "^3.0.3",
+    "better-auth": "1.7.30",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "globals": "^17.15.0",
-    "jsdom": "^31.3.0",
-    "prettier": "^3.10.3",
+    "@types/pg": "^8.23.1",
+    "auth": "1.7.30",
+    "drizzle-kit": "^0.31.11",
+    "openid-client": "^6.9.1",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }

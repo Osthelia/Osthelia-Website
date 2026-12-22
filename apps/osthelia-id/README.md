@@ -4,17 +4,17 @@ The login and account API behind Osthelia websites. It is a server of its own, n
 this repository). The website contains the login pages (`../central`) and the admin app (`../admin`), and forwards
 `/o-id/*` and the OpenID discovery addresses to this server.
 
-All commands below run in this folder, and all paths start here: `apps/server` is `apps/osthelia-id/apps/server` in the
-repository.
+It is a workspace of this repository: `npm install` in the root installs everything. Commands below run in this folder and
+paths start here, unless they say root.
 
 ## Layout
 
-| Path                | Contents                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| `apps/server`       | The API server (TypeScript, Hono on Node)                                                  |
-| `packages/contract` | Error codes and types shared by the server and `@osthelia/auth`; internal, never published |
-| `packages/auth`     | `@osthelia/auth`, the only published package; bundles the contract                         |
-| `examples/site`     | Example Next.js site and its end-to-end tests; private, never shipped (see its README)     |
+| Path                      | Contents                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `src`                     | The API server (TypeScript, Hono on Node)                                                  |
+| `../../packages/contract` | Error codes and types shared by the server and `@osthelia/auth`; internal, never published |
+| `../../packages/auth`     | `@osthelia/auth`, the only published package; bundles the contract                         |
+| `../../examples/site`     | Example Next.js site and its end-to-end tests; private, never shipped (see its README)     |
 
 ## Requirements
 
@@ -34,21 +34,21 @@ npm run dev
 The login pages and the admin app come from the website: set `OSTHELIA_ID_INTERNAL_URL=http://localhost:3003` in
 `../web/.env.local`, run `npm run dev` in the root of the repository as well and open `http://localhost:3000/login`.
 
-| Command              | What it does                              |
-| -------------------- | ----------------------------------------- |
-| `npm run dev`        | Server with reload on change              |
-| `npm test`           | Tests                                     |
-| `npm run typecheck`  | Type check of all workspaces              |
-| `npm run lint`       | Lint and format, fixing what can be fixed |
-| `npm run lint:check` | Lint and format check, as CI runs it      |
-| `npm run build`      | Compile the server and build the package  |
-| `npm run e2e`        | End-to-end tests of the example site      |
+| Command             | What it does                                                                      |
+| ------------------- | --------------------------------------------------------------------------------- |
+| `npm run dev`       | Server with reload on change                                                      |
+| `npm test`          | Tests of the server                                                               |
+| `npm run typecheck` | Type check of the server                                                          |
+| `npm run build`     | Compile the server. Build the contract first: `npm run build` in the root does so |
+
+In the root, `npm run check` lints, type checks and tests the whole repository, `npm run lint` fixes what can be fixed and
+`npm run e2e` runs the end-to-end tests of the example site.
 
 Tests need the database from `compose.yaml` to be running. They create and drop their own databases in it.
 
 ## Releasing `@osthelia/auth`
 
-Only `packages/auth` is published, with Changesets. The apps and the contract stay private.
+Only `packages/auth` is published, with Changesets. Everything else stays private. These commands run in the root.
 
 1. In a pull request that changes the package, run `npm run changeset` and commit the generated file.
 2. To release, run `npx --yes @changesets/cli@3.2.0 version`, review the version and changelog, and commit them.
@@ -58,7 +58,7 @@ CI builds the package, runs `npm publish --dry-run` and `npm run check:pack --wo
 
 ## Database
 
-PostgreSQL with Drizzle. The tables are in `apps/server/src/db/schema`, the migrations in `apps/server/migrations`.
+PostgreSQL with Drizzle. The tables are in `src/db/schema`, the migrations in `migrations`.
 
 | Command              | What it does                                                         |
 | -------------------- | -------------------------------------------------------------------- |
@@ -66,14 +66,14 @@ PostgreSQL with Drizzle. The tables are in `apps/server/src/db/schema`, the migr
 | `npm run db:seed`    | Two sites and the admin `admin@osthelia.localhost` (local only)      |
 | `npm run db:reset`   | Drop everything and migrate again (local only); this is the rollback |
 
-In the image, migrate with `node apps/server/dist/db/migrate.js`.
+In the image, migrate with `node apps/osthelia-id/dist/db/migrate.js`.
 
-To make the first Osthelia admin, run `npm run admin:grant --workspace=apps/server -- <userId>` (in the image: `node apps/server/dist/scripts/grant-osthelia-admin.js <userId>`). Later admins are added through the admin API. The admin API only answers on the central host, to admins whose session was signed in with 2FA or a passkey.
+To make the first Osthelia admin, run `npm run admin:grant -- <userId>` (in the image: `node apps/osthelia-id/dist/scripts/grant-osthelia-admin.js <userId>`). Later admins are added through the admin API. The admin API only answers on the central host, to admins whose session was signed in with 2FA or a passkey.
 
 To change the schema:
 
-1. For Better Auth tables in `auth.ts`, edit `apps/server/src/auth/options.ts` and run `npm run db:auth-schema --workspace=apps/server`. Restore the sequence default on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
-2. Run `npm run db:generate --workspace=apps/server` and commit the new migration.
+1. For Better Auth tables in `auth.ts`, edit `src/auth/options.ts` and run `npm run db:auth-schema`. Restore the sequence default on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
+2. Run `npm run db:generate` and commit the new migration.
 
 ## Configuration
 
@@ -99,11 +99,11 @@ The server reads the hosts it answers on from the `site` table at startup, plus 
 ## Image
 
 ```bash
-docker build --tag osthelia-id .
+docker build --tag osthelia-id --file Dockerfile ../..
 ```
 
 ```bash
-docker run --rm --network host --env-file .env osthelia-id node apps/server/dist/db/migrate.js
+docker run --rm --network host --env-file .env osthelia-id node apps/osthelia-id/dist/db/migrate.js
 ```
 
 ```bash
@@ -118,7 +118,7 @@ No ingress route is needed: the website receives the traffic of the central host
 forwards it. If you add one, it may only lead to port 3000. Site servers, the Osthelia
 website included, use port 3003 for both
 `/o-id/*` rewrites and `/internal/*` calls. Locally the private listener binds to
-127.0.0.1. In production apply [the network policy](apps/server/k8s/network-policy.yaml)
+127.0.0.1. In production apply [the network policy](k8s/network-policy.yaml)
 in the server namespace with a policy-enforcing CNI. Label server pods
 `app.kubernetes.io/name=osthelia-id`. Label the Traefik namespace and the Traefik
 pods `osthelia.org/id-ingress=true` (with the Traefik Helm chart, through

@@ -7,7 +7,7 @@ import { closeSync, mkdirSync, openSync } from "node:fs";
 import { dirname, join } from "node:path";
 import pg from "pg";
 
-const root = join(import.meta.dirname, "..");
+const root = join(import.meta.dirname, "../../..");
 const databaseUrl = process.env.E2E_DATABASE_URL ?? "postgres://osthelia:osthelia@127.0.0.1:5435/osthelia_e2e";
 const port = process.env.E2E_SERVER_PORT ?? "3100";
 // The service key the example site calls the internal API with. The sites are seeded without one.
@@ -39,7 +39,7 @@ const { rowCount } = await admin.query("SELECT 1 FROM pg_database WHERE datname 
 if (!rowCount) await admin.query(`CREATE DATABASE "${name.replaceAll('"', '""')}"`);
 await admin.end();
 
-const server = join(root, "apps/server");
+const server = join(root, "apps/osthelia-id");
 for (const script of ["db:reset", "db:seed"]) execFileSync("npm", ["run", script, "--silent"], { cwd: server, env, stdio: "inherit" });
 
 // Gives the seeded `osthelia` site a service key, as an admin would through the admin API.

@@ -17,10 +17,14 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@better-auth/passkey": "1.7.30",
-    "better-auth": "1.7.30"
+    "@types/node": "^26.6.12",
+    "better-auth": "1.7.30",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

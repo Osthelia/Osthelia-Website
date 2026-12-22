@@ -1,13 +1,8 @@
 version: 2
 updates:
-  # The website, the login pages and the admin app.
+  # The website, the login pages, the admin app and Osthelia ID.
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
-
-  - package-ecosystem: npm
-    directory: /apps/osthelia-id
     schedule:
       interval: weekly
     groups:
@@ -17,7 +12,7 @@ updates:
     ignore:
       # typescript-eslint does not support TypeScript 7 yet (peer range <6.1).
       - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
+        versions: [">=7"]
 
   - package-ecosystem: github-actions
     directory: /

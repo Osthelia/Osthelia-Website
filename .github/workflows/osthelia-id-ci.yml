@@ -1,4 +1,5 @@
-# Osthelia ID lives in apps/osthelia-id/, with its own packages.
+# Osthelia ID: the server in apps/osthelia-id and the packages auth and contract. Lint, typecheck and all tests run in
+# ci.yml; this runs the tests again on the Node version of the server and checks the published package.
 name: Osthelia ID CI
 
 on:
@@ -12,13 +13,9 @@ concurrency:
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: apps/osthelia-id
-
 jobs:
   checks:
-    name: Lint, typecheck, tests
+    name: Tests and package
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -37,19 +34,13 @@ jobs:
         with:
           node-version-file: apps/osthelia-id/.nvmrc
           cache: npm
-          cache-dependency-path: apps/osthelia-id/package-lock.json
 
       - run: npm ci
 
-      - name: Lint and format
-        run: npm run lint:check
+      - run: npm test --workspace=packages/contract --workspace=packages/auth --workspace=apps/osthelia-id
 
-      - run: npm run typecheck
-
-      - run: npm test
-
-      - name: Build packages
-        run: npm run build
+      - name: Build the package and the server
+        run: npm run build --workspace=packages/contract --workspace=packages/auth --workspace=apps/osthelia-id
 
       - name: Package dry run
         run: npm publish --dry-run --workspace=packages/auth

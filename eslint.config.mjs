@@ -7,9 +7,20 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  // `apps/osthelia-id/` has its own configuration, `apps/web/public/` holds built pages.
+  // `apps/web/public/` holds built pages.
   // `legacy/` is the old static site and `design/` the Claude Design exports: reference material, not linted.
-  globalIgnores(["**/node_modules/", "**/dist/", "**/build/", "**/.next/", "**/next-env.d.ts", "legacy/", "design/", "apps/web/public/", "apps/osthelia-id/"]),
+  globalIgnores([
+    "**/node_modules/",
+    "**/dist/",
+    "**/build/",
+    "**/.next/",
+    "**/next-env.d.ts",
+    "legacy/",
+    "design/",
+    "apps/web/public/",
+    "**/test-results/",
+    "**/playwright-report/",
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

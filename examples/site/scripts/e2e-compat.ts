@@ -2,16 +2,16 @@
 // The older site installs @osthelia/auth the way a real site would: from the registry, or, when no version is named,
 // from a package built out of the older checkout. Stays quiet and succeeds when the older checkout has no example site yet.
 //
-//   node scripts/e2e-compat.ts --old <directory of the older checkout> [--package @osthelia/auth@1.2.3]
+//   node examples/site/scripts/e2e-compat.ts --old <directory of the older checkout> [--package @osthelia/auth@1.2.3]
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-const root = join(import.meta.dirname, "..");
+const root = join(import.meta.dirname, "../../..");
 const { values } = parseArgs({ options: { old: { type: "string" }, package: { type: "string" } } });
-if (!values.old) throw new Error("Usage: node scripts/e2e-compat.ts --old <directory of the older checkout> [--package @osthelia/auth@1.2.3]");
+if (!values.old) throw new Error("Usage: node examples/site/scripts/e2e-compat.ts --old <directory of the older checkout> [--package @osthelia/auth@1.2.3]");
 const old = resolve(values.old);
 
 if (!existsSync(join(old, "examples/site/package.json"))) {
@@ -58,7 +58,7 @@ try {
 
   // The server of this checkout, started the way the end-to-end tests start it.
   console.log("Starting the server of this checkout");
-  server = spawn("node", ["scripts/e2e-server.ts"], { cwd: root, stdio: "inherit" });
+  server = spawn("node", ["examples/site/scripts/e2e-server.ts"], { cwd: root, stdio: "inherit" });
   const port = process.env.E2E_SERVER_PORT ?? "3100";
   const deadline = Date.now() + 120_000;
   while (

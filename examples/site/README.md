@@ -10,7 +10,7 @@ organizations are created through `@osthelia/auth/server`, as only a site's serv
 
 ## Run the tests
 
-You need Docker for the database (`docker compose up -d db`) and, once, the browser:
+Commands run in the root of the repository. You need Docker for the database (`docker compose --file apps/osthelia-id/compose.yaml up -d db`) and, once, the browser:
 
 ```sh
 npm install
@@ -45,7 +45,7 @@ To run part of the suite, use Playwright directly: `npm run e2e --workspace=exam
 | `E2E_SERVICE_KEY`  | a fixed test value                                         | The service key the server script gives the seeded site |
 
 A server or site that already answers on its port is used as it is. That is how the same tests run against a server
-started elsewhere, such as the one from another commit: start `node scripts/e2e-server.ts` there, then run Playwright
+started elsewhere, such as the one from another commit: start `node examples/site/scripts/e2e-server.ts` there, then run Playwright
 here.
 
 ## Compatibility with older packages
@@ -58,7 +58,7 @@ tests of an older checkout against the server of the pull request:
   from npm.
 - With `none`, the checkout is the commit the pull request is based on, and the site installs the package built from it.
 
-To run it locally, check out the older commit into a directory (for example `git worktree add ../../../old main`) and run
-`npm run e2e:compat -- --old ../../../old/apps/osthelia-id` (add `--package @osthelia/auth@1.2.3` to install a published version instead). It does
+To run it locally, check out the older commit into a directory (for example `git worktree add ../old main`) and run
+`npm run e2e:compat -- --old ../old` (add `--package @osthelia/auth@1.2.3` to install a published version instead). It does
 nothing when the older checkout has no example site yet. To use it to check a server change, make the change in this
 checkout and run the command against an older one.
