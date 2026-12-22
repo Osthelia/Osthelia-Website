@@ -19,7 +19,8 @@ if (!existsSync(join(old, "examples/site/package.json"))) {
   process.exit(0);
 }
 
-const run = (command: string, args: string[], cwd: string) => execFileSync(command, args, { cwd, stdio: "inherit" });
+// npm is a .cmd file on Windows, so run its script with Node.
+const npm = (args: string[], cwd: string) => execFileSync(process.execPath, [process.env.npm_execpath!, ...args], { cwd, stdio: "inherit" });
 const work = mkdtempSync(join(tmpdir(), "osthelia-compat-"));
 const site = join(work, "site");
 // The server prints the emails here and the older tests read them from here.
@@ -37,9 +38,9 @@ try {
   if (!auth) {
     // No version named: the package of the older checkout itself.
     console.log("Building @osthelia/auth from the older checkout");
-    run("npm", ["ci"], old);
-    run("npm", ["run", "build", "--workspace=packages/auth"], old);
-    run("npm", ["pack", "--pack-destination", work, "--silent"], join(old, "packages/auth"));
+    npm(["ci"], old);
+    npm(["run", "build", "--workspace=packages/auth"], old);
+    npm(["pack", "--pack-destination", work, "--silent"], join(old, "packages/auth"));
     const tarball = readdirSync(work).find((name) => name.endsWith(".tgz"));
     if (!tarball) throw new Error("npm pack produced no tarball");
     auth = `file:${join(work, tarball)}`;
@@ -53,8 +54,8 @@ try {
   manifest.dependencies["@osthelia/auth"] = spec;
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
   console.log(`Installing the example site with @osthelia/auth ${spec}`);
-  run("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts"], site);
-  run("npx", ["playwright", "install", "chromium"], site);
+  npm(["install", "--no-audit", "--no-fund", "--ignore-scripts"], site);
+  npm(["exec", "--", "playwright", "install", "chromium"], site);
 
   // The server of this checkout, started the way the end-to-end tests start it.
   console.log("Starting the server of this checkout");
@@ -73,7 +74,7 @@ try {
   }
 
   // The tests find the running server and use it as it is.
-  run("npx", ["playwright", "test"], site);
+  npm(["exec", "--", "playwright", "test"], site);
 } finally {
   server?.kill("SIGTERM");
   rmSync(work, { recursive: true, force: true });

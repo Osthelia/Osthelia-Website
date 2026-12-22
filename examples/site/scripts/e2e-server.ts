@@ -40,7 +40,8 @@ if (!rowCount) await admin.query(`CREATE DATABASE "${name.replaceAll('"', '""')}
 await admin.end();
 
 const server = join(root, "apps/osthelia-id");
-for (const script of ["db:reset", "db:seed"]) execFileSync("npm", ["run", script, "--silent"], { cwd: server, env, stdio: "inherit" });
+for (const script of ["db:reset", "db:seed"])
+  execFileSync(process.execPath, [process.env.npm_execpath!, "run", script, "--silent"], { cwd: server, env, stdio: "inherit" });
 
 // Gives the seeded `osthelia` site a service key, as an admin would through the admin API.
 const sites = new pg.Client({ connectionString: databaseUrl });

@@ -9,10 +9,12 @@ const packageDir = join(import.meta.dirname, "..");
 const work = mkdtempSync(join(tmpdir(), "auth-pack-"));
 
 try {
-  execFileSync("npm", ["pack", "--pack-destination", work, "--silent"], { cwd: packageDir, stdio: "inherit" });
+  // npm is a .cmd file on Windows, so run its script with Node.
+  execFileSync(process.execPath, [process.env.npm_execpath!, "pack", "--pack-destination", work, "--silent"], { cwd: packageDir, stdio: "inherit" });
   const tarball = readdirSync(work).find((name) => name.endsWith(".tgz"));
   if (!tarball) throw new Error("npm pack produced no tarball");
-  execFileSync("tar", ["-xzf", join(work, tarball), "-C", work]);
+  // Relative path: GNU tar reads "C:" as a remote host.
+  execFileSync("tar", ["-xzf", tarball], { cwd: work });
 
   const dist = join(work, "package/dist");
   const files = readdirSync(dist);
