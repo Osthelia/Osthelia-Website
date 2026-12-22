@@ -27,7 +27,7 @@ export const noncePolicy = (nonce: string) => policy(`'nonce-${nonce}' 'strict-d
  */
 export function hashPolicy(html: string) {
   const sources = new Set(["'self'"]);
-  for (const [, attributes = "", code = ""] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+  for (const [, attributes = "", code = ""] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const src = attributes.match(/\ssrc="([^"]+)"/i)?.[1];
     if (!src) sources.add(`'sha256-${createHash("sha256").update(code).digest("base64")}'`);
     else if (/^https?:/.test(src)) sources.add(new URL(src).origin);

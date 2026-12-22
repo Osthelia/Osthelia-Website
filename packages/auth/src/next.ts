@@ -1,3 +1,5 @@
+import { trimTrailingSlashes } from "./url.ts";
+
 export interface OstheliaOptions {
   /** Osthelia ID's in-cluster URL, for example `http://osthelia-id:3003`. */
   internalUrl: string | undefined;
@@ -28,7 +30,7 @@ export function withOsthelia<T extends ConfigWithRewrites>(
   { internalUrl }: OstheliaOptions,
 ): Omit<T, "rewrites"> & { rewrites: () => Promise<RewriteGroups> } {
   if (!internalUrl) throw new Error("withOsthelia: internalUrl is required (the in-cluster URL of Osthelia ID)");
-  const idRewrite: Rewrite = { source: "/o-id/:path*", destination: `${internalUrl.replace(/\/+$/, "")}/o-id/:path*` };
+  const idRewrite: Rewrite = { source: "/o-id/:path*", destination: `${trimTrailingSlashes(internalUrl)}/o-id/:path*` };
 
   return {
     ...nextConfig,

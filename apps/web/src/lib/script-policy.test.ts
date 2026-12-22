@@ -11,6 +11,11 @@ describe("policy of a prerendered page", () => {
     expect(policy).not.toContain("unsafe-");
   });
 
+  it("reads end tags the way browsers do", () => {
+    const policy = hashPolicy("<script>one()</script ><script>two()</SCRIPT\n bar><script>three()</script>");
+    expect(policy).toContain(`script-src 'self' ${hash("one()")} ${hash("two()")} ${hash("three()")};`);
+  });
+
   it("lets forms send to this site only", () => {
     for (const policy of [hashPolicy(""), noncePolicy("abc")]) expect(policy).toContain("form-action 'self'");
   });
