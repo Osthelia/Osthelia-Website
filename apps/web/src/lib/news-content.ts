@@ -28,8 +28,7 @@ export function newsImageKeys(html: string): string[] {
 export function hasNewsContent(html: string): boolean {
   return (
     html.includes("<img") ||
-    html
-      .replace(/<[^>]*>/g, "")
+    sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
       .replace(/&nbsp;/g, " ")
       .trim().length > 0
   );
