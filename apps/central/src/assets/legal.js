@@ -1,6 +1,6 @@
-// Links to the Osthelia site's terms and privacy policy. The server knows them (`/legal.json`); without them the footer stays hidden.
+// Links to the Osthelia site's terms and privacy policy. The API knows them (`/o-id/legal.json`); without them the footer stays hidden.
 const footer = document.getElementById("legal");
-const links = await fetch("/legal.json")
+const links = await fetch("/o-id/legal.json")
   .then((response) => response.json())
   .catch(() => ({}));
 

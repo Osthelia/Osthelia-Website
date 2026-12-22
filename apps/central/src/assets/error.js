@@ -1,4 +1,5 @@
-// Errors that have no page of their own land here, with the code in `error` (Better Auth's `onAPIError.errorURL`).
+// Errors that have no page of their own land here, with the code in `error`. The website sends
+// them on from the home page, where Better Auth puts them (`onAPIError.errorURL`).
 // Only our own text is shown: `error_description` comes from the URL, so anyone could write it.
 
 const appNotAllowed = "This app isn't allowed to sign in with Osthelia ID.";

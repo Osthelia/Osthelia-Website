@@ -538,20 +538,21 @@ describe("usernames", () => {
   });
 
   it("are shown as typed in the session and in every answer with a user", async () => {
+    const userOf = async (response: Response) => ((await response.json()) as { user: unknown }).user;
     const email = newEmail();
     const username = `Shown_${counter++}`;
     const registration = await register(gcStats, email, { username, displayUsername: "something-else" });
-    expect((await registration.json()).user).toMatchObject({ username, displayUsername: username });
+    expect(await userOf(registration)).toMatchObject({ username, displayUsername: username });
     const signedIn = await signIn(email);
-    expect((await signedIn.json()).user).toMatchObject({ username, displayUsername: username });
+    expect(await userOf(signedIn)).toMatchObject({ username, displayUsername: username });
     const cookie = sessionCookie(signedIn);
     const byName = await send(gcStats, "/sign-in/username", { body: { username: username.toLowerCase(), password } });
-    expect((await byName.json()).user).toMatchObject({ username, displayUsername: username });
+    expect(await userOf(byName)).toMatchObject({ username, displayUsername: username });
 
-    const current = await (await send(gcStats, "/get-session", { method: "GET", headers: { cookie } })).json();
-    expect(current.user).toMatchObject({ username, displayUsername: username });
+    const current = await send(gcStats, "/get-session", { method: "GET", headers: { cookie } });
+    expect(await userOf(current)).toMatchObject({ username, displayUsername: username });
     const changed = await send(gcStats, "/change-password", { body: { currentPassword: password, newPassword: "another-long-password" }, headers: { cookie } });
-    expect((await changed.json()).user).toMatchObject({ username, displayUsername: username });
+    expect(await userOf(changed)).toMatchObject({ username, displayUsername: username });
   });
 
   it("are unique whatever their case", async () => {

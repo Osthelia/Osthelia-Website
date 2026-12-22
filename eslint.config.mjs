@@ -7,8 +7,9 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
+  // `osthelia-id/` has its own configuration, `apps/web/public/` holds built pages.
   // `legacy/` is the old static site and `design/` the Claude Design exports: reference material, not linted.
-  globalIgnores(["**/node_modules/", "**/dist/", "**/build/", "**/.next/", "**/next-env.d.ts", "legacy/", "design/"]),
+  globalIgnores(["**/node_modules/", "**/dist/", "**/build/", "**/.next/", "**/next-env.d.ts", "legacy/", "design/", "apps/web/public/", "osthelia-id/"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -35,6 +36,8 @@ export default defineConfig(
       "react-hooks/exhaustive-deps": "error",
     },
   },
+  // Pages of Osthelia ID, which run in the browser. The admin app is Preact.
+  { files: ["apps/admin/src/**/*.{ts,tsx}", "apps/central/**/*.{js,ts}"], languageOptions: { globals: globals.browser } },
   {
     files: ["apps/web/**/*.{ts,tsx}"],
     plugins: { "@next/next": nextPlugin },

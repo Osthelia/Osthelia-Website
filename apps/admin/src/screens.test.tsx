@@ -69,16 +69,26 @@ describe("access", () => {
   it.each([
     ["NOT_ADMIN", "not an Osthelia admin"],
     ["TWO_FACTOR_REQUIRED", "two-factor authentication or a passkey"],
-    ["UNAUTHORIZED", "not signed in"],
   ])("explains %s and links to the login page", async (code, message) => {
     routes["/admin/admins"] = () => Response.json({ code, message: "x" }, { status: 403 });
 
     await mount(<App />);
 
     expect(root.textContent).toContain(message);
-    expect(root.querySelector("a")!.getAttribute("href")).toBe("/login");
+    expect(root.querySelector("a")!.getAttribute("href")).toBe("/login#admin");
     expect(root.querySelector("nav")).toBeNull();
     expect(requests.map((request) => request.path)).toEqual(["/admin/admins"]);
+  });
+
+  it("sends a signed-out visitor to the login page, which comes back here", async () => {
+    routes["/admin/admins"] = () => Response.json({ code: "UNAUTHORIZED", message: "x" }, { status: 401 });
+    const replace = vi.fn();
+    vi.stubGlobal("location", { hash: "", replace });
+
+    await mount(<App />);
+
+    expect(replace).toHaveBeenCalledExactlyOnceWith("/login#admin");
+    expect(root.querySelector("nav")).toBeNull();
   });
 
   it("shows every screen to an admin", async () => {
@@ -302,7 +312,7 @@ describe("stale sign-in", () => {
     await click("Confirm: revoke sessions");
 
     expect(root.textContent).toContain("Sign in again to make changes");
-    expect(root.querySelector("[role=alert] a")!.getAttribute("href")).toBe("/login");
+    expect(root.querySelector("[role=alert] a")!.getAttribute("href")).toBe("/login#admin");
     expect(root.textContent).toContain("Ada");
     expect(requests.filter((request) => request.path === "/admin/users/revoke-sessions")).toHaveLength(1);
   });

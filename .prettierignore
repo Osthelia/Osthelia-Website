@@ -13,6 +13,9 @@ next-env.d.ts
 legacy/
 design/
 
+# Osthelia ID has its own packages, checks and formatting
+osthelia-id/
+
 # Markdown is written by hand
 *.md
 

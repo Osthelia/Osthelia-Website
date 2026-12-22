@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import createNextIntlPlugin from "next-intl/plugin";
+import * as ostheliaId from "./osthelia-id.mjs";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -34,7 +35,14 @@ const nextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
         ],
       },
+      ...ostheliaId.headers,
     ];
+  },
+  async redirects() {
+    return ostheliaId.redirects;
+  },
+  async rewrites() {
+    return { beforeFiles: ostheliaId.rewrites };
   },
 };
 

@@ -23,8 +23,6 @@ export default defineConfig(
       "object-shorthand": "error",
     },
   },
-  // The static pages run in the browser.
-  { files: ["apps/central/src/**/*.js", "apps/admin/src/**/*.{ts,tsx}"], languageOptions: { globals: globals.browser } },
   // Last, so no rule fights with the formatter
   prettier,
 );

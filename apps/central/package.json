@@ -1,0 +1,14 @@
+{
+  "name": "@osthelia/id-central",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pages": "node -e \"fs.cpSync('src', '../web/public', { recursive: true })\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "vitest": "^5.0.3"
+  }
+}

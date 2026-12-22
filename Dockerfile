@@ -21,6 +21,8 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 FROM base AS deps
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/package.json
+COPY apps/admin/package.json apps/admin/package.json
+COPY apps/central/package.json apps/central/package.json
 COPY packages/db/package.json packages/db/package.json
 # Workspace layout must exist before `npm ci` so symlinks land correctly.
 # The builder copies the app folder even when npm hoisted everything.

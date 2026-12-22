@@ -17,6 +17,8 @@ export function showSignedIn(user, { onSignOut }) {
 
 export async function finishSignIn(data, options) {
   if (followRedirect(data)) return;
+  // The admin app sends signed-out visitors here with this hash.
+  if (location.hash === "#admin") return location.assign("/admin");
   const user = await currentUser();
   if (user) showSignedIn(user, options);
 }

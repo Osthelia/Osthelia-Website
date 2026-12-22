@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:pages": "npm --prefix ../.. run build:pages --workspace=@osthelia/id-admin --workspace=@osthelia/id-central",
+    "predev": "npm run build:pages",
     "dev": "next dev",
+    "prebuild": "npm run build:pages",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

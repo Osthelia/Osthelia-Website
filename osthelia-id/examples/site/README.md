@@ -51,14 +51,14 @@ here.
 ## Compatibility with older packages
 
 The server stays compatible with every `@osthelia/auth` version that sites still use. `oldest-supported-version` names the
-oldest one (`none` until the first release). The `compatibility` job in `.github/workflows/e2e.yml` runs the example site and
+oldest one (`none` until the first release). The `compatibility` job in `.github/workflows/osthelia-id-e2e.yml` runs the example site and
 tests of an older checkout against the server of the pull request:
 
 - With a version named, the checkout is the release tag `@osthelia/auth@<version>` and the site installs that version
   from npm.
 - With `none`, the checkout is the commit the pull request is based on, and the site installs the package built from it.
 
-To run it locally, check out the older commit into a directory (for example `git worktree add ../old main`) and run
-`npm run e2e:compat -- --old ../old` (add `--package @osthelia/auth@1.2.3` to install a published version instead). It does
+To run it locally, check out the older commit into a directory (for example `git worktree add ../../old main`) and run
+`npm run e2e:compat -- --old ../../old/osthelia-id` (add `--package @osthelia/auth@1.2.3` to install a published version instead). It does
 nothing when the older checkout has no example site yet. To use it to check a server change, make the change in this
 checkout and run the command against an older one.

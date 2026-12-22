@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@osthelia/id-server", "@osthelia/id-admin", "@osthelia/id-central", "@osthelia/id-contract", "@osthelia/example-site"]
+  "ignore": ["@osthelia/id-server", "@osthelia/id-contract", "@osthelia/example-site"]
 }

@@ -32,7 +32,7 @@ export function Notice({ error, ok, code }: { error?: string; ok?: string; code?
   if (code === ErrorCode.SESSION_NOT_FRESH)
     return (
       <p class="error" role="alert">
-        Sign in again to make changes. <a href="/login">Go to the login page</a>, then come back to /admin and repeat the change.
+        Sign in again to make changes. <a href="/login#admin">Go to the login page</a>, then repeat the change.
       </p>
     );
   if (error)

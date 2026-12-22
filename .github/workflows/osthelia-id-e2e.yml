@@ -1,4 +1,5 @@
-name: End-to-end tests
+# Osthelia ID lives in osthelia-id/, next to the website in the root.
+name: Osthelia ID end-to-end tests
 
 on:
   pull_request:
@@ -9,6 +10,10 @@ concurrency:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: osthelia-id
 
 jobs:
   same-commit:
@@ -29,8 +34,9 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: osthelia-id/.nvmrc
           cache: npm
+          cache-dependency-path: osthelia-id/package-lock.json
 
       - run: npm ci
 
@@ -60,8 +66,9 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: osthelia-id/.nvmrc
           cache: npm
+          cache-dependency-path: osthelia-id/package-lock.json
 
       - run: npm ci
 
@@ -91,4 +98,4 @@ jobs:
       - name: Older tests against this server
         env:
           PACKAGE: ${{ steps.oldest.outputs.package }}
-        run: node scripts/e2e-compat.ts --old old ${PACKAGE:+--package "$PACKAGE"}
+        run: node scripts/e2e-compat.ts --old ../old/osthelia-id ${PACKAGE:+--package "$PACKAGE"}

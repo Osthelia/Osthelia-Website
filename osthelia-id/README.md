@@ -1,14 +1,16 @@
 # Osthelia ID
 
-The login and account API behind Osthelia websites.
+The login and account API behind Osthelia websites. It is a server of its own, next to the Osthelia website (the root of
+this repository). The website contains the login pages (`../apps/central`) and the admin app (`../apps/admin`), and forwards
+`/o-id/*` and the OpenID discovery addresses to this server.
+
+All commands below run in this folder.
 
 ## Layout
 
 | Path                | Contents                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------ |
 | `apps/server`       | The API server (TypeScript, Hono on Node)                                                  |
-| `apps/admin`        | Static admin app                                                                           |
-| `apps/central`      | Static pages of the central host                                                           |
 | `packages/contract` | Error codes and types shared by the server and `@osthelia/auth`; internal, never published |
 | `packages/auth`     | `@osthelia/auth`, the only published package; bundles the contract                         |
 | `examples/site`     | Example Next.js site and its end-to-end tests; private, never shipped (see its README)     |
@@ -28,15 +30,18 @@ npm run db:seed
 npm run dev
 ```
 
-| Command              | What it does                                 |
-| -------------------- | -------------------------------------------- |
-| `npm run dev`        | Server with reload on change                 |
-| `npm test`           | Tests                                        |
-| `npm run typecheck`  | Type check of all workspaces                 |
-| `npm run lint`       | Lint and format, fixing what can be fixed    |
-| `npm run lint:check` | Lint and format check, as CI runs it         |
-| `npm run build`      | Compile the server and build the static apps |
-| `npm run e2e`        | End-to-end tests of the example site         |
+The login pages and the admin app come from the website: set `OSTHELIA_ID_INTERNAL_URL=http://localhost:3003` in
+`apps/web/.env.local` of the root, run `npm run dev` there as well and open `http://localhost:3000/login`.
+
+| Command              | What it does                              |
+| -------------------- | ----------------------------------------- |
+| `npm run dev`        | Server with reload on change              |
+| `npm test`           | Tests                                     |
+| `npm run typecheck`  | Type check of all workspaces              |
+| `npm run lint`       | Lint and format, fixing what can be fixed |
+| `npm run lint:check` | Lint and format check, as CI runs it      |
+| `npm run build`      | Compile the server and build the package  |
+| `npm run e2e`        | End-to-end tests of the example site      |
 
 Tests need the database from `compose.yaml` to be running. They create and drop their own databases in it.
 
@@ -73,18 +78,18 @@ To change the schema:
 
 Environment variables, listed in `.env.example`.
 
-| Variable              | Default           | Meaning                                                                                                    |
-| --------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| `PORT`                | `3000`            | Port the server listens on                                                                                 |
-| `INTERNAL_PORT`       | `3003`            | Private listener for site servers, including their /o-id rewrites                                          |
-| `DATABASE_URL`        | none              | PostgreSQL connection string                                                                               |
-| `BETTER_AUTH_SECRET`  | none              | Secret for signing cookies and tokens, at least 32 random characters                                       |
-| `CENTRAL_URL`         | none              | The central host, such as `https://auth.osthelia.org`. Its protocol is used for every host                 |
-| `PASSKEY_RP_ID`       | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it    |
-| `TRUSTED_PROXIES`     | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress |
-| `CRON_SECRET`         | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                   |
-| `RESEND_API_KEY`      | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console   |
-| `SEED_ADMIN_PASSWORD` | none              | Local development: password of the seeded admin                                                            |
+| Variable              | Default           | Meaning                                                                                                                         |
+| --------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                | `3000`            | Port the server listens on                                                                                                      |
+| `INTERNAL_PORT`       | `3003`            | Private listener for site servers, including their /o-id rewrites                                                               |
+| `DATABASE_URL`        | none              | PostgreSQL connection string                                                                                                    |
+| `BETTER_AUTH_SECRET`  | none              | Secret for signing cookies and tokens, at least 32 random characters                                                            |
+| `CENTRAL_URL`         | none              | The central host, such as `https://osthelia.org`: website, login, `/admin` and OIDC issuer. Its protocol is used for every host |
+| `PASSKEY_RP_ID`       | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it                         |
+| `TRUSTED_PROXIES`     | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress                      |
+| `CRON_SECRET`         | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                                        |
+| `RESEND_API_KEY`      | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console                        |
+| `SEED_ADMIN_PASSWORD` | none              | Local development: password of the seeded admin                                                                                 |
 
 The server reads the hosts it answers on from the `site` table at startup, plus the central host. Restart it after adding a site.
 
@@ -102,11 +107,13 @@ docker run --rm --network host --env-file .env osthelia-id node apps/server/dist
 docker run --rm --network host --env-file .env osthelia-id
 ```
 
-The image runs the compiled server with a 96 MB heap limit and contains the built admin and central files under `public/`. The server does not serve them yet.
+The image runs the compiled server with a 96 MB heap limit. It contains no pages; those are in the website's image.
 
 ## Internal API
 
-Route ingress traffic only to port 3000. Site servers use port 3003 for both
+No ingress route is needed: the website receives the traffic of the central host and
+forwards it. If you add one, it may only lead to port 3000. Site servers, the Osthelia
+website included, use port 3003 for both
 `/o-id/*` rewrites and `/internal/*` calls. Locally the private listener binds to
 127.0.0.1. In production apply [the network policy](apps/server/k8s/network-policy.yaml)
 in the server namespace with a policy-enforcing CNI. Label server pods

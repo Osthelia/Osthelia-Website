@@ -7,7 +7,7 @@ import { customSession } from "better-auth/plugins";
 import { eq } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
 import * as schema from "../db/schema/index.ts";
-import type { LegalLinks } from "../central-pages.ts";
+import type { LegalLinks } from "../legal-links.ts";
 import type { SendEmail } from "../email/send.ts";
 import { createSiteEmails } from "../email/site-emails.ts";
 import { requestHost } from "../host.ts";
@@ -50,7 +50,7 @@ export interface AuthConfig {
   db: Db;
   /** Every site, read from the `site` table at startup. */
   sites: Site[];
-  /** The central host, for example `https://auth.osthelia.org`. Every host is served with its protocol. */
+  /** The central host, for example `https://osthelia.org`. Every host is served with its protocol. */
   centralUrl: URL;
   /** The passkey domain (WebAuthn RP ID), such as `osthelia.org`: the central host or a parent of it. */
   passkeyRpId: string;
@@ -61,12 +61,8 @@ export interface AuthConfig {
   trustedProxies: string[];
   socialProviders?: SocialCredentials;
   sendEmail: SendEmail;
-  /** The built static pages of the central host (`apps/central`). Without it, no pages are served. */
-  centralPagesDir?: string;
-  /** Links to the Osthelia site's terms and privacy policy, shown on the central pages. Without them, no links are shown. */
+  /** Links to the Osthelia site's terms and privacy policy, shown on the login pages. Without them, no links are shown. */
   legalLinks?: LegalLinks;
-  /** The built admin app (`apps/admin`), served at `/admin` on the central host. Without it, nothing is served there. */
-  adminAppDir?: string;
 }
 
 export const loadSites = (db: Db): Promise<Site[]> => db.select(siteColumns).from(schema.site);

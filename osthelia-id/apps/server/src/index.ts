@@ -2,7 +2,7 @@ import { serve } from "@hono/node-server";
 import { createApp } from "./app.ts";
 import { loadSites } from "./auth/auth.ts";
 import { type SocialCredentials, socialProviderIds } from "./auth/social.ts";
-import { parseLegalLinks } from "./central-pages.ts";
+import { parseLegalLinks } from "./legal-links.ts";
 import { createDb } from "./db/index.ts";
 import { isSecureUrl } from "./host.ts";
 import { consoleSender, resendSender } from "./email/send.ts";
@@ -52,12 +52,10 @@ const { app, internal } = createApp({
     .split(",")
     .map((entry) => entry.trim())
     .filter(Boolean),
-  centralPagesDir: process.env.CENTRAL_PAGES_DIR,
   legalLinks: parseLegalLinks(
     process.env.NODE_ENV === "production" ? required("OSTHELIA_TERMS_URL") : process.env.OSTHELIA_TERMS_URL,
     process.env.NODE_ENV === "production" ? required("OSTHELIA_PRIVACY_URL") : process.env.OSTHELIA_PRIVACY_URL,
   ),
-  adminAppDir: process.env.ADMIN_APP_DIR,
   sendEmail: resendKey ? resendSender(resendKey) : consoleSender,
 });
 

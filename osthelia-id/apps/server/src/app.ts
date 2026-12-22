@@ -5,7 +5,6 @@ import { type ApiError, ErrorCode } from "@osthelia/id-contract";
 import { Hono } from "hono";
 import { allowedHosts, type AuthConfig, createAuth, protocolOf } from "./auth/auth.ts";
 import { sessionHostCheck, sessionSiteOf } from "./auth/session-site.ts";
-import { centralPages } from "./central-pages.ts";
 import { healthCheck } from "./health.ts";
 import { internalApi } from "./internal.ts";
 import { onError } from "./log.ts";
@@ -88,18 +87,6 @@ export function createApp(config: AuthConfig) {
   });
 
   // Host checks use the sanitized headers above.
-  if (config.centralPagesDir)
-    app.use(
-      "*",
-      centralPages(config.centralPagesDir, (c) => requestHost(c.req.raw) === centralHost, { legalLinks: config.legalLinks }),
-    );
-
-  if (config.adminAppDir)
-    app.use(
-      "*",
-      centralPages(config.adminAppDir, (c) => requestHost(c.req.raw) === centralHost, { prefix: "/admin" }),
-    );
-
   // Better Auth lets unknown hosts through to the fallback base URL.
   app.use("/o-id/*", async (c, next) => {
     if (!hosts.has(requestHost(c.req.raw))) return c.json(error(ErrorCode.UNKNOWN_HOST, "Unknown host"), 400);
@@ -125,6 +112,9 @@ export function createApp(config: AuthConfig) {
     }
     await next();
   });
+
+  // For the footer of the login pages: `{}` when no links are configured.
+  app.get("/o-id/legal.json", (c) => (requestHost(c.req.raw) === centralHost ? c.json(config.legalLinks ?? {}) : c.notFound()));
 
   app.on(["GET", "POST"], blockedOrganizationRoutes, (c) => c.notFound());
 

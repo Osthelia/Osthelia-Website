@@ -21,7 +21,6 @@ const screens: Record<string, { title: string; Screen: ComponentType }> = {
 type Access = "checking" | "allowed" | { problem: string };
 
 const problems: Record<string, string> = {
-  [ErrorCode.UNAUTHORIZED]: "You are not signed in.",
   [ErrorCode.NOT_ADMIN]: "This account is not an Osthelia admin.",
   [ErrorCode.TWO_FACTOR_REQUIRED]: "Sign in with two-factor authentication or a passkey to use the admin app.",
 };
@@ -33,9 +32,11 @@ export function App() {
   const [screen, setScreen] = useState(currentScreen);
 
   useEffect(() => {
-    void call("/admin/admins", { method: "GET" }).then((result) =>
-      setAccess(isError(result) ? { problem: problems[result.code ?? ""] ?? result.error } : "allowed"),
-    );
+    void call("/admin/admins", { method: "GET" }).then((result) => {
+      // The login page comes back here after the sign-in.
+      if (isError(result) && result.code === ErrorCode.UNAUTHORIZED) return location.replace("/login#admin");
+      setAccess(isError(result) ? { problem: problems[result.code ?? ""] ?? result.error } : "allowed");
+    });
     const onHash = () => setScreen(currentScreen());
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
@@ -49,7 +50,7 @@ export function App() {
         <p class="error" role="alert">
           {access.problem}
         </p>
-        <a class="button" href="/login">
+        <a class="button" href="/login#admin">
           Go to the login page
         </a>
       </main>
