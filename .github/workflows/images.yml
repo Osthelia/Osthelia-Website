@@ -65,7 +65,7 @@ jobs:
 
       # Built and loaded first, scanned, only then pushed: a vulnerable image never reaches the registry.
       - name: Build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: ${{ matrix.target }}
