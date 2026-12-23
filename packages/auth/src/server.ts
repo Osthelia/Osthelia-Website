@@ -1,8 +1,11 @@
+import { createLocalJWKSet, errors, type JWK, jwtVerify } from "jose";
 import {
+  type AccessTokenClaims,
   type ApiError,
   type DiscordGuilds,
   type DiscordMembership,
   ErrorCode,
+  type IssuerKeys,
   type Organization,
   type OrganizationRole,
   type Profile,
@@ -82,6 +85,9 @@ export type WebhookHandlers = {
 };
 
 const memberPath = (id: string, userId: string) => `/organizations/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`;
+
+/** How soon the issuer's keys are fetched again for a token signed with a key not seen yet (a key rotation). */
+const keysRefreshMs = 30_000;
 
 /** A session check that takes longer counts as signed out. */
 const sessionTimeoutMs = 500;
@@ -196,6 +202,44 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
     throw new OstheliaError(response.status, error.code ?? ErrorCode.UNKNOWN_ERROR, error.message);
   }
 
+  type Keys = { issuer: string; keySet: ReturnType<typeof createLocalJWKSet>; fetchedAt: number };
+  let keys: Promise<Keys> | undefined;
+  // One fetch at a time; a failed one is forgotten, so the next token tries again.
+  function loadKeys(): Promise<Keys> {
+    keys = call<IssuerKeys>("GET", "/jwks", undefined).then(({ issuer, keys }) => ({
+      issuer,
+      keySet: createLocalJWKSet({ keys: keys as JWK[] }),
+      fetchedAt: Date.now(),
+    }));
+    keys.catch(() => (keys = undefined));
+    return keys;
+  }
+
+  // Fails closed: anything but a valid token is refused.
+  async function verifyAccessToken(token: string, audience: string): Promise<AccessTokenClaims | null> {
+    try {
+      let current = await (keys ?? loadKeys());
+      // Only access tokens (`at+jwt`): an ID token is signed with the same keys.
+      const verify = ({ issuer, keySet }: Keys) => jwtVerify(token, keySet, { issuer, audience, typ: "at+jwt", requiredClaims: ["sub", "exp"] });
+      let result;
+      try {
+        result = await verify(current);
+      } catch (error) {
+        if (!(error instanceof errors.JWKSNoMatchingKey) || Date.now() - current.fetchedAt < keysRefreshMs) throw error;
+        current = await loadKeys();
+        result = await verify(current);
+      }
+      const { sub, scope, client_id, exp } = result.payload;
+      if (typeof sub !== "string" || typeof scope !== "string" || typeof client_id !== "string" || typeof exp !== "number") return null;
+      // A client credentials token is the client's own, for no user: its subject is the client.
+      if (sub === client_id) return null;
+      return { sub, scope, client_id, exp };
+    } catch (error) {
+      if (!(error instanceof errors.JOSEError)) console.error("Osthelia ID access token check failed", error);
+      return null;
+    }
+  }
+
   // Fails closed: anything but a session from a clean answer within the time limit is signed out.
   async function checkSession(cookieHeader: string | null): Promise<SessionResponse | null> {
     const token = sessionToken(cookieHeader);
@@ -245,6 +289,13 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
      * only for users who have used the site. Needs the `sessions:upgrade` scope.
      */
     upgradeSession: (userId: string) => call<SessionUpgradeResponse>("POST", "/session-upgrade", { user_id: userId }),
+
+    /**
+     * The claims of an Osthelia ID access token for this site's own API (`audience`, its resource identifier): signed by
+     * Osthelia ID, unexpired and for a user. Null for anything else. The issuer's keys are fetched with the service key
+     * and kept.
+     */
+    verifyAccessToken: (token: string, { audience }: { audience: string }) => verifyAccessToken(token, audience),
 
     admin: {
       /** Ends all of the user's sessions on every site. Only for users who have used this site. Needs the `sessions:revoke` scope. */

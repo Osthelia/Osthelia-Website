@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import { exportJWK, generateKeyPair, type JWK, SignJWT } from "jose";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createOstheliaServer, ErrorCode, OstheliaError, type Profile, SESSION_COOKIE, type SessionResponse, WebhookHeader } from "./server.ts";
 
@@ -527,5 +528,98 @@ describe("webhookHandler", () => {
 
     await expect(send(handler, delivery())).rejects.toThrow(/webhookSecret/);
     expect(onUserDeleted).not.toHaveBeenCalled();
+  });
+});
+
+describe("verifyAccessToken", () => {
+  const issuer = "https://auth.osthelia.test";
+  const audience = "https://api.gc-stats.test";
+  const userId = profile.id;
+  let signingKey: CryptoKey;
+  let publicKey: JWK;
+
+  beforeAll(async () => {
+    const pair = await generateKeyPair("EdDSA");
+    signingKey = pair.privateKey;
+    publicKey = { ...(await exportJWK(pair.publicKey)), kid: "key-1", alg: "EdDSA" };
+  });
+
+  const sign = (claims: Record<string, unknown> = {}, { kid = "key-1", key = signingKey, typ = "at+jwt" } = {}) =>
+    new SignJWT({
+      sub: userId,
+      aud: audience,
+      iss: issuer,
+      client_id: "client-1",
+      scope: "openid player",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+      ...claims,
+    })
+      .setProtectedHeader({ alg: "EdDSA", kid, typ })
+      .setIssuedAt()
+      .sign(key);
+  const servesKeys = (keys: JWK[] = [publicKey]) => (answer = json(200, { issuer, keys }));
+
+  it("returns the claims of a valid token, fetching the keys once with the service key", async () => {
+    servesKeys();
+    const ostheliaServer = osthelia();
+
+    await expect(ostheliaServer.verifyAccessToken(await sign(), { audience })).resolves.toMatchObject({
+      sub: userId,
+      scope: "openid player",
+      client_id: "client-1",
+    });
+    await expect(ostheliaServer.verifyAccessToken(await sign(), { audience })).resolves.not.toBeNull();
+    expect(received).toHaveLength(1);
+    expect(received[0]).toMatchObject({ method: "GET", url: "/internal/jwks", headers: { authorization: `Bearer ${serviceKey}` } });
+  });
+
+  it.each([
+    ["for another API", { aud: "https://api.other.test" }, {}],
+    ["from another issuer", { iss: "https://evil.test" }, {}],
+    ["that has expired", { exp: Math.floor(Date.now() / 1000) - 60 }, {}],
+    ["that is an ID token", {}, { typ: "JWT" }],
+    ["without scopes", { scope: undefined }, {}],
+    ["of a client, for no user", { sub: "client-1" }, {}],
+  ])("refuses a token %s", async (_, claims, header) => {
+    servesKeys();
+
+    await expect(osthelia().verifyAccessToken(await sign(claims, header), { audience })).resolves.toBeNull();
+  });
+
+  it("refuses a token signed with another key, or that isn't a JWT", async () => {
+    servesKeys();
+    const { privateKey } = await generateKeyPair("EdDSA");
+    const ostheliaServer = osthelia();
+
+    await expect(ostheliaServer.verifyAccessToken(await sign({}, { key: privateKey }), { audience })).resolves.toBeNull();
+    await expect(ostheliaServer.verifyAccessToken("not.a.token", { audience })).resolves.toBeNull();
+  });
+
+  it("fetches the keys again for a new key, at most every 30 seconds", async () => {
+    servesKeys();
+    const ostheliaServer = osthelia();
+    await ostheliaServer.verifyAccessToken(await sign(), { audience });
+    const rotated = await generateKeyPair("EdDSA");
+    servesKeys([publicKey, { ...(await exportJWK(rotated.publicKey)), kid: "key-2", alg: "EdDSA" }]);
+    const signedWithNewKey = await sign({}, { kid: "key-2", key: rotated.privateKey });
+
+    await expect(ostheliaServer.verifyAccessToken(signedWithNewKey, { audience })).resolves.toBeNull();
+    expect(received).toHaveLength(1);
+
+    const now = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(now + 31_000);
+    await expect(ostheliaServer.verifyAccessToken(signedWithNewKey, { audience })).resolves.toMatchObject({ sub: userId });
+    expect(received).toHaveLength(2);
+  });
+
+  it("refuses tokens while the keys can't be fetched, and tries again with the next token", async () => {
+    answer = json(503, { code: ErrorCode.UNKNOWN_ERROR, message: "Down" });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const ostheliaServer = osthelia();
+
+    await expect(ostheliaServer.verifyAccessToken(await sign(), { audience })).resolves.toBeNull();
+    servesKeys();
+    await expect(ostheliaServer.verifyAccessToken(await sign(), { audience })).resolves.toMatchObject({ sub: userId });
+    expect(received).toHaveLength(2);
   });
 });

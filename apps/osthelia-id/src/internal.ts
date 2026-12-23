@@ -1,5 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { type ApiError, ErrorCode, type SessionResponse, type SessionUpgradeResponse } from "@osthelia/id-contract";
+import { type ApiError, ErrorCode, type SessionResponse, type SessionUpgradeResponse, type IssuerKeys } from "@osthelia/id-contract";
 import { makeSignature } from "better-auth/crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { Hono, type MiddlewareHandler } from "hono";
@@ -48,7 +48,7 @@ const invalidKey: ApiError = { code: ErrorCode.INVALID_SERVICE_KEY, message: "In
 const userId = z.guid().transform((id) => id.toLowerCase());
 const missingScope = (scope: string): ApiError => ({ code: ErrorCode.MISSING_SCOPE, message: `The service key needs ${scope}` });
 
-export function internalApi(db: Db, auth: Auth, sessionUpgradeUntil?: Date) {
+export function internalApi(db: Db, auth: Auth, issuer: string, sessionUpgradeUntil?: Date) {
   const api = new Hono<{ Variables: { keyHash: string } }>();
   const profile = profileQuery(db, eq(user.id, sql.placeholder("id"))).prepare("session_profile");
   api.use("*", async (c, next) => {
@@ -74,6 +74,17 @@ export function internalApi(db: Db, auth: Auth, sessionUpgradeUntil?: Date) {
     };
 
   api.post("/profiles", scoped("profiles:read"), bulkProfileLookup(db));
+
+  // The issuer's public keys, for sites that check Osthelia ID access tokens for their own APIs. Any site's key.
+  api.get("/jwks", async (c) => {
+    const [caller] = await db
+      .select({ id: site.id })
+      .from(site)
+      .where(eq(site.serviceKeyHash, c.get("keyHash")));
+    if (!caller) return c.json(invalidKey, 401);
+    const { keys } = await auth.api.getJwks();
+    return c.json({ issuer, keys } satisfies IssuerKeys);
+  });
   const discord = discordRoutes(db, auth);
   api.get("/users/:id/discord", scoped("discord:read"), discord.membership);
   api.get("/users/:id/discord/guilds", scoped("discord:read"), discord.guilds);

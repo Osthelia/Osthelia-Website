@@ -176,6 +176,8 @@ on internal calls. Key and scope changes take effect on the next request.
 
 - `GET /internal/session` requires `sessions:read` and accepts the signed session
   cookie in `Cookie`. It returns a `SessionResponse` or JSON `null` when signed out.
+- `GET /internal/jwks` needs any site's key and no scope. It returns `{ issuer, keys }`: the
+  issuer and its public signing keys, for checking Osthelia ID access tokens for a site's own API.
 - `POST /internal/profiles` requires `profiles:read` and accepts up to 100 user IDs.
 - `POST /internal/users/:id/revoke-sessions` requires `sessions:revoke` and ends all
   of the user's sessions. It answers `USER_NOT_FOUND` for users who never used the site.

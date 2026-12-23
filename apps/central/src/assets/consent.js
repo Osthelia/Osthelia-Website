@@ -10,6 +10,14 @@ const scopeLabels = {
   profile: t("scopeProfile"),
   email: t("scopeEmail"),
   offline_access: t("scopeOffline"),
+  // GC-Stats' API (its resource).
+  linked_accounts: t("scopeLinkedAccounts"),
+  player: t("scopePlayer"),
+  teams: t("scopeTeams"),
+  org: t("scopeOrg"),
+  link_player: t("scopeLinkPlayer"),
+  created_at: t("scopeCreatedAt"),
+  sanctions: t("scopeSanctions"),
 };
 
 const params = new URLSearchParams(oauthQuery);
