@@ -171,7 +171,7 @@ export function createApp(config: AuthConfig) {
     .use("/internal/*", limitBody)
     .post("/internal/cron", cronRoute(config.db, config.cronSecret))
     .get("/metrics", (c) => c.body(metrics.render(), 200, { "content-type": "text/plain; version=0.0.4; charset=utf-8" }))
-    .route("/internal", internalApi(config.db, auth))
+    .route("/internal", internalApi(config.db, auth, config.sessionUpgradeUntil))
     .route("/", app);
   return { app, internal, auth };
 }

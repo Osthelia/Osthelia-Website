@@ -65,6 +65,8 @@ export interface AuthConfig {
   sendEmail: SendEmail;
   /** Links to the Osthelia site's terms and privacy policy, shown on the login pages. Without them, no links are shown. */
   legalLinks?: LegalLinks;
+  /** Until when sites may exchange their old login cookies for sessions (`/internal/session-upgrade`). Off without it. */
+  sessionUpgradeUntil?: Date;
 }
 
 export const loadSites = (db: Db): Promise<Site[]> => db.select(siteColumns).from(schema.site);

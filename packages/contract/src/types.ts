@@ -91,6 +91,11 @@ export interface SessionResponse {
   session: Session;
 }
 
+/** A new session for a user of the site, as the cookie the site sets on its own host. */
+export interface SessionUpgradeResponse {
+  cookie: { name: string; value: string; expires_at: string };
+}
+
 export interface OrganizationMember {
   user_id: string;
   role: OrganizationRole;

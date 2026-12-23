@@ -1,5 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { type ApiError, ErrorCode, type SessionResponse } from "@osthelia/id-contract";
+import { type ApiError, ErrorCode, type SessionResponse, type SessionUpgradeResponse } from "@osthelia/id-contract";
+import { makeSignature } from "better-auth/crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { Hono, type MiddlewareHandler } from "hono";
 import { getCookie } from "hono/cookie";
@@ -47,7 +48,7 @@ const invalidKey: ApiError = { code: ErrorCode.INVALID_SERVICE_KEY, message: "In
 const userId = z.guid().transform((id) => id.toLowerCase());
 const missingScope = (scope: string): ApiError => ({ code: ErrorCode.MISSING_SCOPE, message: `The service key needs ${scope}` });
 
-export function internalApi(db: Db, auth: Auth) {
+export function internalApi(db: Db, auth: Auth, sessionUpgradeUntil?: Date) {
   const api = new Hono<{ Variables: { keyHash: string } }>();
   const profile = profileQuery(db, eq(user.id, sql.placeholder("id"))).prepare("session_profile");
   api.use("*", async (c, next) => {
@@ -111,6 +112,40 @@ export function internalApi(db: Db, auth: Auth) {
     if (!revoked) return c.json({ code: ErrorCode.USER_NOT_FOUND, message: "User not found" } satisfies ApiError, 404);
     return c.json({ success: true });
   });
+
+  // While a site moves to Osthelia ID, it exchanges a valid login cookie of its own for a session, so its users stay
+  // signed in. The site checks its cookie; this only trusts the site's key, and only for users who have used the site.
+  // Outside the configured window the route doesn't exist.
+  const upgradeBody = z.object({ user_id: userId });
+  api.post(
+    "/session-upgrade",
+    async (c, next) => {
+      if (!sessionUpgradeUntil || Date.now() >= sessionUpgradeUntil.getTime())
+        return c.json({ code: ErrorCode.NOT_FOUND, message: "Not found" } satisfies ApiError, 404);
+      await next();
+    },
+    scoped("sessions:upgrade"),
+    async (c) => {
+      const body = upgradeBody.safeParse(await c.req.json().catch(() => null));
+      const [seen] = body.success
+        ? await db
+            .select({ userId: user.id, siteId: site.id })
+            .from(user)
+            .innerJoin(userSite, eq(userSite.userId, user.id))
+            .innerJoin(site, and(eq(site.id, userSite.siteId), eq(site.serviceKeyHash, c.get("keyHash"))))
+            .where(eq(user.id, body.data.user_id))
+        : [];
+      if (!seen) return c.json({ code: ErrorCode.USER_NOT_FOUND, message: "User not found" } satisfies ApiError, 404);
+      const ctx = await auth.$context;
+      // Created outside a request, so the session keeps the calling site's ID: it only works on that site's host.
+      const created = await ctx.internalAdapter.createSession(seen.userId, false, { siteId: seen.siteId });
+      await db.insert(accountActivity).values({ type: "session.upgraded", userId: seen.userId, actorUserId: null, siteId: seen.siteId });
+      const value = `${created.token}.${await makeSignature(created.token, ctx.secret)}`;
+      return c.json({
+        cookie: { name: ctx.authCookies.sessionToken.name, value, expires_at: created.expiresAt.toISOString() },
+      } satisfies SessionUpgradeResponse);
+    },
+  );
 
   api.get("/session", async (c) => {
     const ctx = await auth.$context;

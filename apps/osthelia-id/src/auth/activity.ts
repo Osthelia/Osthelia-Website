@@ -19,6 +19,7 @@ type ActivityType =
   | "email.changed"
   | "account.linked"
   | "account.unlinked"
+  | "session.upgraded"
   | `admin.${string}`;
 
 export async function recordActivity(

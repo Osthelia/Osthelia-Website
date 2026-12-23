@@ -120,6 +120,7 @@ Environment variables, listed in `.env.example`.
 | `PASSKEY_RP_ID`                              | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it                         |
 | `TRUSTED_PROXIES`                            | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress                      |
 | `CRON_SECRET`                                | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                                        |
+| `SESSION_UPGRADE_UNTIL`                      | none              | Until when sites may exchange their old login cookies for sessions, such as `2027-02-01T00:00:00Z`. Off when unset or past     |
 | `RESEND_API_KEY`                             | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console                        |
 | `OSTHELIA_TERMS_URL`, `OSTHELIA_PRIVACY_URL` | none              | Links to the terms and privacy policy, shown on the login pages. Required in production; locally set both or neither            |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | none              | Discord login. Set both to enable it; the same goes for `TWITCH_*` and `TWITTER_*`                                              |
@@ -171,6 +172,11 @@ on internal calls. Key and scope changes take effect on the next request.
 - `POST /internal/profiles` requires `profiles:read` and accepts up to 100 user IDs.
 - `POST /internal/users/:id/revoke-sessions` requires `sessions:revoke` and ends all
   of the user's sessions. It answers `USER_NOT_FOUND` for users who never used the site.
+- `POST /internal/session-upgrade` (`{ user_id }`) requires `sessions:upgrade` and creates
+  a session on the calling site, returned as `{ cookie: { name, value, expires_at } }`. It is
+  for a site's move to Osthelia ID: the site checks its own old login cookie first. It answers
+  `USER_NOT_FOUND` for users who never used the site, and `NOT_FOUND` outside
+  `SESSION_UPGRADE_UNTIL`.
 - `POST /internal/organizations/:id/members` (`{ user_id, role }`),
   `PATCH /internal/organizations/:id/members/:userId` (`{ role }`) and
   `DELETE /internal/organizations/:id/members/:userId` require `organizations:members`.

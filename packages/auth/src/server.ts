@@ -8,6 +8,7 @@ import {
   type Profile,
   SESSION_COOKIE,
   type SessionResponse,
+  type SessionUpgradeResponse,
   WEBHOOK_SECRET_PREFIX,
   WEBHOOK_SIGNATURE_VERSION,
   WEBHOOK_TOLERANCE_SECONDS,
@@ -237,6 +238,13 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
     async ensureSiteUser<Result>(session: SessionResponse, upsert: (user: Profile) => Result | Promise<Result>): Promise<Result> {
       return upsert(session.user);
     },
+
+    /**
+     * A new session for a user of this site, as the cookie to set, for a valid login cookie of the site's own from
+     * before its move to Osthelia ID. Checking that cookie is the site's job. Only while Osthelia ID allows it, and
+     * only for users who have used the site. Needs the `sessions:upgrade` scope.
+     */
+    upgradeSession: (userId: string) => call<SessionUpgradeResponse>("POST", "/session-upgrade", { user_id: userId }),
 
     admin: {
       /** Ends all of the user's sessions on every site. Only for users who have used this site. Needs the `sessions:revoke` scope. */

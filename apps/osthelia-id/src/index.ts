@@ -37,6 +37,14 @@ for (const provider of socialProviderIds) {
   }
 }
 
+// A site's old login cookies can be exchanged for sessions until this time, during its move to Osthelia ID.
+function upgradeUntil(value: string | undefined) {
+  if (!value) return undefined;
+  const until = new Date(value);
+  if (Number.isNaN(until.getTime())) throw new Error("SESSION_UPGRADE_UNTIL must be a date and time, for example 2027-02-01T00:00:00Z");
+  return until;
+}
+
 // Sites added later take effect after a restart.
 const sites = await loadSites(db);
 
@@ -57,6 +65,7 @@ const { app, internal } = createApp({
     process.env.NODE_ENV === "production" ? required("OSTHELIA_PRIVACY_URL") : process.env.OSTHELIA_PRIVACY_URL,
   ),
   sendEmail: resendKey ? resendSender(resendKey) : consoleSender,
+  sessionUpgradeUntil: upgradeUntil(process.env.SESSION_UPGRADE_UNTIL),
 });
 
 const server = serve({ fetch: app.fetch, port }, () => console.log(`Listening on port ${port}`));
