@@ -73,7 +73,13 @@ describe("exoscaleCollector", () => {
     vi.stubEnv("EXOSCALE_API_KEY", "EXOkey");
     vi.stubEnv("EXOSCALE_API_SECRET", "secret");
     const report = { impact: { GWP: { unit: "kg CO2 eq", value: 0.5 } } };
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json(report)).mockImplementation(async () => new Response(null, { status: 204 })));
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json(report))
+        .mockImplementation(async () => new Response(null, { status: 204 })),
+    );
     const { records } = await exoscaleCollector.collect(new Date("2026-12-20T00:00:00Z"), new Date("2026-12-23T01:00:00Z"), new Map());
     expect(records.map((record) => [record.periodStart.toISOString().slice(0, 10), record.quantity])).toEqual([["2026-12-20", 500]]);
     vi.unstubAllEnvs();
