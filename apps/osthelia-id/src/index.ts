@@ -53,6 +53,7 @@ const { app, internal } = createApp({
   sites,
   centralUrl,
   passkeyRpId: required("PASSKEY_RP_ID"),
+  optionalAdminTwoFactor: process.env.DEV_OPTIONAL_ADMIN_2FA === "true",
   secret: secret("BETTER_AUTH_SECRET", required("BETTER_AUTH_SECRET")),
   cronSecret: secret("CRON_SECRET", process.env.CRON_SECRET || undefined),
   socialProviders,
@@ -72,7 +73,8 @@ const server = serve({ fetch: app.fetch, port }, () => console.log(`Listening on
 
 const internalServer = serve({
   fetch: internal.fetch,
-  hostname: process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1",
+  // Loopback only outside production, unless a container needs it to be reached from its host.
+  hostname: process.env.INTERNAL_HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1"),
   port: Number(process.env.INTERNAL_PORT ?? 3003),
 });
 

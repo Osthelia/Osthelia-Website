@@ -1,4 +1,7 @@
-# Local development database. Matches DATABASE_URL in .env.example.
+# Local development.
+#   docker compose up -d db                     website database (matches DATABASE_URL in .env.example)
+#   docker compose up -d --build osthelia-id    Osthelia ID: database, migrations, seed and server
+# Osthelia ID admin: admin@osthelia.localhost / local-development-only, without 2FA.
 services:
   db:
     image: postgres:18-alpine
@@ -11,5 +14,70 @@ services:
     volumes:
       - osthelia-db:/var/lib/postgresql
 
+  # Same port as apps/osthelia-id/compose.yaml, run only one of the two at a time.
+  id-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: osthelia
+      POSTGRES_PASSWORD: osthelia
+      POSTGRES_DB: osthelia_id
+    ports:
+      - "127.0.0.1:5435:5432"
+    healthcheck:
+      # Over TCP, so the temporary server of the first start does not count.
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=osthelia", "--dbname=osthelia_id"]
+      interval: 2s
+      retries: 30
+    volumes:
+      - osthelia-id-db:/var/lib/postgresql/data
+
+  # Runs once. It shares the network of id-db because the seed only accepts a database on localhost.
+  id-setup:
+    image: osthelia-id:local
+    build: &id-build
+      context: .
+      dockerfile: apps/osthelia-id/Dockerfile
+    network_mode: service:id-db
+    env_file: &id-env
+      - apps/osthelia-id/.env.example
+      # Your own values (social logins, secrets) override the example ones.
+      - path: apps/osthelia-id/.env
+        required: false
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://osthelia:osthelia@localhost:5432/osthelia_id
+      SEED_ADMIN_PASSWORD: local-development-only
+      SEED_SERVICE_KEY: local-development-service-key
+    command: ["sh", "-c", "node apps/osthelia-id/dist/db/migrate.js && node apps/osthelia-id/dist/db/seed.js"]
+    depends_on:
+      id-db:
+        condition: service_healthy
+
+  osthelia-id:
+    image: osthelia-id:local
+    build: *id-build
+    env_file: *id-env
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://osthelia:osthelia@id-db:5432/osthelia_id
+      PORT: "3004"
+      INTERNAL_PORT: "3003"
+      INTERNAL_HOST: 0.0.0.0
+      DEV_OPTIONAL_ADMIN_2FA: "true"
+      # The website runs on the host and reaches the container through the Docker network.
+      TRUSTED_PROXIES: 127.0.0.0/8,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    ports:
+      - "127.0.0.1:3003:3003"
+      - "127.0.0.1:3004:3004"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--output-document=/dev/null", "http://127.0.0.1:3004/health"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+    depends_on:
+      id-setup:
+        condition: service_completed_successfully
+
 volumes:
   osthelia-db:
+  osthelia-id-db:

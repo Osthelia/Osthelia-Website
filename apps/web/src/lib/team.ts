@@ -1,80 +1,54 @@
-export type TeamCategory = "executive" | "communication" | "editors";
-export type TeamRole = "president" | "coPresident" | "communityManager" | "valorantEditor" | "lolEditor";
-export type SocialKey = "twitch" | "twitter" | "discord" | "tiktok" | "youtube" | "instagram";
+import type { Profile, SocialLink } from "@osthelia/id-contract";
+import type { TeamMemberRow } from "@osthelia/db";
+import { TEAM_CATEGORIES, TEAM_ROLES, type TeamRoleValue } from "@osthelia/db/options";
 
-/** Bios are translated in the messages, under `team.bios.<id>`. */
-export type TeamMember = {
-  id: string;
-  name: string;
-  /** Avatar URL. Missing or broken = initials fallback. */
-  image: string | null;
-  role: TeamRole;
-  category: TeamCategory;
-  socials: Partial<Record<SocialKey, string>>;
-};
+export type TeamMember = { profile: Profile; roles: TeamRoleValue[]; category: TeamMemberRow["category"] };
 
-/** Display order of the groups on the team page. */
-export const TEAM_CATEGORIES: TeamCategory[] = ["executive", "communication", "editors"];
+export const sortRoles = (roles: readonly TeamRoleValue[]) => TEAM_ROLES.filter((role) => roles.includes(role));
 
-export const TEAM: TeamMember[] = [
-  {
-    id: "lacy",
-    name: "Lacy",
-    image: "https://cdn.discordapp.com/avatars/268708317306683392/820509521f2adf4a4c67d836386c7997.png",
-    role: "president",
-    category: "executive",
-    socials: { twitch: "https://twitch.tv/imlacy_", discord: "https://discord.com/users/268708317306683392", twitter: "https://x.com/ImLacy_" },
-  },
-  {
-    id: "miraeuw",
-    name: "mïrä",
-    image: "https://cdn.discordapp.com/avatars/469252200678424596/a_a3a6fbbf0c54b7c730c4543bd6a7404a.gif",
-    role: "coPresident",
-    category: "executive",
-    socials: { tiktok: "https://tiktok.com/miraeuwvlr", twitch: "https://www.twitch.tv/miraeuw", twitter: "https://x.com/miraeuwfr" },
-  },
-  {
-    id: "dinooo",
-    name: "dinooo",
-    image: "https://cdn.discordapp.com/avatars/424895261891100681/f1001e4d1c233486112437a222b4e06c.png",
-    role: "communityManager",
-    category: "communication",
-    socials: { twitter: "https://x.com/beforedino" },
-  },
-  {
-    id: "mamy-qoqo",
-    name: "Mamy qoqo",
-    image: "https://cdn.discordapp.com/avatars/1511333185081049109/a_e51ee4e19ed047003c078f5010a827d1.gif",
-    role: "communityManager",
-    category: "communication",
-    socials: {
-      tiktok: "https://www.tiktok.com/@qoyllorr",
-      twitch: "https://www.twitch.tv/qoyllorr",
-      twitter: "https://x.com/Qoyllorr",
-      youtube: "https://www.youtube.com/@Qoyllorr",
-      instagram: "https://www.instagram.com/le.roseau/",
-    },
-  },
-  {
-    id: "bavrex",
-    name: "BAVREX",
-    image: "https://static-cdn.jtvnw.net/jtv_user_pictures/71d0a37b-3a73-48b0-9596-18003087fc3b-profile_image-150x150.png",
-    role: "valorantEditor",
-    category: "editors",
-    socials: {},
-  },
-  {
-    id: "honje",
-    name: "Honje",
-    image: null,
-    role: "lolEditor",
-    category: "editors",
-    socials: { discord: "https://discord.com/users/884847831632986202", twitter: "https://x.com/honje99" },
-  },
-];
+const rank = (member: TeamMember) => TEAM_ROLES.indexOf(member.roles[0]!);
 
-export function getTeamByCategory(): { category: TeamCategory; members: TeamMember[] }[] {
-  return TEAM_CATEGORIES.map((category) => ({ category, members: TEAM.filter((member) => member.category === category) })).filter(
+/** Groups by the category of each member, most senior first. Members without an account are left out. */
+export function groupTeam(rows: Pick<TeamMemberRow, "userId" | "category" | "roles">[], profiles: Profile[]) {
+  const byId = new Map(profiles.map((profile) => [profile.id, profile]));
+  const members = rows
+    .flatMap((row) => {
+      const profile = byId.get(row.userId);
+      const roles = sortRoles(row.roles);
+      return profile && roles.length ? [{ profile, roles, category: row.category }] : [];
+    })
+    .sort((a, b) => rank(a) - rank(b) || a.profile.name.localeCompare(b.profile.name));
+  return TEAM_CATEGORIES.map((category) => ({ category, members: members.filter((member) => member.category === category) })).filter(
     (group) => group.members.length > 0,
   );
+}
+
+const PLATFORMS: Record<string, { label: string; url?: (handle: string) => string }> = {
+  twitter: { label: "X", url: (handle) => `https://x.com/${handle}` },
+  x: { label: "X", url: (handle) => `https://x.com/${handle}` },
+  twitch: { label: "Twitch", url: (handle) => `https://www.twitch.tv/${handle}` },
+  youtube: { label: "YouTube", url: (handle) => `https://www.youtube.com/@${handle}` },
+  instagram: { label: "Instagram", url: (handle) => `https://www.instagram.com/${handle}` },
+  tiktok: { label: "TikTok", url: (handle) => `https://www.tiktok.com/@${handle}` },
+  bluesky: { label: "Bluesky", url: (handle) => `https://bsky.app/profile/${handle}` },
+  github: { label: "GitHub", url: (handle) => `https://github.com/${handle}` },
+  discord: { label: "Discord" },
+};
+
+/** Platforms offered on the profile page. */
+export const PROFILE_PLATFORMS = ["twitter", "twitch", "discord", "youtube", "instagram", "tiktok", "bluesky", "github"] as const;
+export type ProfilePlatform = (typeof PROFILE_PLATFORMS)[number];
+
+export const platformLabel = (platform: ProfilePlatform) => PLATFORMS[platform]!.label;
+
+/** A handle is a user name or a full address. Without a safe address, `href` is null and it is shown as text. */
+export function socialLink({ platform, handle }: SocialLink): { label: string; href: string | null; handle: string } {
+  const known = PLATFORMS[platform.toLowerCase()];
+  const label = known?.label ?? platform;
+  const value = handle.trim();
+  if (/^https?:\/\//i.test(value)) return { label, handle: value, href: URL.canParse(value) ? value : null };
+  // Discord only has a profile address for the numeric ID.
+  if (label === "Discord") return { label, handle: value, href: /^\d{17,20}$/.test(value) ? `https://discord.com/users/${value}` : null };
+  const name = value.replace(/^@/, "");
+  return { label, handle: value, href: known?.url && /^[\w.-]+$/.test(name) ? known.url(name) : null };
 }

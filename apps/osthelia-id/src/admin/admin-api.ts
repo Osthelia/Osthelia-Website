@@ -40,14 +40,14 @@ const notFound = () => new APIError("NOT_FOUND", { code: ErrorCode.NOT_FOUND, me
  * session was created there with 2FA or a passkey that the admin still has. Changes also need a sign-in within the
  * last hour. Checked on every request against the stored session.
  */
-async function requireStrongAdmin(db: Db, centralUrl: URL, ctx: HookContext) {
+async function requireStrongAdmin(db: Db, centralUrl: URL, optionalTwoFactor: boolean, ctx: HookContext) {
   if (new URL(ctx.context.baseURL).host !== centralUrl.host) throw notFound();
   const current = await getAuthoritativeSessionFromCtx(ctx);
   // A session created on a site never counts here, whatever its sign-in method.
   if (!current || current.session.siteId !== null) throw APIError.from("UNAUTHORIZED", { code: ErrorCode.UNAUTHORIZED, message: "Unauthorized" });
   const [admin] = await db.select({ id: ostheliaAdmin.userId }).from(ostheliaAdmin).where(eq(ostheliaAdmin.userId, current.user.id));
   if (!admin) throw new APIError("FORBIDDEN", { code: ErrorCode.NOT_ADMIN, message: "Osthelia admin required" });
-  if (!(await hasStrongAuth(db, current.user.id, current.session.authMethod))) {
+  if (!optionalTwoFactor && !(await hasStrongAuth(db, current.user.id, current.session.authMethod))) {
     throw new APIError("FORBIDDEN", { code: ErrorCode.TWO_FACTOR_REQUIRED, message: "Sign in with two-factor authentication or a passkey" });
   }
   if ((ctx.request?.method ?? ctx.method) !== "GET") requireFreshAdminSession(current.session.createdAt);
@@ -234,14 +234,14 @@ const emailTaken = () => new APIError("UNPROCESSABLE_ENTITY", { code: ErrorCode.
 const siteInput = z.strictObject({ id: text(128).min(1) });
 
 /** The admin API for the dashboard on the central host. Every change is logged with the acting admin. */
-export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
+export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, clients: OAuthClientCalls) {
   return {
     id: "osthelia-admin",
     hooks: {
       before: [
         {
           matcher: (ctx) => ctx.path?.startsWith("/admin/") ?? false,
-          handler: createAuthMiddleware((ctx) => requireStrongAdmin(db, centralUrl, ctx)),
+          handler: createAuthMiddleware((ctx) => requireStrongAdmin(db, centralUrl, optionalTwoFactor, ctx)),
         },
       ],
     },
@@ -348,7 +348,7 @@ export function adminApi(db: Db, centralUrl: URL, clients: OAuthClientCalls) {
         await db.transaction(async (tx) => {
           await lockUser(tx, id);
           // Without a factor, whoever has the password could set one up and get the rights.
-          if (!(await hasEnrolledFactor(tx, id))) {
+          if (!optionalTwoFactor && !(await hasEnrolledFactor(tx, id))) {
             throw new APIError("BAD_REQUEST", { code: ErrorCode.ADMIN_TWO_FACTOR_REQUIRED, message: "The user needs 2FA or a passkey to become an admin" });
           }
           const added = await tx.insert(ostheliaAdmin).values({ userId: id, addedBy: actor }).onConflictDoNothing().returning({ id: ostheliaAdmin.userId });

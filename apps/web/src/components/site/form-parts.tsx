@@ -40,15 +40,17 @@ type FieldProps = {
   placeholder: string;
   value: string;
   error?: string;
+  /** Shows the red star, on by default. */
+  required?: boolean;
   onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 };
 
-export function TextField({ id, label, error, valid, ...props }: FieldProps & { valid: boolean; autoComplete: string; inputMode?: "email" }) {
+export function TextField({ id, label, error, valid, required = true, ...props }: FieldProps & { valid: boolean; autoComplete: string; inputMode?: "email" }) {
   return (
     <div className="field">
       <label className="label" htmlFor={id}>
         {label}
-        <RequiredStar />
+        {required ? <RequiredStar /> : null}
       </label>
       <div className="input-wrap">
         <input
@@ -70,12 +72,12 @@ export function TextField({ id, label, error, valid, ...props }: FieldProps & { 
   );
 }
 
-export function MessageField({ id, label, error, hint, max, value, ...props }: FieldProps & { hint: string; max: number }) {
+export function MessageField({ id, label, error, hint, max, value, required = true, ...props }: FieldProps & { hint: string; max: number }) {
   return (
     <div className="field">
       <label className="label" htmlFor={id}>
         {label}
-        <RequiredStar />
+        {required ? <RequiredStar /> : null}
       </label>
       <textarea
         id={id}

@@ -1,8 +1,8 @@
 import { eq, sql } from "drizzle-orm";
-import type { FinanceValue, NewsValue, PartyValue, PositionValue, SponsorValue } from "@/lib/dashboard/validation";
+import type { FinanceValue, NewsValue, PartyValue, PositionValue, SponsorValue, TeamMemberValue } from "@/lib/dashboard/validation";
 import { slugify } from "@/lib/dashboard/validation";
 import { pieceYearOf } from "@/lib/finance";
-import { financeEntries, getDb, news, parties, pieceCounters, positions, sponsors } from "@osthelia/db";
+import { financeEntries, getDb, news, parties, pieceCounters, positions, sponsors, teamMembers } from "@osthelia/db";
 
 /** Postgres unique violation, possibly wrapped by the driver or by Drizzle. */
 export function isUniqueViolation(error: unknown): boolean {
@@ -87,6 +87,22 @@ export async function updatePosition(id: string, value: PositionValue): Promise<
 
 export async function deletePosition(id: string): Promise<boolean> {
   const rows = await getDb().delete(positions).where(eq(positions.id, id)).returning({ id: positions.id });
+  return rows.length > 0;
+}
+
+// Team
+
+export async function createTeamMember(value: TeamMemberValue) {
+  await getDb().insert(teamMembers).values(value);
+}
+
+export async function updateTeamMember({ userId, category, roles }: TeamMemberValue): Promise<boolean> {
+  const rows = await getDb().update(teamMembers).set({ category, roles }).where(eq(teamMembers.userId, userId)).returning({ id: teamMembers.userId });
+  return rows.length > 0;
+}
+
+export async function deleteTeamMember(userId: string): Promise<boolean> {
+  const rows = await getDb().delete(teamMembers).where(eq(teamMembers.userId, userId)).returning({ id: teamMembers.userId });
   return rows.length > 0;
 }
 

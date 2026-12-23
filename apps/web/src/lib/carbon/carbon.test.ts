@@ -3,9 +3,9 @@ import { toVisitHash } from "./count-visits";
 import { carbonTitle } from "./title";
 import { groupDays } from "./periods";
 import { parseVisits } from "./visits";
-import { describe, expect, it } from "vitest";
-import { computeRecords, counterDelta } from "./collectors/openstack";
-import { exoscaleAuthorization, instanceHours } from "./collectors/exoscale";
+import { describe, expect, it, vi } from "vitest";
+import { computeRecords, counterDelta, storageCollector } from "./collectors/openstack";
+import { exoscaleAuthorization, exoscaleCollector, instanceHours } from "./collectors/exoscale";
 import { HttpError, readErrorCode, toErrorCode } from "./errors";
 import { parseLlmUsage } from "./llm";
 import { buildReport, invoicedUsage, spreadInvoice, type Factor } from "./report";
@@ -61,10 +61,57 @@ describe("computeRecords", () => {
   });
 });
 
+describe("storageCollector", () => {
+  it("adds the volumes and the latest metered object size", async () => {
+    vi.stubEnv("OS_AUTH_URL", "https://cloud.test/v3");
+    vi.stubEnv("OS_REGION_NAME", "");
+    const catalog = ["volumev3", "metric"].map((type) => ({ type, endpoints: [{ interface: "public", region: "r", url: `https://cloud.test/${type}` }] }));
+    const answers = [
+      Response.json({ token: { project: { id: "p" }, catalog } }, { headers: { "x-subject-token": "t" } }),
+      Response.json({ volumes: [{ id: "v1", name: "data", size: 20 }] }),
+      Response.json([{ metrics: { "storage.objects.size": "m1" } }]),
+      Response.json([
+        ["2026-12-23T00:10:00+00:00", 300, 3e9],
+        ["2026-12-22T23:00:00+00:00", 3600, 1e9],
+      ]),
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => answers.shift()!),
+    );
+    const { records } = await storageCollector.collect(null, new Date("2026-12-23T00:40:00Z"), new Map());
+    expect(records.map((record) => [record.resourceKey, record.quantity])).toEqual([
+      ["v1", 20],
+      ["object-storage", 3],
+    ]);
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+});
+
 describe("exoscaleAuthorization", () => {
   it("signs the query arguments and names them", () => {
     const header = exoscaleAuthorization("EXOkey", "secret", "/v2/report", [["from", "2026-12-01"]], 1599140767);
     expect(header).toMatch(/^EXO2-HMAC-SHA256 credential=EXOkey,signed-query-args=from,expires=1599140767,signature=[A-Za-z0-9+/]{43}=$/);
+  });
+});
+
+describe("exoscaleCollector", () => {
+  it("skips a day that has no report yet", async () => {
+    vi.stubEnv("EXOSCALE_API_KEY", "EXOkey");
+    vi.stubEnv("EXOSCALE_API_SECRET", "secret");
+    const report = { impact: { GWP: { unit: "kg CO2 eq", value: 0.5 } } };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json(report))
+        .mockImplementation(async () => new Response(null, { status: 204 })),
+    );
+    const { records } = await exoscaleCollector.collect(new Date("2026-12-20T00:00:00Z"), new Date("2026-12-23T01:00:00Z"), new Map());
+    expect(records.map((record) => [record.periodStart.toISOString().slice(0, 10), record.quantity])).toEqual([["2026-12-20", 500]]);
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 });
 

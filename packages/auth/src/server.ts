@@ -20,6 +20,7 @@ import {
   WebhookHeader,
   type WebhookPayloads,
 } from "@osthelia/id-contract";
+import { trimTrailingSlashes } from "./url.ts";
 
 // Error codes and types sites need, re-exported from the bundled contract.
 export * from "@osthelia/id-contract";
@@ -175,7 +176,7 @@ function connection({ internalUrl, serviceKey }: OstheliaServerOptions) {
     throw new Error("internalUrl must be an http or https URL without credentials, query or fragment");
   }
   if (!serviceKey) throw new Error("serviceKey is required");
-  return { root: base.href.replace(/\/+$/, ""), authorization: `Bearer ${serviceKey}` };
+  return { root: trimTrailingSlashes(base.href), authorization: `Bearer ${serviceKey}` };
 }
 
 export function createOstheliaServer(options: OstheliaServerOptions) {

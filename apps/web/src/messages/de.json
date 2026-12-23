@@ -668,25 +668,32 @@
     "lead": "Die Ehrenamtlichen, die Osthelia und seine Projekte am Laufen halten, in ihrer Freizeit und aus Liebe zum E-Sport.",
     "categories": {
       "executive": "Vorstand",
+      "tech": "Technik",
       "communication": "Kommunikation",
-      "editors": "E-Sport Redaktion"
+      "design": "Grafikdesign",
+      "esport": "E-Sport"
     },
     "roles": {
       "president": "Präsident:in",
-      "coPresident": "Co-Präsident:in",
+      "coPresident": "Copräsident:in",
+      "leadTech": "Technikleitung",
+      "leadCommunication": "Kommunikationsleitung",
+      "leadGraphicDesign": "Grafikdesignleitung",
+      "leadValorant": "Leitung Valorant E-Sport",
+      "leadLol": "Leitung LoL E-Sport",
+      "developer": "Entwickler:in",
       "communityManager": "Community Manager:in",
+      "graphicDesign": "Grafikdesigner:in",
       "valorantEditor": "Valorant Redakteur:in",
       "lolEditor": "LoL Redakteur:in"
     },
     "socialsOf": "Links von {name}",
+    "socialHandle": "{label}: {handle}",
     "joinTitle": "Willst du zu uns kommen?",
     "joinBody": "Osthelia wird von seiner Community aufgebaut. Wenn du mit anpacken willst, gibt es sicher einen Platz für dich.",
     "joinCta": "Mitmachen und Beitragen",
-    "bios": {
-      "lacy": "Wie immer arbeitslos.",
-      "miraeuw": "GC-Spielerin in einer Pause.\nValorant-Managerin bei TSK.",
-      "mamy-qoqo": "IGL von HellySport GC und Coach für mentale Leistung im E-Sport."
-    }
+    "unavailable": "Das Team kann gerade nicht angezeigt werden, versuche es etwas später erneut.",
+    "empty": "Hier stellt sich das Team bald vor."
   },
   "recruitment": {
     "eyebrow": "Verein",
@@ -883,7 +890,8 @@
       "backToSite": "Zurück zur Website",
       "cdn": "CDN",
       "news": "Neuigkeiten",
-      "carbon": "CO₂"
+      "carbon": "CO₂",
+      "team": "Team"
     },
     "settings": {
       "title": "Einstellungen",
@@ -982,7 +990,10 @@
       "insecureUrl": "Verwende eine https://-Adresse (http:// ist nur für localhost erlaubt).",
       "invalidOrigin": "Gib nur den Ursprung ohne Pfad an (zum Beispiel https://example.com).",
       "invalidRedirectUri": "Diese Weiterleitungs-URI wird nicht akzeptiert.",
-      "alreadyUsed": "Eine andere Website verwendet diesen Wert bereits."
+      "alreadyUsed": "Eine andere Website verwendet diesen Wert bereits.",
+      "serviceKeyRefused": "Der Serviceschlüssel wird abgelehnt, prüfe OSTHELIA_ID_SERVICE_KEY.",
+      "serviceKeyScope": "Dem Serviceschlüssel fehlt der Scope profiles:read, füge ihn der Website im Dashboard hinzu (Websites).",
+      "lookupUnavailable": "Die Konten konnten nicht gelesen werden, versuche es gleich erneut."
     },
     "sponsors": {
       "title": "Sponsor:innen",
@@ -1762,6 +1773,37 @@
         "wrongCode": "Dieser Code ist ungültig. Versuche es erneut.",
         "noPassword": "Noch kein Passwort? Lege eines über das Zurücksetzen auf der Anmeldeseite fest."
       }
+    },
+    "accountPicker": {
+      "placeholder": "Konto auswählen",
+      "search": "Name, Benutzername, E-Mail oder ID",
+      "idle": "Tippe, um ein Konto zu suchen.",
+      "failed": "Die Kontosuche ist fehlgeschlagen."
+    },
+    "team": {
+      "title": "Team",
+      "lead": "Personen auf der Teamseite. Name, Bild, Beschreibung und soziale Netzwerke stammen aus ihrem Konto.",
+      "addTitle": "Person hinzufügen",
+      "editTitle": "Rollen von {name} bearbeiten",
+      "empty": "Noch niemand.",
+      "searchPlaceholder": "Nach Name suchen",
+      "allRoles": "Alle Rollen",
+      "unknownAccount": "Konto nicht gefunden",
+      "notConfigured": "Das Lesen der Konten ist nicht eingerichtet: setze OSTHELIA_ID_SERVICE_KEY auf einen Serviceschlüssel mit profiles:read.",
+      "fields": {
+        "account": "Konto",
+        "roles": "Rollen",
+        "category": "Kategorie"
+      },
+      "hints": {
+        "account": "Die Person braucht zuerst ein Osthelia Konto."
+      },
+      "columns": {
+        "name": "Name",
+        "roles": "Rollen",
+        "category": "Kategorie"
+      },
+      "allCategories": "Alle Kategorien"
     }
   },
   "legalNotice": {
@@ -2101,6 +2143,29 @@
       "month": "Monat",
       "weekOf": "Woche vom {date}",
       "invalid": "Das Startdatum muss vor dem Enddatum liegen."
+    }
+  },
+  "profile": {
+    "eyebrow": "Konto",
+    "title": "Mein Profil",
+    "lead": "Deine Beschreibung und Netzwerke, sichtbar auf der Teamseite, wenn du dazugehörst.",
+    "bio": "Beschreibung",
+    "bioPlaceholder": "Erzähl in ein paar Zeilen von dir.",
+    "bioHint": "Wird so angezeigt, wie du sie schreibst.",
+    "socialsHint": "Gib für jedes Netzwerk deinen Benutzernamen oder die vollständige Adresse deines Profils ein.",
+    "handlePlaceholder": "Benutzername oder https://",
+    "save": "Speichern",
+    "saving": "Wird gespeichert...",
+    "saved": "Profil gespeichert.",
+    "errorSummary": "Einige Felder sind ungültig, korrigiere sie und versuche es erneut.",
+    "failed": "Speichern fehlgeschlagen, versuche es gleich erneut.",
+    "tooManyLinks": "Ein Konto kann höchstens {max} Links enthalten, auch die hier nicht angezeigten zählen. Leere ein Feld und versuche es erneut.",
+    "signedOut": "Deine Sitzung ist abgelaufen, <link>melde dich erneut an</link>.",
+    "unavailable": "Dein Profil kann gerade nicht angezeigt werden.",
+    "dashboard": "Dashboard öffnen",
+    "errors": {
+      "tooLong": "Der Text ist zu lang.",
+      "invalidHandle": "Gib einen Benutzernamen oder eine Adresse mit https:// am Anfang ein."
     }
   }
 }

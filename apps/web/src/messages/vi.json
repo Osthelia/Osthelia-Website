@@ -668,25 +668,32 @@
     "lead": "Những tình nguyện viên duy trì Osthelia và các dự án, trong thời gian rảnh và vì tình yêu dành cho esports.",
     "categories": {
       "executive": "Ban điều hành",
+      "tech": "Kỹ thuật",
       "communication": "Truyền thông",
-      "editors": "Biên tập viên esports"
+      "design": "Thiết kế đồ họa",
+      "esport": "Esports"
     },
     "roles": {
       "president": "Chủ tịch",
       "coPresident": "Đồng chủ tịch",
+      "leadTech": "Trưởng nhóm kỹ thuật",
+      "leadCommunication": "Trưởng nhóm truyền thông",
+      "leadGraphicDesign": "Trưởng nhóm thiết kế",
+      "leadValorant": "Trưởng nhóm esports Valorant",
+      "leadLol": "Trưởng nhóm esports LoL",
+      "developer": "Lập trình viên",
       "communityManager": "Quản lý cộng đồng",
+      "graphicDesign": "Thiết kế đồ họa",
       "valorantEditor": "Biên tập viên Valorant",
       "lolEditor": "Biên tập viên LoL"
     },
     "socialsOf": "Liên kết của {name}",
+    "socialHandle": "{label}: {handle}",
     "joinTitle": "Bạn muốn gia nhập?",
     "joinBody": "Osthelia được xây dựng bởi cộng đồng của mình. Nếu bạn muốn góp sức, chắc hẳn sẽ có chỗ cho bạn.",
     "joinCta": "Tuyển dụng và đóng góp",
-    "bios": {
-      "lacy": "Vẫn thất nghiệp như mọi khi.",
-      "miraeuw": "Tuyển thủ GC đang tạm nghỉ.\nQuản lý Valorant của TSK.",
-      "mamy-qoqo": "IGL của HellySport GC, đồng thời là huấn luyện viên tâm lý thi đấu trong esports."
-    }
+    "unavailable": "Hiện chưa thể hiển thị đội ngũ, vui lòng thử lại sau.",
+    "empty": "Đội ngũ sẽ sớm được giới thiệu tại đây."
   },
   "recruitment": {
     "eyebrow": "Hiệp hội",
@@ -883,7 +890,8 @@
       "backToSite": "Về trang web",
       "cdn": "CDN",
       "news": "Tin tức",
-      "carbon": "Carbon"
+      "carbon": "Carbon",
+      "team": "Đội ngũ"
     },
     "settings": {
       "title": "Cài đặt",
@@ -982,7 +990,10 @@
       "insecureUrl": "Hãy dùng địa chỉ https:// (http:// chỉ dành cho localhost).",
       "invalidOrigin": "Chỉ nhập origin, không kèm đường dẫn (ví dụ https://example.com).",
       "invalidRedirectUri": "URI chuyển hướng này không được chấp nhận.",
-      "alreadyUsed": "Một trang khác đã dùng giá trị này."
+      "alreadyUsed": "Một trang khác đã dùng giá trị này.",
+      "serviceKeyRefused": "Khóa dịch vụ bị từ chối, hãy kiểm tra OSTHELIA_ID_SERVICE_KEY.",
+      "serviceKeyScope": "Khóa dịch vụ thiếu quyền profiles:read, hãy thêm cho trang trong bảng điều khiển (Trang).",
+      "lookupUnavailable": "Không đọc được tài khoản, vui lòng thử lại sau giây lát."
     },
     "sponsors": {
       "title": "Nhà tài trợ",
@@ -1762,6 +1773,37 @@
         "wrongCode": "Mã này không hợp lệ. Hãy thử lại.",
         "noPassword": "Chưa có mật khẩu? Đặt bằng chức năng đặt lại ở trang đăng nhập."
       }
+    },
+    "accountPicker": {
+      "placeholder": "Chọn tài khoản",
+      "search": "Tên, tên người dùng, email hoặc ID",
+      "idle": "Nhập để tìm tài khoản.",
+      "failed": "Tìm tài khoản thất bại."
+    },
+    "team": {
+      "title": "Đội ngũ",
+      "lead": "Những người hiển thị trên trang đội ngũ. Tên, ảnh, tiểu sử và mạng xã hội được lấy từ tài khoản của họ.",
+      "addTitle": "Thêm người",
+      "editTitle": "Sửa vai trò của {name}",
+      "empty": "Chưa có ai.",
+      "searchPlaceholder": "Tìm theo tên",
+      "allRoles": "Tất cả vai trò",
+      "unknownAccount": "Không tìm thấy tài khoản",
+      "notConfigured": "Chưa cấu hình đọc tài khoản: đặt OSTHELIA_ID_SERVICE_KEY bằng khóa dịch vụ có quyền profiles:read.",
+      "fields": {
+        "account": "Tài khoản",
+        "roles": "Vai trò",
+        "category": "Danh mục"
+      },
+      "hints": {
+        "account": "Người này cần có tài khoản Osthelia trước."
+      },
+      "columns": {
+        "name": "Tên",
+        "roles": "Vai trò",
+        "category": "Danh mục"
+      },
+      "allCategories": "Tất cả danh mục"
     }
   },
   "legalNotice": {
@@ -2095,6 +2137,29 @@
       "month": "Tháng",
       "weekOf": "Tuần {date}",
       "invalid": "Ngày bắt đầu phải trước ngày kết thúc."
+    }
+  },
+  "profile": {
+    "eyebrow": "Tài khoản",
+    "title": "Hồ sơ của tôi",
+    "lead": "Tiểu sử và mạng xã hội của bạn, hiển thị trên trang đội ngũ nếu bạn là thành viên.",
+    "bio": "Tiểu sử",
+    "bioPlaceholder": "Giới thiệu về bạn trong vài dòng.",
+    "bioHint": "Hiển thị đúng như bạn viết.",
+    "socialsHint": "Với mỗi mạng, nhập tên người dùng hoặc địa chỉ đầy đủ của hồ sơ.",
+    "handlePlaceholder": "Tên người dùng hoặc https://",
+    "save": "Lưu",
+    "saving": "Đang lưu...",
+    "saved": "Đã lưu hồ sơ.",
+    "errorSummary": "Một số trường không hợp lệ, hãy sửa rồi thử lại.",
+    "failed": "Lưu thất bại, vui lòng thử lại sau giây lát.",
+    "tooManyLinks": "Một tài khoản chỉ chứa tối đa {max} liên kết, kể cả những liên kết không hiển thị ở đây. Hãy xóa trống một ô rồi thử lại.",
+    "signedOut": "Phiên của bạn đã hết hạn, <link>đăng nhập lại</link>.",
+    "unavailable": "Hiện chưa thể hiển thị hồ sơ của bạn.",
+    "dashboard": "Mở bảng điều khiển",
+    "errors": {
+      "tooLong": "Văn bản quá dài.",
+      "invalidHandle": "Nhập tên người dùng hoặc địa chỉ bắt đầu bằng https://."
     }
   }
 }

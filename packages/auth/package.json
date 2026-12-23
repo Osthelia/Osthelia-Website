@@ -43,18 +43,18 @@
     "react": "^18 || ^19"
   },
   "devDependencies": {
-    "@better-auth/passkey": "1.7.30",
+    "@better-auth/passkey": "1.7.31",
     "@osthelia/id-contract": "*",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "better-auth": "1.7.30",
+    "better-auth": "1.7.31",
     "jose": "^6.3.1",
     "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tsdown": "^0.23.10",
+    "tsdown": "^0.23.11",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"

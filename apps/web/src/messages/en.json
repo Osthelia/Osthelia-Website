@@ -667,26 +667,33 @@
     "title": "The team",
     "lead": "The volunteers who keep Osthelia and its projects running, in their spare time and out of love for esport.",
     "categories": {
-      "executive": "Executive board",
+      "executive": "Board",
+      "tech": "Tech",
       "communication": "Communication",
-      "editors": "Esport editors"
+      "design": "Graphic design",
+      "esport": "Esports"
     },
     "roles": {
       "president": "President",
-      "coPresident": "Co-president",
-      "communityManager": "Community manager",
-      "valorantEditor": "Valorant editor",
-      "lolEditor": "LoL editor"
+      "coPresident": "Copresident",
+      "leadTech": "Lead Tech",
+      "leadCommunication": "Lead Communication",
+      "leadGraphicDesign": "Lead Graphic Design",
+      "leadValorant": "Lead Valorant Esports",
+      "leadLol": "Lead LoL Esports",
+      "developer": "Developer",
+      "communityManager": "Community Manager",
+      "graphicDesign": "Graphic Design",
+      "valorantEditor": "Valorant Editor",
+      "lolEditor": "LoL Editor"
     },
     "socialsOf": "{name}'s links",
+    "socialHandle": "{label}: {handle}",
     "joinTitle": "Want to join us?",
     "joinBody": "Osthelia is built by its community. If you want to lend a hand, there is probably a place for you.",
     "joinCta": "Recruitment and contribution",
-    "bios": {
-      "lacy": "Unemployed as always.",
-      "miraeuw": "GC player on a break.\nValorant manager for TSK.",
-      "mamy-qoqo": "IGL for HellySport GC, and a mental performance coach in esport."
-    }
+    "unavailable": "The team cannot be shown right now, try again a bit later.",
+    "empty": "The team will be introduced here soon."
   },
   "recruitment": {
     "eyebrow": "Association",
@@ -883,7 +890,8 @@
       "backToSite": "Back to the site",
       "cdn": "CDN",
       "news": "News",
-      "carbon": "Carbon"
+      "carbon": "Carbon",
+      "team": "Team"
     },
     "settings": {
       "title": "Settings",
@@ -982,7 +990,10 @@
       "insecureUrl": "Use an https:// address (http:// is only for localhost).",
       "invalidOrigin": "Enter the origin only, without a path (such as https://example.com).",
       "invalidRedirectUri": "This redirect URI is not accepted.",
-      "alreadyUsed": "Another site already uses this value."
+      "alreadyUsed": "Another site already uses this value.",
+      "serviceKeyRefused": "The service key is refused, check OSTHELIA_ID_SERVICE_KEY.",
+      "serviceKeyScope": "The service key lacks the profiles:read scope, add it to the site in the dashboard (Sites).",
+      "lookupUnavailable": "Accounts could not be read, try again in a moment."
     },
     "sponsors": {
       "title": "Sponsors",
@@ -1762,6 +1773,37 @@
         "wrongCode": "That code isn't valid. Try again.",
         "noPassword": "No password yet? Set one with the password reset on the sign in page."
       }
+    },
+    "accountPicker": {
+      "placeholder": "Choose an account",
+      "search": "Name, username, email or ID",
+      "idle": "Type to search for an account.",
+      "failed": "The account search failed."
+    },
+    "team": {
+      "title": "Team",
+      "lead": "People shown on the team page. Their name, picture, bio and socials come from their account.",
+      "addTitle": "Add a person",
+      "editTitle": "Edit the roles of {name}",
+      "empty": "No one yet.",
+      "searchPlaceholder": "Search by name",
+      "allRoles": "All roles",
+      "unknownAccount": "Account not found",
+      "notConfigured": "Account lookup is not configured: set OSTHELIA_ID_SERVICE_KEY to a service key with profiles:read.",
+      "fields": {
+        "account": "Account",
+        "roles": "Roles",
+        "category": "Category"
+      },
+      "hints": {
+        "account": "The person needs an Osthelia account first."
+      },
+      "columns": {
+        "name": "Name",
+        "roles": "Roles",
+        "category": "Category"
+      },
+      "allCategories": "All categories"
     }
   },
   "legalNotice": {
@@ -2101,6 +2143,29 @@
       "month": "Month",
       "weekOf": "Week of {date}",
       "invalid": "The start date must come before the end date."
+    }
+  },
+  "profile": {
+    "eyebrow": "Account",
+    "title": "My profile",
+    "lead": "Your bio and socials, shown on the team page if you are part of it.",
+    "bio": "Bio",
+    "bioPlaceholder": "Tell us about yourself in a few lines.",
+    "bioHint": "Shown as written.",
+    "socialsHint": "For each network, enter your username or the full address of your profile.",
+    "handlePlaceholder": "Username or https://",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Profile saved.",
+    "errorSummary": "Some fields are invalid, fix them and try again.",
+    "failed": "Saving failed, try again in a moment.",
+    "tooManyLinks": "An account can hold {max} links at most, including those not shown here. Clear a field and try again.",
+    "signedOut": "Your session has expired, <link>sign in again</link>.",
+    "unavailable": "Your profile cannot be shown right now.",
+    "dashboard": "Open the dashboard",
+    "errors": {
+      "tooLong": "The text is too long.",
+      "invalidHandle": "Enter a username or an address starting with https://."
     }
   }
 }

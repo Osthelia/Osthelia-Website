@@ -668,25 +668,32 @@
     "lead": "这些志愿者出于对电竞的热爱，利用业余时间维持着 Osthelia 及其项目的运转。",
     "categories": {
       "executive": "执行委员会",
+      "tech": "技术",
       "communication": "宣传传播",
-      "editors": "电竞编辑"
+      "design": "平面设计",
+      "esport": "电竞"
     },
     "roles": {
       "president": "会长",
       "coPresident": "联席会长",
+      "leadTech": "技术负责人",
+      "leadCommunication": "传播负责人",
+      "leadGraphicDesign": "设计负责人",
+      "leadValorant": "Valorant 电竞负责人",
+      "leadLol": "英雄联盟电竞负责人",
+      "developer": "开发者",
       "communityManager": "社区经理",
+      "graphicDesign": "平面设计师",
       "valorantEditor": "Valorant 编辑",
       "lolEditor": "英雄联盟编辑"
     },
     "socialsOf": "{name} 的链接",
+    "socialHandle": "{label}：{handle}",
     "joinTitle": "想加入我们吗？",
     "joinBody": "Osthelia 由社区共同建设。如果你想出一份力，这里很可能有适合你的位置。",
     "joinCta": "招募与贡献",
-    "bios": {
-      "lacy": "一如既往地待业中。",
-      "miraeuw": "暂时休整的 GC 选手。\nTSK 的 Valorant 经理。",
-      "mamy-qoqo": "HellySport GC 的 IGL，电竞心理表现教练。"
-    }
+    "unavailable": "暂时无法显示团队，请稍后再试。",
+    "empty": "团队介绍即将上线。"
   },
   "recruitment": {
     "eyebrow": "协会",
@@ -883,7 +890,8 @@
       "backToSite": "返回网站",
       "cdn": "CDN",
       "news": "动态",
-      "carbon": "碳排放"
+      "carbon": "碳排放",
+      "team": "团队"
     },
     "settings": {
       "title": "设置",
@@ -982,7 +990,10 @@
       "insecureUrl": "请使用 https:// 地址（http:// 仅限 localhost）。",
       "invalidOrigin": "只填写源，不带路径（例如 https://example.com）。",
       "invalidRedirectUri": "不接受此重定向 URI。",
-      "alreadyUsed": "此值已被其他网站使用。"
+      "alreadyUsed": "此值已被其他网站使用。",
+      "serviceKeyRefused": "服务密钥被拒绝，请检查 OSTHELIA_ID_SERVICE_KEY。",
+      "serviceKeyScope": "服务密钥缺少 profiles:read 权限，请在控制台的站点中为该站点添加。",
+      "lookupUnavailable": "无法读取账户，请稍后再试。"
     },
     "sponsors": {
       "title": "赞助方",
@@ -1762,6 +1773,37 @@
         "wrongCode": "验证码无效，请重试。",
         "noPassword": "还没有密码？请在登录页面通过重置密码设置。"
       }
+    },
+    "accountPicker": {
+      "placeholder": "选择账户",
+      "search": "姓名、用户名、邮箱或 ID",
+      "idle": "输入内容以搜索账户。",
+      "failed": "账户搜索失败。"
+    },
+    "team": {
+      "title": "团队",
+      "lead": "团队页面上展示的成员。姓名、头像、简介和社交账号均来自其账户。",
+      "addTitle": "添加成员",
+      "editTitle": "编辑 {name} 的角色",
+      "empty": "暂无成员。",
+      "searchPlaceholder": "按姓名搜索",
+      "allRoles": "全部角色",
+      "unknownAccount": "未找到账户",
+      "notConfigured": "尚未配置账户读取：请将 OSTHELIA_ID_SERVICE_KEY 设置为拥有 profiles:read 权限的服务密钥。",
+      "fields": {
+        "account": "账户",
+        "roles": "角色",
+        "category": "类别"
+      },
+      "hints": {
+        "account": "该成员需要先拥有 Osthelia 账户。"
+      },
+      "columns": {
+        "name": "姓名",
+        "roles": "角色",
+        "category": "类别"
+      },
+      "allCategories": "全部类别"
     }
   },
   "legalNotice": {
@@ -2082,6 +2124,29 @@
       "month": "月",
       "weekOf": "{date} 当周",
       "invalid": "开始日期必须早于结束日期。"
+    }
+  },
+  "profile": {
+    "eyebrow": "账户",
+    "title": "我的资料",
+    "lead": "你的简介和社交账号，若你是团队成员，将显示在团队页面上。",
+    "bio": "简介",
+    "bioPlaceholder": "用几句话介绍一下自己。",
+    "bioHint": "按你填写的内容原样显示。",
+    "socialsHint": "请为每个平台填写用户名或个人主页的完整网址。",
+    "handlePlaceholder": "用户名或 https://",
+    "save": "保存",
+    "saving": "保存中...",
+    "saved": "资料已保存。",
+    "errorSummary": "部分字段无效，请修改后重试。",
+    "failed": "保存失败，请稍后再试。",
+    "tooManyLinks": "一个账号最多可有 {max} 个链接，包括此处未显示的链接。请清空一个字段后重试。",
+    "signedOut": "你的会话已过期，<link>请重新登录</link>。",
+    "unavailable": "暂时无法显示你的资料。",
+    "dashboard": "打开控制台",
+    "errors": {
+      "tooLong": "文本过长。",
+      "invalidHandle": "请输入用户名或以 https:// 开头的网址。"
     }
   }
 }

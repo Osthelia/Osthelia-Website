@@ -1,5 +1,5 @@
 import { t } from "./i18n.js";
-import { busy, call, currentUser, hasHashFlag, oauthQuery, show } from "./api.js";
+import { busy, call, currentUser, destination, hasHashFlag, oauthQuery, show } from "./api.js";
 import { signInWithPasskey } from "./passkey.js";
 import { finishSignIn, showSignedIn } from "./session.js";
 
@@ -119,11 +119,11 @@ $("switch-code").addEventListener("click", () => {
 
 $("passkey").addEventListener("click", () => submit($("passkey"), "password", signInWithPasskey));
 
-// Providers come back to this page, which then has to know that the visitor was going to the dashboard.
-const toDashboard = ["dashboard", "dashboard-reauth", "dashboard-return"].some(hasHashFlag);
+// Providers come back to this page, which then has to know where the visitor was going.
+const page = destination();
 // The authorization request is kept, for the code step of an account with 2FA.
 const loginURL = oauthQuery ? `${location.origin}/login?${oauthQuery}` : "/login";
-const callbackURL = toDashboard ? `${location.origin}/login#dashboard-return` : loginURL;
+const callbackURL = page ? `${location.origin}/login#${page}-return` : loginURL;
 
 for (const button of document.querySelectorAll("[data-provider]")) {
   button.addEventListener("click", () => {
@@ -137,8 +137,8 @@ const needsCode = hasHashFlag("two-factor");
 const user = needsCode || hasHashFlag("dashboard-reauth") ? null : await currentUser();
 if (needsCode) {
   showStep("code");
-} else if (user && hasHashFlag("dashboard-return")) {
-  location.assign("/dashboard");
+} else if (user && page && hasHashFlag(`${page}-return`)) {
+  location.assign(`/${page}`);
 } else if (user) {
   showStep("done");
   showSignedIn(user, options);

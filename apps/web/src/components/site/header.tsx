@@ -40,8 +40,8 @@ export function Header({ showLogin }: { showLogin: boolean }) {
             <span className="show-xs">{t("supportShort")}</span>
           </SupportButton>
           {showLogin ? (
-            // The dashboard sends signed out visitors to the sign in page.
-            <Link className="icon-btn" href="/dashboard" aria-label={t("login")} title={t("login")}>
+            // The profile page sends signed out visitors to the sign in page.
+            <Link className="icon-btn" href="/profile" aria-label={t("login")} title={t("login")}>
               <LogIn aria-hidden="true" strokeWidth={1.6} />
             </Link>
           ) : null}

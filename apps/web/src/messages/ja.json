@@ -668,25 +668,32 @@
     "lead": "余暇を使い、eスポーツへの愛から、Osthelia とそのプロジェクトを支えるボランティアです。",
     "categories": {
       "executive": "役員会",
+      "tech": "技術",
       "communication": "広報",
-      "editors": "eスポーツ編集担当"
+      "design": "グラフィックデザイン",
+      "esport": "eスポーツ"
     },
     "roles": {
       "president": "代表",
       "coPresident": "共同代表",
+      "leadTech": "技術リード",
+      "leadCommunication": "広報リード",
+      "leadGraphicDesign": "グラフィックデザインリード",
+      "leadValorant": "Valorant eスポーツリード",
+      "leadLol": "LoL eスポーツリード",
+      "developer": "開発担当",
       "communityManager": "コミュニティマネージャー",
+      "graphicDesign": "グラフィックデザイン担当",
       "valorantEditor": "Valorant 編集担当",
       "lolEditor": "LoL 編集担当"
     },
     "socialsOf": "{name} のリンク",
+    "socialHandle": "{label}：{handle}",
     "joinTitle": "仲間になりませんか？",
     "joinBody": "Osthelia はコミュニティがつくる団体です。手を貸したい方には、きっと居場所があります。",
     "joinCta": "メンバー募集と貢献",
-    "bios": {
-      "lacy": "相変わらず無職です。",
-      "miraeuw": "休止中のGC選手。\nTSKのValorantマネージャー。",
-      "mamy-qoqo": "HellySport GCのIGLで、eスポーツのメンタルパフォーマンスコーチ。"
-    }
+    "unavailable": "現在チームを表示できません。しばらくしてからもう一度お試しください。",
+    "empty": "チームは近日中にこちらでご紹介します。"
   },
   "recruitment": {
     "eyebrow": "団体",
@@ -883,7 +890,8 @@
       "backToSite": "サイトに戻る",
       "cdn": "CDN",
       "news": "お知らせ",
-      "carbon": "カーボン"
+      "carbon": "カーボン",
+      "team": "チーム"
     },
     "settings": {
       "title": "設定",
@@ -982,7 +990,10 @@
       "insecureUrl": "https:// のアドレスを使ってください（http:// は localhost のみ使用できます）。",
       "invalidOrigin": "パスを含めず、オリジンのみを入力してください（例：https://example.com）。",
       "invalidRedirectUri": "このリダイレクト URI は使用できません。",
-      "alreadyUsed": "この値は別のサイトで使用されています。"
+      "alreadyUsed": "この値は別のサイトで使用されています。",
+      "serviceKeyRefused": "サービスキーが拒否されました。OSTHELIA_ID_SERVICE_KEY を確認してください。",
+      "serviceKeyScope": "サービスキーに profiles:read スコープがありません。ダッシュボードの「サイト」でサイトに追加してください。",
+      "lookupUnavailable": "アカウントを読み込めませんでした。しばらくしてからもう一度お試しください。"
     },
     "sponsors": {
       "title": "スポンサー",
@@ -1762,6 +1773,37 @@
         "wrongCode": "そのコードは無効です。もう一度お試しください。",
         "noPassword": "パスワードがない場合は、ログインページの再設定から作成してください。"
       }
+    },
+    "accountPicker": {
+      "placeholder": "アカウントを選択",
+      "search": "名前、ユーザー名、メール、またはID",
+      "idle": "入力してアカウントを検索してください。",
+      "failed": "アカウントの検索に失敗しました。"
+    },
+    "team": {
+      "title": "チーム",
+      "lead": "チームページに表示されるメンバーです。名前、写真、自己紹介、SNSはそれぞれのアカウントから取得します。",
+      "addTitle": "メンバーを追加",
+      "editTitle": "{name}の役割を編集",
+      "empty": "まだ誰もいません。",
+      "searchPlaceholder": "名前で検索",
+      "allRoles": "すべての役割",
+      "unknownAccount": "アカウントが見つかりません",
+      "notConfigured": "アカウントの読み取りが設定されていません。profiles:read を持つサービスキーを OSTHELIA_ID_SERVICE_KEY に設定してください。",
+      "fields": {
+        "account": "アカウント",
+        "roles": "役割",
+        "category": "カテゴリ"
+      },
+      "hints": {
+        "account": "先に Osthelia アカウントが必要です。"
+      },
+      "columns": {
+        "name": "名前",
+        "roles": "役割",
+        "category": "カテゴリ"
+      },
+      "allCategories": "すべてのカテゴリ"
     }
   },
   "legalNotice": {
@@ -2092,6 +2134,29 @@
       "month": "月",
       "weekOf": "{date}の週",
       "invalid": "開始日は終了日より前にしてください。"
+    }
+  },
+  "profile": {
+    "eyebrow": "アカウント",
+    "title": "マイプロフィール",
+    "lead": "自己紹介とSNSは、チームに参加している場合にチームページに表示されます。",
+    "bio": "自己紹介",
+    "bioPlaceholder": "数行で自己紹介してください。",
+    "bioHint": "入力した内容がそのまま表示されます。",
+    "socialsHint": "各SNSのユーザー名、またはプロフィールの完全なURLを入力してください。",
+    "handlePlaceholder": "ユーザー名または https://",
+    "save": "保存",
+    "saving": "保存中...",
+    "saved": "プロフィールを保存しました。",
+    "errorSummary": "無効な項目があります。修正してもう一度お試しください。",
+    "failed": "保存に失敗しました。しばらくしてからもう一度お試しください。",
+    "tooManyLinks": "アカウントに登録できるリンクは、ここに表示されないものを含めて最大{max}件です。いずれかの欄を空にしてから、もう一度お試しください。",
+    "signedOut": "セッションの有効期限が切れました。<link>もう一度ログインしてください</link>。",
+    "unavailable": "現在プロフィールを表示できません。",
+    "dashboard": "ダッシュボードを開く",
+    "errors": {
+      "tooLong": "テキストが長すぎます。",
+      "invalidHandle": "ユーザー名か https:// で始まるURLを入力してください。"
     }
   }
 }

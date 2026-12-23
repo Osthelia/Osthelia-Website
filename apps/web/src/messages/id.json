@@ -668,25 +668,32 @@
     "lead": "Para relawan yang menjaga Osthelia dan proyeknya tetap berjalan, di waktu luang dan karena cinta pada esport.",
     "categories": {
       "executive": "Pengurus eksekutif",
+      "tech": "Teknologi",
       "communication": "Komunikasi",
-      "editors": "Editor esport"
+      "design": "Desain grafis",
+      "esport": "Esport"
     },
     "roles": {
       "president": "Presiden",
       "coPresident": "Wakil presiden bersama",
+      "leadTech": "Pimpinan teknologi",
+      "leadCommunication": "Pimpinan komunikasi",
+      "leadGraphicDesign": "Pimpinan desain grafis",
+      "leadValorant": "Pimpinan esport Valorant",
+      "leadLol": "Pimpinan esport LoL",
+      "developer": "Pengembang",
       "communityManager": "Manajer komunitas",
+      "graphicDesign": "Desainer grafis",
       "valorantEditor": "Editor Valorant",
       "lolEditor": "Editor LoL"
     },
     "socialsOf": "Tautan {name}",
+    "socialHandle": "{label}: {handle}",
     "joinTitle": "Ingin bergabung dengan kami?",
     "joinBody": "Osthelia dibangun oleh komunitasnya. Jika Anda ingin membantu, kemungkinan ada tempat untuk Anda.",
     "joinCta": "Rekrutmen dan kontribusi",
-    "bios": {
-      "lacy": "Seperti biasa, masih menganggur.",
-      "miraeuw": "Pemain GC yang sedang rehat.\nManajer Valorant untuk TSK.",
-      "mamy-qoqo": "IGL HellySport GC, dan pelatih performa mental di esports."
-    }
+    "unavailable": "Tim belum dapat ditampilkan, coba lagi nanti.",
+    "empty": "Tim akan segera diperkenalkan di sini."
   },
   "recruitment": {
     "eyebrow": "Asosiasi",
@@ -883,7 +890,8 @@
       "backToSite": "Kembali ke situs",
       "cdn": "CDN",
       "news": "Berita",
-      "carbon": "Karbon"
+      "carbon": "Karbon",
+      "team": "Tim"
     },
     "settings": {
       "title": "Pengaturan",
@@ -982,7 +990,10 @@
       "insecureUrl": "Gunakan alamat https:// (http:// hanya untuk localhost).",
       "invalidOrigin": "Masukkan origin saja, tanpa path (misalnya https://example.com).",
       "invalidRedirectUri": "URI pengalihan ini tidak diterima.",
-      "alreadyUsed": "Situs lain sudah memakai nilai ini."
+      "alreadyUsed": "Situs lain sudah memakai nilai ini.",
+      "serviceKeyRefused": "Kunci layanan ditolak, periksa OSTHELIA_ID_SERVICE_KEY.",
+      "serviceKeyScope": "Kunci layanan tidak memiliki scope profiles:read, tambahkan ke situs di dasbor (Situs).",
+      "lookupUnavailable": "Akun tidak dapat dibaca, coba lagi sebentar lagi."
     },
     "sponsors": {
       "title": "Sponsor",
@@ -1762,6 +1773,37 @@
         "wrongCode": "Kode tersebut tidak valid. Coba lagi.",
         "noPassword": "Belum punya kata sandi? Buat lewat atur ulang di halaman masuk."
       }
+    },
+    "accountPicker": {
+      "placeholder": "Pilih akun",
+      "search": "Nama, nama pengguna, email, atau ID",
+      "idle": "Ketik untuk mencari akun.",
+      "failed": "Pencarian akun gagal."
+    },
+    "team": {
+      "title": "Tim",
+      "lead": "Orang yang tampil di halaman tim. Nama, foto, bio, dan media sosial berasal dari akun mereka.",
+      "addTitle": "Tambah orang",
+      "editTitle": "Ubah peran {name}",
+      "empty": "Belum ada siapa pun.",
+      "searchPlaceholder": "Cari berdasarkan nama",
+      "allRoles": "Semua peran",
+      "unknownAccount": "Akun tidak ditemukan",
+      "notConfigured": "Pembacaan akun belum dikonfigurasi: isi OSTHELIA_ID_SERVICE_KEY dengan kunci layanan yang memiliki profiles:read.",
+      "fields": {
+        "account": "Akun",
+        "roles": "Peran",
+        "category": "Kategori"
+      },
+      "hints": {
+        "account": "Orang tersebut harus memiliki akun Osthelia terlebih dahulu."
+      },
+      "columns": {
+        "name": "Nama",
+        "roles": "Peran",
+        "category": "Kategori"
+      },
+      "allCategories": "Semua kategori"
     }
   },
   "legalNotice": {
@@ -2095,6 +2137,29 @@
       "month": "Bulan",
       "weekOf": "Minggu tanggal {date}",
       "invalid": "Tanggal mulai harus sebelum tanggal akhir."
+    }
+  },
+  "profile": {
+    "eyebrow": "Akun",
+    "title": "Profil saya",
+    "lead": "Bio dan media sosial Anda, tampil di halaman tim jika Anda anggotanya.",
+    "bio": "Bio",
+    "bioPlaceholder": "Ceritakan diri Anda dalam beberapa baris.",
+    "bioHint": "Ditampilkan sesuai yang ditulis.",
+    "socialsHint": "Untuk setiap jejaring, isi nama pengguna atau alamat lengkap profil Anda.",
+    "handlePlaceholder": "Nama pengguna atau https://",
+    "save": "Simpan",
+    "saving": "Menyimpan...",
+    "saved": "Profil disimpan.",
+    "errorSummary": "Beberapa isian tidak valid, perbaiki lalu coba lagi.",
+    "failed": "Gagal menyimpan, coba lagi sebentar lagi.",
+    "tooManyLinks": "Satu akun hanya dapat memuat {max} tautan, termasuk yang tidak ditampilkan di sini. Kosongkan satu kolom lalu coba lagi.",
+    "signedOut": "Sesi Anda telah berakhir, <link>masuk kembali</link>.",
+    "unavailable": "Profil Anda belum dapat ditampilkan.",
+    "dashboard": "Buka dasbor",
+    "errors": {
+      "tooLong": "Teks terlalu panjang.",
+      "invalidHandle": "Isi nama pengguna atau alamat yang diawali https://."
     }
   }
 }

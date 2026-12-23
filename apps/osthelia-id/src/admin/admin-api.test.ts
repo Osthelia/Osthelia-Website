@@ -360,6 +360,32 @@ describe("account email", () => {
   });
 });
 
+describe("optional admin 2FA for local development", () => {
+  const config = async (centralUrl: string) => ({
+    db,
+    sites: await loadSites(db),
+    centralUrl: new URL(centralUrl),
+    passkeyRpId: new URL(centralUrl).hostname,
+    optionalAdminTwoFactor: true,
+    secret,
+    trustedProxies: [],
+    sendEmail: async () => {},
+  });
+
+  it("is refused on a public host", async () => {
+    const options = await config(`https://${centralHost}`);
+    expect(() => createApp(options)).toThrow("local development");
+  });
+
+  it("lets an admin without any factor in on localhost", async () => {
+    const local = createApp(await config("http://localhost:3000"));
+    const admin = await createUser(null, { admin: true });
+    const headers = { cookie: admin.cookie, "x-forwarded-for": "203.0.113.1" };
+    const response = await local.app.request("http://localhost:3000/o-id/admin/admins", { headers });
+    expect(response.status).toBe(200);
+  });
+});
+
 describe("sign-in factors", () => {
   it("needs a strong session before an enrolled admin's factors can change", async () => {
     const enrolled = await createUser("passkey", { admin: true });

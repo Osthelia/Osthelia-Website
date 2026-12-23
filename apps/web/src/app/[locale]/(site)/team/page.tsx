@@ -5,18 +5,25 @@ import { PageHead } from "@/components/ui/page-head";
 import { ButtonLink } from "@/components/ui/button";
 import { type AppLocale } from "@/i18n/routing";
 import { SOCIALS } from "@/lib/site";
-import { getTeamByCategory, type SocialKey } from "@/lib/team";
+import { listTeamMembers } from "@/db/queries";
+import { fetchProfiles } from "@/lib/identity/profiles";
+import { reportError } from "@/lib/monitoring/report-error";
+import { groupTeam, socialLink } from "@/lib/team";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const SOCIAL_LABELS: Record<SocialKey, string> = {
-  twitch: "Twitch",
-  twitter: "X",
-  discord: "Discord",
-  tiktok: "TikTok",
-  youtube: "YouTube",
-  instagram: "Instagram",
-};
+export const dynamic = "force-dynamic";
+
+/** Null when the database or Osthelia ID cannot answer. */
+async function loadTeam() {
+  try {
+    const rows = await listTeamMembers();
+    return groupTeam(rows, await fetchProfiles(rows.map((row) => row.userId)));
+  } catch (error) {
+    reportError("[team] could not load the team", error);
+    return null;
+  }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -28,46 +35,54 @@ export default async function TeamPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("team");
-  const groups = getTeamByCategory();
+  const groups = await loadTeam();
 
   return (
     <section className="section">
       <div className="container">
         <PageHead eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
-        {groups.map(({ category, members }) => (
+        {groups === null ? <p className="lead">{t("unavailable")}</p> : null}
+        {groups?.length === 0 ? <p className="lead">{t("empty")}</p> : null}
+        {groups?.map(({ category, members }) => (
           <div className="team-group" key={category} role="group" aria-labelledby={`team-${category}`}>
             <h2 id={`team-${category}`} className="team-group-title">
               {t(`categories.${category}`)}
             </h2>
             <div className="grid-3">
-              {members.map((member) => {
-                const bio = t.has(`bios.${member.id}`) ? t(`bios.${member.id}`) : null;
-                const socials = Object.entries(member.socials) as [SocialKey, string][];
-                return (
-                  <article className="card team-card" key={member.id}>
-                    <div className="team-card-head">
-                      <Avatar name={member.name} src={member.image} />
-                      <div>
-                        <h3 className="h3">{member.name}</h3>
-                        <span className="tag tag--accent">{t(`roles.${member.role}`)}</span>
+              {members.map(({ profile, roles }) => (
+                <article className="card team-card" key={profile.id}>
+                  <div className="team-card-head">
+                    <Avatar name={profile.name} src={profile.picture} />
+                    <div>
+                      <h3 className="h3">{profile.name}</h3>
+                      <div className="team-roles">
+                        {roles.map((role) => (
+                          <span className="tag tag--accent" key={role}>
+                            {t(`roles.${role}`)}
+                          </span>
+                        ))}
                       </div>
                     </div>
-                    {bio ? <p className="team-bio">{bio}</p> : null}
-                    {socials.length > 0 ? (
-                      <ul className="chips" aria-label={t("socialsOf", { name: member.name })}>
-                        {socials.map(([key, href]) => (
-                          <li key={key}>
+                  </div>
+                  {profile.bio ? <p className="team-bio">{profile.bio}</p> : null}
+                  {profile.socials.length > 0 ? (
+                    <ul className="chips" aria-label={t("socialsOf", { name: profile.name })}>
+                      {profile.socials.map(socialLink).map(({ label, href, handle }, index) => (
+                        <li key={index}>
+                          {href ? (
                             <a className="chip" href={href} target="_blank" rel="noopener noreferrer">
-                              {SOCIAL_LABELS[key]}
+                              {label}
                             </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </article>
-                );
-              })}
+                          ) : (
+                            <span className="chip">{t("socialHandle", { label, handle })}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              ))}
             </div>
           </div>
         ))}

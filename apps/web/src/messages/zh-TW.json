@@ -668,25 +668,32 @@
     "lead": "利用閒暇時間、出於對電競的熱愛，讓 Osthelia 及其專案持續運作的志工們。",
     "categories": {
       "executive": "理事會",
+      "tech": "技術",
       "communication": "公關傳播",
-      "editors": "電競編輯"
+      "design": "平面設計",
+      "esport": "電競"
     },
     "roles": {
       "president": "會長",
       "coPresident": "共同會長",
+      "leadTech": "技術負責人",
+      "leadCommunication": "傳播負責人",
+      "leadGraphicDesign": "設計負責人",
+      "leadValorant": "Valorant 電競負責人",
+      "leadLol": "英雄聯盟電競負責人",
+      "developer": "開發者",
       "communityManager": "社群經理",
+      "graphicDesign": "平面設計師",
       "valorantEditor": "Valorant 編輯",
-      "lolEditor": "LoL 編輯"
+      "lolEditor": "英雄聯盟編輯"
     },
     "socialsOf": "{name} 的連結",
+    "socialHandle": "{label}：{handle}",
     "joinTitle": "想加入我們嗎？",
     "joinBody": "Osthelia 由社群共同打造。如果你想出一份力，這裡很可能有適合你的位置。",
     "joinCta": "招募與貢獻",
-    "bios": {
-      "lacy": "一如既往地待業中。",
-      "miraeuw": "暫時休息的 GC 選手。\nTSK 的 Valorant 經理。",
-      "mamy-qoqo": "HellySport GC 的 IGL，電競心理表現教練。"
-    }
+    "unavailable": "目前無法顯示團隊，請稍後再試。",
+    "empty": "團隊介紹即將推出。"
   },
   "recruitment": {
     "eyebrow": "協會",
@@ -883,7 +890,8 @@
       "backToSite": "返回網站",
       "cdn": "CDN",
       "news": "最新消息",
-      "carbon": "碳排"
+      "carbon": "碳排",
+      "team": "團隊"
     },
     "settings": {
       "title": "設定",
@@ -982,7 +990,10 @@
       "insecureUrl": "請使用 https:// 網址（http:// 僅限 localhost）。",
       "invalidOrigin": "僅填寫來源，不含路徑（例如 https://example.com）。",
       "invalidRedirectUri": "不接受此重新導向 URI。",
-      "alreadyUsed": "此值已被其他網站使用。"
+      "alreadyUsed": "此值已被其他網站使用。",
+      "serviceKeyRefused": "服務金鑰遭拒，請檢查 OSTHELIA_ID_SERVICE_KEY。",
+      "serviceKeyScope": "服務金鑰缺少 profiles:read 權限，請在控制台的網站中為該網站新增。",
+      "lookupUnavailable": "無法讀取帳戶，請稍後再試。"
     },
     "sponsors": {
       "title": "贊助夥伴",
@@ -1762,6 +1773,37 @@
         "wrongCode": "驗證碼無效，請再試一次。",
         "noPassword": "還沒有密碼嗎？請在登入頁面透過重設密碼建立。"
       }
+    },
+    "accountPicker": {
+      "placeholder": "選擇帳戶",
+      "search": "姓名、使用者名稱、電子郵件或 ID",
+      "idle": "輸入內容以搜尋帳戶。",
+      "failed": "帳戶搜尋失敗。"
+    },
+    "team": {
+      "title": "團隊",
+      "lead": "團隊頁面上顯示的成員。姓名、頭像、簡介和社群帳號均取自其帳戶。",
+      "addTitle": "新增成員",
+      "editTitle": "編輯 {name} 的角色",
+      "empty": "尚無成員。",
+      "searchPlaceholder": "依姓名搜尋",
+      "allRoles": "所有角色",
+      "unknownAccount": "找不到帳戶",
+      "notConfigured": "尚未設定帳戶讀取：請將 OSTHELIA_ID_SERVICE_KEY 設為具有 profiles:read 權限的服務金鑰。",
+      "fields": {
+        "account": "帳戶",
+        "roles": "角色",
+        "category": "類別"
+      },
+      "hints": {
+        "account": "該成員需要先擁有 Osthelia 帳戶。"
+      },
+      "columns": {
+        "name": "姓名",
+        "roles": "角色",
+        "category": "類別"
+      },
+      "allCategories": "所有類別"
     }
   },
   "legalNotice": {
@@ -2082,6 +2124,29 @@
       "month": "月",
       "weekOf": "{date} 當週",
       "invalid": "開始日期必須早於結束日期。"
+    }
+  },
+  "profile": {
+    "eyebrow": "帳戶",
+    "title": "我的個人資料",
+    "lead": "你的簡介和社群帳號，若你是團隊成員，將顯示在團隊頁面上。",
+    "bio": "簡介",
+    "bioPlaceholder": "用幾句話介紹一下自己。",
+    "bioHint": "依你填寫的內容原樣顯示。",
+    "socialsHint": "請為每個平台填寫使用者名稱或個人頁面的完整網址。",
+    "handlePlaceholder": "使用者名稱或 https://",
+    "save": "儲存",
+    "saving": "儲存中...",
+    "saved": "個人資料已儲存。",
+    "errorSummary": "部分欄位無效，請修改後再試。",
+    "failed": "儲存失敗，請稍後再試。",
+    "tooManyLinks": "一個帳號最多可有 {max} 個連結，包括此處未顯示的連結。請清空一個欄位後再試一次。",
+    "signedOut": "你的工作階段已過期，<link>請重新登入</link>。",
+    "unavailable": "目前無法顯示你的個人資料。",
+    "dashboard": "開啟控制台",
+    "errors": {
+      "tooLong": "文字過長。",
+      "invalidHandle": "請輸入使用者名稱或以 https:// 開頭的網址。"
     }
   }
 }

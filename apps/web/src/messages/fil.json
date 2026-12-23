@@ -668,25 +668,32 @@
     "lead": "Ang mga boluntaryong nagpapatakbo sa Osthelia at mga proyekto nito, sa kanilang libreng oras at dahil sa pagmamahal sa esport.",
     "categories": {
       "executive": "Lupong tagapagpaganap",
+      "tech": "Teknolohiya",
       "communication": "Komunikasyon",
-      "editors": "Mga editor ng esport"
+      "design": "Disenyong grapiko",
+      "esport": "Esports"
     },
     "roles": {
       "president": "Pangulo",
       "coPresident": "Katuwang na Pangulo",
+      "leadTech": "Pinuno ng Tech",
+      "leadCommunication": "Pinuno ng Komunikasyon",
+      "leadGraphicDesign": "Pinuno ng Disenyong Grapiko",
+      "leadValorant": "Pinuno ng Valorant Esports",
+      "leadLol": "Pinuno ng LoL Esports",
+      "developer": "Developer",
       "communityManager": "Community manager",
+      "graphicDesign": "Graphic designer",
       "valorantEditor": "Editor ng Valorant",
       "lolEditor": "Editor ng LoL"
     },
     "socialsOf": "Mga link ni {name}",
+    "socialHandle": "{label}: {handle}",
     "joinTitle": "Gusto mong sumali sa amin?",
     "joinBody": "Binuo ang Osthelia ng komunidad nito. Kung gusto mong tumulong, malamang may lugar para sa iyo.",
     "joinCta": "Pagre-recruit at kontribusyon",
-    "bios": {
-      "lacy": "Wala pa ring trabaho, gaya ng dati.",
-      "miraeuw": "GC player na nagpapahinga muna.\nValorant manager ng TSK.",
-      "mamy-qoqo": "IGL ng HellySport GC, at coach sa mental performance sa esports."
-    }
+    "unavailable": "Hindi maipakita ang koponan ngayon, subukang muli mamaya.",
+    "empty": "Malapit nang ipakilala rito ang koponan."
   },
   "recruitment": {
     "eyebrow": "Asosasyon",
@@ -883,7 +890,8 @@
       "backToSite": "Bumalik sa site",
       "cdn": "CDN",
       "news": "Balita",
-      "carbon": "Carbon"
+      "carbon": "Carbon",
+      "team": "Koponan"
     },
     "settings": {
       "title": "Mga Setting",
@@ -982,7 +990,10 @@
       "insecureUrl": "Gumamit ng https:// na address (ang http:// ay para lang sa localhost).",
       "invalidOrigin": "Origin lang ang ilagay, walang path (halimbawa https://example.com).",
       "invalidRedirectUri": "Hindi tinatanggap ang redirect URI na ito.",
-      "alreadyUsed": "Ginagamit na ng ibang site ang halagang ito."
+      "alreadyUsed": "Ginagamit na ng ibang site ang halagang ito.",
+      "serviceKeyRefused": "Tinanggihan ang service key, tingnan ang OSTHELIA_ID_SERVICE_KEY.",
+      "serviceKeyScope": "Walang profiles:read scope ang service key, idagdag ito sa site sa dashboard (Mga site).",
+      "lookupUnavailable": "Hindi mabasa ang mga account, subukang muli maya-maya."
     },
     "sponsors": {
       "title": "Mga Sponsor",
@@ -1762,6 +1773,37 @@
         "wrongCode": "Hindi balido ang code. Subukang muli.",
         "noPassword": "Wala pang password? Gumawa gamit ang pag-reset sa pahina ng pag-login."
       }
+    },
+    "accountPicker": {
+      "placeholder": "Pumili ng account",
+      "search": "Pangalan, username, email o ID",
+      "idle": "Mag-type para maghanap ng account.",
+      "failed": "Nabigo ang paghahanap ng account."
+    },
+    "team": {
+      "title": "Koponan",
+      "lead": "Mga taong ipinapakita sa pahina ng koponan. Galing sa kanilang account ang pangalan, larawan, bio at social media.",
+      "addTitle": "Magdagdag ng tao",
+      "editTitle": "I-edit ang mga papel ni {name}",
+      "empty": "Wala pa.",
+      "searchPlaceholder": "Maghanap ayon sa pangalan",
+      "allRoles": "Lahat ng papel",
+      "unknownAccount": "Hindi nahanap ang account",
+      "notConfigured": "Hindi pa naka-configure ang pagbasa ng account: itakda ang OSTHELIA_ID_SERVICE_KEY sa service key na may profiles:read.",
+      "fields": {
+        "account": "Account",
+        "roles": "Mga papel",
+        "category": "Kategorya"
+      },
+      "hints": {
+        "account": "Kailangan munang may Osthelia account ang tao."
+      },
+      "columns": {
+        "name": "Pangalan",
+        "roles": "Mga papel",
+        "category": "Kategorya"
+      },
+      "allCategories": "Lahat ng kategorya"
     }
   },
   "legalNotice": {
@@ -2101,6 +2143,29 @@
       "month": "Buwan",
       "weekOf": "Linggo ng {date}",
       "invalid": "Dapat mauna ang petsa ng simula sa petsa ng pagtatapos."
+    }
+  },
+  "profile": {
+    "eyebrow": "Account",
+    "title": "Aking profile",
+    "lead": "Ang iyong bio at social media, makikita sa pahina ng koponan kung kasapi ka.",
+    "bio": "Bio",
+    "bioPlaceholder": "Magkuwento tungkol sa iyo sa ilang linya.",
+    "bioHint": "Ipinapakita kung paano mo isinulat.",
+    "socialsHint": "Sa bawat network, ilagay ang iyong username o buong address ng profile.",
+    "handlePlaceholder": "Username o https://",
+    "save": "I-save",
+    "saving": "Sine-save...",
+    "saved": "Na-save ang profile.",
+    "errorSummary": "May mga hindi wastong field, ayusin at subukang muli.",
+    "failed": "Hindi na-save, subukang muli maya-maya.",
+    "tooManyLinks": "Hanggang {max} link lang ang puwede sa isang account, kasama ang mga hindi ipinapakita rito. Burahin ang laman ng isang field at subukang muli.",
+    "signedOut": "Nag-expire na ang iyong session, <link>mag-sign in muli</link>.",
+    "unavailable": "Hindi maipakita ang iyong profile ngayon.",
+    "dashboard": "Buksan ang dashboard",
+    "errors": {
+      "tooLong": "Masyadong mahaba ang teksto.",
+      "invalidHandle": "Maglagay ng username o address na nagsisimula sa https://."
     }
   }
 }

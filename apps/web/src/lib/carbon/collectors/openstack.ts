@@ -80,6 +80,26 @@ export const computeCollector: Collector = {
 
 type Volume = { id: string; name: string | null; size: number };
 
+type SwiftAccount = { metrics: Record<string, string> };
+
+/** Read from the metering service: asking Swift itself needs a role that can also delete the files. */
+async function objectStorageBytes(endpoint: string, headers: Record<string, string>, now: Date): Promise<number> {
+  const base = `${endpoint.replace(/\/v1$/, "")}/v1`;
+  const accounts = (await (await fetchOk(`${base}/resource/swift_account`, { headers })).json()) as SwiftAccount[];
+  const start = new Date(now.getTime() - 24 * HOUR_MS).toISOString();
+  let bytes = 0;
+  for (const { metrics } of accounts) {
+    const response = await fetchOk(`${base}/metric/${metrics["storage.objects.size"]}/measures?${new URLSearchParams({ start })}`, { headers });
+    // [time, granularity, value], oldest first for each granularity.
+    const measures = (await response.json()) as [string, number, number][];
+    const latest = [...measures].sort((a, b) => Date.parse(a[0]) - Date.parse(b[0])).at(-1);
+    // No recent measure is a metering fault, not an empty account.
+    if (!latest) throw new Error("Object Storage has no measure for the last day");
+    bytes += latest[2];
+  }
+  return bytes;
+}
+
 /** Volumes and objects only have a current size, each run counts it for the running hour and a missed hour is lost. */
 export const storageCollector: Collector = {
   name: "infomaniak-storage",
@@ -104,9 +124,7 @@ export const storageCollector: Collector = {
       next = page.volumes_links?.find((link) => link.rel === "next")?.href;
     }
 
-    const account = await fetchOk(endpoint("object-store"), { method: "HEAD", headers });
-    const bytes = Number(account.headers.get("x-account-bytes-used") ?? 0);
-    records.push(record("object-storage", "Object Storage", bytes / 1e9));
+    records.push(record("object-storage", "Object Storage", (await objectStorageBytes(endpoint("metric"), headers, now)) / 1e9));
 
     return { records, coveredUntil: new Date(periodStart.getTime() + HOUR_MS) };
   },
