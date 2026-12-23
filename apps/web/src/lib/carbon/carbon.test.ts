@@ -4,7 +4,7 @@ import { carbonTitle } from "./title";
 import { groupDays } from "./periods";
 import { parseVisits } from "./visits";
 import { describe, expect, it, vi } from "vitest";
-import { computeRecords, counterDelta } from "./collectors/openstack";
+import { computeRecords, counterDelta, storageCollector } from "./collectors/openstack";
 import { exoscaleAuthorization, exoscaleCollector, instanceHours } from "./collectors/exoscale";
 import { HttpError, readErrorCode, toErrorCode } from "./errors";
 import { parseLlmUsage } from "./llm";
@@ -58,6 +58,34 @@ describe("computeRecords", () => {
       ["vcpu_hour", 1],
       ["ram_gb_hour", 2],
     ]);
+  });
+});
+
+describe("storageCollector", () => {
+  it("adds the volumes and the latest metered object size", async () => {
+    vi.stubEnv("OS_AUTH_URL", "https://cloud.test/v3");
+    vi.stubEnv("OS_REGION_NAME", "");
+    const catalog = ["volumev3", "metric"].map((type) => ({ type, endpoints: [{ interface: "public", region: "r", url: `https://cloud.test/${type}` }] }));
+    const answers = [
+      Response.json({ token: { project: { id: "p" }, catalog } }, { headers: { "x-subject-token": "t" } }),
+      Response.json({ volumes: [{ id: "v1", name: "data", size: 20 }] }),
+      Response.json([{ metrics: { "storage.objects.size": "m1" } }]),
+      Response.json([
+        ["2026-12-23T00:10:00+00:00", 300, 3e9],
+        ["2026-12-22T23:00:00+00:00", 3600, 1e9],
+      ]),
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => answers.shift()!),
+    );
+    const { records } = await storageCollector.collect(null, new Date("2026-12-23T00:40:00Z"), new Map());
+    expect(records.map((record) => [record.resourceKey, record.quantity])).toEqual([
+      ["v1", 20],
+      ["object-storage", 3],
+    ]);
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 });
 
