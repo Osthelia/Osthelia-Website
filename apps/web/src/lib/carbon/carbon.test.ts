@@ -3,9 +3,9 @@ import { toVisitHash } from "./count-visits";
 import { carbonTitle } from "./title";
 import { groupDays } from "./periods";
 import { parseVisits } from "./visits";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { computeRecords, counterDelta } from "./collectors/openstack";
-import { exoscaleAuthorization, instanceHours } from "./collectors/exoscale";
+import { exoscaleAuthorization, exoscaleCollector, instanceHours } from "./collectors/exoscale";
 import { HttpError, readErrorCode, toErrorCode } from "./errors";
 import { parseLlmUsage } from "./llm";
 import { buildReport, invoicedUsage, spreadInvoice, type Factor } from "./report";
@@ -65,6 +65,19 @@ describe("exoscaleAuthorization", () => {
   it("signs the query arguments and names them", () => {
     const header = exoscaleAuthorization("EXOkey", "secret", "/v2/report", [["from", "2026-12-01"]], 1599140767);
     expect(header).toMatch(/^EXO2-HMAC-SHA256 credential=EXOkey,signed-query-args=from,expires=1599140767,signature=[A-Za-z0-9+/]{43}=$/);
+  });
+});
+
+describe("exoscaleCollector", () => {
+  it("skips a day that has no report yet", async () => {
+    vi.stubEnv("EXOSCALE_API_KEY", "EXOkey");
+    vi.stubEnv("EXOSCALE_API_SECRET", "secret");
+    const report = { impact: { GWP: { unit: "kg CO2 eq", value: 0.5 } } };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json(report)).mockImplementation(async () => new Response(null, { status: 204 })));
+    const { records } = await exoscaleCollector.collect(new Date("2026-12-20T00:00:00Z"), new Date("2026-12-23T01:00:00Z"), new Map());
+    expect(records.map((record) => [record.periodStart.toISOString().slice(0, 10), record.quantity])).toEqual([["2026-12-20", 500]]);
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 });
 

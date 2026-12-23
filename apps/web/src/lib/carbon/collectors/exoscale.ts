@@ -43,6 +43,8 @@ export const exoscaleCollector: Collector = {
       const expires = Math.floor(Date.now() / 1000) + 300;
       const authorization = exoscaleAuthorization(process.env.EXOSCALE_API_KEY!, process.env.EXOSCALE_API_SECRET!, PATH, query, expires);
       const response = await fetchOk(`${host}${PATH}?${new URLSearchParams(query)}`, { headers: { Authorization: authorization } });
+      // No report for that day yet, a later run reads it again.
+      if (response.status === 204) continue;
       const report = (await response.json()) as { impact?: { GWP?: { unit: string; value: number } }; zones?: unknown };
       const gwp = report.impact?.GWP;
       // An unexpected shape or unit must fail loudly, not be stored as zero or off by a factor.
