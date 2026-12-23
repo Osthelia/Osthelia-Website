@@ -1,5 +1,5 @@
 import { and, asc, count, desc, eq, getTableColumns, lte, max, ne, or, isNull, sum } from "drizzle-orm";
-import { financeEntries, getDb, news, parties, positions, sponsors } from "@osthelia/db";
+import { financeEntries, getDb, news, parties, positions, sponsors, teamMembers } from "@osthelia/db";
 import { ACCOUNT_BALANCE_METHOD } from "@osthelia/db/options";
 import { toPublicFinanceEntry } from "@/lib/finance";
 
@@ -48,6 +48,10 @@ export async function listPositions() {
 /** Positions shown on the public recruitment page. */
 export async function listOpenPositions() {
   return getDb().select().from(positions).where(eq(positions.isOpen, true)).orderBy(asc(positions.position), asc(positions.createdAt));
+}
+
+export async function listTeamMembers() {
+  return getDb().select().from(teamMembers).orderBy(asc(teamMembers.createdAt));
 }
 
 export async function listSponsors() {

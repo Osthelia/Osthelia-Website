@@ -10,7 +10,7 @@ import * as schema from "../db/schema/index.ts";
 import type { LegalLinks } from "../legal-links.ts";
 import type { SendEmail } from "../email/send.ts";
 import { createSiteEmails } from "../email/site-emails.ts";
-import { requestHost } from "../host.ts";
+import { isLoopbackHost, requestHost } from "../host.ts";
 import { withoutQueryValues } from "../log.ts";
 import { accountApi, validProfileName } from "../profile/account-api.ts";
 import { readProfiles } from "../profile/profiles.ts";
@@ -56,6 +56,8 @@ export interface AuthConfig {
   centralUrl: URL;
   /** The passkey domain (WebAuthn RP ID), such as `osthelia.org`: the central host or a parent of it. */
   passkeyRpId: string;
+  /** Local development only: admins need no 2FA or passkey. */
+  optionalAdminTwoFactor?: boolean;
   secret: string;
   /** Bearer token the Kubernetes CronJobs send to `/internal/cron`. Without it that route refuses every call. */
   cronSecret?: string;
@@ -72,6 +74,14 @@ export const loadSites = (db: Db): Promise<Site[]> => db.select(siteColumns).fro
 export const allowedHosts = ({ sites, centralUrl }: Pick<AuthConfig, "sites" | "centralUrl">) => [...sites.map((site) => site.host), centralUrl.host];
 
 export const protocolOf = (centralUrl: URL): "http" | "https" => (centralUrl.protocol === "http:" ? "http" : "https");
+
+/** Throws when admin 2FA is made optional anywhere but on a development machine. */
+export function checkOptionalAdminTwoFactor({ optionalAdminTwoFactor, centralUrl }: Pick<AuthConfig, "optionalAdminTwoFactor" | "centralUrl">) {
+  if (!optionalAdminTwoFactor) return;
+  if (process.env.NODE_ENV === "production" || !isLoopbackHost(centralUrl.hostname)) {
+    throw new Error("Admin 2FA can only be optional in local development");
+  }
+}
 
 /** Throws unless the passkey domain is the central host or a parent of it, where passkeys always work. */
 export function checkPasskeyRpId({ passkeyRpId, centralUrl }: Pick<AuthConfig, "passkeyRpId" | "centralUrl">) {
@@ -126,7 +136,8 @@ const isOstheliaAdmin = (db: Db) => async (userId: string | undefined) => {
 };
 
 export function createAuth(config: AuthConfig) {
-  const { db, sites, centralUrl, secret, sendEmail } = config;
+  const { db, sites, centralUrl, secret, sendEmail, optionalAdminTwoFactor = false } = config;
+  checkOptionalAdminTwoFactor(config);
   checkPasskeyRpId(config);
   const redirectOrigins = new Map(sites.map((site) => [site.host, site.allowedRedirectOrigins]));
   const emails = createSiteEmails({ sites, centralHost: centralUrl.host, sendEmail });
@@ -146,7 +157,10 @@ export function createAuth(config: AuthConfig) {
       issuer: centralUrl.origin,
       privileges: async ({ user, session, action }) => {
         const allowed =
-          !!user && session?.siteId === null && (await hasStrongAuth(db, user.id, session.authMethod as string | null)) && (await isAdmin(user.id));
+          !!user &&
+          session?.siteId === null &&
+          (optionalAdminTwoFactor || (await hasStrongAuth(db, user.id, session.authMethod as string | null))) &&
+          (await isAdmin(user.id));
         // Like the admin API: reading needs no recent sign-in, every change does.
         if (allowed && action !== "read" && action !== "list") requireFreshAdminSession(session.createdAt);
         return allowed;
@@ -198,7 +212,7 @@ export function createAuth(config: AuthConfig) {
       unverifiedEmailGuards(),
       signInLockout(db),
       accountActivityPlugin(db),
-      adminApi(db, centralUrl, {
+      adminApi(db, centralUrl, optionalAdminTwoFactor, {
         create: (body, headers): Promise<object> => auth.api.adminCreateOAuthClient({ body: body as never, headers }),
         update: (body, headers): Promise<object> => auth.api.adminUpdateOAuthClient({ body: body as never, headers }),
         delete: (body, headers): Promise<unknown> => auth.api.deleteOAuthClient({ body, headers }),

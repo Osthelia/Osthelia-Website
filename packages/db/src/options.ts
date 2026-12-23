@@ -59,6 +59,27 @@ export type CarbonCategoryValue = (typeof CARBON_CATEGORIES)[number];
 export type CarbonSourceValue = (typeof CARBON_SOURCES)[number];
 export type CarbonMetricValue = (typeof CARBON_METRICS)[number];
 
+/** Groups of the team page, in display order. */
+export const TEAM_CATEGORIES = ["executive", "tech", "communication", "design", "esport"] as const;
+export type TeamCategoryValue = (typeof TEAM_CATEGORIES)[number];
+
+/** Display roles of the team page, most senior first. */
+export const TEAM_ROLES = [
+  "president",
+  "coPresident",
+  "leadTech",
+  "leadCommunication",
+  "leadGraphicDesign",
+  "leadValorant",
+  "leadLol",
+  "developer",
+  "communityManager",
+  "graphicDesign",
+  "valorantEditor",
+  "lolEditor",
+] as const;
+export type TeamRoleValue = (typeof TEAM_ROLES)[number];
+
 /** Only an offset is deducted: renewable power and heat reuse are already in the factors or cannot be quantified. */
 export const CARBON_ACTION_KINDS = ["offset", "renewable", "heat", "other"] as const;
 export type CarbonActionKindValue = (typeof CARBON_ACTION_KINDS)[number];

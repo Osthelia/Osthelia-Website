@@ -21,6 +21,9 @@ export async function call(path, { method = "POST", body } = {}) {
   }
 }
 
+/** The page of the website that sent the visitor here to sign in, if any. */
+export const destination = () => ["dashboard", "profile"].find((page) => hasHashFlag(page) || hasHashFlag(`${page}-return`) || hasHashFlag(`${page}-reauth`));
+
 /** Whether the hash of the URL carries `flag`. Several flags are joined with `&`. */
 export const hasHashFlag = (flag) => location.hash.slice(1).split("&").includes(flag);
 

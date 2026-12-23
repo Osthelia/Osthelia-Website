@@ -13,6 +13,8 @@ import {
   PAYMENT_METHODS,
   POSITION_AREAS,
   REIMBURSEMENT_STATUSES,
+  TEAM_CATEGORIES,
+  TEAM_ROLES,
 } from "./options";
 import { boolean, date, doublePrecision, index, integer, jsonb, primaryKey, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 
@@ -31,6 +33,9 @@ export const paymentMethodEnum = pgEnum("payment_method", PAYMENT_METHODS);
 export const financeProjectEnum = pgEnum("finance_project", FINANCE_PROJECTS);
 export const reimbursementStatusEnum = pgEnum("reimbursement_status", REIMBURSEMENT_STATUSES);
 
+export const teamCategoryEnum = pgEnum("team_category", TEAM_CATEGORIES);
+export const teamRoleEnum = pgEnum("team_role", TEAM_ROLES);
+
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true })
@@ -38,6 +43,15 @@ const timestamps = {
     .defaultNow()
     .$onUpdate(() => new Date()),
 };
+
+/** People shown on the team page. Name, picture, bio and socials are read from their Osthelia account. */
+export const teamMembers = pgTable("team_members", {
+  /** Osthelia ID account. */
+  userId: text("user_id").primaryKey(),
+  category: teamCategoryEnum("category").notNull(),
+  roles: teamRoleEnum("roles").array().notNull(),
+  ...timestamps,
+});
 
 export const sponsors = pgTable("sponsors", {
   slug: text("slug").primaryKey(),
@@ -287,6 +301,7 @@ export type CarbonInvoiceRow = typeof carbonInvoices.$inferSelect;
 export type CarbonMilestoneRow = typeof carbonMilestones.$inferSelect;
 export type CarbonActionRow = typeof carbonActions.$inferSelect;
 export type CarbonCollectorRow = typeof carbonCollectors.$inferSelect;
+export type TeamMemberRow = typeof teamMembers.$inferSelect;
 export type SponsorRow = typeof sponsors.$inferSelect;
 export type NewsRow = typeof news.$inferSelect;
 export type PositionRow = typeof positions.$inferSelect;

@@ -668,25 +668,32 @@
     "lead": "Boş zamanlarında ve espor sevgisiyle Osthelia'yı ve projelerini ayakta tutan gönüllüler.",
     "categories": {
       "executive": "Yönetim kurulu",
+      "tech": "Teknoloji",
       "communication": "İletişim",
-      "editors": "Espor editörleri"
+      "design": "Grafik tasarım",
+      "esport": "Espor"
     },
     "roles": {
       "president": "Başkan",
       "coPresident": "Eş başkan",
+      "leadTech": "Teknik lider",
+      "leadCommunication": "İletişim lideri",
+      "leadGraphicDesign": "Grafik tasarım lideri",
+      "leadValorant": "Valorant espor lideri",
+      "leadLol": "LoL espor lideri",
+      "developer": "Geliştirici",
       "communityManager": "Topluluk yöneticisi",
+      "graphicDesign": "Grafik tasarımcı",
       "valorantEditor": "Valorant editörü",
       "lolEditor": "LoL editörü"
     },
     "socialsOf": "{name} bağlantıları",
+    "socialHandle": "{label}: {handle}",
     "joinTitle": "Bize katılmak ister misin?",
     "joinBody": "Osthelia topluluğu tarafından inşa ediliyor. El atmak istersen büyük ihtimalle sana da bir yer vardır.",
     "joinCta": "Ekibe katılım ve katkı",
-    "bios": {
-      "lacy": "Her zamanki gibi işsiz.",
-      "miraeuw": "Ara vermiş GC oyuncusu.\nTSK'nın Valorant menajeri.",
-      "mamy-qoqo": "HellySport GC'nin IGL'i ve espor alanında zihinsel performans koçu."
-    }
+    "unavailable": "Ekip şu anda gösterilemiyor, biraz sonra tekrar deneyin.",
+    "empty": "Ekip yakında burada tanıtılacak."
   },
   "recruitment": {
     "eyebrow": "Dernek",
@@ -883,7 +890,8 @@
       "backToSite": "Siteye dön",
       "cdn": "CDN",
       "news": "Haberler",
-      "carbon": "Karbon"
+      "carbon": "Karbon",
+      "team": "Ekip"
     },
     "settings": {
       "title": "Ayarlar",
@@ -982,7 +990,10 @@
       "insecureUrl": "https:// ile başlayan bir adres kullanın (http:// yalnızca localhost içindir).",
       "invalidOrigin": "Yalnızca kaynağı girin, yol olmadan (örneğin https://example.com).",
       "invalidRedirectUri": "Bu yönlendirme URI'si kabul edilmiyor.",
-      "alreadyUsed": "Bu değer başka bir site tarafından kullanılıyor."
+      "alreadyUsed": "Bu değer başka bir site tarafından kullanılıyor.",
+      "serviceKeyRefused": "Servis anahtarı reddedildi, OSTHELIA_ID_SERVICE_KEY değerini kontrol edin.",
+      "serviceKeyScope": "Servis anahtarında profiles:read yetkisi yok, panelde siteye ekleyin (Siteler).",
+      "lookupUnavailable": "Hesaplar okunamadı, birazdan tekrar deneyin."
     },
     "sponsors": {
       "title": "Sponsorlar",
@@ -1762,6 +1773,37 @@
         "wrongCode": "Bu kod geçerli değil. Tekrar deneyin.",
         "noPassword": "Henüz parolanız yok mu? Giriş sayfasındaki parola sıfırlama ile belirleyin."
       }
+    },
+    "accountPicker": {
+      "placeholder": "Bir hesap seçin",
+      "search": "Ad, kullanıcı adı, e-posta veya kimlik",
+      "idle": "Hesap aramak için yazın.",
+      "failed": "Hesap araması başarısız oldu."
+    },
+    "team": {
+      "title": "Ekip",
+      "lead": "Ekip sayfasında gösterilen kişiler. Adları, fotoğrafları, biyografileri ve sosyal hesapları kendi hesaplarından gelir.",
+      "addTitle": "Kişi ekle",
+      "editTitle": "{name} için rolleri düzenle",
+      "empty": "Henüz kimse yok.",
+      "searchPlaceholder": "Ada göre ara",
+      "allRoles": "Tüm roller",
+      "unknownAccount": "Hesap bulunamadı",
+      "notConfigured": "Hesap okuma yapılandırılmamış: OSTHELIA_ID_SERVICE_KEY için profiles:read yetkili bir servis anahtarı tanımlayın.",
+      "fields": {
+        "account": "Hesap",
+        "roles": "Roller",
+        "category": "Kategori"
+      },
+      "hints": {
+        "account": "Kişinin önce bir Osthelia hesabı olmalı."
+      },
+      "columns": {
+        "name": "Ad",
+        "roles": "Roller",
+        "category": "Kategori"
+      },
+      "allCategories": "Tüm kategoriler"
     }
   },
   "legalNotice": {
@@ -2095,6 +2137,29 @@
       "month": "Ay",
       "weekOf": "{date} haftası",
       "invalid": "Başlangıç tarihi bitiş tarihinden önce olmalı."
+    }
+  },
+  "profile": {
+    "eyebrow": "Hesap",
+    "title": "Profilim",
+    "lead": "Biyografiniz ve sosyal hesaplarınız, ekipte yer alıyorsanız ekip sayfasında gösterilir.",
+    "bio": "Biyografi",
+    "bioPlaceholder": "Kendinizden birkaç satırla bahsedin.",
+    "bioHint": "Yazdığınız gibi gösterilir.",
+    "socialsHint": "Her ağ için kullanıcı adınızı veya profilinizin tam adresini girin.",
+    "handlePlaceholder": "Kullanıcı adı veya https://",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor...",
+    "saved": "Profil kaydedildi.",
+    "errorSummary": "Bazı alanlar geçersiz, düzeltip tekrar deneyin.",
+    "failed": "Kaydetme başarısız oldu, birazdan tekrar deneyin.",
+    "tooManyLinks": "Bir hesapta, burada gösterilmeyenler dahil en fazla {max} bağlantı bulunabilir. Bir alanı boşaltıp tekrar deneyin.",
+    "signedOut": "Oturumunuzun süresi doldu, <link>yeniden giriş yapın</link>.",
+    "unavailable": "Profiliniz şu anda gösterilemiyor.",
+    "dashboard": "Paneli aç",
+    "errors": {
+      "tooLong": "Metin çok uzun.",
+      "invalidHandle": "Bir kullanıcı adı veya https:// ile başlayan bir adres girin."
     }
   }
 }

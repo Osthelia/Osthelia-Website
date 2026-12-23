@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   UserRound,
   UsersRound,
+  Contact,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -34,8 +35,9 @@ import {
   useSidebar,
 } from "@osthelia/dashboard-ui/components/sidebar";
 
-const ITEMS: { href: string; key: "overview" | "sponsors" | "news" | "positions" | "finance" | "cdn" | "carbon"; icon: LucideIcon }[] = [
+const ITEMS: { href: string; key: "overview" | "team" | "sponsors" | "news" | "positions" | "finance" | "cdn" | "carbon"; icon: LucideIcon }[] = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard },
+  { href: "/dashboard/team", key: "team", icon: Contact },
   { href: "/dashboard/sponsors", key: "sponsors", icon: Handshake },
   { href: "/dashboard/news", key: "news", icon: Newspaper },
   { href: "/dashboard/positions", key: "positions", icon: Briefcase },

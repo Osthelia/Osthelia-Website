@@ -7,6 +7,9 @@ import {
   createParty,
   createPosition,
   createSponsor,
+  createTeamMember,
+  deleteTeamMember,
+  updateTeamMember,
   deleteFinanceEntry,
   deleteNews,
   deleteParty,
@@ -45,6 +48,7 @@ import { receiptFolderName } from "@/lib/finance";
 import { getDashboardWriteAccess } from "@/lib/dashboard/access";
 import { checkUpload, extensionFor, ORIGINAL_MIMES, PUBLIC_MIMES, sha256, type CheckedFile } from "@/lib/receipts/files";
 import { newsImageKeys, sanitizeNewsContent } from "@/lib/news-content";
+import { fetchProfiles, lookupError } from "@/lib/identity/profiles";
 import { reportError } from "@/lib/monitoring/report-error";
 import { deleteReceiptFile, isStorageAvailable, storeReceiptFile } from "@/lib/receipts/storage";
 import {
@@ -59,6 +63,8 @@ import {
   validateParty,
   validatePosition,
   validateSponsor,
+  validateTeamMember,
+  type TeamMemberInput,
   type FieldErrors,
   type NewsInput,
   type PartyInput,
@@ -167,6 +173,29 @@ export async function removeSponsor(slug: string): Promise<ActionResult> {
     if (result.ok) await dropSponsorLogo(str(slug));
     return result;
   });
+}
+
+// Team
+
+/** The account is only chosen when adding, an edit changes the category and roles. */
+export async function saveTeamMember(editing: boolean, input: Partial<TeamMemberInput>): Promise<ActionResult> {
+  return dashboardAction(async () => {
+    const result = validateTeamMember(input);
+    if (!result.ok) return { ok: false, reason: "failed", errors: result.errors };
+    if (editing) return guarded(() => updateTeamMember(result.value));
+    try {
+      const [profile] = await fetchProfiles([result.value.userId]);
+      if (!profile) return { ok: false, reason: "failed", errors: { userId: "invalidChoice" } };
+    } catch (error) {
+      reportError("[dashboard] account lookup failed", error);
+      return { ok: false, reason: "failed", errors: { userId: lookupError(error) } };
+    }
+    return guarded(() => createTeamMember(result.value), "userId");
+  });
+}
+
+export async function removeTeamMember(userId: string): Promise<ActionResult> {
+  return dashboardAction(() => guarded(() => deleteTeamMember(str(userId))));
 }
 
 // News

@@ -31,6 +31,16 @@ npm run db:seed
 npm run dev
 ```
 
+Or run everything in Docker (database, migrations, seed and server), from the root of the repository:
+
+```bash
+docker compose up --detach --build --wait osthelia-id
+```
+
+Sign in with `admin@osthelia.localhost` and `local-development-only`, no 2FA is asked. This stack has its own database and
+uses the ports of the commands above, so stop those first (`docker compose --file apps/osthelia-id/compose.yaml down`).
+Values of `.env` override those of `.env.example`. `docker compose down --volumes` in the root deletes the data, website database included.
+
 The login pages and the dashboard come from the website: set `OSTHELIA_ID_INTERNAL_URL=http://localhost:3003` in
 `../web/.env.local`, run `npm run dev` in the root of the repository as well and open `http://localhost:3000/login`.
 
@@ -114,6 +124,7 @@ Environment variables, listed in `.env.example`.
 | -------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `PORT`                                       | `3000`            | Port the server listens on                                                                                                      |
 | `INTERNAL_PORT`                              | `3003`            | Private listener for site servers, including their /o-id rewrites                                                               |
+| `INTERNAL_HOST`                              | see meaning       | Address of the private listener: `0.0.0.0` in production, else `127.0.0.1`                                                      |
 | `DATABASE_URL`                               | none              | PostgreSQL connection string                                                                                                    |
 | `BETTER_AUTH_SECRET`                         | none              | Secret for signing cookies and tokens, at least 32 random characters                                                            |
 | `CENTRAL_URL`                                | none              | The central host, such as `https://osthelia.org`: website, login, `/dashboard` and OIDC issuer. Its protocol is used for every host |
@@ -123,6 +134,7 @@ Environment variables, listed in `.env.example`.
 | `RESEND_API_KEY`                             | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console                        |
 | `OSTHELIA_TERMS_URL`, `OSTHELIA_PRIVACY_URL` | none              | Links to the terms and privacy policy, shown on the login pages. Required in production; locally set both or neither            |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | none              | Discord login. Set both to enable it; the same goes for `TWITCH_*` and `TWITTER_*`                                              |
+| `DEV_OPTIONAL_ADMIN_2FA`                     | `false`           | Local development: admins need no 2FA. Refused in production and on a public central host                                       |
 | `SEED_ADMIN_PASSWORD`                        | none              | Local development: password of the seeded admin                                                                                 |
 
 The server reads the hosts it answers on from the `site` table at startup, plus the central host. Restart it after adding a site.

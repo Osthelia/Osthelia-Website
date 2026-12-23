@@ -16,6 +16,10 @@ import {
   PARTY_KINDS,
   PAYMENT_METHODS,
   POSITION_AREAS,
+  TEAM_CATEGORIES,
+  TEAM_ROLES,
+  type TeamCategoryValue,
+  type TeamRoleValue,
   REIMBURSEMENT_STATUSES,
   type CarbonActionKindValue,
   type CarbonCategoryValue,
@@ -65,7 +69,10 @@ export type ErrorCode =
   | "logoTooSmall"
   | "logoUploadFailed"
   | "imageUploadFailed"
-  | "cdnUnavailable";
+  | "cdnUnavailable"
+  | "serviceKeyRefused"
+  | "serviceKeyScope"
+  | "lookupUnavailable";
 
 export type FieldErrors<K extends string = string> = Partial<Record<K, ErrorCode>>;
 export type Validation<V, K extends string> = { ok: true; value: V } | { ok: false; errors: FieldErrors<K> };
@@ -166,6 +173,30 @@ export function validatePosition(raw: Partial<PositionInput>): Validation<Positi
 
   if (Object.keys(errors).length > 0 || !oneOf(POSITION_AREAS, area)) return { ok: false, errors };
   return { ok: true, value: { area, isOpen: typeof raw.isOpen === "boolean" ? raw.isOpen : true, title, description } };
+}
+
+// Team
+
+export type TeamMemberInput = { userId: string; category: string; roles: string[] };
+export type TeamMemberValue = { userId: string; category: TeamCategoryValue; roles: TeamRoleValue[] };
+export type TeamMemberErrorKey = "userId" | "category" | "roles";
+
+export const EMPTY_TEAM_MEMBER: TeamMemberInput = { userId: "", category: "", roles: [] };
+
+export function validateTeamMember(raw: Partial<TeamMemberInput>): Validation<TeamMemberValue, TeamMemberErrorKey> {
+  const errors: FieldErrors<TeamMemberErrorKey> = {};
+  const userId = str(raw.userId).toLowerCase();
+  const category = str(raw.category);
+  const chosen = Array.isArray(raw.roles) ? [...new Set(raw.roles)] : [];
+  const roles = TEAM_ROLES.filter((role) => chosen.includes(role));
+
+  if (!UUID.test(userId)) errors.userId = userId ? "invalidChoice" : "required";
+  if (!oneOf(TEAM_CATEGORIES, category)) errors.category = category ? "invalidChoice" : "required";
+  if (roles.length !== chosen.length) errors.roles = "invalidChoice";
+  else if (roles.length === 0) errors.roles = "required";
+
+  if (Object.keys(errors).length > 0 || !oneOf(TEAM_CATEGORIES, category)) return { ok: false, errors };
+  return { ok: true, value: { userId, category, roles } };
 }
 
 // News

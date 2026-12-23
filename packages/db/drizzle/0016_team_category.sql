@@ -1,0 +1,2 @@
+CREATE TYPE "public"."team_category" AS ENUM('executive', 'tech', 'communication', 'design', 'esport');--> statement-breakpoint
+ALTER TABLE "team_members" ADD COLUMN "category" "team_category" NOT NULL;

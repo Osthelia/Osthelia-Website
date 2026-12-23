@@ -1,4 +1,4 @@
-import { busy, call, currentUser, followRedirect, hasHashFlag, oauthQuery, show } from "./api.js";
+import { busy, call, currentUser, followRedirect, destination, oauthQuery, show } from "./api.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,8 +17,9 @@ export function showSignedIn(user, { onSignOut }) {
 
 export async function finishSignIn(data, options) {
   if (followRedirect(data)) return;
-  // The dashboard sends signed-out visitors here with this hash.
-  if (["dashboard", "dashboard-reauth", "dashboard-return"].some(hasHashFlag)) return location.assign("/dashboard");
+  // The website sends signed-out visitors here with the page in the hash.
+  const page = destination();
+  if (page) return location.assign(`/${page}`);
   const user = await currentUser();
   if (user) showSignedIn(user, options);
 }

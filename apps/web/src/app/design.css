@@ -1659,7 +1659,39 @@
     align-items: center;
     gap: 16px;
   }
-  .team-card-head .tag {
+  .form-alert a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .profile-panel {
+    max-width: 760px;
+    margin-bottom: 72px;
+  }
+  .profile-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .profile-head .btn {
+    margin-left: auto;
+  }
+  .profile-saved {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #0f7a55;
+  }
+  .profile-saved svg {
+    width: 18px;
+    height: 18px;
+  }
+  .team-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-top: 6px;
   }
   .avatar {

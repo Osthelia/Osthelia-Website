@@ -1,7 +1,7 @@
 "use server";
 
 // Account, site and OAuth client management. Osthelia ID checks the admin, the strong session and the values on every call.
-import type { AccountActivityPage, AdminSite, GroupMember } from "@osthelia/id-contract";
+import type { AccountActivityPage, AdminSite, AdminUser, GroupMember } from "@osthelia/id-contract";
 import { revalidatePath } from "next/cache";
 import type { FieldErrors } from "@/lib/dashboard/validation";
 import { identityRequest } from "@/lib/identity/request";
@@ -48,6 +48,10 @@ export async function revokeAccountSessions(userId: string) {
 
 export async function deleteAccount(userId: string) {
   return call("/admin/users/delete", { user_id: text(userId) });
+}
+
+export async function searchAccounts(search: string) {
+  return call<AdminUser[]>(`/admin/users?${query({ query: text(search).slice(0, 320), limit: "20" })}`);
 }
 
 // Admins and groups

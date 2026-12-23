@@ -1,4 +1,6 @@
+import { createHash } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
+import { eq, sql } from "drizzle-orm";
 import type { Db } from "./index.ts";
 import { account, group, ostheliaAdmin, site, user } from "./schema/index.ts";
 
@@ -41,7 +43,7 @@ const toolGroups = [
 ];
 
 /** Two sites, one admin and the tool groups for local development. Safe to run again. */
-export async function seed(db: Db, adminPassword: string) {
+export async function seed(db: Db, adminPassword: string, websiteKey?: string) {
   const password = await hashPassword(adminPassword);
   await db.transaction(async (tx) => {
     await tx
@@ -58,5 +60,16 @@ export async function seed(db: Db, adminPassword: string) {
       .onConflictDoNothing();
     await tx.insert(ostheliaAdmin).values({ userId: adminId }).onConflictDoNothing();
     await tx.insert(group).values(toolGroups).onConflictDoNothing();
+    if (websiteKey) {
+      // The website reads the team's profiles with its key. A key made in the dashboard is kept.
+      const hash = createHash("sha256").update(websiteKey).digest("hex");
+      await tx
+        .update(site)
+        .set({
+          serviceKeyHash: sql`coalesce(${site.serviceKeyHash}, ${hash})`,
+          serviceScopes: sql`array_append(array_remove(${site.serviceScopes}, 'profiles:read'), 'profiles:read')`,
+        })
+        .where(eq(site.slug, "osthelia"));
+    }
   });
 }
