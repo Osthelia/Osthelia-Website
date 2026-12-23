@@ -38,5 +38,10 @@
     "subject": "O seu nome de utilizador em {site} foi alterado",
     "body": "O início de sessão passa agora pela Osthelia, onde os nomes de utilizador precisam de pelo menos 3 caracteres. O seu nome {previousUsername} passa a ser {username}. Pode alterá-lo nas definições da conta.",
     "cta": "Iniciar sessão"
+  },
+  "usernameAssigned": {
+    "subject": "A sua conta em {site} tem agora um nome de utilizador",
+    "body": "O início de sessão passa agora pela Osthelia, onde cada conta precisa de um nome de utilizador. O seu é agora {username}. Pode alterá-lo nas definições da conta.",
+    "cta": "Iniciar sessão"
   }
 }

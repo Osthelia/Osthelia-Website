@@ -38,5 +38,10 @@
     "subject": "Binago ang iyong username sa {site}",
     "body": "Dumadaan na sa Osthelia ang pag sign in, at kailangang may hindi bababa sa 3 karakter ang username. Ang username mong {previousUsername} ay {username} na ngayon. Maaari mo itong baguhin sa mga setting ng account mo.",
     "cta": "Mag sign in"
+  },
+  "usernameAssigned": {
+    "subject": "May username na ang iyong account sa {site}",
+    "body": "Dumadaan na sa Osthelia ang pag sign in, at kailangang may username ang bawat account. Ang username mo ay {username} na ngayon. Maaari mo itong baguhin sa mga setting ng account mo.",
+    "cta": "Mag sign in"
   }
 }

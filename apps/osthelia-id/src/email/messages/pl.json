@@ -38,5 +38,10 @@
     "subject": "Twoja nazwa użytkownika w {site} została zmieniona",
     "body": "Logowanie odbywa się teraz przez Osthelia, gdzie nazwa użytkownika musi mieć co najmniej 3 znaki. Twoja nazwa {previousUsername} to teraz {username}. Możesz ją zmienić w ustawieniach konta.",
     "cta": "Zaloguj się"
+  },
+  "usernameAssigned": {
+    "subject": "Twoje konto w {site} ma teraz nazwę użytkownika",
+    "body": "Logowanie odbywa się teraz przez Osthelia, gdzie każde konto potrzebuje nazwy użytkownika. Twoja to teraz {username}. Możesz ją zmienić w ustawieniach konta.",
+    "cta": "Zaloguj się"
   }
 }

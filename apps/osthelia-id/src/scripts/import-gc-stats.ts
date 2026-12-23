@@ -1,18 +1,30 @@
+import { readFile } from "node:fs/promises";
+import { parseArgs } from "node:util";
 import pg from "pg";
 import { loadSites } from "../auth/auth.ts";
 import { createDb } from "../db/index.ts";
 import { consoleSender, resendSender } from "../email/send.ts";
 import { createSiteEmails } from "../email/site-emails.ts";
 import { gcsSiteSlug, importGcs, notifyRenames, readSource } from "../import/gc-stats.ts";
+import { verifyGcs } from "../import/gc-stats-verify.ts";
 
-const flags = process.argv.slice(2);
-// Emails can't be a dry run, so --notify needs --apply.
-if (flags.some((flag) => flag !== "--apply" && flag !== "--notify") || (flags.includes("--notify") && !flags.includes("--apply"))) {
-  console.error("Usage: import-gc-stats [--apply [--notify]]");
+const usage = "Usage: import-gc-stats [--apply [--notify]] | --verify [--sample-logins <file>]";
+const flagOptions = { apply: { type: "boolean" }, notify: { type: "boolean" }, verify: { type: "boolean" }, "sample-logins": { type: "string" } } as const;
+const flags = (() => {
+  try {
+    return parseArgs({ options: flagOptions }).values;
+  } catch {
+    console.error(usage);
+    process.exit(1);
+  }
+})();
+// Emails can't be a dry run, so --notify needs --apply. --verify only reads.
+if ((flags.notify && !flags.apply) || (flags.verify && (flags.apply || flags.notify)) || (flags["sample-logins"] && !flags.verify)) {
+  console.error(usage);
   process.exit(1);
 }
-const apply = flags.includes("--apply");
-const notify = flags.includes("--notify");
+const apply = flags.apply === true;
+const notify = flags.notify === true;
 
 function required(name: string) {
   const value = process.env[name];
@@ -31,6 +43,22 @@ const source = await readSource(client).finally(() => client.end());
 
 const db = createDb();
 try {
+  if (flags.verify) await verify();
+  else await runImport();
+} finally {
+  await db.$client.end();
+}
+
+async function verify() {
+  // A JSON list of `{ "email", "password" }` to try against the imported passwords.
+  const sampleLogins = flags["sample-logins"] ? JSON.parse(await readFile(flags["sample-logins"], "utf8")) : [];
+  const verification = await verifyGcs(db, source, { ...options, sampleLogins });
+  console.log(JSON.stringify(verification, null, 2));
+  console.log(verification.passed ? "Verification passed" : `Verification failed: ${verification.mismatches.length} mismatch(es)`);
+  if (!verification.passed) process.exitCode = 1;
+}
+
+async function runImport() {
   const report = await importGcs(db, source, options);
   console.log(JSON.stringify(report, null, 2));
   if (report.problems.length) {
@@ -47,7 +75,8 @@ try {
     // Emails are written for the site the request came in on.
     const request = new Request(`${centralUrl.protocol}//${gcsSite.host}/`);
     const failed = await notifyRenames(db, report.renames, async ({ userId, previous, username, email }) => {
-      await emails.usernameChanged({ email }, previous, username, request);
+      if (previous === null) await emails.usernameAssigned({ email }, username, request);
+      else await emails.usernameChanged({ email }, previous, username, request);
       console.log(`Told user ${userId} about the new username`);
     });
     if (failed.length) {
@@ -55,6 +84,4 @@ try {
       process.exitCode = 1;
     }
   }
-} finally {
-  await db.$client.end();
 }

@@ -38,5 +38,10 @@
     "subject": "Nama pengguna {site} Anda telah diubah",
     "body": "Proses masuk kini melalui Osthelia, dan nama pengguna harus minimal 3 karakter. Nama pengguna Anda {previousUsername} sekarang menjadi {username}. Anda dapat mengubahnya di pengaturan akun.",
     "cta": "Masuk"
+  },
+  "usernameAssigned": {
+    "subject": "Akun {site} Anda kini memiliki nama pengguna",
+    "body": "Proses masuk kini melalui Osthelia, dan setiap akun memerlukan nama pengguna. Nama pengguna Anda sekarang {username}. Anda dapat mengubahnya di pengaturan akun.",
+    "cta": "Masuk"
   }
 }

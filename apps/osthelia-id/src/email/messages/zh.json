@@ -38,5 +38,10 @@
     "subject": "你的 {site} 用户名已更改",
     "body": "现在通过 Osthelia 登录，用户名至少需要 3 个字符。你的用户名 {previousUsername} 现在是 {username}。你可以在账户设置中修改。",
     "cta": "登录"
+  },
+  "usernameAssigned": {
+    "subject": "你的 {site} 账户现在有了用户名",
+    "body": "现在通过 Osthelia 登录，每个账户都需要一个用户名。你的用户名现在是 {username}。你可以在账户设置中修改。",
+    "cta": "登录"
   }
 }
