@@ -2,6 +2,7 @@ import { createDecipheriv, randomUUID, scryptSync } from "node:crypto";
 import { symmetricEncrypt } from "better-auth/crypto";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type pg from "pg";
+import { generateUsername } from "../auth/social.ts";
 import { usernameProblem, usernameRules } from "../auth/username.ts";
 import type { Db } from "../db/index.ts";
 import { account, gcsImport, group, member, organization, site, twoFactor, user, userGroup, userSite, userSocial } from "../db/schema/index.ts";
@@ -12,9 +13,9 @@ export const placeholderDomain = "no-email.invalid";
 /** The `site.slug` of GC-Stats. */
 export const gcsSiteSlug = "gc-stats";
 
-const socialProviders = new Set(["discord", "twitch", "twitter"]);
+export const socialProviders = new Set(["discord", "twitch", "twitter"]);
 // GC-Stats stores pronouns as the index of its `pronounsOption` labels.
-const pronounLabels = ["She/her", "He/him", "They/them"];
+export const pronounLabels = ["She/her", "He/him", "They/them"];
 const twoFactorSalt = "gc-stats:two-factor:v1";
 
 interface SourceUser {
@@ -116,7 +117,8 @@ export function decryptGcs(payload: string, authSecret: string) {
 
 export interface Rename {
   userId: string;
-  previous: string;
+  /** Null for accounts that had no username: theirs was made up. */
+  previous: string | null;
   username: string;
   /** Null for accounts without an email, which can't be told. */
   email: string | null;
@@ -127,7 +129,6 @@ export interface Report {
   problems: string[];
   warnings: string[];
   renames: Rename[];
-  skippedWithoutUsername: string[];
   alreadyImported: number;
   counts: {
     users: number;
@@ -149,8 +150,14 @@ export interface ImportOptions {
   apply: boolean;
 }
 
-const httpsUrl = (value: string | null) => (value && URL.parse(value)?.protocol === "https:" ? value : null);
-const entries = (socials: Record<string, unknown>) =>
+/**
+ * Whether confirming the address (or resetting the password) after the move keeps the 2FA and linked accounts. Not for
+ * a password account that never confirmed its address: anyone could have registered it and added ways back in.
+ */
+export const countsAsVerified = ({ email, email_verified, password_hash }: SourceUser) => !email?.trim() || email_verified !== null || password_hash === null;
+
+export const httpsUrl = (value: string | null) => (value && URL.parse(value)?.protocol === "https:" ? value : null);
+export const entries = (socials: Record<string, unknown>) =>
   Object.entries(socials ?? {}).flatMap(([platform, handle]) => (typeof handle === "string" && handle.trim() ? [[platform, handle.trim()] as const] : []));
 
 async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }: ImportOptions) {
@@ -158,7 +165,6 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
     problems: [],
     warnings: [],
     renames: [],
-    skippedWithoutUsername: [],
     alreadyImported: 0,
     counts: { users: 0, passwords: 0, accounts: 0, twoFactor: 0, placeholders: 0, organizations: 0, members: 0, groupMembers: 0 },
   };
@@ -178,6 +184,7 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
 
   const existingUsers = await db.select({ id: user.id, email: user.email, username: user.username }).from(user);
   const existingIds = new Set(existingUsers.map(({ id }) => id));
+  const existingUsernames = new Map(existingUsers.map(({ id, username }) => [id, username]));
   const records = await db.select({ kind: gcsImport.kind, sourceId: gcsImport.sourceId }).from(gcsImport);
   const importedBefore = new Set(records.map(({ kind, sourceId }) => `${kind}:${sourceId}`));
   const emailOwners = new Map(existingUsers.map(({ id, email }) => [email.toLowerCase(), id]));
@@ -192,21 +199,27 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
     owners.set(key, id);
   };
 
+  // All reserved up front: a made-up one must not take the name of an account further down.
+  const sourceUsernames = new Set(
+    source.users.flatMap(({ username }) => (username?.trim() ? [username.trim().padEnd(usernameRules.minUsernameLength, "_").toLowerCase()] : [])),
+  );
+
   const importedIds = new Set<string>();
   for (const from of source.users) {
-    const original = from.username?.trim();
-    if (!original) {
-      report.skippedWithoutUsername.push(from.id);
-      continue;
-    }
+    const original = from.username?.trim() || null;
     importedIds.add(from.id);
     rows.imports.push({ kind: "user", sourceId: from.id });
 
     const realEmail = from.email?.trim().toLowerCase() || null;
-    const username = original.padEnd(usernameRules.minUsernameLength, "_");
+    const already = existingIds.has(from.id) || importedBefore.has(`user:${from.id}`);
+    // Every Osthelia ID account has a username: one is made up as for a social sign-up, and kept on later runs.
+    const username =
+      original?.padEnd(usernameRules.minUsernameLength, "_") ??
+      (already ? existingUsernames.get(from.id) : null) ??
+      (await generateUsername(from.name?.trim() || realEmail || "", async (candidate) => usernameOwners.has(candidate) || sourceUsernames.has(candidate)));
     if (username !== original) report.renames.push({ userId: from.id, previous: original, username, email: realEmail });
 
-    if (existingIds.has(from.id) || importedBefore.has(`user:${from.id}`)) {
+    if (already) {
       report.alreadyImported++;
       continue;
     }
@@ -226,8 +239,7 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
       displayUsername: username,
       email,
       emailVerified,
-      // A placeholder address can't have been registered by someone else: confirming a real one must keep the linked accounts.
-      emailEverVerified: emailVerified || realEmail === null,
+      emailEverVerified: countsAsVerified(from),
       image: httpsUrl(from.image),
       pronouns: from.pronouns === null ? null : (pronounLabels[from.pronouns] ?? null),
       bio: from.bio?.trim() || null,

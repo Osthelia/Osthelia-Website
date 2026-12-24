@@ -14,7 +14,8 @@ import { usernameOwner } from "./username.ts";
 export { socialProviderIds };
 export type SocialCredentials = Partial<Record<SocialProvider, { clientId: string; clientSecret: string }>>;
 
-async function generateUsername(base: string, isTaken: (username: string) => Promise<boolean>) {
+/** A free username made from a name or email, as social sign-up gives one. */
+export async function generateUsername(base: string, isTaken: (username: string) => Promise<boolean>) {
   const slug = base
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")

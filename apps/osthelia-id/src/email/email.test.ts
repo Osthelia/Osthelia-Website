@@ -115,6 +115,7 @@ describe("messages", () => {
       "existingAccount",
       "invitation",
       "resetPassword",
+      "usernameAssigned",
       "usernameChanged",
       "verifyEmail",
     ]);
@@ -137,6 +138,9 @@ describe("messages", () => {
       "resetPassword.body",
       "resetPassword.cta",
       "resetPassword.subject",
+      "usernameAssigned.body",
+      "usernameAssigned.cta",
+      "usernameAssigned.subject",
       "usernameChanged.body",
       "usernameChanged.cta",
       "usernameChanged.subject",

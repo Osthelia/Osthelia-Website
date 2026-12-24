@@ -101,15 +101,24 @@ groups (`gc-stats:<role>`). It reads the GC-Stats database
 without writing to it, and needs `GCS_DATABASE_URL` and `GCS_AUTH_SECRET` (its `AUTH_SECRET`) next to the usual
 `DATABASE_URL`, `BETTER_AUTH_SECRET` and `CENTRAL_URL`. The site `gc-stats` must exist.
 
-| Command                                    | What it does                                                             |
-| ------------------------------------------ | ------------------------------------------------------------------------ |
-| `npm run import:gcs`                       | Dry run: prints the report, writes nothing                               |
-| `npm run import:gcs -- --apply`            | Imports, unless the report lists a problem                               |
-| `npm run import:gcs -- --apply --notify`   | Imports, then emails the accounts whose username changed (needs Resend) |
+| Command                                  | What it does                                                                           |
+| ---------------------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run import:gcs`                     | Dry run: prints the report, writes nothing                                             |
+| `npm run import:gcs -- --apply`          | Imports, unless the report lists a problem                                             |
+| `npm run import:gcs -- --apply --notify` | Imports, then emails the accounts whose username changed or was made up (needs Resend) |
+| `npm run import:gcs -- --verify`         | Compares GC-Stats with Osthelia ID field by field, writes nothing                      |
 
 In the image, run `node apps/osthelia-id/dist/scripts/import-gc-stats.js`. Running it again skips what was already
 imported, including accounts and organizations deleted since, and `--notify` emails each account only once. It needs `--apply`. Passkeys and sessions are not copied,
 and of the provider tokens only Discord's, so the server membership check works without a new sign-in.
+
+Run `--verify` right after `--apply`, before anyone signs in, since sign-ins change what it compares. It passes with no
+mismatch, and checks the 2FA secrets and backup codes too. `--sample-logins <file>` (a JSON list of `{ "email",
+"password" }`) also tries those passwords against the imported ones, without changing them. Imported accounts
+count as having had a verified email, so confirming one after the move keeps its 2FA and linked accounts. The
+exception is a password account that never confirmed its address: confirming it, or resetting its password, removes
+them, since anyone could have registered it. Accounts
+without a username get one made from the name or email, as on a social sign-up.
 
 To change the schema:
 
@@ -131,6 +140,7 @@ Environment variables, listed in `.env.example`.
 | `PASSKEY_RP_ID`                              | none              | The passkey domain (WebAuthn RP ID), such as `osthelia.org`. Must be the central host or a parent of it                         |
 | `TRUSTED_PROXIES`                            | `127.0.0.0/8,::1` | IP addresses or CIDR ranges whose `X-Forwarded-*` headers are trusted: the sites' rewrites and the ingress                      |
 | `CRON_SECRET`                                | none              | Bearer token of the housekeeping CronJobs, at least 32 random characters                                                        |
+| `SESSION_UPGRADE_UNTIL`                      | none              | Until when sites may exchange their old login cookies for sessions, such as `2027-02-01T00:00:00Z`. Off when unset or past          |
 | `RESEND_API_KEY`                             | none              | Resend API key for account emails. Required in production; without it, emails are printed to the console                        |
 | `OSTHELIA_TERMS_URL`, `OSTHELIA_PRIVACY_URL` | none              | Links to the terms and privacy policy, shown on the login pages. Required in production; locally set both or neither            |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | none              | Discord login. Set both to enable it; the same goes for `TWITCH_*` and `TWITTER_*`                                              |
@@ -180,9 +190,16 @@ on internal calls. Key and scope changes take effect on the next request.
 
 - `GET /internal/session` requires `sessions:read` and accepts the signed session
   cookie in `Cookie`. It returns a `SessionResponse` or JSON `null` when signed out.
+- `GET /internal/jwks` needs any site's key and no scope. It returns `{ issuer, keys }`: the
+  issuer and its public signing keys, for checking Osthelia ID access tokens for a site's own API.
 - `POST /internal/profiles` requires `profiles:read` and accepts up to 100 user IDs.
 - `POST /internal/users/:id/revoke-sessions` requires `sessions:revoke` and ends all
   of the user's sessions. It answers `USER_NOT_FOUND` for users who never used the site.
+- `POST /internal/session-upgrade` (`{ user_id }`) requires `sessions:upgrade` and creates
+  a session on the calling site, returned as `{ cookie: { name, value, expires_at } }`. It is
+  for a site's move to Osthelia ID: the site checks its own old login cookie first. It answers
+  `USER_NOT_FOUND` for users who never used the site, and `NOT_FOUND` outside
+  `SESSION_UPGRADE_UNTIL`.
 - `POST /internal/organizations/:id/members` (`{ user_id, role }`),
   `PATCH /internal/organizations/:id/members/:userId` (`{ role }`) and
   `DELETE /internal/organizations/:id/members/:userId` require `organizations:members`.

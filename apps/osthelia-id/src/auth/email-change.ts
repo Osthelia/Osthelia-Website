@@ -46,11 +46,8 @@ export const emailChangeFollowUp = (db: Db, notifyOldAddress: (to: { email: stri
                 await revokeResetLinks(db, updated.id);
                 await revokeOAuthTokens(db, { userId: updated.id });
                 const kept = ctx.context.session?.session.id;
-                const revoked = await db
-                  .delete(session)
-                  .where(and(eq(session.userId, updated.id), kept === undefined ? undefined : ne(session.id, kept)))
-                  .returning({ id: session.id });
-                if (revoked.length) await queueUserEvent(db, { type: "sessions.revoked", data: { user_id: updated.id } });
+                await db.delete(session).where(and(eq(session.userId, updated.id), kept === undefined ? undefined : ne(session.id, kept)));
+                await queueUserEvent(db, { type: "sessions.revoked", data: { user_id: updated.id } });
                 await ctx.context.runInBackgroundOrAwait(notifyOldAddress({ email: change.from }, ctx.request));
               },
             },

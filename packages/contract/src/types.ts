@@ -91,6 +91,29 @@ export interface SessionResponse {
   session: Session;
 }
 
+/** A new session for a user of the site, as the cookie the site sets on its own host. */
+export interface SessionUpgradeResponse {
+  cookie: { name: string; value: string; expires_at: string };
+}
+
+/** The issuer and its public signing keys (a JWKS), for checking Osthelia ID access tokens. */
+export interface IssuerKeys {
+  issuer: string;
+  keys: Record<string, unknown>[];
+}
+
+/** The claims of an Osthelia ID access token a site accepted for its own API. */
+export interface AccessTokenClaims {
+  /** The user's ID. */
+  sub: string;
+  /** The granted scopes, separated by spaces. */
+  scope: string;
+  /** The OAuth client the token was issued to. */
+  client_id: string;
+  /** Expiry, in seconds since the epoch. */
+  exp: number;
+}
+
 export interface OrganizationMember {
   user_id: string;
   role: OrganizationRole;

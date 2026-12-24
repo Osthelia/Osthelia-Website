@@ -531,9 +531,34 @@ describe("accounts whose email was never confirmed", () => {
     expect((await send(gcStats, "/reset-password", { body: { token, newPassword: "the-owners-password" } })).status).toBe(200);
 
     expect(await leftOver(id)).toEqual(clearedButPassword);
+    const events = await db.select().from(webhookDelivery).where(eq(webhookDelivery.siteId, webhookSiteId));
+    const ended = events.filter(({ event, payload }) => event === "sessions.revoked" && (payload as { data: { user_id?: string } }).data.user_id === id);
+    expect(ended).toHaveLength(1);
     expect((await signIn(email, "the-owners-password")).status).toBe(200);
     // A reset doesn't confirm the address, so nothing can be added until it is.
     expect(await userByEmail(email)).toMatchObject({ emailVerified: false, emailEverVerified: false });
+  });
+
+  it.each([
+    ["without a session", false],
+    ["with sessions", true],
+  ])("tells the sites once about a password reset %s", async (_, signedIn) => {
+    const email = await registered();
+    await db.update(user).set({ emailVerified: true, emailEverVerified: true }).where(eq(user.email, email));
+    const { id } = await userByEmail(email);
+    await db.insert(userSite).values({ userId: id, siteId: webhookSiteId });
+    if (signedIn) {
+      await signIn(email);
+      await signIn(email);
+    }
+    await db.delete(webhookDelivery);
+
+    await send(gcStats, "/request-password-reset", { body: { email } });
+    const token = linkIn(await waitForEmails(email, 2)).searchParams.get("token");
+    expect((await send(gcStats, "/reset-password", { body: { token, newPassword: "the-owners-password" } })).status).toBe(200);
+
+    const events = await db.select().from(webhookDelivery).where(eq(webhookDelivery.siteId, webhookSiteId));
+    expect(events.filter(({ event }) => event === "sessions.revoked")).toHaveLength(1);
   });
 
   it("are the only ones: an account confirmed before, or marked so at import, keeps everything", async () => {

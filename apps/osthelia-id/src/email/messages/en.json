@@ -38,5 +38,10 @@
     "subject": "Your {site} username was changed",
     "body": "Sign in now goes through Osthelia, where usernames need at least 3 characters. Your username {previousUsername} is now {username}. You can change it in your account settings.",
     "cta": "Sign in"
+  },
+  "usernameAssigned": {
+    "subject": "Your {site} account now has a username",
+    "body": "Sign in now goes through Osthelia, where every account needs a username. Yours is now {username}. You can change it in your account settings.",
+    "cta": "Sign in"
   }
 }

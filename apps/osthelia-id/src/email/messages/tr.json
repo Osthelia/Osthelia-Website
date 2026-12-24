@@ -38,5 +38,10 @@
     "subject": "{site} kullanıcı adın değiştirildi",
     "body": "Giriş artık Osthelia üzerinden yapılıyor ve kullanıcı adları en az 3 karakter olmalı. {previousUsername} olan kullanıcı adın artık {username}. Hesap ayarlarından değiştirebilirsin.",
     "cta": "Giriş yap"
+  },
+  "usernameAssigned": {
+    "subject": "{site} hesabının artık bir kullanıcı adı var",
+    "body": "Giriş artık Osthelia üzerinden yapılıyor ve her hesabın bir kullanıcı adı olmalı. Kullanıcı adın artık {username}. Hesap ayarlarından değiştirebilirsin.",
+    "cta": "Giriş yap"
   }
 }

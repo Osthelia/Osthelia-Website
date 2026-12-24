@@ -28,7 +28,15 @@ export interface EmailText {
 }
 
 export type EmailKind =
-  "verifyEmail" | "resetPassword" | "existingAccount" | "invitation" | "changeEmail" | "confirmEmailChange" | "emailChanged" | "usernameChanged";
+  | "verifyEmail"
+  | "resetPassword"
+  | "existingAccount"
+  | "invitation"
+  | "changeEmail"
+  | "confirmEmailChange"
+  | "emailChanged"
+  | "usernameChanged"
+  | "usernameAssigned";
 
 export type EmailMessages = Record<EmailKind, EmailText>;
 

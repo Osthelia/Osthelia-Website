@@ -67,6 +67,8 @@ export interface AuthConfig {
   sendEmail: SendEmail;
   /** Links to the Osthelia site's terms and privacy policy, shown on the login pages. Without them, no links are shown. */
   legalLinks?: LegalLinks;
+  /** Until when sites may exchange their old login cookies for sessions (`/internal/session-upgrade`). Off without it. */
+  sessionUpgradeUntil?: Date;
 }
 
 export const loadSites = (db: Db): Promise<Site[]> => db.select(siteColumns).from(schema.site);
@@ -229,7 +231,8 @@ export function createAuth(config: AuthConfig) {
             if (ctx && revocationPaths.has(ctx.path)) await revokeOAuthTokens(db, { sessionId: removed.id });
           },
           after: async (removed, ctx) => {
-            if (!ctx || !revocationPaths.has(ctx.path) || removed.expiresAt <= new Date()) return;
+            // A password reset tells the sites itself, with or without a session to end.
+            if (!ctx || !revocationPaths.has(ctx.path) || ctx.path === "/reset-password" || removed.expiresAt <= new Date()) return;
             // Bulk revocations call this hook once per session, including concurrent deletes.
             const operation = ctx.request ?? ctx;
             let queued = queuedRevocations.get(operation);
@@ -276,7 +279,8 @@ export function createAuth(config: AuthConfig) {
       onPasswordReset: async ({ user }, request) => {
         await revokeOAuthTokens(db, { userId: user.id });
         await recordActivity(db, activityContext(request), "password.changed", user.id, user.id);
-        await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: true });
+        const cleared = await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: true });
+        if (!cleared) await queueUserEvent(db, { type: "sessions.revoked", data: { user_id: user.id } });
       },
       revokeSessionsOnPasswordReset: true,
     },
@@ -284,8 +288,9 @@ export function createAuth(config: AuthConfig) {
       sendOnSignUp: true,
       expiresIn: 24 * 60 * 60,
       autoSignInAfterVerification: true,
-      beforeEmailVerification: (user, request) =>
-        clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: isRegistrant(request, secret, user.id) }),
+      beforeEmailVerification: async (user, request) => {
+        await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: isRegistrant(request, secret, user.id) });
+      },
       // An email change sends its link through here too, to the new address.
       sendVerificationEmail: ({ user, token }, request) =>
         emailChangeOf(token) ? emails.changeEmail(user, token, request) : emails.verifyEmail(user, token, request),

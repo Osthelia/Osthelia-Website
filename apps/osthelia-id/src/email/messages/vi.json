@@ -38,5 +38,10 @@
     "subject": "Tên người dùng {site} của bạn đã được thay đổi",
     "body": "Việc đăng nhập giờ thực hiện qua Osthelia, nơi tên người dùng cần ít nhất 3 ký tự. Tên người dùng {previousUsername} của bạn nay là {username}. Bạn có thể đổi trong phần cài đặt tài khoản.",
     "cta": "Đăng nhập"
+  },
+  "usernameAssigned": {
+    "subject": "Tài khoản {site} của bạn giờ đã có tên người dùng",
+    "body": "Việc đăng nhập giờ thực hiện qua Osthelia, nơi mỗi tài khoản cần một tên người dùng. Tên người dùng của bạn nay là {username}. Bạn có thể đổi trong phần cài đặt tài khoản.",
+    "cta": "Đăng nhập"
   }
 }

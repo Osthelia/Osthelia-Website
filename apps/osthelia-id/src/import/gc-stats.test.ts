@@ -4,9 +4,10 @@ import { symmetricDecrypt } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { account, group, member, organization, site, twoFactor, user, userGroup, userSocial } from "../db/schema/index.ts";
+import { account, group, member, organization, site, twoFactor, user, userGroup, userSite, userSocial } from "../db/schema/index.ts";
 import { createTestDatabase } from "../db/test-database.ts";
 import { importGcs, notifyRenames, readSource, type Source } from "./gc-stats.ts";
+import { verifyGcs } from "./gc-stats-verify.ts";
 
 const sourceSecret = "gcs-test-secret";
 const targetSecret = "local-development-only-0123456789abcdef";
@@ -15,7 +16,7 @@ let target: Awaited<ReturnType<typeof createTestDatabase>>;
 let gcs: Awaited<ReturnType<typeof createTestDatabase>>;
 let source: Source;
 
-const ids = { full: randomUUID(), short: randomUUID(), noEmail: randomUUID(), noName: randomUUID() };
+const ids = { full: randomUUID(), short: randomUUID(), noEmail: randomUUID(), noName: randomUUID(), takenName: randomUUID() };
 
 function encrypt(value: string) {
   const iv = randomBytes(12);
@@ -52,7 +53,12 @@ beforeAll(async () => {
   );
   await client.query("INSERT INTO users (id, username, email) VALUES ($1, 'el', 'el@example.test')", [ids.short]);
   await client.query("INSERT INTO users (id, name, username) VALUES ($1, 'No Email', 'no_email')", [ids.noEmail]);
-  await client.query("INSERT INTO users (id, email) VALUES ($1, 'noname@example.test')", [ids.noName]);
+  await client.query("INSERT INTO users (id, email, password_hash) VALUES ($1, 'noname@example.test', $2)", [
+    ids.noName,
+    await bcrypt.hash("never-confirmed", 4),
+  ]);
+  // Its name makes the username of the first user, and it is older than that account.
+  await client.query("INSERT INTO users (id, name, username, created_at) VALUES ($1, 'Full User', ' ', '2000-01-01')", [ids.takenName]);
   await client.query(
     "INSERT INTO accounts (user_id, provider, provider_account_id, provider_username) VALUES ($1, 'discord', '1', 'full'), ($1, 'webauthn', '2', null), ($2, 'twitter', '3', null)",
     [ids.full, ids.noEmail],
@@ -98,8 +104,15 @@ describe("GC-Stats import", () => {
 
   it("copies accounts, keeping IDs and verification", async () => {
     const report = await run(true);
-    expect(report.skippedWithoutUsername).toEqual([ids.noName]);
-    expect(report.renames).toEqual([{ userId: ids.short, previous: "el", username: "el_", email: "el@example.test" }]);
+    const made = (await imported(ids.takenName))!.username!;
+    expect(made).toMatch(/^full_user_[a-z0-9]{6}$/);
+    expect(report.renames).toEqual([
+      { userId: ids.takenName, previous: null, username: made, email: null },
+      { userId: ids.short, previous: "el", username: "el_", email: "el@example.test" },
+      { userId: ids.noName, previous: null, username: "noname_example_test", email: "noname@example.test" },
+    ]);
+    // A password account that never confirmed its address.
+    expect(await imported(ids.noName)).toMatchObject({ emailVerified: false, emailEverVerified: false });
 
     expect(await imported(ids.full)).toMatchObject({
       username: "full_user",
@@ -110,9 +123,9 @@ describe("GC-Stats import", () => {
       pronouns: "They/them",
       twoFactorEnabled: true,
     });
-    expect(await imported(ids.short)).toMatchObject({ name: "el_", emailVerified: false, emailEverVerified: false });
+    expect(await imported(ids.short)).toMatchObject({ name: "el_", emailVerified: false, emailEverVerified: true });
     expect(await imported(ids.noEmail)).toMatchObject({ email: `${ids.noEmail}@no-email.invalid`, emailVerified: false, emailEverVerified: true });
-    expect(await imported(ids.noName)).toBeUndefined();
+    expect(await imported(ids.noName)).toMatchObject({ name: "noname_example_test", username: "noname_example_test", displayUsername: "noname_example_test" });
 
     const linked = await target.db.select().from(account).where(eq(account.userId, ids.full));
     expect(linked.map(({ providerId }) => providerId).sort()).toEqual(["credential", "discord"]);
@@ -123,7 +136,10 @@ describe("GC-Stats import", () => {
     expect(await symmetricDecrypt({ key: targetSecret, data: secondFactor!.secret })).toBe("base32:JBSWY3DPEHPK3PXP");
     expect(await target.db.select().from(userSocial)).toMatchObject([{ platform: "twitch", handle: "full" }]);
     expect(await target.db.select().from(organization)).toMatchObject([{ id: "14", slug: "org" }]);
-    expect(await target.db.select().from(member)).toMatchObject([{ userId: ids.full, role: "owner" }]);
+    expect(await target.db.select().from(member).orderBy(member.role)).toMatchObject([
+      { userId: ids.noName, role: "member" },
+      { userId: ids.full, role: "owner" },
+    ]);
 
     expect(await target.db.select({ slug: group.slug }).from(userGroup).innerJoin(group, eq(group.id, userGroup.groupId))).toEqual([
       { slug: "gc-stats:lol-esport-editor-lol" },
@@ -135,7 +151,50 @@ describe("GC-Stats import", () => {
 
   it("can run again", async () => {
     const report = await run(true);
-    expect(report).toMatchObject({ problems: [], alreadyImported: 3, counts: { users: 0, accounts: 0, organizations: 0 } });
+    expect(report).toMatchObject({ problems: [], alreadyImported: 5, counts: { users: 0, accounts: 0, organizations: 0 } });
+  });
+
+  it("verifies the import against GC-Stats", async () => {
+    const verification = await verifyGcs(target.db, source, {
+      sourceSecret,
+      targetSecret,
+      sampleLogins: [
+        { email: "Full@Example.test", password: "a-long-password" },
+        { email: "el@example.test", password: "anything" },
+      ],
+    });
+
+    expect(verification.mismatches).toEqual([]);
+    expect(verification.counts).toMatchObject({
+      users: { gcStats: 5, osthelia: 5 },
+      twoFactor: { gcStats: 1, osthelia: 1 },
+      members: { gcStats: 2, osthelia: 2 },
+    });
+    expect(verification.sampleLogins).toEqual([
+      { email: "Full@Example.test", ok: true, detail: "password matches" },
+      { email: "el@example.test", ok: false, detail: "no password" },
+    ]);
+    expect(verification.passed).toBe(false);
+    // Read only: the bcrypt hash stays.
+    const [credential] = await target.db.select().from(account).where(eq(account.providerId, "credential"));
+    expect(credential!.password).toMatch(/^\$2[aby]\$/);
+  });
+
+  it("reports every difference it finds", async () => {
+    await target.db.update(user).set({ bio: "changed", emailEverVerified: false }).where(eq(user.id, ids.full));
+    await target.db.delete(userSite).where(eq(userSite.userId, ids.short));
+    await target.db.delete(twoFactor);
+    await target.db.update(organization).set({ slug: "renamed" }).where(eq(organization.id, "14"));
+
+    const verification = await verifyGcs(target.db, source, { sourceSecret, targetSecret });
+    expect(verification.passed).toBe(false);
+    expect(verification.mismatches).toEqual([
+      { userId: ids.full, field: "emailEverVerified" },
+      { userId: ids.full, field: "bio" },
+      { userId: ids.full, field: "twoFactor" },
+      { userId: ids.short, field: "gcStatsSite" },
+      { organizationId: "14", field: "slug" },
+    ]);
   });
 
   it("emails a renamed account once", async () => {
@@ -144,7 +203,7 @@ describe("GC-Stats import", () => {
     const send = async ({ email }: { email: string }) => void sent.push(email);
     expect(await notifyRenames(target.db, renames, send)).toEqual([]);
     await notifyRenames(target.db, renames, send);
-    expect(sent).toEqual(["el@example.test"]);
+    expect(sent).toEqual(["el@example.test", "noname@example.test"]);
   });
 
   it("doesn't restore what was removed since the import", async () => {

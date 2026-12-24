@@ -38,5 +38,10 @@
     "subject": "Votre nom d'utilisateur·rice {site} a changé",
     "body": "La connexion passe désormais par Osthelia, où les noms d'utilisateur·rice comptent au moins 3 caractères. Votre nom {previousUsername} devient {username}. Vous pouvez le modifier dans les paramètres de votre compte.",
     "cta": "Se connecter"
+  },
+  "usernameAssigned": {
+    "subject": "Votre compte {site} a maintenant un nom d'utilisateur·rice",
+    "body": "La connexion passe désormais par Osthelia, où chaque compte a besoin d'un nom d'utilisateur·rice. Le vôtre est maintenant {username}. Vous pouvez le modifier dans les paramètres de votre compte.",
+    "cta": "Se connecter"
   }
 }

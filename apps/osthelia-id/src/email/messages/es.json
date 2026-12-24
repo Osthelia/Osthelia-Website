@@ -38,5 +38,10 @@
     "subject": "Tu nombre de usuario de {site} ha cambiado",
     "body": "El inicio de sesión ahora pasa por Osthelia, donde los nombres de usuario necesitan al menos 3 caracteres. Tu nombre de usuario {previousUsername} ahora es {username}. Puedes cambiarlo en los ajustes de tu cuenta.",
     "cta": "Iniciar sesión"
+  },
+  "usernameAssigned": {
+    "subject": "Tu cuenta de {site} ahora tiene nombre de usuario",
+    "body": "El inicio de sesión ahora pasa por Osthelia, donde cada cuenta necesita un nombre de usuario. El tuyo ahora es {username}. Puedes cambiarlo en los ajustes de tu cuenta.",
+    "cta": "Iniciar sesión"
   }
 }

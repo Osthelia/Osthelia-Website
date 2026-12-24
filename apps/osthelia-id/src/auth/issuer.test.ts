@@ -1,4 +1,7 @@
+import { createHash } from "node:crypto";
+import type { IssuerKeys } from "@osthelia/id-contract";
 import { eq } from "drizzle-orm";
+import { createLocalJWKSet, type JWK, jwtVerify } from "jose";
 import * as client from "openid-client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../app.ts";
@@ -11,6 +14,7 @@ const gcStats = "gc-stats.test";
 const central = "auth.osthelia.test";
 const issuer = `https://${central}`;
 const nativeRedirect = "http://127.0.0.1/callback";
+const serviceKey = "gc-stats-service-key";
 
 let db: Db;
 let drop: () => Promise<void>;
@@ -26,6 +30,8 @@ beforeAll(async () => {
     emailFrom: `no-reply@${gcStats}`,
     defaultLocale: "en",
     allowedRedirectOrigins: [`https://${gcStats}`],
+    serviceKeyHash: createHash("sha256").update(serviceKey).digest("hex"),
+    serviceScopes: [],
   });
   const sites = await loadSites(db);
   const centralUrl = new URL(issuer);
@@ -220,7 +226,7 @@ describe("confidential clients and audiences", () => {
   let config: client.Configuration;
 
   beforeAll(async () => {
-    const created = await createClient({ redirect_uris: ["https://app.example.com/callback"], scope: "openid profile" });
+    const created = await createClient({ redirect_uris: ["https://app.example.com/callback"], scope: "openid profile player link_player" });
     config = await discover(created.client_id, created.client_secret!);
     const headers = new Headers({ cookie: admin.cookie, "x-forwarded-host": central });
     await server.auth.api.adminCreateOAuthResource({ body: { identifier: api, name: "GC-Stats API" }, headers });
@@ -231,7 +237,7 @@ describe("confidential clients and audiences", () => {
     const verifier = client.randomPKCECodeVerifier();
     const callback = await authorize(config, {
       redirect_uri: "https://app.example.com/callback",
-      scope: "openid",
+      scope: "openid player link_player",
       code_challenge: await client.calculatePKCECodeChallenge(verifier),
       code_challenge_method: "S256",
       resource,
@@ -246,6 +252,26 @@ describe("confidential clients and audiences", () => {
 
     expect(claims.iss).toBe(issuer);
     expect([claims.aud].flat()).toContain(api);
+  });
+
+  it("can be checked by a site with the keys of the internal JWKS route", async () => {
+    const tokens = await signInClient(api);
+    const response = await server.internal.request("/internal/jwks", { headers: { authorization: `Bearer ${serviceKey}` } });
+    const { issuer: issuedBy, keys } = (await response.json()) as IssuerKeys;
+
+    expect(issuedBy).toBe(issuer);
+    // Public keys only.
+    expect(keys.every((key) => !("d" in key))).toBe(true);
+    const { payload } = await jwtVerify(tokens.access_token, createLocalJWKSet({ keys: keys as JWK[] }), { issuer: issuedBy, audience: api, typ: "at+jwt" });
+    expect(payload.scope).toBe("openid player link_player");
+  });
+
+  it("serves the internal JWKS route to sites only", async () => {
+    const headers = (key: string) => ({ headers: { authorization: `Bearer ${key}` } });
+
+    expect((await server.internal.request("/internal/jwks", headers("unknown-key"))).status).toBe(401);
+    expect((await server.internal.request("/internal/jwks")).status).toBe(401);
+    expect((await send(`https://${gcStats}/internal/jwks`, headers(serviceKey))).status).toBe(404);
   });
 
   it("refuses an API the client isn't linked to", async () => {

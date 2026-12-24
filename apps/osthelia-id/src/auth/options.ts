@@ -38,6 +38,9 @@ const day = 24 * 60 * 60;
 export type OrganizationRuntimeOptions = Pick<OrganizationOptions, "organizationHooks" | "sendInvitationEmail">;
 
 /** The owner of every client made through the admin API, so that any Osthelia admin can manage it. */
+/** What GC-Stats' API (its OAuth resource) gives out, in addition to `profile` and `email`. */
+export const gcStatsApiScopes = ["linked_accounts", "player", "teams", "org", "link_player", "created_at", "sanctions"];
+
 export const adminClientOwner = "osthelia-admins";
 
 /** The issuer settings. Only the auth instance needs them; the schema doesn't depend on them. */
@@ -101,6 +104,8 @@ export const schemaOptions = (passkeyOptions?: PasskeyOptions, issuer?: IssuerOp
       oauthProvider({
         loginPage: "/login",
         consentPage: "/consent",
+        // The OpenID scopes, and those of GC-Stats' API for its OAuth clients. The consent page has a label for each.
+        scopes: ["openid", "profile", "email", "offline_access", ...gcStatsApiScopes],
         // Without these, any signed-in user could register clients and resources.
         clientPrivileges: issuer?.privileges,
         clientReference: () => adminClientOwner,

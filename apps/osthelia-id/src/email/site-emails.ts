@@ -99,5 +99,7 @@ export function createSiteEmails({ sites, centralHost, sendEmail }: { sites: Sit
     /** Tells an imported account that its username had to change. */
     usernameChanged: (to: Recipient, previousUsername: string, username: string, request?: Request) =>
       send("usernameChanged", "login", to, request, undefined, { previousUsername, username }),
+    /** Tells an imported account that had no username which one it got. */
+    usernameAssigned: (to: Recipient, username: string, request?: Request) => send("usernameAssigned", "login", to, request, undefined, { username }),
   };
 }

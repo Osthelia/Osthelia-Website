@@ -38,5 +38,10 @@
     "subject": "Dein Benutzername bei {site} wurde geändert",
     "body": "Die Anmeldung läuft jetzt über Osthelia, und Benutzernamen brauchen mindestens 3 Zeichen. Dein Benutzername {previousUsername} heißt jetzt {username}. Du kannst ihn in deinen Kontoeinstellungen ändern.",
     "cta": "Anmelden"
+  },
+  "usernameAssigned": {
+    "subject": "Dein Konto bei {site} hat jetzt einen Benutzernamen",
+    "body": "Die Anmeldung läuft jetzt über Osthelia, und dort braucht jedes Konto einen Benutzernamen. Deiner ist jetzt {username}. Du kannst ihn in deinen Kontoeinstellungen ändern.",
+    "cta": "Anmelden"
   }
 }
