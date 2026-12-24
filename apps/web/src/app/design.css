@@ -1678,6 +1678,87 @@
   .profile-head .btn {
     margin-left: auto;
   }
+  .profile-shared {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-violet-light);
+    border-radius: 16px;
+    background: #f4edff;
+    font-size: 15px;
+  }
+  .profile-shared svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--color-violet);
+  }
+  .profile-picture {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .crop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .profile-picture .crop-actions {
+    margin-top: 0;
+  }
+  .crop-actions--end {
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+  .crop-stage {
+    position: relative;
+    height: 288px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--color-soft);
+  }
+  .crop-loading {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--color-ink-muted);
+  }
+  .crop-zoom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .crop-range {
+    flex: 1;
+    min-width: 0;
+    height: 6px;
+    appearance: none;
+    border-radius: 999px;
+    background: var(--color-line);
+    cursor: pointer;
+  }
+  .crop-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--color-violet);
+  }
+  .crop-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-violet);
+  }
+  .crop-range:active::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
   .profile-saved {
     display: inline-flex;
     align-items: center;

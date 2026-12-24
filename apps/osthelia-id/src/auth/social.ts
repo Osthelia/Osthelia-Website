@@ -1,10 +1,12 @@
-import { randomInt } from "node:crypto";
+import { createHash, randomInt, randomUUID } from "node:crypto";
 import { ErrorCode, type LinkedAccount, type SocialProvider } from "@osthelia/id-contract";
 import type { BetterAuthOptions } from "better-auth";
-import { createAuthMiddleware } from "better-auth/api";
-import { and, eq } from "drizzle-orm";
+import { createAuthMiddleware, isAPIError } from "better-auth/api";
+import { and, eq, gt } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
-import { account, user } from "../db/schema/index.ts";
+import { account, user, verification } from "../db/schema/index.ts";
+import { withoutQueryValues } from "../log.ts";
+import { type PictureService, providerOfPicture } from "../profile/pictures.ts";
 import { queueProfileUpdate, readProfiles, socialProviderIds } from "../profile/profiles.ts";
 import { queueUserEvent } from "../webhooks/queue.ts";
 import { type ActivityContext, recordActivity } from "./activity.ts";
@@ -45,21 +47,58 @@ const providerFields = {
   }),
 };
 
-const pictureHosts: Record<SocialProvider, string[]> = {
-  discord: ["cdn.discordapp.com", "media.discordapp.net"],
-  twitch: ["static-cdn.jtvnw.net"],
-  twitter: ["pbs.twimg.com"],
-};
-
-function providerOfPicture(image: string): SocialProvider | undefined {
-  const hostname = URL.parse(image)?.hostname;
-  return socialProviderIds.find((provider) => hostname && pictureHosts[provider].includes(hostname));
-}
-
 function httpsPicture(image?: string | null): string | null {
   if (!image || image.length > 2048) return null;
   const url = URL.parse(image);
   return url?.protocol === "https:" && !url.username && !url.password ? url.href : null;
+}
+
+/** Imports running after their sign-in was answered. */
+export const pendingImports = new Map<string, Promise<void>>();
+
+// A picture that was turned down is not checked again for this long.
+const rejectionMs = 30 * 24 * 60 * 60 * 1000;
+
+/**
+ * Makes a moderated copy of a linked account's picture the user's, while that account is still their picture source. A
+ * sign-in never waits for it or fails because of it: after a passing failure the next one tries again.
+ */
+async function importProviderPicture(db: Db, pictures: PictureService, userId: string, accountRowId: string, source: string) {
+  const [current] = await db.select({ image: user.image }).from(user).where(eq(user.id, userId));
+  if (!current || current.image === pictures.importedUrl(userId, source)) return;
+  const identifier = `picture-rejected-${createHash("sha256").update(`${userId}\n${source}`).digest("hex")}`;
+  const [known] = await db
+    .select({ code: verification.value })
+    .from(verification)
+    .where(and(eq(verification.identifier, identifier), gt(verification.expiresAt, new Date())));
+  let rejection = known?.code;
+  let url: string | null = null;
+  if (!rejection) {
+    try {
+      url = await pictures.importFrom(userId, source);
+    } catch (error) {
+      const code = isAPIError(error) ? error.body?.code : undefined;
+      if (code !== ErrorCode.PICTURE_REFUSED && code !== ErrorCode.INVALID_PICTURE) throw error;
+      rejection = code;
+      await db.insert(verification).values({ id: randomUUID(), identifier, value: code, expiresAt: new Date(Date.now() + rejectionMs) });
+    }
+  }
+  // A refused picture must not stay shown through an address still pointing at the provider.
+  if (rejection && (rejection !== ErrorCode.PICTURE_REFUSED || !current.image || !providerOfPicture(current.image))) return;
+  const replaced = await db.transaction(async (tx) => {
+    const [latest] = await tx.select({ image: user.image, selected: user.imageAccountId }).from(user).where(eq(user.id, userId)).for("update");
+    const [linked] = await tx.select({ source: account.providerImage }).from(account).where(eq(account.id, accountRowId));
+    // The user or the provider may have changed the picture in the meantime.
+    if (latest?.selected !== accountRowId || linked?.source !== source) return url;
+    await tx.update(user).set({ image: url }).where(eq(user.id, userId));
+    await queueProfileUpdate(tx, userId);
+    return latest.image;
+  });
+  if (replaced !== url || !url) await pictures.remove(replaced);
+  else {
+    const [latest] = await db.select({ image: user.image }).from(user).where(eq(user.id, userId));
+    if (latest?.image !== url) await pictures.remove(url);
+  }
 }
 
 type SocialAccount = Pick<typeof account.$inferSelect, "id" | "userId" | "providerId" | "accountId"> & { providerUsername?: unknown };
@@ -82,7 +121,7 @@ export async function queueAccountChange(
   await queueUserEvent(tx, { type: "user.updated", data: { user: profile } });
 }
 
-export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, twitter }: SocialCredentials = {}) {
+export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, twitter }: SocialCredentials = {}, pictures?: PictureService) {
   const socialRegistrations = new WeakSet<Request>();
   const verifiedLinks = new WeakMap<Request, { userId: string; email: string }>();
 
@@ -96,10 +135,21 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
       .where(and(eq(user.id, linked.userId), eq(user.email, verified.email), eq(user.emailVerified, false)));
   }
 
+  function startImport(pictures: PictureService, userId: string, accountRowId: string, source: string) {
+    const key = `${userId}\n${source}`;
+    if (pendingImports.has(key)) return;
+    const running = importProviderPicture(db, pictures, userId, accountRowId, source)
+      .catch((error) => console.error("[pictures] provider picture not imported", withoutQueryValues(error)))
+      .finally(() => pendingImports.delete(key));
+    pendingImports.set(key, running);
+  }
+
   async function saveLinkedProfile(linked: SocialAccount, ctx: (ActivityContext & { path: string }) | null, created: boolean) {
     const provider = socialProviderIds.find((provider) => provider === linked.providerId);
     if (ctx?.path !== "/callback/:id" || !provider) return;
     await verifyLinkedEmail(linked, ctx);
+    let source: string | null = null;
+    let dropped: string | null = null;
     await db.transaction(async (tx) => {
       const [current] = await tx
         .select({ id: user.id, image: user.image, selected: user.imageAccountId })
@@ -122,8 +172,14 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
           .limit(2);
         if (matches.length === 1 && matches[0]?.id === linked.id) selected = linked.id;
       }
-      if (selected === linked.id && (current.selected !== selected || current.image !== saved.image)) {
-        await tx.update(user).set({ imageAccountId: selected, image: saved.image }).where(eq(user.id, current.id));
+      if (selected === linked.id) {
+        // The picture itself is only replaced once its copy has passed moderation.
+        source = saved.image;
+        if (!source) dropped = current.image;
+        const image = source ? current.image : null;
+        if (current.selected !== selected || current.image !== image) {
+          await tx.update(user).set({ imageAccountId: selected, image }).where(eq(user.id, current.id));
+        }
       }
       if (created && !(ctx.request && socialRegistrations.has(ctx.request))) {
         await recordActivity(tx, ctx, "account.linked", linked.userId, linked.userId);
@@ -132,6 +188,8 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
         await queueProfileUpdate(tx, current.id);
       }
     });
+    await pictures?.remove(dropped);
+    if (source && pictures) startImport(pictures, linked.userId, linked.id, source);
   }
 
   return {
@@ -204,13 +262,11 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
             const username = await generateUsername(profile.name || profile.email, async (candidate) => (await usernameOwner(db, candidate)) !== undefined);
             if (ctx.request) socialRegistrations.add(ctx.request);
             // After the username plugin's hook, so both forms are set here. Generated usernames are lowercase.
-            return { data: { username, displayUsername: username, image: httpsPicture(profile.image) } };
+            // The provider's picture is imported once the account is linked, after moderation.
+            return { data: { username, displayUsername: username, image: null } };
           },
         },
         update: {
-          before: async (data, ctx) => {
-            if (ctx?.path === "/update-user" && data.image === null) return { data: { imageAccountId: null } };
-          },
           after: async (updated, ctx) => {
             if (ctx && ["/update-user", "/verify-email", "/change-email"].includes(ctx.path)) await queueProfileUpdate(db, updated.id);
           },
@@ -223,7 +279,10 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
           after: async (removed, ctx) => {
             const provider = socialProviderIds.find((provider) => provider === removed.providerId);
             if (ctx?.path !== "/unlink-account" || !provider) return;
+            let dropped: string | null = null;
             await db.transaction(async (tx) => {
+              const [current] = await tx.select({ image: user.image, selected: user.imageAccountId }).from(user).where(eq(user.id, removed.userId));
+              if (current?.selected === removed.id) dropped = current.image;
               await tx
                 .update(user)
                 .set({ image: null, imageAccountId: null })
@@ -231,6 +290,7 @@ export function socialAuth(db: Db, options: SchemaOptions, { discord, twitch, tw
               await recordActivity(tx, ctx, "account.unlinked", removed.userId, removed.userId);
               await queueAccountChange(tx, removed, provider, "account.unlinked");
             });
+            await pictures?.remove(dropped);
           },
         },
       },

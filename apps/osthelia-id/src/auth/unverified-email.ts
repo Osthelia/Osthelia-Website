@@ -5,6 +5,7 @@ import { APIError, createAuthMiddleware, getAuthoritativeSessionFromCtx, isAPIEr
 import { parseCookies } from "better-auth/cookies";
 import { and, eq, inArray } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
+import type { PictureService } from "../profile/pictures.ts";
 import { account, oauthAccessToken, oauthRefreshToken, passkey, session, twoFactor, user } from "../db/schema/index.ts";
 import { queueUserEvent } from "../webhooks/queue.ts";
 import { type ActivityContext, recordActivity } from "./activity.ts";
@@ -95,12 +96,24 @@ export const unverifiedEmailGuards = () => {
  * of the account was ever verified, whoever registered it may have added ways back in: remove passkeys, linked
  * accounts, 2FA, sessions and issued OAuth tokens, and the password too unless `keepPassword` (a reset that just set
  * it, or a confirmation from the browser that registered the account). Imported accounts that set
- * `emailEverVerified` are left alone. Returns whether it cleared the account, which tells the sites too.
+ * `emailEverVerified` are left alone. The file of a picture taken from a removed account is deleted. Returns whether it
+ * cleared the account, which tells the sites too.
  */
-export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, userId: string, { keepPassword }: { keepPassword: boolean }): Promise<boolean> {
-  return db.transaction(async (tx) => {
+export async function clearNeverVerifiedAccount(
+  db: Db,
+  ctx: ActivityContext,
+  userId: string,
+  { keepPassword, pictures }: { keepPassword: boolean; pictures?: PictureService },
+): Promise<boolean> {
+  let dropped: string | null = null;
+  const cleared = await db.transaction(async (tx) => {
     const [current] = await tx
-      .select({ emailVerified: user.emailVerified, emailEverVerified: user.emailEverVerified, twoFactorEnabled: user.twoFactorEnabled })
+      .select({
+        image: user.image,
+        emailVerified: user.emailVerified,
+        emailEverVerified: user.emailEverVerified,
+        twoFactorEnabled: user.twoFactorEnabled,
+      })
       .from(user)
       .where(eq(user.id, userId))
       .for("update");
@@ -118,7 +131,7 @@ export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, us
         providerUsername: account.providerUsername,
       });
     if (unlinked.length) {
-      await tx
+      const reset = await tx
         .update(user)
         .set({ image: null, imageAccountId: null })
         .where(
@@ -129,7 +142,9 @@ export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, us
               unlinked.map(({ id }) => id),
             ),
           ),
-        );
+        )
+        .returning({ id: user.id });
+      if (reset.length) dropped = current.image;
     }
     if (!keepPassword) await tx.delete(account).where(and(eq(account.userId, userId), eq(account.providerId, "credential")));
     await tx.delete(twoFactor).where(eq(twoFactor.userId, userId));
@@ -149,4 +164,6 @@ export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, us
     }
     return true;
   });
+  await pictures?.remove(dropped);
+  return cleared;
 }

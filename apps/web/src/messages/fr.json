@@ -1635,7 +1635,9 @@
         "searchLabel": "Rechercher par email, nom, pseudo ou ID",
         "search": "Rechercher",
         "none": "Aucun compte trouvé.",
-        "lead": "Rechercher des comptes, changer leur email, les déconnecter ou les supprimer."
+        "lead": "Rechercher des comptes, changer leur email, les déconnecter ou les supprimer.",
+        "removePicture": "Retirer la photo",
+        "pictureRemoved": "Photo retirée."
       },
       "admins": {
         "title": "Admins Osthelia",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Comptes",
         "paragraphs": [
-          "Ce site n'a pas de système de comptes public. Les comptes de nos projets, comme GC Stats, ont leur propre politique de confidentialité sur le site du projet."
+          "Un compte Osthelia sert sur toutes nos plateformes, GC Stats compris. Il contient votre nom, votre nom d'utilisateur, votre adresse email et votre mot de passe (haché), les pronoms, la bio, les réseaux et la photo que vous ajoutez, les comptes Discord, Twitch ou X que vous liez, vos organisations et vos réglages de sécurité (double authentification, passkeys).",
+          "Pour protéger votre compte, nous conservons vos sessions ouvertes (adresse IP, navigateur, date) jusqu'à leur expiration ou votre déconnexion, et un journal des événements de sécurité (connexions, changements de mot de passe ou d'email, comptes liés) avec l'adresse IP pendant 365 jours. Les actions de notre équipe d'administration sur les comptes sont conservées 3 ans.",
+          "Votre nom, votre photo, votre bio et vos réseaux peuvent être affichés publiquement sur nos plateformes, votre adresse email n'est pas publique. Nos plateformes, et les applications que vous autorisez, reçoivent les données nécessaires pour vous identifier. Les emails liés au compte sont envoyés via Resend.",
+          "Vous pouvez exporter vos données ou supprimer votre compte depuis les paramètres de votre compte sur GC Stats, ou en nous écrivant. La suppression efface votre profil et votre photo."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Photo de profil",
+        "paragraphs": [
+          "Quand vous importez une photo de profil, elle est vérifiée automatiquement avant d'être publiée : notre serveur lit le texte qu'elle contient, puis envoie la photo et ce texte à OpenAI (États Unis) pour modération. Une photo refusée n'est pas conservée. Une photo acceptée est publique, affichée sur toutes les plateformes Osthelia, et supprimée quand vous la remplacez, la retirez ou supprimez votre compte. La photo de votre compte Discord, Twitch ou X, reprise quand vous vous inscrivez avec, passe par le même contrôle."
         ]
       },
       {
         "id": "cookies",
         "title": "Cookies",
         "paragraphs": [
-          "Ce site n'utilise aucun cookie publicitaire ou de profilage. Seuls des cookies techniques strictement nécessaires, comme celui qui mémorise votre langue, peuvent être utilisés."
+          "Ce site n'utilise aucun cookie publicitaire ni de profilage. Seuls des cookies techniques strictement nécessaires sont utilisés, comme ceux qui vous gardent connecté·e ou retiennent votre langue."
         ]
       },
       {
@@ -2203,7 +2215,7 @@
   "profile": {
     "eyebrow": "Compte",
     "title": "Mon profil",
-    "lead": "Votre bio et vos réseaux, affichés sur la page équipe si vous en faites partie.",
+    "lead": "Votre photo, votre bio et vos réseaux, affichés sur toutes les plateformes Osthelia et sur la page équipe si vous en faites partie.",
     "bio": "Bio",
     "bioPlaceholder": "Parlez de vous en quelques lignes.",
     "bioHint": "Affichée telle qu'elle est écrite.",
@@ -2222,7 +2234,34 @@
       "tooLong": "Le texte est trop long.",
       "invalidHandle": "Saisissez un pseudo ou une adresse commençant par https://."
     },
-    "organizations": "Organisations"
+    "organizations": "Organisations",
+    "shared": "Il s'agit de votre profil Osthelia : votre nom, votre photo, votre bio et vos réseaux s'appliquent sur toutes nos plateformes, GC Stats compris.",
+    "picture": {
+      "change": "Changer la photo",
+      "sending": "Vérification de la photo...",
+      "remove": "Retirer",
+      "cropTitle": "Recadrer votre photo",
+      "cropDescription": "Votre photo est vérifiée automatiquement (par OpenAI) avant d'être publiée.",
+      "zoom": "Zoom",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer",
+      "fit": "Image entière",
+      "reset": "Réinitialiser",
+      "cancel": "Annuler",
+      "apply": "Utiliser cette photo",
+      "errors": {
+        "invalidType": "Utilisez une image PNG, JPEG ou WebP.",
+        "tooLarge": "L'image ne doit pas dépasser {max} Mo.",
+        "tooSmall": "L'image doit mesurer au moins {min} pixels de côté.",
+        "invalidImage": "Ce fichier n'est pas une image lisible.",
+        "invalid": "Cette photo n'a pas pu être lue, essayez avec une autre photo.",
+        "refused": "Cette photo a été refusée par notre modération, veuillez choisir une autre photo.",
+        "unavailable": "L'envoi de photos est indisponible pour le moment, réessayez plus tard.",
+        "rateLimited": "Trop de tentatives, patientez une minute avant de réessayer.",
+        "signedOut": "Votre session a expiré, reconnectez vous.",
+        "failed": "L'enregistrement a échoué, réessayez dans un instant."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Compte",

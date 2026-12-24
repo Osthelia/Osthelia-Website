@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { type AccountSession, ErrorCode, type PictureChoice, type Profile, type SocialProvider } from "@osthelia/id-contract";
 import type { BetterAuthPlugin, GenericEndpointContext } from "better-auth";
 import {
@@ -10,15 +11,16 @@ import {
 } from "better-auth/api";
 import { BASE_ERROR_CODES } from "better-auth";
 import { deleteSessionCookie } from "better-auth/cookies";
-import { and, eq, gt, inArray, like, or } from "drizzle-orm";
+import { and, eq, gt, inArray, like, or, sql } from "drizzle-orm";
 import * as z from "zod";
 import { revokeOAuthTokens } from "../auth/oauth-tokens.ts";
 import { claimTotpCode } from "../auth/two-factor.ts";
 import { usernameProblem, usernameProblems, usernameTaken } from "../auth/username.ts";
 import { type Db, isUniqueViolation, type Transaction } from "../db/index.ts";
-import { account, accountActivity, oauthConsent, passkey, session, site, user, userSite, userSocial, verification } from "../db/schema/index.ts";
+import { account, accountActivity, oauthConsent, passkey, rateLimit, session, site, user, userSite, userSocial, verification } from "../db/schema/index.ts";
 import { leaveOrganizations } from "../organizations/hooks.ts";
 import { queueUserEvent } from "../webhooks/queue.ts";
+import { maxPictureBytes, type PictureService, picturesUnavailable } from "./pictures.ts";
 import { readProfiles, socialProviderIds } from "./profiles.ts";
 
 // TODO: Share text validation across schemas using drizzle-zod.
@@ -52,20 +54,67 @@ export const badInput = (error: z.ZodError) =>
     message: error.issues.map(({ path, message }) => (path.length ? `${path.join(".")}: ${message}` : message)).join("; "),
   });
 
+const pictureInput = z.strictObject({
+  image: z
+    .base64()
+    .min(1)
+    .max(Math.ceil(maxPictureBytes / 3) * 4),
+});
+
 const noProfile = () => new APIError("NOT_FOUND", { code: ErrorCode.USER_NOT_FOUND, message: "User not found" });
 const noStore = { "cache-control": "private, no-store" };
 
 export const validProfileName = (value: unknown) => name.safeParse(value).success;
 
-async function updateProfile(db: Db, id: string, body: z.infer<typeof updateInput>): Promise<Profile> {
+/** 5 imports a minute per user: /profile also serves reads and other edits, so a limit on its path would not fit. */
+async function limitPictureImports(db: Db, userId: string) {
+  const now = Date.now();
+  const expired = sql`${rateLimit.lastRequest} <= ${now - 60_000}`;
+  const [row] = await db
+    .insert(rateLimit)
+    .values({ id: randomUUID(), key: `picture-import|${userId}`, count: 1, lastRequest: now })
+    .onConflictDoUpdate({
+      target: rateLimit.key,
+      set: {
+        count: sql`case when ${expired} then 1 else ${rateLimit.count} + 1 end`,
+        lastRequest: sql`case when ${expired} then ${now} else ${rateLimit.lastRequest} end`,
+      },
+    })
+    .returning({ count: rateLimit.count });
+  if (row && row.count > 5) throw new APIError("TOO_MANY_REQUESTS", { code: ErrorCode.RATE_LIMITED, message: "Too many requests" });
+}
+
+async function updateProfile(db: Db, id: string, body: z.infer<typeof updateInput>, pictures?: PictureService): Promise<Profile> {
   const { socials, picture_account: picture, username, ...patch } = body;
   const problem = username === undefined ? undefined : usernameProblem(username);
   if (problem) throw new APIError("BAD_REQUEST", { code: problem, message: usernameProblems[problem] });
 
+  // A linked account's picture is copied and moderated like an upload, before anything is saved.
+  let imported: string | null = null;
+  let created = false;
+  if (picture) {
+    const [linked] = await db
+      .select({ image: account.providerImage })
+      .from(account)
+      .where(and(eq(account.userId, id), eq(account.providerId, picture.provider), eq(account.accountId, picture.id)));
+    if (!linked) throw new APIError("NOT_FOUND", { code: ErrorCode.ACCOUNT_NOT_FOUND, message: "Linked account not found" });
+    if (linked.image) {
+      if (!pictures) throw picturesUnavailable();
+      const [current] = await db.select({ image: user.image }).from(user).where(eq(user.id, id));
+      imported = pictures.importedUrl(id, linked.image);
+      if (current?.image !== imported) {
+        await limitPictureImports(db, id);
+        imported = await pictures.importFrom(id, linked.image);
+        created = true;
+      }
+    }
+  }
+
+  let replaced: string | null = null;
   try {
-    return await db.transaction(async (tx) => {
+    const saved = await db.transaction(async (tx) => {
       // Serialize profile edits, picture refreshes and social-list replacement for this user.
-      const [current] = await tx.select({ id: user.id }).from(user).where(eq(user.id, id)).for("update");
+      const [current] = await tx.select({ id: user.id, image: user.image }).from(user).where(eq(user.id, id)).for("update");
       if (!current) throw noProfile();
 
       // Stored the way the username plugin stores it.
@@ -76,13 +125,14 @@ async function updateProfile(db: Db, id: string, body: z.infer<typeof updateInpu
         changes.imageAccountId = null;
       } else if (picture) {
         const [linked] = await tx
-          .select({ id: account.id, image: account.providerImage })
+          .select({ id: account.id })
           .from(account)
           .where(and(eq(account.userId, id), eq(account.providerId, picture.provider), eq(account.accountId, picture.id)));
         if (!linked) throw new APIError("NOT_FOUND", { code: ErrorCode.ACCOUNT_NOT_FOUND, message: "Linked account not found" });
-        changes.image = linked.image;
+        changes.image = imported;
         changes.imageAccountId = linked.id;
       }
+      if (changes.image !== undefined && changes.image !== current.image) replaced = current.image;
       await tx
         .update(user)
         .set({ ...changes, updatedAt: new Date() })
@@ -97,12 +147,44 @@ async function updateProfile(db: Db, id: string, body: z.infer<typeof updateInpu
       await queueUserEvent(tx, { type: "user.updated", data: { user: profile } });
       return profile;
     });
+    await pictures?.remove(replaced);
+    return saved;
   } catch (error) {
+    if (created) {
+      // Unless a concurrent request made this file the picture.
+      const [current] = await db.select({ image: user.image }).from(user).where(eq(user.id, id));
+      if (current?.image !== imported) await pictures?.remove(imported);
+    }
     if (isUniqueViolation(error, "user_username_lower_idx")) {
       throw usernameTaken();
     }
     throw error;
   }
+}
+
+/** Publishes an uploaded picture and makes it the user's, in place of the previous one. */
+async function uploadPicture(db: Db, pictures: PictureService, id: string, upload: Buffer): Promise<Profile> {
+  const url = await pictures.publish(upload);
+  let replaced: string | null = null;
+  let profile: Profile;
+  try {
+    profile = await db.transaction(async (tx) => {
+      const [current] = await tx.select({ image: user.image }).from(user).where(eq(user.id, id)).for("update");
+      if (!current) throw noProfile();
+      replaced = current.image;
+      // Without a linked account as its source, a social sign-in never overwrites it.
+      await tx.update(user).set({ image: url, imageAccountId: null, updatedAt: new Date() }).where(eq(user.id, id));
+      const [updated] = await readProfiles(tx, [id]);
+      if (!updated) throw noProfile();
+      await queueUserEvent(tx, { type: "user.updated", data: { user: updated } });
+      return updated;
+    });
+  } catch (error) {
+    await pictures.remove(url);
+    throw error;
+  }
+  await pictures.remove(replaced);
+  return profile;
 }
 
 async function listSessions(db: Pick<Db, "select">, userId: string) {
@@ -197,9 +279,12 @@ export async function revokeSessions(tx: Transaction, userId: string, id?: strin
   return rows;
 }
 
-/** Deletes the account with its pending verifications and tells the user's sites. */
+/**
+ * Deletes the account with its pending verifications and tells the user's sites. Returns the picture, whose file is
+ * removed once the transaction is committed.
+ */
 export async function deleteUser(tx: Transaction, id: string) {
-  const [current] = await tx.select({ email: user.email }).from(user).where(eq(user.id, id)).for("update");
+  const [current] = await tx.select({ email: user.email, image: user.image }).from(user).where(eq(user.id, id)).for("update");
   if (!current) throw noProfile();
   await leaveOrganizations(tx, id);
   await queueUserEvent(tx, { type: "user.deleted", data: { user_id: id } });
@@ -207,6 +292,7 @@ export async function deleteUser(tx: Transaction, id: string) {
     .delete(verification)
     .where(or(eq(verification.identifier, current.email), and(eq(verification.value, id), like(verification.identifier, "reset-password:%"))));
   await tx.delete(user).where(eq(user.id, id));
+  return current.image;
 }
 
 type CurrentSession = { user: { id: string }; session: { createdAt: Date } };
@@ -265,11 +351,15 @@ async function reauthenticate(
   }
 }
 
-export function accountApi(db: Db, passkeyRpId: string) {
+export function accountApi(db: Db, passkeyRpId: string, pictureStore?: PictureService) {
   return {
     id: "osthelia-account",
     // Each request can try a password or code.
-    rateLimit: [{ pathMatcher: (path) => ["/account/export", "/account/delete", "/account/confirm", "/set-password"].includes(path), window: 10, max: 3 }],
+    rateLimit: [
+      { pathMatcher: (path) => ["/account/export", "/account/delete", "/account/confirm", "/set-password"].includes(path), window: 10, max: 3 },
+      // Each upload is moderated and stored.
+      { pathMatcher: (path) => path === "/profile/picture", window: 60, max: 5 },
+    ],
     hooks: {
       before: [
         {
@@ -305,7 +395,14 @@ export function accountApi(db: Db, passkeyRpId: string) {
       updateProfile: createAuthEndpoint("/profile", { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const input = updateInput.safeParse(ctx.body);
         if (!input.success) throw badInput(input.error);
-        return ctx.json(await updateProfile(db, ctx.context.session.user.id, input.data), { headers: noStore });
+        return ctx.json(await updateProfile(db, ctx.context.session.user.id, input.data, pictureStore), { headers: noStore });
+      }),
+      uploadProfilePicture: createAuthEndpoint("/profile/picture", { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] }, async (ctx) => {
+        const input = pictureInput.safeParse(ctx.body);
+        if (!input.success) throw badInput(input.error);
+        if (!pictureStore) throw picturesUnavailable();
+        const upload = Buffer.from(input.data.image, "base64");
+        return ctx.json(await uploadPicture(db, pictureStore, ctx.context.session.user.id, upload), { headers: noStore });
       }),
       listAccountPictures: createAuthEndpoint("/account/pictures", { method: "GET", use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const id = ctx.context.session.user.id;
@@ -393,7 +490,8 @@ export function accountApi(db: Db, passkeyRpId: string) {
         if (!input.success) throw badInput(input.error);
         await reauthenticate(db, ctx, ctx.context.session, input.data);
         const id = ctx.context.session.user.id;
-        await db.transaction((tx) => deleteUser(tx, id));
+        const picture = await db.transaction((tx) => deleteUser(tx, id));
+        await pictureStore?.remove(picture);
         deleteSessionCookie(ctx);
         return ctx.json({ success: true });
       }),

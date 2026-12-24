@@ -1635,7 +1635,9 @@
         "searchLabel": "Buscar por correo, nombre, nombre de usuario o ID",
         "search": "Buscar",
         "none": "No se han encontrado cuentas.",
-        "lead": "Busca cuentas, cambia su correo, cierra sus sesiones o elimínalas."
+        "lead": "Busca cuentas, cambia su correo, cierra sus sesiones o elimínalas.",
+        "removePicture": "Quitar foto",
+        "pictureRemoved": "Foto quitada."
       },
       "admins": {
         "title": "Admins de Osthelia",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Cuentas",
         "paragraphs": [
-          "Este sitio no tiene sistema de cuentas públicas. Las cuentas de nuestros proyectos, como GC Stats, tienen su propia política de privacidad en el sitio del proyecto."
+          "Una cuenta Osthelia sirve en todas nuestras plataformas, incluida GC Stats. Contiene tu nombre, nombre de usuario, correo electrónico y contraseña (cifrada mediante hash), los pronombres, la biografía, las redes y la foto que añadas, las cuentas de Discord, Twitch o X que vincules, tus organizaciones y tus ajustes de seguridad (autenticación en dos pasos, passkeys).",
+          "Para proteger tu cuenta, conservamos tus sesiones abiertas (dirección IP, navegador, fecha) hasta que caduquen o cierres sesión, y un registro de eventos de seguridad (inicios de sesión, cambios de contraseña o correo, cuentas vinculadas) con la dirección IP durante 365 días. Las acciones de nuestros administradores sobre las cuentas se conservan 3 años.",
+          "Tu nombre, foto, biografía y redes pueden mostrarse públicamente en nuestras plataformas, tu correo no es público. Nuestras plataformas y las aplicaciones que autorices reciben los datos necesarios para identificarte. Los correos de la cuenta se envían mediante Resend.",
+          "Puedes exportar tus datos o eliminar tu cuenta desde los ajustes de tu cuenta en GC Stats, o escribiéndonos. Al eliminarla se borran tu perfil y tu foto."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Foto de perfil",
+        "paragraphs": [
+          "Cuando subes una foto de perfil, se revisa automáticamente antes de publicarse: nuestro servidor lee el texto que contiene y envía la foto y ese texto a OpenAI (Estados Unidos) para su moderación. Una foto rechazada no se conserva. Una foto aceptada es pública, se muestra en todas las plataformas de Osthelia y se elimina cuando la sustituyes, la quitas o borras tu cuenta. La foto de tu cuenta de Discord, Twitch o X, usada cuando te registras con ella, pasa por la misma revisión."
         ]
       },
       {
         "id": "cookies",
         "title": "Cookies",
         "paragraphs": [
-          "Este sitio no usa ninguna cookie publicitaria ni de elaboración de perfiles. Solo pueden usarse cookies técnicas estrictamente necesarias, como la que recuerda tu idioma."
+          "Este sitio no usa cookies publicitarias ni de perfilado. Solo se usan cookies técnicas estrictamente necesarias, como las que mantienen tu sesión o recuerdan tu idioma."
         ]
       },
       {
@@ -2203,7 +2215,7 @@
   "profile": {
     "eyebrow": "Cuenta",
     "title": "Mi perfil",
-    "lead": "Tu biografía y tus redes, visibles en la página del equipo si formas parte de él.",
+    "lead": "Tu foto, biografía y redes, visibles en todas las plataformas de Osthelia y en la página del equipo si formas parte de él.",
     "bio": "Biografía",
     "bioPlaceholder": "Cuéntanos algo sobre ti en pocas líneas.",
     "bioHint": "Se muestra tal como la escribes.",
@@ -2222,7 +2234,34 @@
       "tooLong": "El texto es demasiado largo.",
       "invalidHandle": "Escribe un usuario o una dirección que empiece por https://."
     },
-    "organizations": "Organizaciones"
+    "organizations": "Organizaciones",
+    "shared": "Este es tu perfil de Osthelia: tu nombre, foto, biografía y redes se aplican en todas nuestras plataformas, incluida GC Stats.",
+    "picture": {
+      "change": "Cambiar foto",
+      "sending": "Comprobando la foto...",
+      "remove": "Quitar",
+      "cropTitle": "Recorta tu foto",
+      "cropDescription": "Tu foto se revisa automáticamente (por OpenAI) antes de publicarse.",
+      "zoom": "Zoom",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "fit": "Imagen completa",
+      "reset": "Restablecer",
+      "cancel": "Cancelar",
+      "apply": "Usar esta foto",
+      "errors": {
+        "invalidType": "Usa una imagen PNG, JPEG o WebP.",
+        "tooLarge": "La imagen no debe superar {max} MB.",
+        "tooSmall": "La imagen debe medir al menos {min} píxeles por lado.",
+        "invalidImage": "Este archivo no es una imagen legible.",
+        "invalid": "No se pudo leer esta foto, prueba con otra.",
+        "refused": "Nuestra moderación rechazó esta foto, elige otra.",
+        "unavailable": "No se pueden subir fotos en este momento, inténtalo más tarde.",
+        "rateLimited": "Demasiados intentos, espera un minuto antes de volver a probar.",
+        "signedOut": "Tu sesión ha caducado, vuelve a iniciar sesión.",
+        "failed": "No se pudo guardar, inténtalo de nuevo en un momento."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Cuenta",

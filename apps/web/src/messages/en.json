@@ -1635,7 +1635,9 @@
         "searchLabel": "Search by email, name, username or ID",
         "search": "Search",
         "none": "No accounts found.",
-        "lead": "Search accounts, change their email, sign them out or delete them."
+        "lead": "Search accounts, change their email, sign them out or delete them.",
+        "removePicture": "Remove picture",
+        "pictureRemoved": "Picture removed."
       },
       "admins": {
         "title": "Osthelia admins",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Accounts",
         "paragraphs": [
-          "This site has no public account system. Accounts for our projects, such as GC Stats, have their own privacy policy on the project site."
+          "An Osthelia account is used on all our platforms, GC Stats included. It stores your name, username, email address and password (hashed), the pronouns, bio, social networks and picture you add, the Discord, Twitch or X accounts you link, your organizations and your security settings (two factor authentication, passkeys).",
+          "To protect your account, we keep your open sessions (IP address, browser, date) until they expire or you sign out, and a log of security events (sign ins, password or email changes, linked accounts) with the IP address for 365 days. Actions of our administrators on accounts are kept for 3 years.",
+          "Your name, picture, bio and social networks can be shown publicly on our platforms, your email address is not public. Our platforms, and the applications you authorize, receive the data they need to identify you. Account emails are sent through Resend.",
+          "You can export your data or delete your account from your account settings on GC Stats, or by writing to us. Deleting it removes your profile and your picture."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Profile picture",
+        "paragraphs": [
+          "When you upload a profile picture, it is checked automatically before being published: our server reads any text written in it, then sends the picture and that text to OpenAI (United States) for moderation. A refused picture is not stored. An accepted picture is public, shown on all Osthelia platforms, and deleted when you replace it, remove it or delete your account. The picture of your Discord, Twitch or X account, used when you sign up with it, goes through the same check."
         ]
       },
       {
         "id": "cookies",
         "title": "Cookies",
         "paragraphs": [
-          "This site does not use any advertising or profiling cookie. Only strictly necessary technical cookies, such as the one remembering your language, may be used."
+          "This site does not use any advertising or profiling cookie. Only strictly necessary technical cookies are used, such as those keeping you signed in or remembering your language."
         ]
       },
       {
@@ -2203,7 +2215,7 @@
   "profile": {
     "eyebrow": "Account",
     "title": "My profile",
-    "lead": "Your bio and socials, shown on the team page if you are part of it.",
+    "lead": "Your picture, bio and socials, shown on every Osthelia platform and on the team page if you are part of it.",
     "bio": "Bio",
     "bioPlaceholder": "Tell us about yourself in a few lines.",
     "bioHint": "Shown as written.",
@@ -2222,7 +2234,34 @@
       "tooLong": "The text is too long.",
       "invalidHandle": "Enter a username or an address starting with https://."
     },
-    "organizations": "Organizations"
+    "organizations": "Organizations",
+    "shared": "This is your Osthelia profile: your name, picture, bio and socials apply on all our platforms, GC Stats included.",
+    "picture": {
+      "change": "Change picture",
+      "sending": "Checking the picture...",
+      "remove": "Remove",
+      "cropTitle": "Crop your picture",
+      "cropDescription": "Your picture is checked automatically (by OpenAI) before it is published.",
+      "zoom": "Zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit whole image",
+      "reset": "Reset",
+      "cancel": "Cancel",
+      "apply": "Use this picture",
+      "errors": {
+        "invalidType": "Use a PNG, JPEG or WebP image.",
+        "tooLarge": "The image must not exceed {max} MB.",
+        "tooSmall": "The image must be at least {min} pixels on each side.",
+        "invalidImage": "This file is not a readable image.",
+        "invalid": "This picture could not be read, try another one.",
+        "refused": "This picture was refused by our moderation, choose another one.",
+        "unavailable": "Pictures can't be uploaded right now, try again later.",
+        "rateLimited": "Too many attempts, wait a minute before trying again.",
+        "signedOut": "Your session has expired, sign in again.",
+        "failed": "Saving failed, try again in a moment."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Account",

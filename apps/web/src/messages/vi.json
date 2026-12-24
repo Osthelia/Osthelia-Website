@@ -1635,7 +1635,9 @@
         "searchLabel": "Tìm theo email, tên, tên người dùng hoặc ID",
         "search": "Tìm",
         "none": "Không có tài khoản nào.",
-        "lead": "Tìm tài khoản, đổi email, đăng xuất hoặc xóa."
+        "lead": "Tìm tài khoản, đổi email, đăng xuất hoặc xóa.",
+        "removePicture": "Xóa ảnh",
+        "pictureRemoved": "Đã xóa ảnh."
       },
       "admins": {
         "title": "Quản trị viên Osthelia",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Tài khoản",
         "paragraphs": [
-          "Trang này không có hệ thống tài khoản công khai. Tài khoản của các dự án, như GC Stats, có chính sách quyền riêng tư riêng trên trang của dự án."
+          "Tài khoản Osthelia dùng cho mọi nền tảng của chúng tôi, kể cả GC Stats. Tài khoản lưu tên, tên người dùng, email và mật khẩu (đã băm), đại từ, tiểu sử, mạng xã hội và ảnh bạn thêm, các tài khoản Discord, Twitch hoặc X đã liên kết, tổ chức của bạn và cài đặt bảo mật (xác thực hai yếu tố, passkey).",
+          "Để bảo vệ tài khoản, chúng tôi giữ các phiên đang mở (địa chỉ IP, trình duyệt, ngày) đến khi hết hạn hoặc bạn đăng xuất, và nhật ký sự kiện bảo mật (đăng nhập, đổi mật khẩu hoặc email, liên kết tài khoản) kèm địa chỉ IP trong 365 ngày. Thao tác của quản trị viên trên tài khoản được giữ 3 năm.",
+          "Tên, ảnh, tiểu sử và mạng xã hội của bạn có thể hiển thị công khai trên các nền tảng của chúng tôi, email không công khai. Các nền tảng của chúng tôi và ứng dụng bạn cho phép nhận dữ liệu cần để nhận diện bạn. Email tài khoản được gửi qua Resend.",
+          "Bạn có thể xuất dữ liệu hoặc xóa tài khoản trong cài đặt tài khoản trên GC Stats, hoặc bằng cách liên hệ chúng tôi. Xóa tài khoản sẽ xóa hồ sơ và ảnh của bạn."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Ảnh hồ sơ",
+        "paragraphs": [
+          "Khi bạn tải ảnh hồ sơ lên, ảnh được tự động kiểm tra trước khi đăng: máy chủ của chúng tôi đọc chữ trong ảnh, rồi gửi ảnh và đoạn chữ đó đến OpenAI (Hoa Kỳ) để kiểm duyệt. Ảnh bị từ chối không được lưu. Ảnh được chấp nhận là công khai, hiển thị trên mọi nền tảng Osthelia và bị xóa khi bạn thay, gỡ ảnh hoặc xóa tài khoản. Ảnh của tài khoản Discord, Twitch hoặc X được lấy khi bạn đăng ký bằng tài khoản đó cũng qua cùng bước kiểm tra."
         ]
       },
       {
         "id": "cookies",
         "title": "Cookie",
         "paragraphs": [
-          "Trang này không dùng cookie quảng cáo hay lập hồ sơ. Chỉ những cookie kỹ thuật thật sự cần thiết, như cookie ghi nhớ ngôn ngữ của bạn, mới có thể được dùng."
+          "Trang này không dùng cookie quảng cáo hay lập hồ sơ. Chỉ dùng cookie kỹ thuật thật sự cần thiết, như để giữ bạn đăng nhập hoặc ghi nhớ ngôn ngữ."
         ]
       },
       {
@@ -2197,7 +2209,7 @@
   "profile": {
     "eyebrow": "Tài khoản",
     "title": "Hồ sơ của tôi",
-    "lead": "Tiểu sử và mạng xã hội của bạn, hiển thị trên trang đội ngũ nếu bạn là thành viên.",
+    "lead": "Ảnh, tiểu sử và mạng xã hội của bạn, hiển thị trên mọi nền tảng Osthelia và trên trang đội ngũ nếu bạn là thành viên.",
     "bio": "Tiểu sử",
     "bioPlaceholder": "Giới thiệu về bạn trong vài dòng.",
     "bioHint": "Hiển thị đúng như bạn viết.",
@@ -2216,7 +2228,34 @@
       "tooLong": "Văn bản quá dài.",
       "invalidHandle": "Nhập tên người dùng hoặc địa chỉ bắt đầu bằng https://."
     },
-    "organizations": "Tổ chức"
+    "organizations": "Tổ chức",
+    "shared": "Đây là hồ sơ Osthelia của bạn: tên, ảnh, tiểu sử và mạng xã hội áp dụng trên mọi nền tảng của chúng tôi, kể cả GC Stats.",
+    "picture": {
+      "change": "Đổi ảnh",
+      "sending": "Đang kiểm tra ảnh...",
+      "remove": "Xóa",
+      "cropTitle": "Cắt ảnh của bạn",
+      "cropDescription": "Ảnh của bạn được tự động kiểm tra (bởi OpenAI) trước khi đăng.",
+      "zoom": "Thu phóng",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "fit": "Toàn bộ ảnh",
+      "reset": "Đặt lại",
+      "cancel": "Hủy",
+      "apply": "Dùng ảnh này",
+      "errors": {
+        "invalidType": "Hãy dùng ảnh PNG, JPEG hoặc WebP.",
+        "tooLarge": "Ảnh không được vượt quá {max} MB.",
+        "tooSmall": "Mỗi cạnh của ảnh phải tối thiểu {min} pixel.",
+        "invalidImage": "Tệp này không phải ảnh đọc được.",
+        "invalid": "Không đọc được ảnh này, hãy thử ảnh khác.",
+        "refused": "Ảnh này bị kiểm duyệt từ chối, hãy chọn ảnh khác.",
+        "unavailable": "Hiện không thể tải ảnh lên, hãy thử lại sau.",
+        "rateLimited": "Thử quá nhiều lần, hãy đợi một phút.",
+        "signedOut": "Phiên đã hết hạn, hãy đăng nhập lại.",
+        "failed": "Lưu thất bại, hãy thử lại sau giây lát."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Tài khoản",

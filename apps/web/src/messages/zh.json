@@ -1635,7 +1635,9 @@
         "searchLabel": "按邮箱、名称、用户名或 ID 搜索",
         "search": "搜索",
         "none": "未找到账户。",
-        "lead": "搜索账户、更改邮箱、使其退出登录或删除账户。"
+        "lead": "搜索账户、更改邮箱、使其退出登录或删除账户。",
+        "removePicture": "移除头像",
+        "pictureRemoved": "头像已移除。"
       },
       "admins": {
         "title": "Osthelia 管理员",
@@ -1957,12 +1959,24 @@
       {
         "id": "accounts",
         "title": "账号",
-        "paragraphs": ["本网站没有公开账号系统。我们各项目（例如 GC Stats）的账号适用相应项目网站上的隐私政策。"]
+        "paragraphs": [
+          "Osthelia 账户适用于我们的所有平台，包括 GC Stats。它保存您的姓名、用户名、电子邮箱和密码（哈希）、您添加的代词、简介、社交账号和头像、绑定的 Discord、Twitch 或 X 账户、所属组织以及安全设置（双重验证、通行密钥）。",
+          "为保护您的账户，我们会保存未结束的会话（IP 地址、浏览器、日期）直至过期或您退出登录，并将安全事件记录（登录、密码或邮箱变更、账户绑定）及 IP 地址保存 365 天。管理员对账户的操作保存 3 年。",
+          "您的姓名、头像、简介和社交账号可能在我们的平台上公开显示，邮箱地址不公开。我们的平台以及您授权的应用会获得识别您所需的数据。账户邮件通过 Resend 发送。",
+          "您可以在 GC Stats 的账户设置中或通过联系我们导出数据或删除账户。删除账户会同时删除资料和头像。"
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "个人头像",
+        "paragraphs": [
+          "您上传的头像会在发布前自动检查：我们的服务器读取图片中的文字，然后将图片和这些文字发送给 OpenAI（美国）进行审核。被拒绝的图片不会保存。通过审核的图片是公开的，会显示在所有 Osthelia 平台上，当您更换、移除头像或删除账户时会被删除。使用 Discord、Twitch 或 X 注册时沿用的账户头像，同样要经过该检查。"
+        ]
       },
       {
         "id": "cookies",
         "title": "Cookie",
-        "paragraphs": ["本网站不使用任何广告或用户画像 Cookie。仅可能使用绝对必要的技术性 Cookie，例如记住你所选语言的 Cookie。"]
+        "paragraphs": ["本网站不使用任何广告或画像 Cookie，仅使用必要的技术 Cookie，例如保持登录状态或记住您的语言。"]
       },
       {
         "id": "retention",
@@ -2184,7 +2198,7 @@
   "profile": {
     "eyebrow": "账户",
     "title": "我的资料",
-    "lead": "你的简介和社交账号，若你是团队成员，将显示在团队页面上。",
+    "lead": "您的头像、简介和社交账号会显示在所有 Osthelia 平台上，如果您是团队成员，还会显示在团队页面。",
     "bio": "简介",
     "bioPlaceholder": "用几句话介绍一下自己。",
     "bioHint": "按你填写的内容原样显示。",
@@ -2203,7 +2217,34 @@
       "tooLong": "文本过长。",
       "invalidHandle": "请输入用户名或以 https:// 开头的网址。"
     },
-    "organizations": "组织"
+    "organizations": "组织",
+    "shared": "这是您的 Osthelia 个人资料：姓名、头像、简介和社交账号适用于我们的所有平台，包括 GC Stats。",
+    "picture": {
+      "change": "更换头像",
+      "sending": "正在检查图片...",
+      "remove": "移除",
+      "cropTitle": "裁剪头像",
+      "cropDescription": "图片发布前会由 OpenAI 自动检查。",
+      "zoom": "缩放",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "显示完整图片",
+      "reset": "重置",
+      "cancel": "取消",
+      "apply": "使用此图片",
+      "errors": {
+        "invalidType": "请使用 PNG、JPEG 或 WebP 图片。",
+        "tooLarge": "图片不能超过 {max} MB。",
+        "tooSmall": "图片每边至少需要 {min} 像素。",
+        "invalidImage": "该文件不是可读取的图片。",
+        "invalid": "无法读取此图片，请换一张。",
+        "refused": "此图片未通过审核，请换一张。",
+        "unavailable": "目前无法上传图片，请稍后再试。",
+        "rateLimited": "尝试次数过多，请一分钟后再试。",
+        "signedOut": "会话已过期，请重新登录。",
+        "failed": "保存失败，请稍后再试。"
+      }
+    }
   },
   "organizations": {
     "eyebrow": "账户",

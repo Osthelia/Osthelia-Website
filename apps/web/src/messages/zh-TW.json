@@ -1635,7 +1635,9 @@
         "searchLabel": "依電子郵件、名稱、使用者名稱或 ID 搜尋",
         "search": "搜尋",
         "none": "找不到帳戶。",
-        "lead": "搜尋帳戶、變更電子郵件、將其登出或刪除。"
+        "lead": "搜尋帳戶、變更電子郵件、將其登出或刪除。",
+        "removePicture": "移除頭像",
+        "pictureRemoved": "頭像已移除。"
       },
       "admins": {
         "title": "Osthelia 管理員",
@@ -1957,12 +1959,24 @@
       {
         "id": "accounts",
         "title": "帳號",
-        "paragraphs": ["本站沒有公開的帳號系統。我們各專案（例如 GC Stats）的帳號，適用該專案網站上的隱私權政策。"]
+        "paragraphs": [
+          "Osthelia 帳號適用於我們的所有平台，包括 GC Stats。帳號保存您的名稱、使用者名稱、電子郵件與密碼（雜湊）、您新增的代名詞、簡介、社群帳號與頭像、連結的 Discord、Twitch 或 X 帳號、所屬組織以及安全設定（雙重驗證、通行密鑰）。",
+          "為保護您的帳號，我們保存進行中的工作階段（IP 位址、瀏覽器、日期）直到過期或您登出，並將安全事件紀錄（登入、密碼或電子郵件變更、帳號連結）連同 IP 位址保存 365 天。管理員對帳號的操作保存 3 年。",
+          "您的名稱、頭像、簡介與社群帳號可能在我們的平台上公開顯示，電子郵件不公開。我們的平台與您授權的應用程式會取得識別您所需的資料。帳號郵件透過 Resend 寄送。",
+          "您可以在 GC Stats 的帳號設定中或聯絡我們以匯出資料或刪除帳號。刪除帳號會一併移除個人檔案與頭像。"
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "個人頭像",
+        "paragraphs": [
+          "您上傳的頭像會在發布前自動檢查：我們的伺服器讀取圖片中的文字，再將圖片與文字傳送給 OpenAI（美國）審核。被拒絕的圖片不會保存。通過審核的圖片為公開內容，顯示於所有 Osthelia 平台，當您更換、移除頭像或刪除帳號時會一併刪除。使用 Discord、Twitch 或 X 註冊時沿用的帳號頭像，同樣需要通過此檢查。"
+        ]
       },
       {
         "id": "cookies",
         "title": "Cookie",
-        "paragraphs": ["本站不使用任何廣告或用戶分析 Cookie。僅可能使用嚴格必要的技術性 Cookie，例如記住你語言設定的 Cookie。"]
+        "paragraphs": ["本網站不使用廣告或剖析 Cookie，僅使用必要的技術 Cookie，例如維持登入狀態或記住語言。"]
       },
       {
         "id": "retention",
@@ -2184,7 +2198,7 @@
   "profile": {
     "eyebrow": "帳戶",
     "title": "我的個人資料",
-    "lead": "你的簡介和社群帳號，若你是團隊成員，將顯示在團隊頁面上。",
+    "lead": "您的頭像、簡介和社群帳號會顯示在所有 Osthelia 平台上，若您是團隊成員，也會顯示在團隊頁面。",
     "bio": "簡介",
     "bioPlaceholder": "用幾句話介紹一下自己。",
     "bioHint": "依你填寫的內容原樣顯示。",
@@ -2203,7 +2217,34 @@
       "tooLong": "文字過長。",
       "invalidHandle": "請輸入使用者名稱或以 https:// 開頭的網址。"
     },
-    "organizations": "組織"
+    "organizations": "組織",
+    "shared": "這是您的 Osthelia 個人檔案：名稱、頭像、簡介和社群帳號適用於我們的所有平台，包括 GC Stats。",
+    "picture": {
+      "change": "更換頭像",
+      "sending": "正在檢查圖片...",
+      "remove": "移除",
+      "cropTitle": "裁切頭像",
+      "cropDescription": "圖片發布前會由 OpenAI 自動檢查。",
+      "zoom": "縮放",
+      "zoomIn": "放大",
+      "zoomOut": "縮小",
+      "fit": "顯示完整圖片",
+      "reset": "重設",
+      "cancel": "取消",
+      "apply": "使用此圖片",
+      "errors": {
+        "invalidType": "請使用 PNG、JPEG 或 WebP 圖片。",
+        "tooLarge": "圖片不可超過 {max} MB。",
+        "tooSmall": "圖片每邊至少需要 {min} 像素。",
+        "invalidImage": "此檔案不是可讀取的圖片。",
+        "invalid": "無法讀取此圖片，請換一張。",
+        "refused": "此圖片未通過審核，請換一張。",
+        "unavailable": "目前無法上傳圖片，請稍後再試。",
+        "rateLimited": "嘗試次數過多，請一分鐘後再試。",
+        "signedOut": "工作階段已過期，請重新登入。",
+        "failed": "儲存失敗，請稍後再試。"
+      }
+    }
   },
   "organizations": {
     "eyebrow": "帳戶",

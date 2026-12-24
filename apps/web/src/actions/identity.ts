@@ -46,6 +46,10 @@ export async function revokeAccountSessions(userId: string) {
   return call("/admin/users/revoke-sessions", { user_id: text(userId) });
 }
 
+export async function removeAccountPicture(userId: string) {
+  return call("/admin/users/remove-picture", { user_id: text(userId) });
+}
+
 export async function deleteAccount(userId: string) {
   return call("/admin/users/delete", { user_id: text(userId) });
 }

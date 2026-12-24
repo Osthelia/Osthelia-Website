@@ -29,6 +29,9 @@ ENV NODE_ENV=production
 ENV PORT=3000
 # The Node image can lag behind Alpine's security updates.
 RUN apk upgrade --no-cache
+# Reads the text of uploaded pictures, for moderation.
+RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-eng tesseract-ocr-data-fra tesseract-ocr-data-spa \
+  tesseract-ocr-data-por tesseract-ocr-data-deu
 # Not needed at runtime.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /repo

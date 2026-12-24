@@ -161,6 +161,7 @@ it("validates updates and refuses anonymous and cross-origin requests", async ()
   expect(await (await request("update-user", own.cookie, { image: "https://not-a-provider.test/own.png" })).json()).toMatchObject({
     code: ErrorCode.FIELD_NOT_ALLOWED,
   });
+  expect(await (await request("update-user", own.cookie, { image: null })).json()).toMatchObject({ code: ErrorCode.FIELD_NOT_ALLOWED });
   expect(await (await request("profile", own.cookie)).json()).toMatchObject({ username: "own", pronouns: null });
 });
 

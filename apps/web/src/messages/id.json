@@ -1635,7 +1635,9 @@
         "searchLabel": "Cari berdasarkan email, nama, nama pengguna, atau ID",
         "search": "Cari",
         "none": "Akun tidak ditemukan.",
-        "lead": "Cari akun, ubah email, keluarkan sesinya, atau hapus."
+        "lead": "Cari akun, ubah email, keluarkan sesinya, atau hapus.",
+        "removePicture": "Hapus foto",
+        "pictureRemoved": "Foto dihapus."
       },
       "admins": {
         "title": "Admin Osthelia",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Akun",
         "paragraphs": [
-          "Situs ini tidak memiliki sistem akun publik. Akun untuk proyek kami, seperti GC Stats, memiliki kebijakan privasi sendiri di situs proyek tersebut."
+          "Akun Osthelia digunakan di semua platform kami, termasuk GC Stats. Akun menyimpan nama, nama pengguna, email, dan kata sandi (di-hash), kata ganti, bio, media sosial, dan foto yang Anda tambahkan, akun Discord, Twitch, atau X yang ditautkan, organisasi Anda, serta pengaturan keamanan (autentikasi dua faktor, passkey).",
+          "Untuk melindungi akun, kami menyimpan sesi terbuka (alamat IP, peramban, tanggal) sampai kedaluwarsa atau Anda keluar, dan log peristiwa keamanan (masuk, perubahan kata sandi atau email, penautan akun) beserta alamat IP selama 365 hari. Tindakan administrator pada akun disimpan 3 tahun.",
+          "Nama, foto, bio, dan media sosial Anda dapat ditampilkan publik di platform kami, email Anda tidak publik. Platform kami dan aplikasi yang Anda izinkan menerima data yang diperlukan untuk mengenali Anda. Email akun dikirim melalui Resend.",
+          "Anda dapat mengekspor data atau menghapus akun dari pengaturan akun di GC Stats, atau dengan menghubungi kami. Penghapusan akan menghapus profil dan foto Anda."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Foto profil",
+        "paragraphs": [
+          "Saat Anda mengunggah foto profil, foto diperiksa otomatis sebelum dipublikasikan: server kami membaca teks di dalamnya, lalu mengirim foto dan teks tersebut ke OpenAI (Amerika Serikat) untuk moderasi. Foto yang ditolak tidak disimpan. Foto yang diterima bersifat publik, ditampilkan di semua platform Osthelia, dan dihapus saat Anda menggantinya, menghapusnya, atau menghapus akun. Foto akun Discord, Twitch, atau X yang dipakai saat Anda mendaftar dengannya melewati pemeriksaan yang sama."
         ]
       },
       {
         "id": "cookies",
         "title": "Cookie",
         "paragraphs": [
-          "Situs ini tidak menggunakan cookie iklan atau pembuatan profil. Hanya cookie teknis yang benar-benar diperlukan, seperti cookie yang mengingat bahasa Anda, yang mungkin digunakan."
+          "Situs ini tidak memakai cookie iklan atau profiling. Hanya cookie teknis yang benar-benar diperlukan, seperti untuk menjaga Anda tetap masuk atau mengingat bahasa."
         ]
       },
       {
@@ -2197,7 +2209,7 @@
   "profile": {
     "eyebrow": "Akun",
     "title": "Profil saya",
-    "lead": "Bio dan media sosial Anda, tampil di halaman tim jika Anda anggotanya.",
+    "lead": "Foto, bio, dan media sosial Anda, ditampilkan di semua platform Osthelia dan di halaman tim jika Anda anggotanya.",
     "bio": "Bio",
     "bioPlaceholder": "Ceritakan diri Anda dalam beberapa baris.",
     "bioHint": "Ditampilkan sesuai yang ditulis.",
@@ -2216,7 +2228,34 @@
       "tooLong": "Teks terlalu panjang.",
       "invalidHandle": "Isi nama pengguna atau alamat yang diawali https://."
     },
-    "organizations": "Organisasi"
+    "organizations": "Organisasi",
+    "shared": "Ini adalah profil Osthelia Anda: nama, foto, bio, dan media sosial berlaku di semua platform kami, termasuk GC Stats.",
+    "picture": {
+      "change": "Ganti foto",
+      "sending": "Memeriksa foto...",
+      "remove": "Hapus",
+      "cropTitle": "Pangkas foto Anda",
+      "cropDescription": "Foto Anda diperiksa otomatis (oleh OpenAI) sebelum dipublikasikan.",
+      "zoom": "Zoom",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "fit": "Tampilkan seluruh gambar",
+      "reset": "Atur ulang",
+      "cancel": "Batal",
+      "apply": "Gunakan foto ini",
+      "errors": {
+        "invalidType": "Gunakan gambar PNG, JPEG, atau WebP.",
+        "tooLarge": "Gambar tidak boleh melebihi {max} MB.",
+        "tooSmall": "Setiap sisi gambar minimal {min} piksel.",
+        "invalidImage": "Berkas ini bukan gambar yang bisa dibaca.",
+        "invalid": "Foto ini tidak bisa dibaca, coba yang lain.",
+        "refused": "Foto ini ditolak moderasi kami, pilih yang lain.",
+        "unavailable": "Foto tidak bisa diunggah saat ini, coba lagi nanti.",
+        "rateLimited": "Terlalu banyak percobaan, tunggu satu menit.",
+        "signedOut": "Sesi Anda berakhir, masuk kembali.",
+        "failed": "Gagal menyimpan, coba lagi sebentar."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Akun",

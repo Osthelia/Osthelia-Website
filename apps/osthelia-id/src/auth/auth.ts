@@ -14,6 +14,7 @@ import { isLoopbackHost, requestHost } from "../host.ts";
 import { withoutQueryValues } from "../log.ts";
 import { organizationAccountApi } from "../organizations/account.ts";
 import { accountApi, validProfileName } from "../profile/account-api.ts";
+import type { PictureService } from "../profile/pictures.ts";
 import { readProfiles } from "../profile/profiles.ts";
 import { organizationHooks } from "../organizations/hooks.ts";
 import { queueUserEvent } from "../webhooks/queue.ts";
@@ -66,6 +67,8 @@ export interface AuthConfig {
   trustedProxies: string[];
   socialProviders?: SocialCredentials;
   sendEmail: SendEmail;
+  /** Profile picture uploads. Refused without it. */
+  pictures?: PictureService;
   /** Links to the Osthelia site's terms and privacy policy, shown on the login pages. Without them, no links are shown. */
   legalLinks?: LegalLinks;
   /** Until when sites may exchange their old login cookies for sessions (`/internal/session-upgrade`). Off without it. */
@@ -104,8 +107,9 @@ const passkeyOptions = (config: AuthConfig): PasskeyOptions => ({
 // Keep the built-in profile route consistent with the account API.
 const validateLegacyProfile = createAuthMiddleware(async (ctx) => {
   if (ctx.path !== "/update-user" && ctx.path !== "/sign-up/email") return;
-  if (ctx.body?.image !== undefined && ctx.body.image !== null) {
-    throw new APIError("BAD_REQUEST", { code: ErrorCode.FIELD_NOT_ALLOWED, message: "Choose a picture from a linked account" });
+  // Removal goes through /profile, which also deletes the file.
+  if (ctx.body?.image !== undefined && (ctx.path === "/update-user" || ctx.body.image !== null)) {
+    throw new APIError("BAD_REQUEST", { code: ErrorCode.FIELD_NOT_ALLOWED, message: "Upload the picture through /profile/picture" });
   }
   if (ctx.path === "/update-user" && ctx.body?.name !== undefined && !validProfileName(ctx.body.name)) {
     throw new APIError("BAD_REQUEST", { code: ErrorCode.VALIDATION_ERROR, message: "Name must be between 1 and 255 characters" });
@@ -175,7 +179,7 @@ export function createAuth(config: AuthConfig) {
       sendInvitationEmail: ({ email, id, organization: invitedTo }, request) => emails.invitation({ email }, id, invitedTo.name, request),
     },
   );
-  const social = socialAuth(db, options, config.socialProviders);
+  const social = socialAuth(db, options, config.socialProviders, config.pictures);
   const queuedRevocations = new WeakMap<object, Promise<void>>();
   const baseURL = {
     allowedHosts: allowedHosts(config),
@@ -215,13 +219,19 @@ export function createAuth(config: AuthConfig) {
       unverifiedEmailGuards(),
       signInLockout(db),
       accountActivityPlugin(db),
-      adminApi(db, centralUrl, optionalAdminTwoFactor, {
-        create: (body, headers): Promise<object> => auth.api.adminCreateOAuthClient({ body: body as never, headers }),
-        update: (body, headers): Promise<object> => auth.api.adminUpdateOAuthClient({ body: body as never, headers }),
-        delete: (body, headers): Promise<unknown> => auth.api.deleteOAuthClient({ body, headers }),
-        rotateSecret: (body, headers): Promise<object> => auth.api.rotateClientSecret({ body, headers }),
-      }),
-      accountApi(db, config.passkeyRpId),
+      adminApi(
+        db,
+        centralUrl,
+        optionalAdminTwoFactor,
+        {
+          create: (body, headers): Promise<object> => auth.api.adminCreateOAuthClient({ body: body as never, headers }),
+          update: (body, headers): Promise<object> => auth.api.adminUpdateOAuthClient({ body: body as never, headers }),
+          delete: (body, headers): Promise<unknown> => auth.api.deleteOAuthClient({ body, headers }),
+          rotateSecret: (body, headers): Promise<object> => auth.api.rotateClientSecret({ body, headers }),
+        },
+        config.pictures,
+      ),
+      accountApi(db, config.passkeyRpId, config.pictures),
       organizationAccountApi(db),
       groupsApi(db),
     ],
@@ -281,7 +291,7 @@ export function createAuth(config: AuthConfig) {
       onPasswordReset: async ({ user }, request) => {
         await revokeOAuthTokens(db, { userId: user.id });
         await recordActivity(db, activityContext(request), "password.changed", user.id, user.id);
-        const cleared = await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: true });
+        const cleared = await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: true, pictures: config.pictures });
         if (!cleared) await queueUserEvent(db, { type: "sessions.revoked", data: { user_id: user.id } });
       },
       revokeSessionsOnPasswordReset: true,
@@ -291,7 +301,8 @@ export function createAuth(config: AuthConfig) {
       expiresIn: 24 * 60 * 60,
       autoSignInAfterVerification: true,
       beforeEmailVerification: async (user, request) => {
-        await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword: isRegistrant(request, secret, user.id) });
+        const keepPassword = isRegistrant(request, secret, user.id);
+        await clearNeverVerifiedAccount(db, activityContext(request), user.id, { keepPassword, pictures: config.pictures });
       },
       // An email change sends its link through here too, to the new address.
       sendVerificationEmail: ({ user, token }, request) =>

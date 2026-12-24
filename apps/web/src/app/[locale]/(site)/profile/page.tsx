@@ -1,9 +1,10 @@
+import { Info } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import type { Profile } from "@osthelia/id-contract";
-import { Avatar } from "@/components/site/avatar";
 import { ProfileForm } from "@/components/site/profile-form";
+import { ProfilePicture } from "@/components/site/profile-picture";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHead } from "@/components/ui/page-head";
 import { type AppLocale } from "@/i18n/routing";
@@ -36,8 +37,12 @@ export default async function ProfilePage({ params }: Props) {
         <PageHead eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
         {profile.ok ? (
           <div className="profile-panel">
+            <p className="profile-shared">
+              <Info aria-hidden="true" strokeWidth={1.6} />
+              <span>{t("shared")}</span>
+            </p>
+            <ProfilePicture name={profile.data.name} src={profile.data.picture} />
             <div className="profile-head">
-              <Avatar name={profile.data.name} src={profile.data.picture} />
               <div>
                 <h2 className="h3">{profile.data.name}</h2>
                 <p className="muted">{profile.data.email}</p>

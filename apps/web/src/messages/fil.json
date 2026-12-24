@@ -1635,7 +1635,9 @@
         "searchLabel": "Maghanap gamit ang email, pangalan, username o ID",
         "search": "Maghanap",
         "none": "Walang nahanap na account.",
-        "lead": "Maghanap ng account, palitan ang email, i-sign out o burahin."
+        "lead": "Maghanap ng account, palitan ang email, i-sign out o burahin.",
+        "removePicture": "Alisin ang larawan",
+        "pictureRemoved": "Naalis ang larawan."
       },
       "admins": {
         "title": "Mga admin ng Osthelia",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Mga account",
         "paragraphs": [
-          "Walang pampublikong sistema ng account ang site na ito. Ang mga account para sa aming mga proyekto, gaya ng GC Stats, ay may sariling patakaran sa pagkapribado sa site ng proyekto."
+          "Ang Osthelia account ay ginagamit sa lahat ng aming platform, kasama ang GC Stats. Itinatago nito ang iyong pangalan, username, email at password (naka hash), ang pronouns, bio, socials at larawang idinagdag mo, ang naka link na Discord, Twitch o X account, ang iyong mga organisasyon at security settings (two factor authentication, passkeys).",
+          "Para protektahan ang account mo, itinatago namin ang bukas na sessions (IP address, browser, petsa) hanggang mag expire o mag sign out ka, at ang log ng security events (pag sign in, pagpapalit ng password o email, pag link ng account) kasama ang IP address sa loob ng 365 araw. Ang mga aksyon ng aming administrator sa mga account ay itinatago ng 3 taon.",
+          "Maaaring ipakita sa publiko sa aming mga platform ang pangalan, larawan, bio at socials mo, hindi pampubliko ang email mo. Ang aming mga platform at ang mga app na pinahintulutan mo ay tumatanggap ng datos na kailangan para makilala ka. Ang mga email ng account ay ipinapadala sa pamamagitan ng Resend.",
+          "Maaari mong i export ang datos o burahin ang account sa account settings sa GC Stats, o sa pagsulat sa amin. Kapag binura, matatanggal ang profile at larawan mo."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Larawan sa profile",
+        "paragraphs": [
+          "Kapag nag upload ka ng larawan sa profile, awtomatiko itong sinusuri bago ilathala: binabasa ng aming server ang anumang nakasulat dito, saka ipinapadala ang larawan at tekstong iyon sa OpenAI (Estados Unidos) para sa moderasyon. Hindi itinatago ang tinanggihang larawan. Ang tinanggap na larawan ay pampubliko, ipinapakita sa lahat ng Osthelia platform, at binubura kapag pinalitan, inalis mo ito o binura ang iyong account. Ang larawan ng iyong Discord, Twitch o X account na ginagamit kapag nag sign up ka gamit ito ay dumaraan sa parehong pagsusuri."
         ]
       },
       {
         "id": "cookies",
         "title": "Mga Cookie",
         "paragraphs": [
-          "Walang ginagamit na advertising o profiling cookie ang site na ito. Mga teknikal na cookie na talagang kailangan lang, gaya ng umaalala sa iyong wika, ang maaaring gamitin."
+          "Walang advertising o profiling cookie ang site na ito. Mga teknikal na cookie lang na talagang kailangan ang ginagamit, gaya ng para manatili kang naka sign in o maalala ang wika mo."
         ]
       },
       {
@@ -2203,7 +2215,7 @@
   "profile": {
     "eyebrow": "Account",
     "title": "Aking profile",
-    "lead": "Ang iyong bio at social media, makikita sa pahina ng koponan kung kasapi ka.",
+    "lead": "Ang iyong larawan, bio at socials, ipinapakita sa lahat ng Osthelia platform at sa pahina ng team kung kabilang ka.",
     "bio": "Bio",
     "bioPlaceholder": "Magkuwento tungkol sa iyo sa ilang linya.",
     "bioHint": "Ipinapakita kung paano mo isinulat.",
@@ -2222,7 +2234,34 @@
       "tooLong": "Masyadong mahaba ang teksto.",
       "invalidHandle": "Maglagay ng username o address na nagsisimula sa https://."
     },
-    "organizations": "Mga organisasyon"
+    "organizations": "Mga organisasyon",
+    "shared": "Ito ang iyong Osthelia profile: ang pangalan, larawan, bio at socials mo ay ginagamit sa lahat ng aming platform, kasama ang GC Stats.",
+    "picture": {
+      "change": "Palitan ang larawan",
+      "sending": "Sinusuri ang larawan...",
+      "remove": "Alisin",
+      "cropTitle": "I crop ang iyong larawan",
+      "cropDescription": "Awtomatikong sinusuri (ng OpenAI) ang larawan mo bago ito ilathala.",
+      "zoom": "Zoom",
+      "zoomIn": "Palakihin",
+      "zoomOut": "Paliitin",
+      "fit": "Buong larawan",
+      "reset": "I reset",
+      "cancel": "Kanselahin",
+      "apply": "Gamitin ang larawang ito",
+      "errors": {
+        "invalidType": "Gumamit ng PNG, JPEG o WebP na larawan.",
+        "tooLarge": "Hindi dapat lumampas sa {max} MB ang larawan.",
+        "tooSmall": "Dapat hindi bababa sa {min} pixel ang bawat gilid ng larawan.",
+        "invalidImage": "Hindi nababasang larawan ang file na ito.",
+        "invalid": "Hindi mabasa ang larawang ito, sumubok ng iba.",
+        "refused": "Tinanggihan ng moderasyon ang larawang ito, pumili ng iba.",
+        "unavailable": "Hindi makakapag upload ng larawan ngayon, subukan mamaya.",
+        "rateLimited": "Masyadong maraming pagsubok, maghintay ng isang minuto.",
+        "signedOut": "Nag expire ang session mo, mag sign in muli.",
+        "failed": "Hindi na save, subukan muli sandali."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Account",

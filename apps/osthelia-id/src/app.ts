@@ -26,6 +26,8 @@ export const securityTxtExpires = "2027-12-15T00:00:00.000Z";
  * megabytes exhausts the server's heap. The largest real requests, a site's settings or an organization, stay well below.
  */
 export const maxBodyBytes = 256 * 1024;
+/** The picture upload alone takes more: one picture, in base64. */
+export const maxPictureBodyBytes = 1536 * 1024;
 
 /** Routes that take an email address, and the username sign-in, answer no sooner than this. */
 export const minimumResponseMs = 400;
@@ -63,6 +65,8 @@ export function createApp(config: AuthConfig) {
 
   const limitBody = bodyLimit({ maxSize: maxBodyBytes });
 
+  const limitPictureBody = bodyLimit({ maxSize: maxPictureBodyBytes });
+
   const app = new Hono<Env>();
   app.onError(onError);
   const metrics = createMetrics();
@@ -74,7 +78,7 @@ export function createApp(config: AuthConfig) {
     await next();
     c.res.headers.set("x-content-type-options", "nosniff");
   });
-  app.use("*", limitBody);
+  app.use("*", (c, next) => (c.req.path === "/o-id/profile/picture" ? limitPictureBody : limitBody)(c, next));
 
   // Trust only configured proxies and pass a single client IP to Better Auth.
   app.use("*", async (c, next) => {

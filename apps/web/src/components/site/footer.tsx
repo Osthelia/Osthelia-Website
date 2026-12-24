@@ -26,7 +26,7 @@ export function Footer() {
       </h2>
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Brand />
+          <Brand variant="white" />
           <p>{t("tagline")}</p>
           <SupportButton variant="dark" small>
             <Heart className="heart" aria-hidden="true" strokeWidth={1.6} />

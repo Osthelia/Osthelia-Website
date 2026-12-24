@@ -1,12 +1,15 @@
 import { randomUUID } from "node:crypto";
+import { APIError } from "better-auth/api";
 import { hashPassword, makeSignature } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { createApp } from "../app.ts";
+import type { PictureService } from "../profile/pictures.ts";
 import type { Db } from "../db/index.ts";
 import { account, accountActivity, rateLimit, session, site as siteTable, user, userSite, webhookDelivery } from "../db/schema/index.ts";
 import { createTestDatabase } from "../db/test-database.ts";
-import type { SocialCredentials } from "./social.ts";
+import { pendingImports, type SocialCredentials } from "./social.ts";
+import { clearNeverVerifiedAccount } from "./unverified-email.ts";
 
 const site = "https://gc-stats.test";
 const siteId = "site-id";
@@ -18,6 +21,24 @@ let db: Db;
 let drop: () => Promise<void>;
 let app: ReturnType<typeof createApp>["app"];
 let auth: ReturnType<typeof createApp>["auth"];
+
+// Stands for the moderated copy: the same path on our own host.
+const copyOf = (source: string) => source.replace("cdn.discordapp.com", "cdn.osthelia.test");
+const refused = new Set<string>();
+const removed: string[] = [];
+const imports: string[] = [];
+const pictures: PictureService = {
+  publish: async () => "https://cdn.osthelia.test/upload.webp",
+  importedUrl: (_userId, source) => copyOf(source),
+  importFrom: async (_userId, source) => {
+    imports.push(source);
+    if (refused.has(source)) throw new APIError("UNPROCESSABLE_ENTITY", { code: "PICTURE_REFUSED" });
+    return copyOf(source);
+  },
+  remove: async (url) => {
+    if (url) removed.push(url);
+  },
+};
 
 beforeAll(async () => {
   ({ db, drop } = await createTestDatabase());
@@ -44,6 +65,7 @@ beforeAll(async () => {
     trustedProxies: [],
     socialProviders: { discord: credentials, twitch: credentials, twitter: credentials },
     sendEmail: async () => {},
+    pictures,
   }));
 });
 afterAll(async () => drop?.());
@@ -97,6 +119,7 @@ async function callback(provider: keyof SocialCredentials, flow: Awaited<ReturnT
   expect(url.pathname).toBe(`/o-id/callback/${provider}`);
   const response = await app.request(url, { headers: { cookie: flow.cookie } });
   expect(response.status, await response.clone().text()).toBe(302);
+  await Promise.all(pendingImports.values());
   return response;
 }
 
@@ -430,7 +453,7 @@ it("selects and refreshes a linked account picture without replacing the user's 
   await callback("discord", await start("discord", { cookie: local.cookie }));
   const select = await post("profile", { picture_account: { provider: "discord", id: "400000" } }, local.cookie);
   expect(select.status, await select.clone().text()).toBe(200);
-  expect(await select.json()).toMatchObject({ picture: "https://cdn.discordapp.com/avatars/400000/original.png", name: "Local user" });
+  expect(await select.json()).toMatchObject({ picture: "https://cdn.osthelia.test/avatars/400000/original.png", name: "Local user" });
   const choices = await app.request(`${site}/o-id/account/pictures`, { headers: { cookie: local.cookie } });
   expect(await choices.json()).toEqual([
     { provider: "discord", id: "400000", username: "linked", picture: "https://cdn.discordapp.com/avatars/400000/original.png", current: true },
@@ -442,7 +465,7 @@ it("selects and refreshes a linked account picture without replacing the user's 
 
   mockDiscord("400000", "pictures@example.test", "linked", true, "updated");
   await callback("discord", await start("discord"));
-  expect(await profile()).toMatchObject({ picture: "https://cdn.discordapp.com/avatars/400000/updated.png", name: "Local user" });
+  expect(await profile()).toMatchObject({ picture: "https://cdn.osthelia.test/avatars/400000/updated.png", name: "Local user" });
 
   expect((await post("profile", { picture_account: null }, local.cookie)).status).toBe(200);
   await callback("discord", await start("discord"));
@@ -452,11 +475,11 @@ it("selects and refreshes a linked account picture without replacing the user's 
 it("uses a new social account's picture and refreshes it on the next sign-in", async () => {
   mockDiscord("400001", "social-picture@example.test", "linked", true, "original");
   const first = await callback("discord", await start("discord"));
-  expect((await getSession(cookies(first))).user).toMatchObject({ picture: "https://cdn.discordapp.com/avatars/400001/original.png" });
+  expect((await getSession(cookies(first))).user).toMatchObject({ picture: "https://cdn.osthelia.test/avatars/400001/original.png" });
 
   mockDiscord("400001", "social-picture@example.test", "linked", true, "updated");
   const next = await callback("discord", await start("discord"));
-  expect((await getSession(cookies(next))).user).toMatchObject({ picture: "https://cdn.discordapp.com/avatars/400001/updated.png" });
+  expect((await getSession(cookies(next))).user).toMatchObject({ picture: "https://cdn.osthelia.test/avatars/400001/updated.png" });
 });
 
 it("keeps an imported picture until the corresponding provider signs in, and clears it if the account is unlinked", async () => {
@@ -467,8 +490,76 @@ it("keeps an imported picture until the corresponding provider signs in, and cle
 
   mockDiscord("400002", "imported@example.test", "linked", true, "new");
   await callback("discord", await start("discord"));
-  expect((await getSession(local.cookie)).user).toMatchObject({ picture: "https://cdn.discordapp.com/avatars/400002/new.png", name: "Local user" });
+  expect((await getSession(local.cookie)).user).toMatchObject({ picture: "https://cdn.osthelia.test/avatars/400002/new.png", name: "Local user" });
 
   expect((await post("unlink-account", { accountId: linkId }, local.cookie)).status).toBe(200);
   expect((await getSession(local.cookie)).user).toMatchObject({ picture: null, linked_accounts: [] });
+});
+
+it("signs in without a provider picture that moderation refuses, and keeps the previous one", async () => {
+  refused.add("https://cdn.discordapp.com/avatars/400003/bad.png");
+  mockDiscord("400003", "refused-picture@example.test", "linked", true, "bad");
+  const first = await callback("discord", await start("discord"));
+  expect((await getSession(cookies(first))).user).toMatchObject({ picture: null });
+
+  mockDiscord("400003", "refused-picture@example.test", "linked", true, "good");
+  await callback("discord", await start("discord"));
+  mockDiscord("400003", "refused-picture@example.test", "linked", true, "bad");
+  const next = await callback("discord", await start("discord"));
+  expect((await getSession(cookies(next))).user).toMatchObject({ picture: "https://cdn.osthelia.test/avatars/400003/good.png" });
+  expect(removed).not.toContain("https://cdn.osthelia.test/avatars/400003/good.png");
+});
+
+it("does not check a refused provider picture again on the next sign-in", async () => {
+  const source = "https://cdn.discordapp.com/avatars/400004/bad.png";
+  refused.add(source);
+  mockDiscord("400004", "refused-again@example.test", "linked", true, "bad");
+  await callback("discord", await start("discord"));
+  await callback("discord", await start("discord"));
+  expect(imports.filter((imported) => imported === source)).toHaveLength(1);
+});
+
+it("removes the imported file when the profile can't be saved", async () => {
+  await localSession("taken-name@example.test", "taken");
+  const local = await localSession("orphan@example.test", "orphan");
+  await db.insert(account).values({
+    id: randomUUID(),
+    userId: local.id,
+    providerId: "discord",
+    accountId: "400005",
+    providerImage: "https://cdn.discordapp.com/avatars/400005/orphan.png",
+  });
+  const response = await post("profile", { picture_account: { provider: "discord", id: "400005" }, username: "taken" }, local.cookie);
+  expect(await response.json()).toMatchObject({ code: "USERNAME_IS_ALREADY_TAKEN" });
+  expect(removed).toContain("https://cdn.osthelia.test/avatars/400005/orphan.png");
+});
+
+it("limits how often a linked account's picture is imported", async () => {
+  const local = await localSession("import-limit@example.test");
+  await db.insert(account).values({
+    id: randomUUID(),
+    userId: local.id,
+    providerId: "discord",
+    accountId: "400006",
+    providerImage: "https://cdn.discordapp.com/avatars/400006/again.png",
+  });
+  const statuses: number[] = [];
+  for (let attempt = 0; attempt < 6; attempt++) {
+    statuses.push((await post("profile", { picture_account: { provider: "discord", id: "400006" } }, local.cookie)).status);
+    expect((await post("profile", { picture_account: null }, local.cookie)).status).toBe(200);
+  }
+  expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+});
+
+it("deletes the picture file of an account removed from a never verified user", async () => {
+  const local = await localSession("never-verified@example.test");
+  const linkId = randomUUID();
+  const image = "https://cdn.osthelia.test/avatars/400007/registrant.png";
+  await db.insert(account).values({ id: linkId, userId: local.id, providerId: "discord", accountId: "400007" });
+  await db.update(user).set({ image, imageAccountId: linkId }).where(eq(user.id, local.id));
+  const context = { baseURL: central, options: { baseURL: central } };
+
+  expect(await clearNeverVerifiedAccount(db, { context }, local.id, { keepPassword: true, pictures })).toBe(true);
+  expect(removed).toContain(image);
+  expect((await db.select({ image: user.image }).from(user).where(eq(user.id, local.id)))[0]).toEqual({ image: null });
 });

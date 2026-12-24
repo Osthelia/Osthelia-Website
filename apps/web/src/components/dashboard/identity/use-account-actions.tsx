@@ -1,10 +1,10 @@
 "use client";
 
-import { KeyRound, LogOut, Mail, Trash2 } from "lucide-react";
+import { ImageOff, KeyRound, LogOut, Mail, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
-import { changeAccountEmail, deleteAccount, resetAccountTwoFactor, revokeAccountSessions, type IdentityResult } from "@/actions/identity";
+import { changeAccountEmail, deleteAccount, removeAccountPicture, resetAccountTwoFactor, revokeAccountSessions, type IdentityResult } from "@/actions/identity";
 import { validateEmail } from "@/lib/identity/validation";
 import { Button } from "@osthelia/dashboard-ui/components/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
@@ -68,6 +68,11 @@ export function useAccountActions({ onDeleted }: { onDeleted?: () => void } = {}
         label: t("accounts.revokeSessions"),
         Icon: LogOut,
         onClick: () => ask(t("accounts.revokeSessions"), () => revokeAccountSessions(user.id), t("accounts.sessionsRevoked")),
+      },
+      {
+        label: t("accounts.removePicture"),
+        Icon: ImageOff,
+        onClick: () => ask(t("accounts.removePicture"), () => removeAccountPicture(user.id), t("accounts.pictureRemoved")),
       },
       { label: t("delete"), Icon: Trash2, onClick: () => ask(t("delete"), () => deleteAccount(user.id), t("accounts.deleted"), onDeleted) },
     ];

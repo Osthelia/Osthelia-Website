@@ -49,6 +49,7 @@ import { isSecureUrl } from "../host.ts";
 import { queueSnapshot } from "../organizations/hooks.ts";
 import { addFirstOwner, decideClaim } from "../organizations/service.ts";
 import { badInput, deleteUser, revokeSessions, text } from "../profile/account-api.ts";
+import type { PictureService } from "../profile/pictures.ts";
 import { queueProfileUpdate, socialProviderIds } from "../profile/profiles.ts";
 
 type HookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
@@ -344,7 +345,7 @@ const emailTaken = () => new APIError("UNPROCESSABLE_ENTITY", { code: ErrorCode.
 const siteInput = z.strictObject({ id: text(128).min(1) });
 
 /** The admin API for the dashboard on the central host. Every change is logged with the acting admin. */
-export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, clients: OAuthClientCalls) {
+export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, clients: OAuthClientCalls, pictures?: PictureService) {
   return {
     id: "osthelia-admin",
     hooks: {
@@ -408,14 +409,33 @@ export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, cl
           return ctx.json({ success: true });
         },
       ),
+      // For pictures the moderation let through.
+      adminRemovePicture: createAuthEndpoint(
+        "/admin/users/remove-picture",
+        { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] },
+        async (ctx) => {
+          const { user_id: id } = parse(userInput, ctx.body);
+          const picture = await db.transaction(async (tx) => {
+            await lockUser(tx, id);
+            const [current] = await tx.select({ image: user.image }).from(user).where(eq(user.id, id));
+            await tx.update(user).set({ image: null, imageAccountId: null, updatedAt: new Date() }).where(eq(user.id, id));
+            await queueProfileUpdate(tx, id);
+            await recordActivity(tx, ctx, "admin.user.picture_removed", id, ctx.context.session.user.id);
+            return current?.image;
+          });
+          await pictures?.remove(picture);
+          return ctx.json({ success: true });
+        },
+      ),
       adminDeleteUser: createAuthEndpoint("/admin/users/delete", { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const { user_id: id } = parse(userInput, ctx.body);
-        await db.transaction(async (tx) => {
+        const picture = await db.transaction(async (tx) => {
           await lockUser(tx, id);
           // The entry's user_id is cleared with the account, so the deleted ID is kept in the metadata.
           await recordActivity(tx, ctx, "admin.user.deleted", id, ctx.context.session.user.id, { user_id: id });
-          await deleteUser(tx, id);
+          return deleteUser(tx, id);
         });
+        await pictures?.remove(picture);
         if (id === ctx.context.session.user.id) deleteSessionCookie(ctx);
         return ctx.json({ success: true });
       }),

@@ -1635,7 +1635,9 @@
         "searchLabel": "E-posta, ad, kullanıcı adı veya kimlikle ara",
         "search": "Ara",
         "none": "Hesap bulunamadı.",
-        "lead": "Hesapları arayın, e-postalarını değiştirin, oturumlarını kapatın veya silin."
+        "lead": "Hesapları arayın, e-postalarını değiştirin, oturumlarını kapatın veya silin.",
+        "removePicture": "Fotoğrafı kaldır",
+        "pictureRemoved": "Fotoğraf kaldırıldı."
       },
       "admins": {
         "title": "Osthelia yöneticileri",
@@ -1963,14 +1965,24 @@
         "id": "accounts",
         "title": "Hesaplar",
         "paragraphs": [
-          "Bu sitede herkese açık bir hesap sistemi yoktur. GC Stats gibi projelerimizin hesapları için proje sitesinde ayrı bir gizlilik politikası bulunur."
+          "Osthelia hesabı GC Stats dahil tüm platformlarımızda kullanılır. Adını, kullanıcı adını, e-posta adresini ve şifreni (özetlenmiş olarak), eklediğin zamirleri, biyografiyi, sosyal hesapları ve fotoğrafı, bağladığın Discord, Twitch veya X hesaplarını, organizasyonlarını ve güvenlik ayarlarını (iki adımlı doğrulama, passkey) saklar.",
+          "Hesabını korumak için açık oturumlarını (IP adresi, tarayıcı, tarih) süreleri dolana veya çıkış yapana kadar, güvenlik olaylarının kaydını (girişler, şifre veya e-posta değişiklikleri, bağlı hesaplar) IP adresiyle birlikte 365 gün saklarız. Yöneticilerimizin hesaplar üzerindeki işlemleri 3 yıl saklanır.",
+          "Adın, fotoğrafın, biyografin ve sosyal hesapların platformlarımızda herkese açık gösterilebilir, e-posta adresin herkese açık değildir. Platformlarımız ve izin verdiğin uygulamalar seni tanımak için gereken verileri alır. Hesap e-postaları Resend üzerinden gönderilir.",
+          "Verilerini GC Stats hesap ayarlarından veya bize yazarak dışa aktarabilir ya da hesabını silebilirsin. Silme işlemi profilini ve fotoğrafını kaldırır."
+        ]
+      },
+      {
+        "id": "profilePicture",
+        "title": "Profil fotoğrafı",
+        "paragraphs": [
+          "Bir profil fotoğrafı yüklediğinde yayınlanmadan önce otomatik olarak kontrol edilir: sunucumuz içindeki yazıyı okur, ardından fotoğrafı ve bu metni denetim için OpenAI'a (Amerika Birleşik Devletleri) gönderir. Reddedilen fotoğraf saklanmaz. Kabul edilen fotoğraf herkese açıktır, tüm Osthelia platformlarında görünür ve değiştirdiğinde, kaldırdığında veya hesabını sildiğinde silinir. Kayıt olurken kullanılan Discord, Twitch veya X hesabının fotoğrafı da aynı kontrolden geçer."
         ]
       },
       {
         "id": "cookies",
         "title": "Çerezler",
         "paragraphs": [
-          "Bu site hiçbir reklam ya da profil çıkarma çerezi kullanmaz. Yalnızca dil tercihini hatırlayan çerez gibi kesinlikle gerekli teknik çerezler kullanılabilir."
+          "Bu site reklam veya profilleme çerezi kullanmaz. Yalnızca oturumunu açık tutan veya dilini hatırlayan gibi kesinlikle gerekli teknik çerezler kullanılır."
         ]
       },
       {
@@ -2197,7 +2209,7 @@
   "profile": {
     "eyebrow": "Hesap",
     "title": "Profilim",
-    "lead": "Biyografiniz ve sosyal hesaplarınız, ekipte yer alıyorsanız ekip sayfasında gösterilir.",
+    "lead": "Fotoğrafın, biyografin ve sosyal hesapların tüm Osthelia platformlarında, ekipteysen ekip sayfasında da görünür.",
     "bio": "Biyografi",
     "bioPlaceholder": "Kendinizden birkaç satırla bahsedin.",
     "bioHint": "Yazdığınız gibi gösterilir.",
@@ -2216,7 +2228,34 @@
       "tooLong": "Metin çok uzun.",
       "invalidHandle": "Bir kullanıcı adı veya https:// ile başlayan bir adres girin."
     },
-    "organizations": "Organizasyonlar"
+    "organizations": "Organizasyonlar",
+    "shared": "Bu senin Osthelia profilin: adın, fotoğrafın, biyografin ve sosyal hesapların GC Stats dahil tüm platformlarımızda geçerlidir.",
+    "picture": {
+      "change": "Fotoğrafı değiştir",
+      "sending": "Fotoğraf kontrol ediliyor...",
+      "remove": "Kaldır",
+      "cropTitle": "Fotoğrafını kırp",
+      "cropDescription": "Fotoğrafın yayınlanmadan önce otomatik olarak (OpenAI tarafından) kontrol edilir.",
+      "zoom": "Yakınlaştırma",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "fit": "Tüm görseli sığdır",
+      "reset": "Sıfırla",
+      "cancel": "İptal",
+      "apply": "Bu fotoğrafı kullan",
+      "errors": {
+        "invalidType": "PNG, JPEG veya WebP bir görsel kullan.",
+        "tooLarge": "Görsel {max} MB boyutunu aşmamalı.",
+        "tooSmall": "Görselin her kenarı en az {min} piksel olmalı.",
+        "invalidImage": "Bu dosya okunabilir bir görsel değil.",
+        "invalid": "Bu fotoğraf okunamadı, başka bir tane dene.",
+        "refused": "Bu fotoğraf denetimimiz tarafından reddedildi, başka bir tane seç.",
+        "unavailable": "Şu anda fotoğraf yüklenemiyor, daha sonra tekrar dene.",
+        "rateLimited": "Çok fazla deneme, tekrar denemeden önce bir dakika bekle.",
+        "signedOut": "Oturumun sona erdi, tekrar giriş yap.",
+        "failed": "Kaydedilemedi, birazdan tekrar dene."
+      }
+    }
   },
   "organizations": {
     "eyebrow": "Hesap",

@@ -4,6 +4,7 @@ import { loadSites } from "./auth/auth.ts";
 import { type SocialCredentials, socialProviderIds } from "./auth/social.ts";
 import { parseLegalLinks } from "./legal-links.ts";
 import { createDb } from "./db/index.ts";
+import { pictureService } from "./profile/pictures.ts";
 import { isSecureUrl } from "./host.ts";
 import { consoleSender, resendSender } from "./email/send.ts";
 import { runWebhookWorker } from "./webhooks/delivery.ts";
@@ -45,6 +46,24 @@ function upgradeUntil(value: string | undefined) {
   return until;
 }
 
+// Picture uploads need the CDN bucket and the moderation key. Without all of them they are refused.
+function pictureUploads() {
+  const { OPENAI_API_KEY, S3_ENDPOINT, S3_REGION, S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, S3_PUBLIC_URL } = process.env;
+  if (!OPENAI_API_KEY || !S3_ENDPOINT || !S3_BUCKET || !S3_ACCESS_KEY_ID || !S3_SECRET_ACCESS_KEY) {
+    console.warn("Profile picture uploads are off: set OPENAI_API_KEY and the S3_ variables");
+    return undefined;
+  }
+  return pictureService({
+    openaiApiKey: OPENAI_API_KEY,
+    endpoint: S3_ENDPOINT,
+    region: S3_REGION,
+    bucket: S3_BUCKET,
+    accessKeyId: S3_ACCESS_KEY_ID,
+    secretAccessKey: S3_SECRET_ACCESS_KEY,
+    publicUrl: S3_PUBLIC_URL || "https://cdn.osthelia.org",
+  });
+}
+
 // Sites added later take effect after a restart.
 const sites = await loadSites(db);
 
@@ -66,6 +85,7 @@ const { app, internal } = createApp({
     process.env.NODE_ENV === "production" ? required("OSTHELIA_PRIVACY_URL") : process.env.OSTHELIA_PRIVACY_URL,
   ),
   sendEmail: resendKey ? resendSender(resendKey) : consoleSender,
+  pictures: pictureUploads(),
   sessionUpgradeUntil: upgradeUntil(process.env.SESSION_UPGRADE_UNTIL),
 });
 
