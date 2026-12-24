@@ -2,12 +2,12 @@ import { base32 } from "@better-auth/utils/base32";
 import { createOTP } from "@better-auth/utils/otp";
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthMiddleware, getAuthoritativeSessionFromCtx } from "better-auth/api";
-import { ErrorCode } from "@osthelia/id-contract";
+import { ADMIN_FRESH_AGE_MS, ErrorCode } from "@osthelia/id-contract";
 import { constantTimeEqual, generateRandomString, symmetricDecrypt } from "better-auth/crypto";
 import { TWO_FACTOR_ERROR_CODES } from "better-auth/plugins";
 import { and, eq, isNull, lt, or } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
-import { ostheliaAdmin, passkey, twoFactor, user, userGroup } from "../db/schema/index.ts";
+import { account, ostheliaAdmin, passkey, twoFactor, user, userGroup } from "../db/schema/index.ts";
 
 type HookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
 
@@ -136,6 +136,21 @@ async function requireStrongFactorChange(db: Db, ctx: HookContext) {
   }
 }
 
+// Routes that ask for the password, which an account without one cannot give.
+const passwordPaths = new Set(["/two-factor/enable", "/two-factor/disable", "/two-factor/get-totp-uri", "/two-factor/generate-backup-codes"]);
+
+/** Without a password to confirm with, the sign-in itself has to be recent. */
+async function requireRecentWithoutPassword(db: Db, ctx: HookContext) {
+  const current = await getAuthoritativeSessionFromCtx(ctx);
+  if (!current) return;
+  const passwords = await db.$count(account, and(eq(account.userId, current.user.id), eq(account.providerId, "credential")));
+  if (passwords === 0 && Date.now() - new Date(current.session.createdAt).getTime() >= ADMIN_FRESH_AGE_MS) {
+    throw new APIError("FORBIDDEN", { code: ErrorCode.SESSION_NOT_FRESH, message: "Sign in again to make changes" });
+  }
+}
+
+export const maxPasskeyNameLength = 64;
+
 /** Our additions to the two-factor plugin: protected factor changes, TOTP replay protection and forgiving backup code input. */
 export const twoFactorGuards = (db: Db) =>
   ({
@@ -146,6 +161,16 @@ export const twoFactorGuards = (db: Db) =>
           matcher: (ctx) => factorPaths.has(ctx.path ?? ""),
           handler: createAuthMiddleware(async (ctx) => {
             await requireStrongFactorChange(db, ctx);
+            if (passwordPaths.has(ctx.path)) await requireRecentWithoutPassword(db, ctx);
+          }),
+        },
+        {
+          matcher: (ctx) => ctx.path === "/passkey/verify-registration",
+          handler: createAuthMiddleware(async (ctx) => {
+            const name: unknown = ctx.body?.name;
+            if (typeof name === "string" && name.length > maxPasskeyNameLength) {
+              throw new APIError("BAD_REQUEST", { code: ErrorCode.VALIDATION_ERROR, message: "The passkey name is too long" });
+            }
           }),
         },
         {

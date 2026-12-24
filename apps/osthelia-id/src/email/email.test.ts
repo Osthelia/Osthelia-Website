@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderEmail } from "./layout.ts";
 import { fallbackLocale, fill, messages } from "./messages.ts";
-import { pickLocale } from "./site-emails.ts";
+import { createSiteEmails, pickLocale } from "./site-emails.ts";
 
 describe("pickLocale", () => {
   const locales = ["en", "de", "zh", "zh-TW"];
@@ -170,5 +170,32 @@ describe("messages", () => {
   it("fills the site name in", () => {
     expect(fill("Verify your {site} email", { site: "GC-Stats" })).toBe("Verify your GC-Stats email");
     expect(fill("Hi {other}", { site: "x" })).toBe("Hi {other}");
+  });
+});
+
+describe("account links of the central site", () => {
+  const site = {
+    slug: "osthelia",
+    host: "osthelia.test",
+    name: "Osthelia",
+    pageUrls: {},
+    emailFrom: "no-reply@osthelia.test",
+    emailBranding: {},
+    locales: ["en"],
+    defaultLocale: "en",
+  };
+
+  it("point to the pages of the central host", async () => {
+    const sent: string[] = [];
+    const sendEmail = async ({ text }: { text: string }) => void sent.push(text);
+    const emails = createSiteEmails({ sites: [site as never], centralUrl: new URL("https://auth.osthelia.test"), sendEmail });
+
+    await emails.verifyEmail({ email: "ada@example.test" }, "a");
+    await emails.resetPassword({ email: "ada@example.test" }, "b");
+    await emails.existingAccount({ email: "ada@example.test" });
+
+    expect(sent[0]).toContain("https://auth.osthelia.test/verify-email?token=a");
+    expect(sent[1]).toContain("https://auth.osthelia.test/reset-password?token=b");
+    expect(sent[2]).toContain("https://auth.osthelia.test/login");
   });
 });

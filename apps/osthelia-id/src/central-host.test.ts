@@ -137,6 +137,7 @@ describe("the sign-in flow of an app", () => {
       requirePKCE: true,
       scopes: ["openid", "profile", "email"],
       skipConsent: false,
+      openToAll: true,
     });
     const registered = await send(gcStats, "/o-id/sign-up/email", { method: "POST", body: { name: "Ada", email, password, username: "ada" } });
     expect(registered.status).toBe(200);

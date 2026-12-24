@@ -15,7 +15,7 @@ export async function call(path, { method = "POST", body } = {}) {
     });
     const data = await response.json().catch(() => null);
     if (response.ok) return { data };
-    return { error: data?.message ?? data?.error_description ?? t("genericError"), code: data?.code };
+    return { error: data?.message ?? data?.error_description ?? t("genericError"), code: data?.code, status: response.status };
   } catch {
     return { error: t("networkError") };
   }

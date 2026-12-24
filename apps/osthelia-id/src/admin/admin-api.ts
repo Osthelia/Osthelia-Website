@@ -25,6 +25,7 @@ import { deleteSessionCookie } from "better-auth/cookies";
 import { and, asc, desc, eq, gt, ilike, inArray, ne, or, sql } from "drizzle-orm";
 import * as z from "zod";
 import { recordActivity } from "../auth/activity.ts";
+import { revokeDisallowedTokens } from "../auth/client-access.ts";
 import { revokeResetLinks } from "../auth/email-change.ts";
 import { hasEnrolledFactor, hasStrongAuth } from "../auth/two-factor.ts";
 import { type Db, isUniqueViolation, type Transaction } from "../db/index.ts";
@@ -32,6 +33,7 @@ import {
   account,
   group,
   oauthClient,
+  oauthClientGroup,
   oauthConsent,
   organization,
   organizationClaim,
@@ -315,9 +317,52 @@ export interface OAuthClientCalls {
 }
 
 const clientInput = z.strictObject({ client_id: text(256).min(1) });
-const updateClientInput = z.strictObject({ client_id: text(256).min(1), update: z.record(z.string(), z.unknown()) });
+// The plugin checks the other client fields. The access fields are ours, and the plugin never accepts them.
+const createClientInput = z.looseObject({
+  internal: z.boolean().optional(),
+  open_to_all: z.boolean().optional(),
+  allowed_group_ids: z.array(text(128).min(1)).max(50).optional(),
+});
+const updateClientInput = z.strictObject({ client_id: text(256).min(1), update: createClientInput });
 
-function toAdminClient(row: typeof oauthClient.$inferSelect): AdminOAuthClient {
+interface ClientAccess {
+  internal?: boolean;
+  openToAll?: boolean;
+  groupIds?: string[];
+}
+
+const refused = (message: string, code: ErrorCode = ErrorCode.VALIDATION_ERROR) => new APIError("BAD_REQUEST", { code, message });
+
+/** Refuses unknown groups and contradicting access settings, before anything is written. */
+async function checkAccess(db: Db, change: ClientAccess, clientId?: string) {
+  const [current] = clientId ? await db.select().from(oauthClient).where(eq(oauthClient.clientId, clientId)) : [];
+  // The plugin answers for an unknown client.
+  if (clientId && !current) return;
+  if (change.groupIds?.length && (await db.$count(group, inArray(group.id, change.groupIds))) !== new Set(change.groupIds).size) {
+    throw refused("Group not found", ErrorCode.GROUP_NOT_FOUND);
+  }
+  if (!(change.openToAll ?? current?.openToAll)) return;
+  if (change.internal ?? current?.internal) throw refused("An internal client cannot be open to every account");
+  const groups = change.groupIds?.length ?? (clientId ? await db.$count(oauthClientGroup, eq(oauthClientGroup.clientId, clientId)) : 0);
+  if (groups) throw refused("A client open to every account has no allowed groups");
+}
+
+async function setAccess(db: Db, clientId: string, { internal, openToAll, groupIds }: ClientAccess) {
+  if (internal === undefined && openToAll === undefined && !groupIds) return;
+  await db.transaction(async (tx) => {
+    if (internal !== undefined || openToAll !== undefined) {
+      await tx.update(oauthClient).set({ internal, openToAll }).where(eq(oauthClient.clientId, clientId));
+    }
+    if (groupIds) {
+      await tx.delete(oauthClientGroup).where(eq(oauthClientGroup.clientId, clientId));
+      const unique = [...new Set(groupIds)];
+      if (unique.length) await tx.insert(oauthClientGroup).values(unique.map((groupId) => ({ clientId, groupId })));
+    }
+    await revokeDisallowedTokens(tx, { clientId });
+  });
+}
+
+function toAdminClient(row: typeof oauthClient.$inferSelect, allowedGroupIds: string[]): AdminOAuthClient {
   return {
     client_id: row.clientId,
     client_name: row.name,
@@ -335,6 +380,8 @@ function toAdminClient(row: typeof oauthClient.$inferSelect): AdminOAuthClient {
     enable_end_session: row.enableEndSession ?? false,
     disabled: row.disabled ?? false,
     internal: row.internal,
+    open_to_all: row.openToAll,
+    allowed_group_ids: allowedGroupIds,
     created_at: row.createdAt?.toISOString() ?? null,
   };
 }
@@ -604,13 +651,26 @@ export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, cl
       adminListClients: createAuthEndpoint("/admin/oauth-clients", { method: "GET", use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const rows = await db.select().from(oauthClient).orderBy(oauthClient.createdAt, oauthClient.clientId);
         ctx.setHeader("cache-control", "private, no-store");
-        return ctx.json(rows.map(toAdminClient));
+        const allowed = await db.select().from(oauthClientGroup).orderBy(oauthClientGroup.groupId);
+        return ctx.json(
+          rows.map((row) =>
+            toAdminClient(
+              row,
+              allowed.filter((entry) => entry.clientId === row.clientId).map((entry) => entry.groupId),
+            ),
+          ),
+        );
       }),
       adminCreateClient: createAuthEndpoint(
         "/admin/oauth-clients/create",
         { method: "POST", body: z.record(z.string(), z.unknown()), use: [sensitiveSessionMiddleware] },
         async (ctx) => {
-          const created = await clients.create(ctx.body, ctx.headers!);
+          const { internal, open_to_all: openToAll, allowed_group_ids: groupIds, ...body } = parse(createClientInput, ctx.body);
+          const access = { internal, openToAll, groupIds };
+          await checkAccess(db, access);
+          const created = (await clients.create(body, ctx.headers!)) as { client_id: string };
+          // A client is created closed, so a failure here never leaves it open.
+          await setAccess(db, created.client_id, access);
           ctx.setStatus(201);
           ctx.setHeader("cache-control", "private, no-store");
           return ctx.json(created as Record<string, unknown>);
@@ -622,7 +682,9 @@ export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, cl
         async (ctx) => {
           const input = parse(updateClientInput, ctx.body);
           // The plugin rejects empty values, so emptied fields are cleared here, once it has accepted the change.
-          const update = { ...input.update };
+          const { internal, open_to_all: openToAll, allowed_group_ids: groupIds, ...update } = input.update;
+          const access = { internal, openToAll, groupIds };
+          await checkAccess(db, access, input.client_id);
           const cleared: Partial<typeof oauthClient.$inferInsert> = {};
           if (Array.isArray(update.post_logout_redirect_uris) && update.post_logout_redirect_uris.length === 0) {
             delete update.post_logout_redirect_uris;
@@ -638,6 +700,7 @@ export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, cl
             if ("postLogoutRedirectUris" in cleared) delete updated.post_logout_redirect_uris;
             if ("scopes" in cleared) delete updated.scope;
           }
+          await setAccess(db, input.client_id, access);
           return ctx.json(updated);
         },
       ),

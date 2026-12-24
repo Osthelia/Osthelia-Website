@@ -71,7 +71,7 @@ async function runImport() {
   if (notify && !report.problems.length) {
     const sites = await loadSites(db);
     const gcsSite = sites.find(({ slug }) => slug === gcsSiteSlug)!;
-    const emails = createSiteEmails({ sites, centralHost: centralUrl.host, sendEmail: resendKey ? resendSender(resendKey) : consoleSender });
+    const emails = createSiteEmails({ sites, centralUrl, sendEmail: resendKey ? resendSender(resendKey) : consoleSender });
     // Emails are written for the site the request came in on.
     const request = new Request(`${centralUrl.protocol}//${gcsSite.host}/`);
     const failed = await notifyRenames(db, report.renames, async ({ userId, previous, username, email }) => {

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title data-i18n="registerTitle">Create an account · Osthelia ID</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="intro">
+        <h1 data-i18n="registerHeading">Create your account</h1>
+      </header>
+      <main class="card">
+        <div id="register-step">
+          <form id="register-form" novalidate>
+            <label>
+              <span><span data-i18n="name">Name</span><span class="required" aria-hidden="true"> *</span></span>
+              <input id="name" name="name" type="text" autocomplete="name" />
+              <span id="name-error" class="error" hidden></span>
+            </label>
+            <label>
+              <span><span data-i18n="username">Username</span><span class="required" aria-hidden="true"> *</span></span>
+              <input id="username" name="username" type="text" autocomplete="username" />
+              <span class="hint" data-i18n="usernameHint">3 to 32 letters, digits, underscores or hyphens.</span>
+              <span id="username-error" class="error" hidden></span>
+            </label>
+            <label>
+              <span><span data-i18n="email">Email</span><span class="required" aria-hidden="true"> *</span></span>
+              <input id="email" name="email" type="email" autocomplete="email" />
+              <span id="email-error" class="error" hidden></span>
+            </label>
+            <label>
+              <span><span data-i18n="password">Password</span><span class="required" aria-hidden="true"> *</span></span>
+              <span class="password">
+                <input id="password" name="password" type="password" autocomplete="new-password" />
+                <button id="toggle-password" type="button" aria-label="Show password" data-i18n-label="showPassword" aria-pressed="false">
+                  <svg
+                    id="eye"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                    <circle cx="12" cy="12" r="3" /></svg
+                  ><svg
+                    id="eye-off"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    hidden
+                  >
+                    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                    <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                    <path d="m2 2 20 20" />
+                  </svg>
+                </button>
+              </span>
+              <span class="hint" data-i18n="passwordHint">At least 8 characters.</span>
+              <span id="password-error" class="error" hidden></span>
+            </label>
+            <p class="error" role="alert" data-form-error hidden></p>
+            <button class="primary" type="submit" data-i18n="register">Create account</button>
+          </form>
+        </div>
+        <div id="done-step" hidden>
+          <h2 data-i18n="checkEmail">Check your email</h2>
+          <p data-i18n="registerSent">We sent a link to confirm your address. Open it to finish.</p>
+        </div>
+        <p class="back"><a id="login-link" href="/login" data-i18n="backToLogin">Back to log in</a></p>
+      </main>
+      <footer id="legal" class="legal" hidden>
+        <a id="terms" href="/" data-i18n="terms">Terms</a>
+        <a id="privacy" href="/" data-i18n="privacy">Privacy policy</a>
+      </footer>
+    </div>
+    <script type="module" src="/assets/legal.js"></script>
+    <script type="module" src="/assets/register.js"></script>
+  </body>
+</html>

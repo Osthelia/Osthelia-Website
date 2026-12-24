@@ -44,6 +44,7 @@ export type ErrorCode =
   | "invalidUrl"
   | "insecureUrl"
   | "invalidOrigin"
+  | "internalNotOpen"
   | "invalidRedirectUri"
   | "alreadyUsed"
   | "invalidChoice"

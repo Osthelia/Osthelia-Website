@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { relations, sql } from "drizzle-orm";
 import { index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
-import { member, organization, user, userRelations as authUserRelations } from "./auth.ts";
+import { member, oauthClient, organization, user, userRelations as authUserRelations } from "./auth.ts";
 
 const id = () =>
   text("id")
@@ -55,6 +55,21 @@ export const userGroup = pgTable(
     addedAt: createdAt("added_at"),
   },
   (table) => [primaryKey({ columns: [table.userId, table.groupId] }), index("user_group_group_id_idx").on(table.groupId)],
+);
+
+/** The groups allowed to sign in to a client that is not open to every account. */
+export const oauthClientGroup = pgTable(
+  "oauth_client_group",
+  {
+    clientId: text("client_id")
+      .notNull()
+      .references(() => oauthClient.clientId, { onDelete: "cascade" }),
+    // Never cascades: losing the last group would open the client to everyone.
+    groupId: text("group_id")
+      .notNull()
+      .references(() => group.id, { onDelete: "restrict" }),
+  },
+  (table) => [primaryKey({ columns: [table.clientId, table.groupId] }), index("oauth_client_group_group_id_idx").on(table.groupId)],
 );
 
 export const ostheliaAdmin = pgTable("osthelia_admin", {

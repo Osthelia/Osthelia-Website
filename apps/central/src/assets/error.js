@@ -17,6 +17,8 @@ const messages = {
   unsupported_response_type: badRequest,
   unsupported_prompt_select_account: badRequest,
   access_denied: t("accessDenied"),
+  client_group_required: t("clientGroupRequired"),
+  client_two_factor_required: t("clientTwoFactorRequired"),
 };
 
 const code = new URLSearchParams(location.search).get("error");

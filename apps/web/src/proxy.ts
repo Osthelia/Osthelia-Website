@@ -28,7 +28,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|(?:login|consent|passkey|error)(?:/|$)|.*\\..*).*)",
+    "/((?!api|_next|(?:login|consent|passkey|error|register|reset-password|verify-email)(?:/|$)|.*\\..*).*)",
     "/o-id/:path*",
     "/.well-known/openid-configuration",
     "/.well-known/oauth-authorization-server",

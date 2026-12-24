@@ -6,7 +6,7 @@ import * as client from "openid-client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../app.ts";
 import type { Db } from "../db/index.ts";
-import { jwks, ostheliaAdmin, session, site, user as userTable } from "../db/schema/index.ts";
+import { jwks, oauthClient, ostheliaAdmin, session, site, user as userTable } from "../db/schema/index.ts";
 import { createCredentialUser, createTestDatabase } from "../db/test-database.ts";
 import { loadSites } from "./auth.ts";
 
@@ -114,10 +114,12 @@ beforeAll(async () => {
 });
 
 async function createClient(body: Record<string, unknown>) {
-  return server.auth.api.adminCreateOAuthClient({
+  const created = await server.auth.api.adminCreateOAuthClient({
     body: { skip_consent: true, ...body } as never,
     headers: new Headers({ cookie: admin.cookie, "x-forwarded-host": central }),
   });
+  await db.update(oauthClient).set({ openToAll: true }).where(eq(oauthClient.clientId, created.client_id));
+  return created;
 }
 
 /** Runs the authorization request in the user's browser and returns the redirect back to the client. */

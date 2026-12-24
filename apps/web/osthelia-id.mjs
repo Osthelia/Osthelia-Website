@@ -14,7 +14,7 @@ export const pagesPolicy = [
 ].join("; ");
 
 // Keep in step with the matcher in src/proxy.ts, which has to be a literal.
-export const pages = ["login", "consent", "passkey", "error"];
+export const pages = ["login", "consent", "passkey", "error", "register", "reset-password", "verify-email"];
 
 const pageHeaders = [
   { key: "Content-Security-Policy", value: pagesPolicy },

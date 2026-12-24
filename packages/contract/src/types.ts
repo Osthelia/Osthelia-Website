@@ -246,6 +246,10 @@ export interface AdminOAuthClient {
   enable_end_session: boolean;
   disabled: boolean;
   internal: boolean;
+  /** Whether every account may sign in. Never true for an internal client. */
+  open_to_all: boolean;
+  /** Otherwise the groups allowed to sign in. Empty: nobody. */
+  allowed_group_ids: string[];
   created_at: string | null;
 }
 

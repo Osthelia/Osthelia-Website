@@ -31,6 +31,9 @@ export type ClientInput = {
   skipConsent: boolean;
   endSession: boolean;
   disabled: boolean;
+  internal: boolean;
+  openToAll: boolean;
+  allowedGroupIds: string[];
 };
 
 export const lines = (value: string) =>
@@ -127,5 +130,10 @@ export function validateClient(input: ClientInput): FieldErrors {
     if (error) errors[key] = error;
   }
   if (!(CLIENT_AUTH_METHODS as readonly string[]).includes(input.authMethod)) errors.authMethod = "invalidChoice";
+  if (typeof input.internal !== "boolean") errors.internal = "invalidChoice";
+  const groups: unknown = input.allowedGroupIds;
+  if (!Array.isArray(groups) || groups.length > 50 || !groups.every((id) => typeof id === "string" && id)) errors.allowedGroupIds = "invalidChoice";
+  if (typeof input.openToAll !== "boolean") errors.openToAll = "invalidChoice";
+  else if (input.openToAll && input.internal === true) errors.openToAll = "internalNotOpen";
   return errors;
 }

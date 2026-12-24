@@ -37,7 +37,17 @@ describe("identity validation", () => {
     const wrong = { ...site, homeUrl: "http://example.com", redirectOrigins: "https://example.com/path" };
     expect(validateSite(wrong)).toEqual({ homeUrl: "insecureUrl", redirectOrigins: "invalidOrigin" });
     expect(validateSite({ ...site, homeUrl: "http://localhost:3000" })).toEqual({});
-    const client = { name: "Client", scope: "", authMethod: "none", skipConsent: false, endSession: false, disabled: false };
+    const client = {
+      name: "Client",
+      scope: "",
+      authMethod: "none",
+      skipConsent: false,
+      endSession: false,
+      disabled: false,
+      internal: false,
+      openToAll: false,
+      allowedGroupIds: [],
+    };
     expect(validateClient({ ...client, redirectUris: "not a url", postLogoutUris: "http://example.com" })).toEqual({
       redirectUris: "invalidRedirectUri",
       postLogoutUris: "insecureUrl",
@@ -57,6 +67,9 @@ describe("identity validation", () => {
         skipConsent: false,
         endSession: false,
         disabled: false,
+        internal: false,
+        openToAll: false,
+        allowedGroupIds: [],
       }),
     ).toEqual({ name: "required", redirectUris: "required", authMethod: "invalidChoice" });
   });

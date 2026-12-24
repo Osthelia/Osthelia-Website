@@ -1769,6 +1769,57 @@
     width: 18px;
     height: 18px;
   }
+  .security {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-line);
+  }
+  .security-block {
+    display: grid;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .security-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .security-qr {
+    border-radius: 12px;
+  }
+  .security-secret {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  .security-codes {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 4px 24px;
+    font-family: monospace;
+  }
+  .security-keys {
+    display: grid;
+    gap: 8px;
+  }
+  .security-keys li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+  }
+  .security-keys li > svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  .security-keys li > span {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .team-roles {
     display: flex;
     flex-wrap: wrap;

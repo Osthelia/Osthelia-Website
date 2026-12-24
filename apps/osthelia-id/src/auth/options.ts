@@ -11,7 +11,13 @@ const pluginFields = {
   id: "osthelia-fields",
   schema: {
     // Internal tools; only these may receive the user's groups.
-    oauthClient: { fields: { internal: { type: "boolean", required: true, input: false, defaultValue: false } } },
+    oauthClient: {
+      fields: {
+        internal: { type: "boolean", required: true, input: false, defaultValue: false },
+        // Clients are closed until opened to every account or given allowed groups.
+        openToAll: { type: "boolean", required: true, input: false, defaultValue: false },
+      },
+    },
     // The TOTP time step of the last accepted code. Each code is accepted once, and never an older one after it.
     twoFactor: { fields: { lastTotpStep: { type: "number", required: false, input: false, returned: false } } },
   },
@@ -90,7 +96,8 @@ export const schemaOptions = (passkeyOptions?: PasskeyOptions, issuer?: IssuerOp
     rateLimit: { storage: "database" },
     plugins: [
       username(usernameRules),
-      twoFactor({ backupCodeOptions: { customBackupCodesGenerate: generateBackupCodes } }),
+      // Accounts without a password (social sign-in) can turn on 2FA too.
+      twoFactor({ allowPasswordless: true, backupCodeOptions: { customBackupCodesGenerate: generateBackupCodes } }),
       passkey(passkeyOptions),
       organization({ ...organizationOptions, ...organizationRuntime }),
       jwt({

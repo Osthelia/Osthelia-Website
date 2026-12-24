@@ -631,6 +631,29 @@ describe("OAuth clients", () => {
     ]);
   });
 
+  it("marks a client as internal on create and update, and refuses anything but a boolean", async () => {
+    const admin = await createUser("totp", { admin: true });
+    const body = { redirect_uris: ["https://client.test/callback"], client_name: "Internal tool" };
+    const internalOf = async (clientId: string) => (await db.select().from(oauthClient).where(eq(oauthClient.clientId, clientId)))[0]?.internal;
+    const clients = await db.$count(oauthClient);
+
+    expect((await request("/admin/oauth-clients/create", admin.cookie, { ...body, internal: "yes" })).status).toBe(400);
+    expect(await db.$count(oauthClient)).toBe(clients);
+
+    const created = await request("/admin/oauth-clients/create", admin.cookie, { ...body, internal: true });
+    expect(created.status).toBe(201);
+    const { client_id: clientId } = (await created.json()) as { client_id: string };
+    expect(await internalOf(clientId)).toBe(true);
+
+    const update = (values: object) => request("/admin/oauth-clients/update", admin.cookie, { client_id: clientId, update: values });
+    expect((await update({ internal: "no" })).status).toBe(400);
+    expect((await update({ client_name: "Renamed" })).status).toBe(200);
+    expect(await internalOf(clientId)).toBe(true);
+    expect((await update({ internal: false })).status).toBe(200);
+    expect(await internalOf(clientId)).toBe(false);
+    expect((await request("/admin/oauth-clients/update", admin.cookie, { client_id: "unknown", update: { internal: true } })).status).toBe(404);
+  });
+
   it("clears the post-logout redirect URIs and the scopes when they are emptied", async () => {
     const admin = await createUser("totp", { admin: true });
     const created = await request("/admin/oauth-clients/create", admin.cookie, {

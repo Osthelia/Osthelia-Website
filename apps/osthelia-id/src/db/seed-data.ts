@@ -48,7 +48,8 @@ export async function seed(db: Db, adminPassword: string, websiteKey?: string) {
   await db.transaction(async (tx) => {
     await tx
       .insert(site)
-      .values([devSite("gc-stats", "GC-Stats", 3001, gcStatsLocales), devSite("osthelia", "Osthelia", 3002)])
+      // The Osthelia site lists no pages of its own: its emails link to those of the central host.
+      .values([devSite("gc-stats", "GC-Stats", 3001, gcStatsLocales), { ...devSite("osthelia", "Osthelia", 3002), pageUrls: {} }])
       .onConflictDoNothing();
     await tx
       .insert(user)

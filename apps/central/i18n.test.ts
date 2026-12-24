@@ -18,7 +18,7 @@ describe("central page texts", () => {
 
   it("cover every key the pages use", async () => {
     const en = await load("en.js");
-    for (const page of ["login", "consent", "passkey", "error"]) {
+    for (const page of ["login", "consent", "passkey", "error", "register", "reset-password", "verify-email"]) {
       const html = readFileSync(join(pagesDir, page, "index.html"), "utf8");
       for (const [, key] of html.matchAll(/data-i18n(?:-label)?="(\w+)"/g)) expect(en, `${page} ${key}`).toHaveProperty([key!]);
     }

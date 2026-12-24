@@ -20,6 +20,7 @@ import { organizationHooks } from "../organizations/hooks.ts";
 import { queueUserEvent } from "../webhooks/queue.ts";
 import { adminApi, requireFreshAdminSession } from "../admin/admin-api.ts";
 import { accountActivityPlugin, recordActivity } from "./activity.ts";
+import { clientAccessClaims, clientAccessGuard } from "./client-access.ts";
 import { emailChangeFollowUp, emailChangeOf } from "./email-change.ts";
 import { schemaOptions } from "./options.ts";
 import { groupsApi, groupsClaim } from "./groups.ts";
@@ -147,7 +148,7 @@ export function createAuth(config: AuthConfig) {
   checkOptionalAdminTwoFactor(config);
   checkPasskeyRpId(config);
   const redirectOrigins = new Map(sites.map((site) => [site.host, site.allowedRedirectOrigins]));
-  const emails = createSiteEmails({ sites, centralHost: centralUrl.host, sendEmail });
+  const emails = createSiteEmails({ sites, centralUrl, sendEmail });
   const isAdmin = isOstheliaAdmin(db);
   const sessionSite = sessionSiteOf(sites, centralUrl);
   // The login page on the host of the request.
@@ -172,7 +173,7 @@ export function createAuth(config: AuthConfig) {
         if (allowed && action !== "read" && action !== "list") requireFreshAdminSession(session.createdAt);
         return allowed;
       },
-      extensions: [groupsClaim(db)],
+      extensions: [clientAccessClaims(db), groupsClaim(db)],
     },
     {
       organizationHooks: organizationHooks(db),
@@ -234,6 +235,7 @@ export function createAuth(config: AuthConfig) {
       accountApi(db, config.passkeyRpId, config.pictures),
       organizationAccountApi(db),
       groupsApi(db),
+      clientAccessGuard(db, centralUrl),
     ],
     databaseHooks: {
       ...social.databaseHooks,

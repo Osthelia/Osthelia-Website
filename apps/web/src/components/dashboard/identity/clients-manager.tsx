@@ -6,9 +6,10 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { deleteClient, rotateClientSecret, saveClient, type IdentityResult } from "@/actions/identity";
 import { CLIENT_AUTH_METHODS, validateClient, type ClientInput } from "@/lib/identity/validation";
-import type { AdminOAuthClient } from "@osthelia/id-contract";
+import type { AdminOAuthClient, Group } from "@osthelia/id-contract";
 import { Badge } from "@osthelia/dashboard-ui/components/badge";
 import { Button } from "@osthelia/dashboard-ui/components/button";
+import { Checkbox } from "@osthelia/dashboard-ui/components/checkbox";
 import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@osthelia/dashboard-ui/components/dialog";
 import { Input } from "@osthelia/dashboard-ui/components/input";
@@ -37,10 +38,15 @@ function toInput(client?: AdminOAuthClient): ClientInput {
     skipConsent: client?.skip_consent ?? false,
     endSession: client?.enable_end_session ?? false,
     disabled: client?.disabled ?? false,
+    internal: client?.internal ?? false,
+    openToAll: client?.open_to_all ?? false,
+    allowedGroupIds: client?.allowed_group_ids ?? [],
   };
 }
 
-function ClientForm({ client, onDone, onSecret }: { client?: AdminOAuthClient; onDone: () => void; onSecret: (value: string) => void }) {
+type FormProps = { client?: AdminOAuthClient; groups: Group[]; onDone: () => void; onSecret: (value: string) => void };
+
+function ClientForm({ client, groups, onDone, onSecret }: FormProps) {
   const t = useTranslations("dashboard.identity");
   const common = useTranslations("dashboard.common");
   const form = useServerForm<ClientInput, IdentityResult<string>>({
@@ -98,8 +104,48 @@ function ClientForm({ client, onDone, onSecret }: { client?: AdminOAuthClient; o
       <div className="flex flex-wrap gap-6">
         {toggle("skipConsent", t("clients.skipConsent"))}
         {toggle("endSession", t("clients.endSession"))}
+        <div className="flex items-center gap-3">
+          <Switch
+            id={`${id}-internal`}
+            checked={values.internal}
+            onCheckedChange={(checked) => {
+              set("internal", checked);
+              // An internal tool is never open to every account.
+              if (checked) set("openToAll", false);
+            }}
+          />
+          <label htmlFor={`${id}-internal`} className="cursor-pointer text-sm font-medium">
+            {t("clients.internalToggle")}
+          </label>
+        </div>
+        <FormField id={`${id}-openToAll`} label={t("clients.openToAll")} error={errors.openToAll} className="w-auto flex-row items-center gap-3">
+          <Switch id={`${id}-openToAll`} checked={values.openToAll} disabled={values.internal} onCheckedChange={(checked) => set("openToAll", checked)} />
+        </FormField>
         {client ? toggle("disabled", t("clients.disabled")) : null}
       </div>
+      {groups.length && !values.openToAll ? (
+        <FormField id={`${id}-group-${groups[0]!.id}`} label={t("clients.allowedGroups")} hint={t("clients.allowedGroupsHint")} error={errors.allowedGroupIds}>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            {groups.map((group) => (
+              <div key={group.id} className="flex items-center gap-2">
+                <Checkbox
+                  id={`${id}-group-${group.id}`}
+                  checked={values.allowedGroupIds.includes(group.id)}
+                  onCheckedChange={(checked) =>
+                    set(
+                      "allowedGroupIds",
+                      checked === true ? [...values.allowedGroupIds, group.id] : values.allowedGroupIds.filter((value) => value !== group.id),
+                    )
+                  }
+                />
+                <label htmlFor={`${id}-group-${group.id}`} className="cursor-pointer font-mono text-xs">
+                  {group.slug}
+                </label>
+              </div>
+            ))}
+          </div>
+        </FormField>
+      ) : null}
       <Button type="submit" className="self-end" disabled={form.pending}>
         {form.pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : client ? <Save aria-hidden="true" /> : <Plus aria-hidden="true" />}
         {form.pending ? common("saving") : client ? t("clients.save") : t("clients.create")}
@@ -108,7 +154,7 @@ function ClientForm({ client, onDone, onSecret }: { client?: AdminOAuthClient; o
   );
 }
 
-export function ClientsManager({ clients }: { clients: AdminOAuthClient[] }) {
+export function ClientsManager({ clients, groups }: { clients: AdminOAuthClient[]; groups: Group[] }) {
   const t = useTranslations("dashboard.identity");
   const [editing, setEditing] = useState<AdminOAuthClient | null>(null);
   const [rotating, setRotating] = useState<AdminOAuthClient | null>(null);
@@ -131,6 +177,8 @@ export function ClientsManager({ clients }: { clients: AdminOAuthClient[] }) {
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-medium">{row.original.client_name ?? t("clients.unnamed")}</span>
             {row.original.internal ? <Badge variant="outline">{t("clients.internal")}</Badge> : null}
+            {row.original.open_to_all ? <Badge variant="outline">{t("clients.openToAll")}</Badge> : null}
+            {!row.original.open_to_all && !row.original.allowed_group_ids.length ? <Badge variant="destructive">{t("clients.noAccess")}</Badge> : null}
             {row.original.disabled ? <Badge variant="secondary">{t("clients.disabled")}</Badge> : null}
           </div>
         ),
@@ -164,7 +212,7 @@ export function ClientsManager({ clients }: { clients: AdminOAuthClient[] }) {
   return (
     <div className="flex flex-col gap-6">
       <AddCard title={t("clients.new")}>
-        <ClientForm onDone={() => {}} onSecret={setSecret} />
+        <ClientForm groups={groups} onDone={() => {}} onSecret={setSecret} />
       </AddCard>
       <IdentityAlert failure={action.failure} />
       {secret ? <SecretBox key={secret} label={t("clients.secret")} value={secret} /> : null}
@@ -175,7 +223,7 @@ export function ClientsManager({ clients }: { clients: AdminOAuthClient[] }) {
             <DialogTitle>{t("edit")}</DialogTitle>
             <DialogDescription>{editing?.client_id}</DialogDescription>
           </DialogHeader>
-          {editing ? <ClientForm key={editing.client_id} client={editing} onDone={() => setEditing(null)} onSecret={setSecret} /> : null}
+          {editing ? <ClientForm key={editing.client_id} client={editing} groups={groups} onDone={() => setEditing(null)} onSecret={setSecret} /> : null}
         </DialogContent>
       </Dialog>
       <ConfirmDialog

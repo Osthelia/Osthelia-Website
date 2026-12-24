@@ -5,9 +5,10 @@ import { APIError, createAuthEndpoint, sensitiveSessionMiddleware } from "better
 import { and, asc, count, eq, gt } from "drizzle-orm";
 import * as z from "zod";
 import type { Db } from "../db/index.ts";
-import { group, oauthClient, passkey, session, user, userGroup } from "../db/schema/index.ts";
+import { group, oauthClient, oauthClientGroup, passkey, session, user, userGroup } from "../db/schema/index.ts";
 import { queueGroupsChanged } from "../webhooks/queue.ts";
 import { recordActivity } from "./activity.ts";
+import { revokeDisallowedTokens } from "./client-access.ts";
 import { hasStrongAuth } from "./two-factor.ts";
 
 /** The slugs of the groups a user belongs to. */
@@ -102,6 +103,12 @@ export function groupsApi(db: Db) {
       deleteGroup: createAuthEndpoint("/admin/groups/delete", { method: "POST", body: groupInput, use: [sensitiveSessionMiddleware] }, async (ctx) => {
         const admin = ctx.context.session.user.id;
         await db.transaction(async (tx) => {
+          const [used] = await tx
+            .select({ id: oauthClientGroup.clientId })
+            .from(oauthClientGroup)
+            .where(eq(oauthClientGroup.groupId, ctx.body.group_id))
+            .limit(1);
+          if (used) throw new APIError("CONFLICT", { code: ErrorCode.GROUP_IN_USE, message: "An OAuth client still allows this group" });
           // Before the delete, which takes the memberships with it.
           const members = await tx.select({ userId: userGroup.userId }).from(userGroup).where(eq(userGroup.groupId, ctx.body.group_id));
           const [deleted] = await tx.delete(group).where(eq(group.id, ctx.body.group_id)).returning({ id: group.id });
@@ -162,6 +169,7 @@ export function groupsApi(db: Db) {
             .where(and(eq(userGroup.groupId, ctx.body.group_id), eq(userGroup.userId, ctx.body.user_id)))
             .returning({ userId: userGroup.userId });
           if (removed.length > 0) {
+            await revokeDisallowedTokens(db, { userId: ctx.body.user_id });
             await recordActivity(db, ctx, "admin.group.member_removed", ctx.body.user_id, admin);
             await queueGroupsChanged(db, ctx.body.user_id);
           }

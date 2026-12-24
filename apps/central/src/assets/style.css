@@ -371,3 +371,37 @@ ul {
 .legal a:hover {
   color: var(--n50);
 }
+
+.hint {
+  font-size: 12px;
+  color: var(--n500);
+}
+
+.card p.back,
+.card p.forgot {
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+
+.card p.forgot {
+  margin: 0;
+  text-align: end;
+}
+
+.back a,
+.forgot a {
+  font-size: 13px;
+  color: var(--n400);
+  text-decoration: none;
+}
+
+.back a:hover,
+.forgot a:hover {
+  color: var(--n50);
+  text-decoration: underline;
+}
+
+.back a:active,
+.forgot a:active {
+  color: var(--accent);
+}

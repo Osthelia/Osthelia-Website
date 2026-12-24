@@ -49,9 +49,18 @@ function textFor(kind: EmailKind, locale: string, siteName: string, extra: Recor
   return { language, text: { subject: fill(text.subject, values), body: fill(text.body, values), cta: fill(text.cta, values) } };
 }
 
+// The pages the central host has itself, for the ones its site does not list.
+const centralPages: Record<string, string> = {
+  login: "/login",
+  verifyEmail: "/verify-email",
+  resetPassword: "/reset-password",
+  organizationInvitation: "/organization-invitation",
+};
+
 /** A page of the site from `site.pageUrls`, with `{locale}` filled in and the token as a query parameter. */
-function pageLink(site: Site, page: string, locale: string, token?: string) {
-  const template = site.pageUrls[page];
+function pageLink(site: Site, centralUrl: URL, page: string, locale: string, token?: string) {
+  const path = site.slug === centralSiteSlug ? centralPages[page] : undefined;
+  const template = site.pageUrls[page] ?? (path && new URL(path, centralUrl).href);
   if (!template) throw new Error(`Site ${site.slug} has no ${page} page URL`);
   const url = new URL(template.replaceAll("{locale}", encodeURIComponent(locale)));
   if (token) url.searchParams.set("token", token);
@@ -59,7 +68,8 @@ function pageLink(site: Site, page: string, locale: string, token?: string) {
 }
 
 /** Account emails with the sender, branding, links and language of the site the request came in on. */
-export function createSiteEmails({ sites, centralHost, sendEmail }: { sites: Site[]; centralHost: string; sendEmail: SendEmail }) {
+export function createSiteEmails({ sites, centralUrl, sendEmail }: { sites: Site[]; centralUrl: URL; sendEmail: SendEmail }) {
+  const centralHost = centralUrl.host;
   const byHost = new Map(sites.map((site) => [site.host, site]));
   const centralSite = sites.find((site) => site.slug === centralSiteSlug);
   if (centralSite) byHost.set(centralHost, centralSite);
@@ -75,7 +85,7 @@ export function createSiteEmails({ sites, centralHost, sendEmail }: { sites: Sit
       site.locales,
       site.defaultLocale,
     );
-    const link = pageLink(site, page, locale, token);
+    const link = pageLink(site, centralUrl, page, locale, token);
     const { language, text } = textFor(kind, locale, site.name, values);
     const email = renderEmail(site.name, site.emailBranding, text, link, language);
     await sendEmail({ from: `${site.name} <${site.emailFrom}>`, to: to.email, ...email });

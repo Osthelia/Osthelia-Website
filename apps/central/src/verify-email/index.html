@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title data-i18n="verifyTitle">Email confirmation · Osthelia ID</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="intro">
+        <h1 data-i18n="verifyHeading">Email confirmation</h1>
+      </header>
+      <main class="card">
+        <div id="confirmed-step" hidden>
+          <p data-i18n="emailConfirmed">Your email address is confirmed.</p>
+        </div>
+        <div id="approved-step" hidden>
+          <p data-i18n="emailApproved">Change approved. Open the link we sent to your new address to finish.</p>
+        </div>
+        <div id="resend-step" hidden>
+          <p id="link-error" class="error" role="alert" data-i18n="invalidLink" hidden>This link is invalid or has expired. Ask for a new one.</p>
+          <p data-i18n="verifyIntro">Enter your email address to receive a new confirmation link.</p>
+          <form id="resend-form" novalidate>
+            <label>
+              <span><span data-i18n="email">Email</span><span class="required" aria-hidden="true"> *</span></span>
+              <input id="email" name="email" type="email" autocomplete="email" />
+              <span id="email-error" class="error" hidden></span>
+            </label>
+            <p class="error" role="alert" data-form-error hidden></p>
+            <button class="primary" type="submit" data-i18n="resend">Send the link</button>
+          </form>
+        </div>
+        <div id="sent-step" hidden>
+          <h2 data-i18n="checkEmail">Check your email</h2>
+          <p data-i18n="resendSent">If this address needs confirming, we sent it a new link.</p>
+        </div>
+        <p class="back"><a id="login-link" href="/login" data-i18n="backToLogin">Back to log in</a></p>
+      </main>
+      <footer id="legal" class="legal" hidden>
+        <a id="terms" href="/" data-i18n="terms">Terms</a>
+        <a id="privacy" href="/" data-i18n="privacy">Privacy policy</a>
+      </footer>
+    </div>
+    <script type="module" src="/assets/legal.js"></script>
+    <script type="module" src="/assets/verify-email.js"></script>
+  </body>
+</html>

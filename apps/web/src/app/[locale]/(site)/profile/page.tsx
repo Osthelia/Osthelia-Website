@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import type { Profile } from "@osthelia/id-contract";
+import { AccountSecurity, type Passkey } from "@/components/site/account-security";
 import { ProfileForm } from "@/components/site/profile-form";
 import { ProfilePicture } from "@/components/site/profile-picture";
 import { ButtonLink } from "@/components/ui/button";
@@ -30,6 +31,13 @@ export default async function ProfilePage({ params }: Props) {
   if (!profile.ok && profile.status === 401) redirect("/login#profile");
   // Admins still waiting for their second factor are sent on to it by the dashboard.
   const access = profile.ok ? await getDashboardAccess() : "unavailable";
+  const security = profile.ok
+    ? await Promise.all([
+        identityRequest<{ user: { twoFactorEnabled?: boolean } } | null>("/get-session"),
+        identityRequest<{ providerId: string }[]>("/list-accounts"),
+        identityRequest<Passkey[]>("/passkey/list-user-passkeys"),
+      ])
+    : null;
 
   return (
     <section className="section">
@@ -57,6 +65,17 @@ export default async function ProfilePage({ params }: Props) {
               ) : null}
             </div>
             <ProfileForm initial={toProfileInput(profile.data)} />
+            {security?.[0].ok && security[1].ok && security[2].ok ? (
+              <AccountSecurity
+                twoFactorEnabled={security[0].data?.user.twoFactorEnabled === true}
+                hasPassword={security[1].data.some((account) => account.providerId === "credential")}
+                passkeys={security[2].data}
+              />
+            ) : (
+              <p className="lead" role="alert">
+                {t("unavailable")}
+              </p>
+            )}
           </div>
         ) : (
           <p className="lead" role="alert">

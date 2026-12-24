@@ -1,10 +1,13 @@
 import { t } from "./i18n.js";
 import { busy, call, currentUser, destination, hasHashFlag, oauthQuery, show } from "./api.js";
 import { signInWithPasskey } from "./passkey.js";
+import { passwordToggle } from "./password.js";
 import { finishSignIn, showSignedIn } from "./session.js";
 
 const query = oauthQuery ? { oauth_query: oauthQuery } : {};
 const $ = (id) => document.getElementById(id);
+
+if (oauthQuery) $("register-link").href = `/register?${oauthQuery}`;
 
 const steps = { password: $("password-step"), code: $("code-step"), done: $("done-step") };
 
@@ -85,14 +88,7 @@ passwordForm.addEventListener("submit", (event) => {
   submit($("submit"), "password", () => call("/sign-in/email", { body: { email, password, ...query } }));
 });
 
-$("toggle-password").addEventListener("click", (event) => {
-  const visible = $("password").type === "password";
-  $("password").type = visible ? "text" : "password";
-  $("eye").hidden = visible;
-  $("eye-off").hidden = !visible;
-  event.currentTarget.setAttribute("aria-pressed", String(visible));
-  event.currentTarget.setAttribute("aria-label", visible ? t("hidePassword") : t("showPassword"));
-});
+passwordToggle();
 
 let recoveryCode = false;
 $("code-form").addEventListener("submit", (event) => {
@@ -134,7 +130,8 @@ for (const button of document.querySelectorAll("[data-provider]")) {
 
 // A social sign-in of an account with 2FA comes back here without a session, to ask for the code.
 const needsCode = hasHashFlag("two-factor");
-const user = needsCode || hasHashFlag("dashboard-reauth") ? null : await currentUser();
+const reauth = hasHashFlag("dashboard-reauth") || hasHashFlag("profile-reauth");
+const user = needsCode || reauth ? null : await currentUser();
 if (needsCode) {
   showStep("code");
 } else if (user && page && hasHashFlag(`${page}-return`)) {

@@ -234,6 +234,7 @@ export const oauthClient = pgTable(
     referenceId: text("reference_id"),
     metadata: jsonb("metadata"),
     internal: boolean("internal").default(false).notNull(),
+    openToAll: boolean("open_to_all").default(false).notNull(),
   },
   (table) => [index("oauthClient_userId_idx").on(table.userId)],
 );

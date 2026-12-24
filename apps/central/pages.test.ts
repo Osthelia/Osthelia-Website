@@ -35,7 +35,7 @@ describe("login pages", () => {
   });
 
   it("have a footer with the legal links, hidden until they are known", () => {
-    for (const page of ["login", "consent", "passkey"]) {
+    for (const page of ["login", "consent", "passkey", "register", "reset-password", "verify-email"]) {
       const html = readFileSync(join(pagesDir, page, "index.html"), "utf8");
       expect(html, page).toMatch(/<footer id="legal"[^>]*\shidden/);
       expect(html, page).toContain('src="/assets/legal.js"');

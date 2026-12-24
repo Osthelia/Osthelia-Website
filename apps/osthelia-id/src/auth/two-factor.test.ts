@@ -253,3 +253,48 @@ describe("2FA or passkey for admins and tool groups", () => {
     expect(replaced?.authMethod).toBe("totp");
   });
 });
+
+describe("accounts without a password", () => {
+  async function createSocialUser() {
+    const created = await createUser();
+    await db.delete(account).where(eq(account.userId, created.user.id));
+    return created;
+  }
+
+  it("turn on 2FA with a recent sign-in only", async () => {
+    const { user, cookies } = await createSocialUser();
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 2 * 60 * 60 * 1000 });
+    const stale = await post("/two-factor/enable", {}, { cookies });
+    expect(await stale.json()).toMatchObject({ code: "SESSION_NOT_FRESH" });
+    vi.useRealTimers();
+
+    const enabled = await post("/two-factor/enable", {}, { cookies });
+    expect(enabled.status).toBe(200);
+    expect(await db.$count(twoFactor, eq(twoFactor.userId, user.id))).toBe(1);
+  });
+
+  it("reveal the TOTP secret with a recent sign-in only", async () => {
+    const { user, key } = await createUserWithTotp();
+    const signedIn = await post("/two-factor/verify-totp", { code: await code(key) }, { cookies: await startSignIn(user.id) });
+    const cookies = sessionCookieOf(signedIn);
+    await db.delete(account).where(eq(account.userId, user.id));
+    expect((await post("/two-factor/get-totp-uri", {}, { cookies })).status).toBe(200);
+
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 2 * 60 * 60 * 1000 });
+    const stale = await post("/two-factor/get-totp-uri", {}, { cookies });
+    expect(await stale.json()).toMatchObject({ code: "SESSION_NOT_FRESH" });
+  });
+
+  it("is no way around the password of an account that has one", async () => {
+    const { cookies } = await createUser();
+    expect((await post("/two-factor/enable", {}, { cookies })).status).toBe(400);
+  });
+});
+
+describe("passkey names", () => {
+  it("are limited to 64 characters", async () => {
+    const { cookies } = await createUser();
+    const refused = await post("/passkey/verify-registration", { response: {}, name: "x".repeat(65) }, { cookies });
+    expect(await refused.json()).toMatchObject({ code: "VALIDATION_ERROR" });
+  });
+});

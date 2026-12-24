@@ -165,6 +165,9 @@ export async function saveClient(clientId: string | null, input: ClientInput): P
     redirect_uris: lines(input.redirectUris),
     skip_consent: input.skipConsent === true,
     enable_end_session: input.endSession === true,
+    internal: input.internal,
+    open_to_all: input.openToAll,
+    allowed_group_ids: input.openToAll ? [] : input.allowedGroupIds,
   };
   if (clientId) {
     // Empty values are sent, so that the server clears them.
