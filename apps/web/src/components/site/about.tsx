@@ -2,16 +2,28 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Eyebrow } from "@/components/ui/section-head";
 import { Link } from "@/i18n/navigation";
+import { listTeamMembers } from "@/db/queries";
+import { reportError } from "@/lib/monitoring/report-error";
 import { PROJECTS } from "@/lib/projects";
-import { FOUNDED_YEAR, MEMBERS_COUNT } from "@/lib/site";
+import { FOUNDED_YEAR } from "@/lib/site";
 import { getSponsors } from "@/lib/sponsors";
 
+/** Null when the database cannot be reached. */
+async function countMembers() {
+  try {
+    return (await listTeamMembers()).length;
+  } catch (error) {
+    reportError("[home] could not count the members", error);
+    return null;
+  }
+}
+
 export async function About() {
-  const [t, sponsors] = await Promise.all([getTranslations("about"), getSponsors()]);
+  const [t, sponsors, members] = await Promise.all([getTranslations("about"), getSponsors(), countMembers()]);
   const stats = [
     { label: t("stats.projects"), value: String(PROJECTS.length).padStart(2, "0") },
     { label: t("stats.second"), value: String(sponsors.length).padStart(2, "0") },
-    { label: t("stats.third"), value: String(MEMBERS_COUNT).padStart(2, "0") },
+    { label: t("stats.third"), value: members === null ? "-" : String(members).padStart(2, "0") },
     { label: t("stats.since"), value: String(FOUNDED_YEAR) },
   ];
 

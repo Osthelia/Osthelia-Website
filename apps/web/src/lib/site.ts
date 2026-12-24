@@ -43,6 +43,3 @@ export const HELLOASSO_URL = process.env.NEXT_PUBLIC_HELLOASSO_URL || "https://w
 
 /** Year the association was created. */
 export const FOUNDED_YEAR = 2026;
-
-/** Number of association members shown on the home page. */
-export const MEMBERS_COUNT = 0;
