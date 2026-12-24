@@ -1,6 +1,6 @@
 {
   "name": "@osthelia/auth",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sign-in, sessions and account building blocks for Osthelia websites.",
   "license": "MIT",
   "type": "module",
