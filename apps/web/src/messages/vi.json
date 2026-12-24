@@ -43,7 +43,8 @@
     "stats": {
       "projects": "Dự án đã ra mắt",
       "second": "Nhà tài trợ",
-      "third": "Thành viên"
+      "third": "Thành viên",
+      "since": "Thành lập năm"
     },
     "p3": "Khi GC Stats đã hoạt động, một câu hỏi nổi lên: nếu đã sửa được điều này, chúng tôi còn có thể sửa gì nữa? Chúng tôi dần có thói quen nhận ra những điều chưa ổn trong esports, rồi đề xuất giải pháp cụ thể thay vì chỉ than phiền.",
     "p4": "GC Scouting là bước tiếp theo tự nhiên: một nền tảng giúp người chơi tìm được đội, và đội tìm được người chơi, dựa trên dữ liệu của GC Stats. Mỗi công cụ đáp ứng một thiếu hụt có thật, được quan sát và hoàn thiện cùng những người liên quan, không chỉ riêng chúng tôi. Và tất cả vẫn miễn phí, mở cho mọi người."

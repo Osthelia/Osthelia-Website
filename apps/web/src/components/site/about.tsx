@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Eyebrow } from "@/components/ui/section-head";
 import { Link } from "@/i18n/navigation";
 import { PROJECTS } from "@/lib/projects";
-import { MEMBERS_COUNT } from "@/lib/site";
+import { FOUNDED_YEAR, MEMBERS_COUNT } from "@/lib/site";
 import { getSponsors } from "@/lib/sponsors";
 
 export async function About() {
@@ -12,7 +12,7 @@ export async function About() {
     { label: t("stats.projects"), value: String(PROJECTS.length).padStart(2, "0") },
     { label: t("stats.second"), value: String(sponsors.length).padStart(2, "0") },
     { label: t("stats.third"), value: String(MEMBERS_COUNT).padStart(2, "0") },
-    { label: "TBD", value: "00" },
+    { label: t("stats.since"), value: String(FOUNDED_YEAR) },
   ];
 
   return (

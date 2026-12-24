@@ -43,7 +43,8 @@
     "stats": {
       "projects": "Proyek diterbitkan",
       "second": "Sponsor",
-      "third": "Anggota"
+      "third": "Anggota",
+      "since": "Sejak"
     },
     "p3": "Setelah GC Stats tayang, muncul satu pertanyaan: kalau kami bisa memperbaiki ini, apa lagi yang bisa kami perbaiki? Kami terbiasa menemukan apa yang salah di esport, lalu mengusulkan solusi nyata alih-alih sekadar mengeluh.",
     "p4": "GC Scouting adalah langkah alami berikutnya: platform yang membantu pemain menemukan tim, dan tim menemukan pemain, dengan dukungan data GC Stats. Setiap alat menjawab kebutuhan nyata, yang diamati dan dikerjakan bersama orang-orang yang bersangkutan, bukan hanya oleh kami. Dan semuanya tetap gratis serta terbuka untuk semua."

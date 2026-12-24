@@ -43,7 +43,8 @@
     "stats": {
       "projects": "Yayımlanan proje",
       "second": "Sponsor",
-      "third": "Üye"
+      "third": "Üye",
+      "since": "Kuruluş"
     },
     "p3": "GC Stats yayına girdikten sonra tek bir soru öne çıktı: bunu düzeltebildiysek başka neleri düzeltebiliriz? Esporda yanlış giden şeyleri fark edip sadece şikâyet etmek yerine somut çözümler önermeyi alışkanlık hâline getirdik.",
     "p4": "GC Scouting bunun doğal devamı: GC Stats verilerinden güç alarak oyuncuların takım, takımların da oyuncu bulmasına yardımcı olan bir platform. Her araç, gözlemlenen ve yalnızca bizim tarafımızdan değil, ilgili kişilerle birlikte üzerinde çalışılan gerçek bir ihtiyaca karşılık veriyor. Üstelik herkese açık ve ücretsiz kalıyor."

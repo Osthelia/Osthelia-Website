@@ -43,7 +43,8 @@
     "stats": {
       "projects": "Opublikowane projekty",
       "second": "Sponsoring",
-      "third": "Osoby członkowskie"
+      "third": "Osoby członkowskie",
+      "since": "Od"
     },
     "p3": "Gdy GC Stats już działało, pojawiło się jedno pytanie: skoro to dało się naprawić, co jeszcze możemy naprawić? Nabraliśmy nawyku wyłapywania tego, co w esporcie nie działa, i proponowania konkretnych rozwiązań zamiast samego narzekania.",
     "p4": "GC Scouting to naturalny następny krok: platforma, która pomaga osobom grającym znaleźć drużynę, a drużynom znaleźć skład, oparta na danych z GC Stats. Każde narzędzie odpowiada na prawdziwą lukę, zauważoną i opracowywaną z osobami, których dotyczy, a nie tylko przez nas. I pozostaje bezpłatne oraz otwarte dla każdej osoby."

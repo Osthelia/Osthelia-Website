@@ -43,7 +43,8 @@
     "stats": {
       "projects": "Projets édités",
       "second": "Sponsors",
-      "third": "Membres"
+      "third": "Membres",
+      "since": "Depuis"
     },
     "p3": "Une fois GC Stats lancé, une question s'est imposée : si nous avons pu réparer ça, que pouvons-nous réparer d'autre ? Nous avons pris l'habitude de repérer ce qui ne va pas dans l'esport, puis de proposer des solutions concrètes plutôt que de nous en plaindre.",
     "p4": "GC Scouting en est la suite logique : une plateforme qui aide les joueur·euses à trouver leur équipe, et les équipes à trouver leurs joueur·euses, adossée aux données de GC Stats. Chaque outil répond à un manque réel, observé et travaillé avec les personnes concernées, pas seulement par nous. Et il reste gratuit et ouvert à tout le monde."
