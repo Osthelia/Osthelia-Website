@@ -4,9 +4,11 @@ import {
   type AdminOAuthClient,
   type AdminSite,
   type AdminUser,
+  type AdminUserDetail,
   centralSiteSlug,
   ErrorCode,
   type OstheliaAdmin,
+  type SocialProvider,
   WEBHOOK_SECRET_PREFIX,
 } from "@osthelia/id-contract";
 import type { BetterAuthPlugin } from "better-auth";
@@ -19,16 +21,16 @@ import {
   sensitiveSessionMiddleware,
 } from "better-auth/api";
 import { deleteSessionCookie } from "better-auth/cookies";
-import { and, desc, eq, ilike, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, ilike, inArray, ne, or, sql } from "drizzle-orm";
 import * as z from "zod";
 import { recordActivity } from "../auth/activity.ts";
 import { revokeResetLinks } from "../auth/email-change.ts";
 import { hasEnrolledFactor, hasStrongAuth } from "../auth/two-factor.ts";
 import { type Db, isUniqueViolation, type Transaction } from "../db/index.ts";
-import { oauthClient, ostheliaAdmin, site, twoFactor, user } from "../db/schema/index.ts";
+import { account, group, oauthClient, oauthConsent, ostheliaAdmin, passkey, session, site, twoFactor, user, userGroup, userSite } from "../db/schema/index.ts";
 import { isSecureUrl } from "../host.ts";
 import { badInput, deleteUser, revokeSessions, text } from "../profile/account-api.ts";
-import { queueProfileUpdate } from "../profile/profiles.ts";
+import { queueProfileUpdate, socialProviderIds } from "../profile/profiles.ts";
 
 type HookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
 
@@ -96,6 +98,73 @@ async function searchUsers(db: Db, query: string | undefined, limit: number): Pr
     .orderBy(desc(user.createdAt), desc(user.id))
     .limit(limit);
   return rows.map((row) => ({ ...row, two_factor_enabled: row.two_factor_enabled ?? false, created_at: row.created_at.toISOString() }));
+}
+
+async function readUserDetail(db: Db, id: string): Promise<AdminUserDetail> {
+  const [found] = await db
+    .select({
+      id: user.id,
+      email: user.email,
+      email_verified: user.emailVerified,
+      name: user.name,
+      username: user.displayUsername,
+      picture: user.image,
+      pronouns: user.pronouns,
+      bio: user.bio,
+      two_factor_enabled: user.twoFactorEnabled,
+      osthelia_admin: sql<boolean>`${ostheliaAdmin.userId} IS NOT NULL`,
+      created_at: user.createdAt,
+    })
+    .from(user)
+    .leftJoin(ostheliaAdmin, eq(ostheliaAdmin.userId, user.id))
+    .where(eq(user.id, id));
+  if (!found) throw noUser();
+  const [linked, password, passkeys, sessions, consents, groups, sites] = await Promise.all([
+    db
+      .select({ provider: account.providerId, id: account.accountId, username: account.providerUsername, linked_at: account.createdAt })
+      .from(account)
+      .where(and(eq(account.userId, id), inArray(account.providerId, socialProviderIds)))
+      .orderBy(asc(account.providerId), asc(account.accountId)),
+    db.$count(account, and(eq(account.userId, id), eq(account.providerId, "credential"))),
+    db.$count(passkey, eq(passkey.userId, id)),
+    db.$count(session, and(eq(session.userId, id), gt(session.expiresAt, new Date()))),
+    db
+      .select({
+        client_id: oauthConsent.clientId,
+        client_name: oauthClient.name,
+        logo_uri: oauthClient.icon,
+        scopes: oauthConsent.scopes,
+        granted_at: oauthConsent.createdAt,
+      })
+      .from(oauthConsent)
+      .innerJoin(oauthClient, eq(oauthClient.clientId, oauthConsent.clientId))
+      .where(eq(oauthConsent.userId, id))
+      .orderBy(desc(oauthConsent.createdAt)),
+    db
+      .select({ id: group.id, slug: group.slug, added_at: userGroup.addedAt })
+      .from(userGroup)
+      .innerJoin(group, eq(group.id, userGroup.groupId))
+      .where(eq(userGroup.userId, id))
+      .orderBy(asc(group.slug)),
+    db
+      .select({ id: site.id, name: site.name, last_seen_at: userSite.lastSeenAt })
+      .from(userSite)
+      .innerJoin(site, eq(site.id, userSite.siteId))
+      .where(eq(userSite.userId, id))
+      .orderBy(desc(userSite.lastSeenAt)),
+  ]);
+  return {
+    ...found,
+    two_factor_enabled: found.two_factor_enabled ?? false,
+    created_at: found.created_at.toISOString(),
+    has_password: password > 0,
+    passkey_count: passkeys,
+    active_session_count: sessions,
+    linked_accounts: linked.map((row) => ({ ...row, provider: row.provider as SocialProvider, linked_at: row.linked_at.toISOString() })),
+    oauth_consents: consents.map((row) => ({ ...row, granted_at: row.granted_at.toISOString() })),
+    groups: groups.map((row) => ({ ...row, added_at: row.added_at.toISOString() })),
+    sites: sites.map((row) => ({ ...row, last_seen_at: row.last_seen_at.toISOString() })),
+  };
 }
 
 const host = z
@@ -256,6 +325,14 @@ export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, cl
         async (ctx) => {
           ctx.setHeader("cache-control", "private, no-store");
           return ctx.json(await searchUsers(db, ctx.query.query || undefined, ctx.query.limit));
+        },
+      ),
+      adminUserDetail: createAuthEndpoint(
+        "/admin/users/detail",
+        { method: "GET", query: z.object({ user_id: text(128).min(1) }), use: [sensitiveSessionMiddleware] },
+        async (ctx) => {
+          ctx.setHeader("cache-control", "private, no-store");
+          return ctx.json(await readUserDetail(db, ctx.query.user_id));
         },
       ),
       adminResetTwoFactor: createAuthEndpoint(

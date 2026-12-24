@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Demasiados intentos. Vuelve a intentarlo en un momento.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Esta cuenta es la única propietaria de una organización: primero hay que transferir la propiedad.",
         "invalid_client_metadata": "Osthelia ID rechazó los ajustes de este cliente.",
-        "invalid_scope": "Uno de los scopes no se acepta."
+        "invalid_scope": "Uno de los scopes no se acepta.",
+        "GROUP_NOT_FOUND": "Grupo no encontrado",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Esta persona necesita la autenticación de dos factores o una passkey para unirse a un grupo."
       },
       "nav": {
         "accounts": "Cuentas",
@@ -1636,7 +1638,7 @@
         "title": "Admins de Osthelia",
         "added": "Añadido",
         "wasAdded": "Se ha añadido admin.",
-        "accountToAdd": "ID de la cuenta que será admin",
+        "accountToAdd": "Cuenta a nombrar admin",
         "add": "Añadir admin",
         "removed": "Se ha quitado admin.",
         "lead": "Quienes administran Osthelia pueden abrir este panel."
@@ -1650,7 +1652,7 @@
         "memberCount": "Integrantes: {count}",
         "members": "Integrantes",
         "hideMembers": "Ocultar integrantes",
-        "accountToAdd": "ID de la cuenta que añadir",
+        "accountToAdd": "Cuenta a añadir",
         "addMember": "Añadir integrante",
         "memberAdded": "Se ha añadido la cuenta al grupo.",
         "memberRemoved": "Se ha quitado la cuenta del grupo.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "No se pudo iniciar la verificación en dos pasos. Comprueba tu contraseña.",
         "wrongCode": "Ese código no es válido. Inténtalo de nuevo.",
         "noPassword": "¿Aún sin contraseña? Crea una con el restablecimiento en la página de inicio de sesión."
+      },
+      "account": {
+        "lead": "Información, roles, conexiones y actividad de la cuenta.",
+        "back": "Volver a las cuentas",
+        "roles": "Roles",
+        "makeAdmin": "Nombrar admin",
+        "removeAdmin": "Quitar permisos de admin",
+        "group": "Grupo",
+        "addToGroup": "Añadir al grupo",
+        "groupAdded": "La cuenta se ha añadido al grupo.",
+        "noGroups": "Ningún grupo.",
+        "linked": "Proveedores vinculados",
+        "noLinked": "Ningún proveedor vinculado.",
+        "provider": "Proveedor",
+        "providerId": "ID del proveedor",
+        "linkedAt": "Vinculado el",
+        "applications": "Aplicaciones autorizadas",
+        "noApplications": "Ninguna aplicación autorizada.",
+        "application": "Aplicación",
+        "scopes": "Scopes",
+        "grantedAt": "Autorizada el",
+        "sites": "Sitios usados",
+        "noSites": "Todavía no se ha usado ningún sitio.",
+        "lastSeen": "Última visita",
+        "logs": "Registro de actividad",
+        "emailVerified": "Email verificado",
+        "passkeys": "Passkeys",
+        "password": "Contraseña definida",
+        "sessions": "Sesiones activas",
+        "pronouns": "Pronombres",
+        "bio": "Biografía",
+        "yes": "Sí",
+        "no": "No"
       }
     },
     "accountPicker": {

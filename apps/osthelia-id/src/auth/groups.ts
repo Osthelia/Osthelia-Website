@@ -114,8 +114,9 @@ export function groupsApi(db: Db) {
       listGroupMembers: createAuthEndpoint("/admin/groups/members", { method: "GET", query: groupInput, use: [sensitiveSessionMiddleware] }, async (ctx) => {
         await findGroup(ctx.query.group_id);
         const rows = await db
-          .select({ user_id: userGroup.userId, added_by: userGroup.addedBy, added_at: userGroup.addedAt })
+          .select({ user_id: userGroup.userId, name: user.name, email: user.email, added_by: userGroup.addedBy, added_at: userGroup.addedAt })
           .from(userGroup)
+          .innerJoin(user, eq(user.id, userGroup.userId))
           .where(eq(userGroup.groupId, ctx.query.group_id))
           .orderBy(asc(userGroup.addedAt), asc(userGroup.userId));
         ctx.setHeader("cache-control", noStore["cache-control"]);

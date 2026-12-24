@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "このアカウントは組織の唯一のオーナーです。先に所有権を移してください。",
         "invalid_client_metadata": "Osthelia ID がこのクライアントの設定を拒否しました。",
-        "invalid_scope": "使用できないスコープがあります。"
+        "invalid_scope": "使用できないスコープがあります。",
+        "GROUP_NOT_FOUND": "グループが見つかりません",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "グループに参加するには、二要素認証またはパスキーが必要です。"
       },
       "nav": {
         "accounts": "アカウント",
@@ -1636,7 +1638,7 @@
         "title": "Osthelia 管理者",
         "added": "追加日",
         "wasAdded": "管理者を追加しました。",
-        "accountToAdd": "管理者にするアカウントID",
+        "accountToAdd": "管理者にするアカウント",
         "add": "管理者を追加",
         "removed": "管理者を外しました。",
         "lead": "Osthelia の管理者はこのダッシュボードを開けます。"
@@ -1650,7 +1652,7 @@
         "memberCount": "メンバー数：{count}",
         "members": "メンバー",
         "hideMembers": "メンバーを隠す",
-        "accountToAdd": "追加するアカウントID",
+        "accountToAdd": "追加するアカウント",
         "addMember": "メンバーを追加",
         "memberAdded": "メンバーを追加しました。",
         "memberRemoved": "メンバーを外しました。",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "二要素認証を開始できませんでした。パスワードを確認してください。",
         "wrongCode": "そのコードは無効です。もう一度お試しください。",
         "noPassword": "パスワードがない場合は、ログインページの再設定から作成してください。"
+      },
+      "account": {
+        "lead": "アカウントの情報、役割、連携、アクティビティ。",
+        "back": "アカウント一覧に戻る",
+        "roles": "役割",
+        "makeAdmin": "管理者にする",
+        "removeAdmin": "管理者権限を削除",
+        "group": "グループ",
+        "addToGroup": "グループに追加",
+        "groupAdded": "アカウントをグループに追加しました。",
+        "noGroups": "グループはありません。",
+        "linked": "連携済みプロバイダー",
+        "noLinked": "連携済みのプロバイダーはありません。",
+        "provider": "プロバイダー",
+        "providerId": "プロバイダーID",
+        "linkedAt": "連携日",
+        "applications": "許可したアプリ",
+        "noApplications": "許可したアプリはありません。",
+        "application": "アプリ",
+        "scopes": "スコープ",
+        "grantedAt": "許可日",
+        "sites": "利用サイト",
+        "noSites": "利用したサイトはまだありません。",
+        "lastSeen": "最終アクセス",
+        "logs": "アクティビティログ",
+        "emailVerified": "メール確認済み",
+        "passkeys": "パスキー",
+        "password": "パスワード設定済み",
+        "sessions": "有効なセッション",
+        "pronouns": "代名詞",
+        "bio": "自己紹介",
+        "yes": "はい",
+        "no": "いいえ"
       }
     },
     "accountPicker": {

@@ -9,7 +9,8 @@ import { Button } from "@osthelia/dashboard-ui/components/button";
 import { DataTable, SortHeader, type ColumnDef } from "@osthelia/dashboard-ui/components/data-table";
 import { ConfirmDialog } from "../confirm-dialog";
 import { DateTime } from "../date-time";
-import { AccountIdForm } from "./account-id-form";
+import { AccountForm } from "./account-form";
+import { AccountLink } from "./account-link";
 import { AddCard } from "./add-card";
 import { IdentityAlert } from "./identity-alert";
 import { useIdentityAction } from "./use-identity-action";
@@ -21,7 +22,11 @@ export function AdminsManager({ admins }: { admins: OstheliaAdmin[] }) {
 
   const columns = useMemo<ColumnDef<OstheliaAdmin>[]>(
     () => [
-      { accessorKey: "name", header: ({ column }) => <SortHeader column={column}>{t("name")}</SortHeader> },
+      {
+        accessorKey: "name",
+        header: ({ column }) => <SortHeader column={column}>{t("name")}</SortHeader>,
+        cell: ({ row }) => <AccountLink id={row.original.user_id}>{row.original.name}</AccountLink>,
+      },
       { accessorKey: "email", header: ({ column }) => <SortHeader column={column}>{t("email")}</SortHeader> },
       {
         accessorKey: "added_at",
@@ -52,7 +57,7 @@ export function AdminsManager({ admins }: { admins: OstheliaAdmin[] }) {
   return (
     <div className="flex flex-col gap-6">
       <AddCard title={t("admins.add")}>
-        <AccountIdForm id="admin-id" label={t("admins.accountToAdd")} submitLabel={t("admins.add")} message={t("admins.wasAdded")} submit={addAdmin} />
+        <AccountForm id="admin-id" label={t("admins.accountToAdd")} submitLabel={t("admins.add")} message={t("admins.wasAdded")} submit={addAdmin} />
       </AddCard>
       <IdentityAlert failure={action.failure} />
       <DataTable columns={columns} data={admins} getRowId={(row) => row.user_id} empty={t("accounts.none")} />

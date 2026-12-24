@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "To konto jest jedynym właścicielem organizacji: najpierw przekaż własność.",
         "invalid_client_metadata": "Osthelia ID odrzuciło ustawienia tego klienta.",
-        "invalid_scope": "Jeden z zakresów nie jest akceptowany."
+        "invalid_scope": "Jeden z zakresów nie jest akceptowany.",
+        "GROUP_NOT_FOUND": "Nie znaleziono grupy",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Ta osoba musi włączyć uwierzytelnianie dwuskładnikowe lub klucz dostępu, aby dołączyć do grupy."
       },
       "nav": {
         "accounts": "Konta",
@@ -1636,7 +1638,7 @@
         "title": "Admini Osthelii",
         "added": "Dodano",
         "wasAdded": "Dodano admina.",
-        "accountToAdd": "ID konta, które zostanie adminem",
+        "accountToAdd": "Konto, któremu nadać uprawnienia admina",
         "add": "Dodaj admina",
         "removed": "Usunięto admina.",
         "lead": "Admini Osthelii mogą otworzyć ten panel."
@@ -1650,7 +1652,7 @@
         "memberCount": "Liczba członków: {count}",
         "members": "Członkowie",
         "hideMembers": "Ukryj członków",
-        "accountToAdd": "ID konta do dodania",
+        "accountToAdd": "Konto do dodania",
         "addMember": "Dodaj członka",
         "memberAdded": "Dodano członka.",
         "memberRemoved": "Usunięto członka.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "Nie udało się włączyć weryfikacji dwuetapowej. Sprawdź hasło.",
         "wrongCode": "Ten kod jest nieprawidłowy. Spróbuj ponownie.",
         "noPassword": "Nie masz jeszcze hasła? Ustaw je przez reset na stronie logowania."
+      },
+      "account": {
+        "lead": "Informacje, role, połączenia i aktywność konta.",
+        "back": "Wróć do kont",
+        "roles": "Role",
+        "makeAdmin": "Nadaj uprawnienia admina",
+        "removeAdmin": "Odbierz uprawnienia admina",
+        "group": "Grupa",
+        "addToGroup": "Dodaj do grupy",
+        "groupAdded": "Konto zostało dodane do grupy.",
+        "noGroups": "Brak grup.",
+        "linked": "Powiązani dostawcy",
+        "noLinked": "Brak powiązanych dostawców.",
+        "provider": "Dostawca",
+        "providerId": "ID u dostawcy",
+        "linkedAt": "Powiązano",
+        "applications": "Autoryzowane aplikacje",
+        "noApplications": "Brak autoryzowanych aplikacji.",
+        "application": "Aplikacja",
+        "scopes": "Scopes",
+        "grantedAt": "Autoryzowano",
+        "sites": "Używane strony",
+        "noSites": "Nie użyto jeszcze żadnej strony.",
+        "lastSeen": "Ostatnia wizyta",
+        "logs": "Dziennik aktywności",
+        "emailVerified": "Email zweryfikowany",
+        "passkeys": "Klucze dostępu",
+        "password": "Hasło ustawione",
+        "sessions": "Aktywne sesje",
+        "pronouns": "Zaimki",
+        "bio": "Bio",
+        "yes": "Tak",
+        "no": "Nie"
       }
     },
     "accountPicker": {

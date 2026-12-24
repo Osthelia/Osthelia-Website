@@ -2,11 +2,11 @@ import { defineRouting } from "next-intl/routing";
 import { LOCALE_CATALOG, type CatalogLocale, type LocaleInfo } from "./locales";
 
 // Add a locale by listing it here (it must exist in `locales.ts`) plus a messages/<locale>.json file.
-// French is the default and has no prefix (osthelia.org/), the others do (osthelia.org/en).
+// English is the default and has no prefix (osthelia.org/), the others do (osthelia.org/fr).
 export const routing = defineRouting({
   locales: [
-    "fr",
     "en",
+    "fr",
     "es",
     "pt",
     "tr",
@@ -23,7 +23,7 @@ export const routing = defineRouting({
     "fil",
     "zh-TW",
   ] as const satisfies readonly CatalogLocale[],
-  defaultLocale: "fr",
+  defaultLocale: "en",
   localePrefix: "as-needed",
 });
 

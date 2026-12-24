@@ -10,14 +10,14 @@ const nonceOf = (policy: string | null) => policy?.match(/script-src 'nonce-([^'
 
 describe("script policy", () => {
   it("allows only scripts with a nonce that is new for every request", () => {
-    const [first, second] = [visit("/en/news"), visit("/en/news")].map((headers) => headers.get("content-security-policy"));
+    const [first, second] = [visit("/fr/news"), visit("/fr/news")].map((headers) => headers.get("content-security-policy"));
     expect(nonceOf(first!)).toBeTruthy();
     expect(nonceOf(first!)).not.toBe(nonceOf(second!));
     expect(first).not.toContain("unsafe-");
   });
 
   it("hands the page the same nonce, whatever the browser sent", () => {
-    for (const path of ["/", "/team", "/en/dashboard"]) {
+    for (const path of ["/", "/team", "/fr/dashboard"]) {
       const headers = visit(path, { "x-nonce": "guess", "content-security-policy": "script-src 'nonce-guess'" });
       const policy = headers.get("content-security-policy");
       expect(headers.get("x-middleware-request-content-security-policy"), path).toBe(policy);

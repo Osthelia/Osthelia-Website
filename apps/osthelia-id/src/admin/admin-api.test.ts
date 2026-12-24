@@ -7,6 +7,7 @@ import { createApp } from "../app.ts";
 import { loadSites } from "../auth/auth.ts";
 import type { Db } from "../db/index.ts";
 import {
+  account,
   accountActivity,
   oauthClient,
   ostheliaAdmin,
@@ -307,6 +308,40 @@ describe("accounts", () => {
     expect(await db.select().from(accountActivity)).toMatchObject([
       { type: "admin.user.deleted", userId: null, actorUserId: admin.id, metadata: { user_id: target.id } },
     ]);
+  });
+});
+
+describe("account detail", () => {
+  it("shows the account with its linked providers and sites, without any token", async () => {
+    const admin = await createUser("totp", { admin: true });
+    const target = await createUser("passkey");
+    await db.insert(account).values({
+      id: randomUUID(),
+      accountId: "discord-123",
+      providerId: "discord",
+      userId: target.id,
+      accessToken: "secret-access-token",
+      providerUsername: "tester",
+      updatedAt: new Date(),
+    });
+    await db.insert(userSite).values({ userId: target.id, siteId });
+
+    const response = await request(`/admin/users/detail?user_id=${target.id}`, admin.cookie);
+    const body = await response.text();
+    expect(body).not.toContain("secret-access-token");
+    expect(JSON.parse(body)).toMatchObject({
+      id: target.id,
+      osthelia_admin: false,
+      passkey_count: 1,
+      has_password: false,
+      active_session_count: 1,
+      linked_accounts: [{ provider: "discord", id: "discord-123", username: "tester" }],
+      oauth_consents: [],
+      groups: [],
+      sites: [{ id: siteId, name: "GC Stats" }],
+    });
+    expect((await request(`/admin/users/detail?user_id=${randomUUID()}`, admin.cookie)).status).toBe(404);
+    expect((await request(`/admin/users/detail?user_id=${target.id}`, target.cookie)).status).toBe(403);
   });
 });
 

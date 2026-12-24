@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Quá nhiều lần thử. Hãy thử lại sau giây lát.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Tài khoản này là chủ sở hữu duy nhất của một tổ chức: hãy chuyển quyền sở hữu trước.",
         "invalid_client_metadata": "Osthelia ID đã từ chối cài đặt của client này.",
-        "invalid_scope": "Một trong các scope không được chấp nhận."
+        "invalid_scope": "Một trong các scope không được chấp nhận.",
+        "GROUP_NOT_FOUND": "Không tìm thấy nhóm",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Người này cần bật xác thực hai yếu tố hoặc khóa truy cập để tham gia nhóm."
       },
       "nav": {
         "accounts": "Tài khoản",
@@ -1636,7 +1638,7 @@
         "title": "Quản trị viên Osthelia",
         "added": "Ngày thêm",
         "wasAdded": "Đã thêm quản trị viên.",
-        "accountToAdd": "ID tài khoản sẽ làm quản trị viên",
+        "accountToAdd": "Tài khoản sẽ làm quản trị viên",
         "add": "Thêm quản trị viên",
         "removed": "Đã gỡ quản trị viên.",
         "lead": "Quản trị viên Osthelia có thể mở bảng điều khiển này."
@@ -1650,7 +1652,7 @@
         "memberCount": "Thành viên: {count}",
         "members": "Thành viên",
         "hideMembers": "Ẩn thành viên",
-        "accountToAdd": "ID tài khoản cần thêm",
+        "accountToAdd": "Tài khoản cần thêm",
         "addMember": "Thêm thành viên",
         "memberAdded": "Đã thêm thành viên.",
         "memberRemoved": "Đã gỡ thành viên.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "Không thể bật xác thực hai yếu tố. Kiểm tra mật khẩu.",
         "wrongCode": "Mã này không hợp lệ. Hãy thử lại.",
         "noPassword": "Chưa có mật khẩu? Đặt bằng chức năng đặt lại ở trang đăng nhập."
+      },
+      "account": {
+        "lead": "Thông tin, vai trò, liên kết và hoạt động của tài khoản.",
+        "back": "Quay lại danh sách tài khoản",
+        "roles": "Vai trò",
+        "makeAdmin": "Đặt làm quản trị viên",
+        "removeAdmin": "Gỡ quyền quản trị",
+        "group": "Nhóm",
+        "addToGroup": "Thêm vào nhóm",
+        "groupAdded": "Đã thêm tài khoản vào nhóm.",
+        "noGroups": "Không có nhóm.",
+        "linked": "Nhà cung cấp đã liên kết",
+        "noLinked": "Chưa liên kết nhà cung cấp nào.",
+        "provider": "Nhà cung cấp",
+        "providerId": "ID tại nhà cung cấp",
+        "linkedAt": "Liên kết ngày",
+        "applications": "Ứng dụng được cấp quyền",
+        "noApplications": "Chưa có ứng dụng được cấp quyền.",
+        "application": "Ứng dụng",
+        "scopes": "Phạm vi",
+        "grantedAt": "Cấp quyền ngày",
+        "sites": "Trang đã dùng",
+        "noSites": "Chưa dùng trang nào.",
+        "lastSeen": "Lần truy cập cuối",
+        "logs": "Nhật ký hoạt động",
+        "emailVerified": "Email đã xác minh",
+        "passkeys": "Khóa truy cập",
+        "password": "Đã đặt mật khẩu",
+        "sessions": "Phiên đang hoạt động",
+        "pronouns": "Đại từ",
+        "bio": "Tiểu sử",
+        "yes": "Có",
+        "no": "Không"
       }
     },
     "accountPicker": {

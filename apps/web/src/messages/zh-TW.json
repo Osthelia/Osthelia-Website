@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "嘗試次數過多，請稍後再試。",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "此帳號是某個組織的唯一擁有者，請先移交擁有權。",
         "invalid_client_metadata": "Osthelia ID 拒絕了此用戶端的設定。",
-        "invalid_scope": "其中一個權限範圍不被接受。"
+        "invalid_scope": "其中一個權限範圍不被接受。",
+        "GROUP_NOT_FOUND": "找不到群組",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "此人需要啟用雙重驗證或密碼金鑰才能加入群組。"
       },
       "nav": {
         "accounts": "帳戶",
@@ -1636,7 +1638,7 @@
         "title": "Osthelia 管理員",
         "added": "新增時間",
         "wasAdded": "已新增管理員。",
-        "accountToAdd": "要設為管理員的帳戶 ID",
+        "accountToAdd": "要設為管理員的帳戶",
         "add": "新增管理員",
         "removed": "已移除管理員。",
         "lead": "Osthelia 管理員可以開啟此儀表板。"
@@ -1650,7 +1652,7 @@
         "memberCount": "成員數：{count}",
         "members": "成員",
         "hideMembers": "隱藏成員",
-        "accountToAdd": "要新增的帳戶 ID",
+        "accountToAdd": "要新增的帳戶",
         "addMember": "新增成員",
         "memberAdded": "已新增成員。",
         "memberRemoved": "已移除成員。",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "無法啟用雙重驗證，請檢查密碼。",
         "wrongCode": "驗證碼無效，請再試一次。",
         "noPassword": "還沒有密碼嗎？請在登入頁面透過重設密碼建立。"
+      },
+      "account": {
+        "lead": "帳戶資訊、角色、連結和活動。",
+        "back": "返回帳戶列表",
+        "roles": "角色",
+        "makeAdmin": "設為管理員",
+        "removeAdmin": "移除管理員權限",
+        "group": "群組",
+        "addToGroup": "新增至群組",
+        "groupAdded": "帳戶已新增至群組。",
+        "noGroups": "沒有群組。",
+        "linked": "已連結的供應商",
+        "noLinked": "沒有已連結的供應商。",
+        "provider": "供應商",
+        "providerId": "供應商 ID",
+        "linkedAt": "連結日期",
+        "applications": "已授權的應用程式",
+        "noApplications": "沒有已授權的應用程式。",
+        "application": "應用程式",
+        "scopes": "權限範圍",
+        "grantedAt": "授權日期",
+        "sites": "使用過的網站",
+        "noSites": "尚未使用任何網站。",
+        "lastSeen": "最近造訪",
+        "logs": "活動記錄",
+        "emailVerified": "電子郵件已驗證",
+        "passkeys": "密碼金鑰",
+        "password": "已設定密碼",
+        "sessions": "使用中的工作階段",
+        "pronouns": "代名詞",
+        "bio": "簡介",
+        "yes": "是",
+        "no": "否"
       }
     },
     "accountPicker": {

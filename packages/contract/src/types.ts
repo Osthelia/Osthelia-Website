@@ -77,6 +77,8 @@ export interface Group {
 
 export interface GroupMember {
   user_id: string;
+  name: string;
+  email: string;
   added_by: string | null;
   added_at: string;
 }
@@ -141,6 +143,21 @@ export interface AdminUser {
   two_factor_enabled: boolean;
   osthelia_admin: boolean;
   created_at: string;
+}
+
+/** One account with everything the admin API shows about it. Tokens and secrets are never returned. */
+export interface AdminUserDetail extends AdminUser {
+  picture: string | null;
+  pronouns: string | null;
+  bio: string | null;
+  has_password: boolean;
+  passkey_count: number;
+  active_session_count: number;
+  linked_accounts: (LinkedAccount & { linked_at: string })[];
+  /** Applications the user allowed to sign them in. */
+  oauth_consents: { client_id: string; client_name: string | null; logo_uri: string | null; scopes: string[]; granted_at: string }[];
+  groups: { id: string; slug: string; added_at: string }[];
+  sites: { id: string; name: string; last_seen_at: string }[];
 }
 
 /** An Osthelia admin as listed by the admin API. */

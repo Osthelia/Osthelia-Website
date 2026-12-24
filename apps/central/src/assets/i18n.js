@@ -11,7 +11,7 @@ function detectLocale() {
     const locale = base === "tl" ? "fil" : base;
     if (locales.includes(locale)) return locale;
   }
-  return "fr";
+  return "en";
 }
 
 const locale = detectLocale();

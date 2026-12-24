@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Troppi tentativi. Riprova tra poco.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Questo account è l'unico proprietario di un'organizzazione: prima trasferisci la proprietà.",
         "invalid_client_metadata": "Osthelia ID ha rifiutato le impostazioni di questo client.",
-        "invalid_scope": "Uno degli scope non è accettato."
+        "invalid_scope": "Uno degli scope non è accettato.",
+        "GROUP_NOT_FOUND": "Gruppo non trovato",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Questa persona deve attivare l'autenticazione a due fattori o una passkey per entrare in un gruppo."
       },
       "nav": {
         "accounts": "Account",
@@ -1636,7 +1638,7 @@
         "title": "Admin di Osthelia",
         "added": "Aggiunta",
         "wasAdded": "Ruolo di admin assegnato.",
-        "accountToAdd": "ID dell'account da rendere admin",
+        "accountToAdd": "Account da nominare admin",
         "add": "Aggiungi admin",
         "removed": "Ruolo di admin revocato.",
         "lead": "Chi amministra Osthelia può aprire questa dashboard."
@@ -1650,7 +1652,7 @@
         "memberCount": "Membri: {count}",
         "members": "Membri",
         "hideMembers": "Nascondi membri",
-        "accountToAdd": "ID dell'account da aggiungere",
+        "accountToAdd": "Account da aggiungere",
         "addMember": "Aggiungi membro",
         "memberAdded": "Il membro è stato aggiunto.",
         "memberRemoved": "Il membro è stato rimosso.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "Non è stato possibile avviare l'autenticazione a due fattori. Controlla la password.",
         "wrongCode": "Il codice non è valido. Riprova.",
         "noPassword": "Non hai ancora una password? Impostala con il ripristino nella pagina di accesso."
+      },
+      "account": {
+        "lead": "Informazioni, ruoli, collegamenti e attività dell'account.",
+        "back": "Torna agli account",
+        "roles": "Ruoli",
+        "makeAdmin": "Nomina admin",
+        "removeAdmin": "Rimuovi i diritti admin",
+        "group": "Gruppo",
+        "addToGroup": "Aggiungi al gruppo",
+        "groupAdded": "L'account è stato aggiunto al gruppo.",
+        "noGroups": "Nessun gruppo.",
+        "linked": "Provider collegati",
+        "noLinked": "Nessun provider collegato.",
+        "provider": "Provider",
+        "providerId": "ID presso il provider",
+        "linkedAt": "Collegato il",
+        "applications": "Applicazioni autorizzate",
+        "noApplications": "Nessuna applicazione autorizzata.",
+        "application": "Applicazione",
+        "scopes": "Scopes",
+        "grantedAt": "Autorizzata il",
+        "sites": "Siti usati",
+        "noSites": "Nessun sito ancora usato.",
+        "lastSeen": "Ultima visita",
+        "logs": "Registro attività",
+        "emailVerified": "Email verificata",
+        "passkeys": "Passkey",
+        "password": "Password impostata",
+        "sessions": "Sessioni attive",
+        "pronouns": "Pronomi",
+        "bio": "Bio",
+        "yes": "Sì",
+        "no": "No"
       }
     },
     "accountPicker": {

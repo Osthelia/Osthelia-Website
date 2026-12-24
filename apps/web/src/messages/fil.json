@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Masyadong maraming pagsubok. Subukan ulit mamaya.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Ang account na ito ang tanging may ari ng isang organisasyon: ilipat muna ang pagmamay ari.",
         "invalid_client_metadata": "Tinanggihan ng Osthelia ID ang mga setting ng client na ito.",
-        "invalid_scope": "Hindi tinatanggap ang isa sa mga scope."
+        "invalid_scope": "Hindi tinatanggap ang isa sa mga scope.",
+        "GROUP_NOT_FOUND": "Hindi nakita ang grupo",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Kailangan ng taong ito ng two-factor authentication o passkey para makasali sa grupo."
       },
       "nav": {
         "accounts": "Mga account",
@@ -1636,7 +1638,7 @@
         "title": "Mga admin ng Osthelia",
         "added": "Idinagdag",
         "wasAdded": "Naidagdag ang admin.",
-        "accountToAdd": "ID ng account na gagawing admin",
+        "accountToAdd": "Account na gagawing admin",
         "add": "Magdagdag ng admin",
         "removed": "Naalis ang admin.",
         "lead": "Mabubuksan ng mga admin ng Osthelia ang dashboard na ito."
@@ -1650,7 +1652,7 @@
         "memberCount": "Mga miyembro: {count}",
         "members": "Mga miyembro",
         "hideMembers": "Itago ang mga miyembro",
-        "accountToAdd": "ID ng account na idaragdag",
+        "accountToAdd": "Account na idadagdag",
         "addMember": "Magdagdag ng miyembro",
         "memberAdded": "Naidagdag ang miyembro.",
         "memberRemoved": "Naalis ang miyembro.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "Hindi masimulan ang two-factor authentication. Suriin ang password.",
         "wrongCode": "Hindi balido ang code. Subukang muli.",
         "noPassword": "Wala pang password? Gumawa gamit ang pag-reset sa pahina ng pag-login."
+      },
+      "account": {
+        "lead": "Impormasyon, mga role, koneksyon at aktibidad ng account.",
+        "back": "Bumalik sa mga account",
+        "roles": "Mga role",
+        "makeAdmin": "Gawing admin",
+        "removeAdmin": "Alisin ang karapatang admin",
+        "group": "Grupo",
+        "addToGroup": "Idagdag sa grupo",
+        "groupAdded": "Naidagdag ang account sa grupo.",
+        "noGroups": "Walang grupo.",
+        "linked": "Mga naka-link na provider",
+        "noLinked": "Walang naka-link na provider.",
+        "provider": "Provider",
+        "providerId": "ID sa provider",
+        "linkedAt": "Na-link noong",
+        "applications": "Mga pinahintulutang app",
+        "noApplications": "Walang pinahintulutang app.",
+        "application": "App",
+        "scopes": "Mga scope",
+        "grantedAt": "Pinahintulutan noong",
+        "sites": "Mga ginamit na site",
+        "noSites": "Wala pang ginamit na site.",
+        "lastSeen": "Huling pagbisita",
+        "logs": "Talaan ng aktibidad",
+        "emailVerified": "Na-verify ang email",
+        "passkeys": "Mga passkey",
+        "password": "May password",
+        "sessions": "Mga aktibong session",
+        "pronouns": "Panghalip",
+        "bio": "Bio",
+        "yes": "Oo",
+        "no": "Hindi"
       }
     },
     "accountPicker": {

@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Trop de tentatives. Réessayez dans quelques instants.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Ce compte est seul propriétaire d'une organisation : il faut d'abord transférer la propriété.",
         "invalid_client_metadata": "Osthelia ID a refusé les réglages de ce client.",
-        "invalid_scope": "Un des scopes n'est pas accepté."
+        "invalid_scope": "Un des scopes n'est pas accepté.",
+        "GROUP_NOT_FOUND": "Groupe introuvable",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Cette personne doit activer la double authentification ou une passkey pour rejoindre un groupe."
       },
       "nav": {
         "accounts": "Comptes",
@@ -1636,7 +1638,7 @@
         "title": "Admins Osthelia",
         "added": "Ajout",
         "wasAdded": "Admin ajouté·e.",
-        "accountToAdd": "ID du compte à nommer admin",
+        "accountToAdd": "Compte à nommer admin",
         "add": "Ajouter un·e admin",
         "removed": "Admin retiré·e.",
         "lead": "Les admins Osthelia peuvent ouvrir ce dashboard."
@@ -1650,7 +1652,7 @@
         "memberCount": "Membres : {count}",
         "members": "Membres",
         "hideMembers": "Masquer les membres",
-        "accountToAdd": "ID du compte à ajouter",
+        "accountToAdd": "Compte à ajouter",
         "addMember": "Ajouter un membre",
         "memberAdded": "Le membre a été ajouté.",
         "memberRemoved": "Le membre a été retiré.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "La double authentification n'a pas pu être lancée. Vérifiez votre mot de passe.",
         "wrongCode": "Ce code n'est pas valide. Réessayez.",
         "noPassword": "Pas encore de mot de passe ? Définissez en un avec la réinitialisation sur la page de connexion."
+      },
+      "account": {
+        "lead": "Informations, rôles, connexions et activité du compte.",
+        "back": "Retour aux comptes",
+        "roles": "Rôles",
+        "makeAdmin": "Nommer admin",
+        "removeAdmin": "Retirer les droits admin",
+        "group": "Groupe",
+        "addToGroup": "Ajouter au groupe",
+        "groupAdded": "Le compte a été ajouté au groupe.",
+        "noGroups": "Aucun groupe.",
+        "linked": "Fournisseurs liés",
+        "noLinked": "Aucun fournisseur lié.",
+        "provider": "Fournisseur",
+        "providerId": "ID chez le fournisseur",
+        "linkedAt": "Lié le",
+        "applications": "Applications autorisées",
+        "noApplications": "Aucune application autorisée.",
+        "application": "Application",
+        "scopes": "Scopes",
+        "grantedAt": "Autorisée le",
+        "sites": "Sites utilisés",
+        "noSites": "Aucun site utilisé pour l'instant.",
+        "lastSeen": "Dernière visite",
+        "logs": "Journal d'activité",
+        "emailVerified": "Email vérifié",
+        "passkeys": "Passkeys",
+        "password": "Mot de passe défini",
+        "sessions": "Sessions actives",
+        "pronouns": "Pronoms",
+        "bio": "Bio",
+        "yes": "Oui",
+        "no": "Non"
       }
     },
     "accountPicker": {

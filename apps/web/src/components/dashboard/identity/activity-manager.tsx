@@ -11,9 +11,10 @@ import { Input } from "@osthelia/dashboard-ui/components/input";
 import { DateTime } from "../date-time";
 import { IdentityAlert } from "./identity-alert";
 
-export function ActivityManager({ first }: { first: AccountActivityPage }) {
+/** Activity of every account, or of one when `userId` is given (no filter then). */
+export function ActivityManager({ first, userId: account }: { first: AccountActivityPage; userId?: string }) {
   const t = useTranslations("dashboard.identity");
-  const [userId, setUserId] = useState("");
+  const [userId, setUserId] = useState(account ?? "");
   const [page, setPage] = useState(first);
   const [failure, setFailure] = useState<IdentityFailure | null>(null);
   const [pending, startTransition] = useTransition();
@@ -47,22 +48,24 @@ export function ActivityManager({ first }: { first: AccountActivityPage }) {
         cell: ({ row }) => <DateTime date={row.original.created_at} />,
       },
       text("type", t("activity.type")),
-      text("user_id", t("activity.account")),
+      ...(account ? [] : [text("user_id", t("activity.account"))]),
       text("actor_user_id", t("activity.doneBy")),
       text("site_id", t("activity.site")),
       text("ip_address", t("activity.ip")),
     ];
-  }, [t]);
+  }, [t, account]);
 
   return (
     <div className="flex flex-col gap-4">
-      <form onSubmit={filter} role="search" className="flex flex-col gap-2 sm:flex-row">
-        <Input name="user_id" placeholder={t("activity.filter")} aria-label={t("activity.filter")} className="sm:max-w-md" />
-        <Button type="submit" variant="outline" disabled={pending}>
-          {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
-          {t("activity.show")}
-        </Button>
-      </form>
+      {account ? null : (
+        <form onSubmit={filter} role="search" className="flex flex-col gap-2 sm:flex-row">
+          <Input name="user_id" placeholder={t("activity.filter")} aria-label={t("activity.filter")} className="sm:max-w-md" />
+          <Button type="submit" variant="outline" disabled={pending}>
+            {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
+            {t("activity.show")}
+          </Button>
+        </form>
+      )}
       <IdentityAlert failure={failure} />
       <DataTable columns={columns} data={page.entries} getRowId={(row) => String(row.id)} empty={t("activity.none")} />
       {page.next_cursor ? (

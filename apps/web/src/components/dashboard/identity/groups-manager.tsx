@@ -16,7 +16,8 @@ import { DateTime } from "../date-time";
 import { DeleteDialog } from "../delete-dialog";
 import { FormField } from "../form-field";
 import { useServerForm } from "../use-server-form";
-import { AccountIdForm } from "./account-id-form";
+import { AccountForm } from "./account-form";
+import { AccountLink } from "./account-link";
 import { AddCard } from "./add-card";
 import { IdentityAlert } from "./identity-alert";
 import { useIdentityAction } from "./use-identity-action";
@@ -75,7 +76,7 @@ function Members({ group }: { group: Group }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <AccountIdForm
+      <AccountForm
         id="member-id"
         label={t("groups.accountToAdd")}
         submitLabel={t("groups.addMember")}
@@ -90,9 +91,9 @@ function Members({ group }: { group: Group }) {
         {members?.map((member) => (
           <li key={member.user_id} className="flex items-center justify-between gap-3 py-2">
             <div className="flex flex-col">
-              <code className="font-mono text-xs">{member.user_id}</code>
+              <AccountLink id={member.user_id}>{member.name}</AccountLink>
               <span className="text-xs text-muted-foreground">
-                <DateTime date={member.added_at} />
+                {member.email} · <DateTime date={member.added_at} />
               </span>
             </div>
             <Button

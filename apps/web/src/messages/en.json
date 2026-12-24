@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Too many attempts. Try again in a moment.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "This account is the only owner of an organization: hand over the ownership first.",
         "invalid_client_metadata": "Osthelia ID refused the settings of this client.",
-        "invalid_scope": "One of the scopes is not accepted."
+        "invalid_scope": "One of the scopes is not accepted.",
+        "GROUP_NOT_FOUND": "Group not found",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "This person needs two-factor authentication or a passkey to join a group."
       },
       "nav": {
         "accounts": "Accounts",
@@ -1636,7 +1638,7 @@
         "title": "Osthelia admins",
         "added": "Added",
         "wasAdded": "The admin was added.",
-        "accountToAdd": "Account ID to make an admin",
+        "accountToAdd": "Account to make an admin",
         "add": "Add admin",
         "removed": "The admin was removed.",
         "lead": "Osthelia admins can open this dashboard."
@@ -1650,7 +1652,7 @@
         "memberCount": "Members: {count}",
         "members": "Members",
         "hideMembers": "Hide members",
-        "accountToAdd": "Account ID to add",
+        "accountToAdd": "Account to add",
         "addMember": "Add member",
         "memberAdded": "The member was added.",
         "memberRemoved": "The member was removed.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "Two-factor authentication could not be started. Check your password.",
         "wrongCode": "That code isn't valid. Try again.",
         "noPassword": "No password yet? Set one with the password reset on the sign in page."
+      },
+      "account": {
+        "lead": "Account information, roles, connections and activity.",
+        "back": "Back to accounts",
+        "roles": "Roles",
+        "makeAdmin": "Make admin",
+        "removeAdmin": "Remove admin rights",
+        "group": "Group",
+        "addToGroup": "Add to group",
+        "groupAdded": "The account was added to the group.",
+        "noGroups": "No group.",
+        "linked": "Linked providers",
+        "noLinked": "No linked provider.",
+        "provider": "Provider",
+        "providerId": "Provider ID",
+        "linkedAt": "Linked on",
+        "applications": "Authorized applications",
+        "noApplications": "No authorized application.",
+        "application": "Application",
+        "scopes": "Scopes",
+        "grantedAt": "Authorized on",
+        "sites": "Sites used",
+        "noSites": "No site used yet.",
+        "lastSeen": "Last visit",
+        "logs": "Activity log",
+        "emailVerified": "Email verified",
+        "passkeys": "Passkeys",
+        "password": "Password set",
+        "sessions": "Active sessions",
+        "pronouns": "Pronouns",
+        "bio": "Bio",
+        "yes": "Yes",
+        "no": "No"
       }
     },
     "accountPicker": {

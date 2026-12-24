@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Çok fazla deneme. Birazdan tekrar deneyin.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Bu hesap bir kuruluşun tek sahibi: önce sahipliği devredin.",
         "invalid_client_metadata": "Osthelia ID bu istemcinin ayarlarını reddetti.",
-        "invalid_scope": "Kapsamlardan biri kabul edilmiyor."
+        "invalid_scope": "Kapsamlardan biri kabul edilmiyor.",
+        "GROUP_NOT_FOUND": "Grup bulunamadı",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Bu kişinin bir gruba katılması için iki adımlı doğrulama veya geçiş anahtarı gerekir."
       },
       "nav": {
         "accounts": "Hesaplar",
@@ -1636,7 +1638,7 @@
         "title": "Osthelia yöneticileri",
         "added": "Eklenme",
         "wasAdded": "Yönetici eklendi.",
-        "accountToAdd": "Yönetici yapılacak hesap kimliği",
+        "accountToAdd": "Admin yapılacak hesap",
         "add": "Yönetici ekle",
         "removed": "Yönetici kaldırıldı.",
         "lead": "Osthelia yöneticileri bu paneli açabilir."
@@ -1650,7 +1652,7 @@
         "memberCount": "Üyeler: {count}",
         "members": "Üyeler",
         "hideMembers": "Üyeleri gizle",
-        "accountToAdd": "Eklenecek hesap kimliği",
+        "accountToAdd": "Eklenecek hesap",
         "addMember": "Üye ekle",
         "memberAdded": "Üye eklendi.",
         "memberRemoved": "Üye kaldırıldı.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "İki adımlı doğrulama başlatılamadı. Parolanızı kontrol edin.",
         "wrongCode": "Bu kod geçerli değil. Tekrar deneyin.",
         "noPassword": "Henüz parolanız yok mu? Giriş sayfasındaki parola sıfırlama ile belirleyin."
+      },
+      "account": {
+        "lead": "Hesap bilgileri, roller, bağlantılar ve etkinlik.",
+        "back": "Hesaplara dön",
+        "roles": "Roller",
+        "makeAdmin": "Admin yap",
+        "removeAdmin": "Admin yetkilerini kaldır",
+        "group": "Grup",
+        "addToGroup": "Gruba ekle",
+        "groupAdded": "Hesap gruba eklendi.",
+        "noGroups": "Grup yok.",
+        "linked": "Bağlı sağlayıcılar",
+        "noLinked": "Bağlı sağlayıcı yok.",
+        "provider": "Sağlayıcı",
+        "providerId": "Sağlayıcı ID",
+        "linkedAt": "Bağlanma tarihi",
+        "applications": "Yetkili uygulamalar",
+        "noApplications": "Yetkili uygulama yok.",
+        "application": "Uygulama",
+        "scopes": "Kapsamlar",
+        "grantedAt": "Yetki tarihi",
+        "sites": "Kullanılan siteler",
+        "noSites": "Henüz kullanılan site yok.",
+        "lastSeen": "Son ziyaret",
+        "logs": "Etkinlik kaydı",
+        "emailVerified": "E-posta doğrulandı",
+        "passkeys": "Geçiş anahtarları",
+        "password": "Parola tanımlı",
+        "sessions": "Aktif oturumlar",
+        "pronouns": "Zamirler",
+        "bio": "Biyografi",
+        "yes": "Evet",
+        "no": "Hayır"
       }
     },
     "accountPicker": {

@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "Terlalu banyak percobaan. Coba lagi sebentar lagi.",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "Akun ini satu-satunya pemilik sebuah organisasi: alihkan kepemilikan terlebih dahulu.",
         "invalid_client_metadata": "Osthelia ID menolak pengaturan klien ini.",
-        "invalid_scope": "Salah satu scope tidak diterima."
+        "invalid_scope": "Salah satu scope tidak diterima.",
+        "GROUP_NOT_FOUND": "Grup tidak ditemukan",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Orang ini memerlukan autentikasi dua faktor atau passkey untuk bergabung ke grup."
       },
       "nav": {
         "accounts": "Akun",
@@ -1636,7 +1638,7 @@
         "title": "Admin Osthelia",
         "added": "Ditambahkan",
         "wasAdded": "Admin telah ditambahkan.",
-        "accountToAdd": "ID akun yang akan dijadikan admin",
+        "accountToAdd": "Akun yang akan dijadikan admin",
         "add": "Tambah admin",
         "removed": "Admin telah dikeluarkan.",
         "lead": "Admin Osthelia dapat membuka dasbor ini."
@@ -1650,7 +1652,7 @@
         "memberCount": "Anggota: {count}",
         "members": "Anggota",
         "hideMembers": "Sembunyikan anggota",
-        "accountToAdd": "ID akun yang akan ditambahkan",
+        "accountToAdd": "Akun yang akan ditambahkan",
         "addMember": "Tambah anggota",
         "memberAdded": "Anggota telah ditambahkan.",
         "memberRemoved": "Anggota telah dikeluarkan.",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "Autentikasi dua faktor tidak dapat dimulai. Periksa kata sandi Anda.",
         "wrongCode": "Kode tersebut tidak valid. Coba lagi.",
         "noPassword": "Belum punya kata sandi? Buat lewat atur ulang di halaman masuk."
+      },
+      "account": {
+        "lead": "Informasi, peran, koneksi, dan aktivitas akun.",
+        "back": "Kembali ke akun",
+        "roles": "Peran",
+        "makeAdmin": "Jadikan admin",
+        "removeAdmin": "Cabut hak admin",
+        "group": "Grup",
+        "addToGroup": "Tambahkan ke grup",
+        "groupAdded": "Akun telah ditambahkan ke grup.",
+        "noGroups": "Tidak ada grup.",
+        "linked": "Penyedia tertaut",
+        "noLinked": "Tidak ada penyedia tertaut.",
+        "provider": "Penyedia",
+        "providerId": "ID penyedia",
+        "linkedAt": "Ditautkan pada",
+        "applications": "Aplikasi yang diizinkan",
+        "noApplications": "Tidak ada aplikasi yang diizinkan.",
+        "application": "Aplikasi",
+        "scopes": "Cakupan",
+        "grantedAt": "Diizinkan pada",
+        "sites": "Situs yang digunakan",
+        "noSites": "Belum ada situs yang digunakan.",
+        "lastSeen": "Kunjungan terakhir",
+        "logs": "Log aktivitas",
+        "emailVerified": "Email terverifikasi",
+        "passkeys": "Passkey",
+        "password": "Kata sandi diatur",
+        "sessions": "Sesi aktif",
+        "pronouns": "Kata ganti",
+        "bio": "Bio",
+        "yes": "Ya",
+        "no": "Tidak"
       }
     },
     "accountPicker": {

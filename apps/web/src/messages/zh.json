@@ -1601,7 +1601,9 @@
         "RATE_LIMITED": "尝试次数过多，请稍后再试。",
         "ORGANIZATION_OWNERSHIP_REQUIRED": "此账户是某个组织的唯一所有者，请先转让所有权。",
         "invalid_client_metadata": "Osthelia ID 拒绝了此客户端的设置。",
-        "invalid_scope": "其中一个权限范围不被接受。"
+        "invalid_scope": "其中一个权限范围不被接受。",
+        "GROUP_NOT_FOUND": "找不到群组",
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "此人需要启用双重验证或通行密钥才能加入群组。"
       },
       "nav": {
         "accounts": "账户",
@@ -1636,7 +1638,7 @@
         "title": "Osthelia 管理员",
         "added": "添加时间",
         "wasAdded": "已添加管理员。",
-        "accountToAdd": "要设为管理员的账户 ID",
+        "accountToAdd": "要设为管理员的账户",
         "add": "添加管理员",
         "removed": "已移除管理员。",
         "lead": "Osthelia 管理员可以打开此控制台。"
@@ -1650,7 +1652,7 @@
         "memberCount": "成员数：{count}",
         "members": "成员",
         "hideMembers": "隐藏成员",
-        "accountToAdd": "要添加的账户 ID",
+        "accountToAdd": "要添加的账户",
         "addMember": "添加成员",
         "memberAdded": "成员已添加。",
         "memberRemoved": "成员已移除。",
@@ -1772,6 +1774,39 @@
         "wrongPassword": "无法开启双重验证，请检查密码。",
         "wrongCode": "验证码无效，请重试。",
         "noPassword": "还没有密码？请在登录页面通过重置密码设置。"
+      },
+      "account": {
+        "lead": "账户信息、角色、关联和活动。",
+        "back": "返回账户列表",
+        "roles": "角色",
+        "makeAdmin": "设为管理员",
+        "removeAdmin": "移除管理员权限",
+        "group": "群组",
+        "addToGroup": "添加到群组",
+        "groupAdded": "账户已添加到群组。",
+        "noGroups": "没有群组。",
+        "linked": "已关联的提供方",
+        "noLinked": "没有已关联的提供方。",
+        "provider": "提供方",
+        "providerId": "提供方 ID",
+        "linkedAt": "关联日期",
+        "applications": "已授权的应用",
+        "noApplications": "没有已授权的应用。",
+        "application": "应用",
+        "scopes": "权限范围",
+        "grantedAt": "授权日期",
+        "sites": "使用过的网站",
+        "noSites": "尚未使用任何网站。",
+        "lastSeen": "最近访问",
+        "logs": "活动日志",
+        "emailVerified": "邮箱已验证",
+        "passkeys": "通行密钥",
+        "password": "已设置密码",
+        "sessions": "活跃会话",
+        "pronouns": "代词",
+        "bio": "简介",
+        "yes": "是",
+        "no": "否"
       }
     },
     "accountPicker": {
