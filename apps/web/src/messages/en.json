@@ -1708,7 +1708,6 @@
         "accentColor": "Accent colour",
         "accentColorHint": "Hex colour for the name and the button.",
         "backgroundColor": "Background colour",
-        "textColor": "Text colour",
         "hexHint": "Hex colour.",
         "invalidUrl": "{section}: {field} must be an http or https URL",
         "invalidColor": "{section}: {field} must be a hex colour such as #9b5cff",

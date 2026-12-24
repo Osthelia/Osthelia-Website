@@ -1708,7 +1708,6 @@
         "accentColor": "강조 색상",
         "accentColorHint": "이름과 버튼의 16진수 색상입니다.",
         "backgroundColor": "배경 색상",
-        "textColor": "글자 색상",
         "hexHint": "16진수 색상입니다.",
         "invalidUrl": "{section}: {field}은(는) http 또는 https URL이어야 합니다",
         "invalidColor": "{section}: {field}은(는) #9b5cff 같은 16진수 색상이어야 합니다",

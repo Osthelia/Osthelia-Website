@@ -1708,7 +1708,6 @@
         "accentColor": "强调色",
         "accentColorHint": "名称和按钮的十六进制颜色。",
         "backgroundColor": "背景颜色",
-        "textColor": "文字颜色",
         "hexHint": "十六进制颜色。",
         "invalidUrl": "{section}：{field} 必须是 http 或 https URL",
         "invalidColor": "{section}：{field} 必须是类似 #9b5cff 的十六进制颜色",

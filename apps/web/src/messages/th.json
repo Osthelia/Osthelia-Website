@@ -1708,7 +1708,6 @@
         "accentColor": "สีเน้น",
         "accentColorHint": "สีฐานสิบหกของชื่อและปุ่ม",
         "backgroundColor": "สีพื้นหลัง",
-        "textColor": "สีข้อความ",
         "hexHint": "สีฐานสิบหก",
         "invalidUrl": "{section}: {field} ต้องเป็น URL แบบ http หรือ https",
         "invalidColor": "{section}: {field} ต้องเป็นสีฐานสิบหก เช่น #9b5cff",

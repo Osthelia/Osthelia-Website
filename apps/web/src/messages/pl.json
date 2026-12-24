@@ -1708,7 +1708,6 @@
         "accentColor": "Kolor akcentu",
         "accentColorHint": "Kolor szesnastkowy nazwy i przycisku.",
         "backgroundColor": "Kolor tła",
-        "textColor": "Kolor tekstu",
         "hexHint": "Kolor szesnastkowy.",
         "invalidUrl": "{section}: {field} musi być adresem URL http lub https",
         "invalidColor": "{section}: {field} musi być kolorem szesnastkowym, np. #9b5cff",

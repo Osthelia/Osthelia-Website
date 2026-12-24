@@ -1708,7 +1708,6 @@
         "accentColor": "Kulay ng accent",
         "accentColorHint": "Hex na kulay para sa pangalan at button.",
         "backgroundColor": "Kulay ng background",
-        "textColor": "Kulay ng teksto",
         "hexHint": "Hex na kulay.",
         "invalidUrl": "{section}: ang {field} ay dapat http o https na URL",
         "invalidColor": "{section}: ang {field} ay dapat hex na kulay gaya ng #9b5cff",

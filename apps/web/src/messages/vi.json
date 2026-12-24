@@ -1708,7 +1708,6 @@
         "accentColor": "Màu nhấn",
         "accentColorHint": "Màu hex cho tên và nút.",
         "backgroundColor": "Màu nền",
-        "textColor": "Màu chữ",
         "hexHint": "Màu hex.",
         "invalidUrl": "{section}: {field} phải là URL http hoặc https",
         "invalidColor": "{section}: {field} phải là màu hex, ví dụ #9b5cff",

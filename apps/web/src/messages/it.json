@@ -1708,7 +1708,6 @@
         "accentColor": "Colore principale",
         "accentColorHint": "Colore esadecimale per nome e pulsante.",
         "backgroundColor": "Colore di sfondo",
-        "textColor": "Colore del testo",
         "hexHint": "Colore esadecimale.",
         "invalidUrl": "{section}: {field} deve essere un URL http o https",
         "invalidColor": "{section}: {field} deve essere un colore esadecimale come #9b5cff",

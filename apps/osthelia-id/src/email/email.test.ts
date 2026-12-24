@@ -58,15 +58,17 @@ describe("renderEmail", () => {
   });
 
   it("uses the site's logo and colors", () => {
-    const { html } = renderEmail(
-      "Site",
-      { logoUrl: "https://site.test/logo.png", accentColor: "#e4ae22", backgroundColor: "#000", textColor: "#fafafa" },
-      text,
-      "https://site.test",
-    );
+    const { html } = renderEmail("Site", { logoUrl: "https://site.test/logo.png", accentColor: "#e4ae22", backgroundColor: "#000" }, text, "https://site.test");
 
     expect(html).toContain('<img src="https://site.test/logo.png" alt="Site"');
-    for (const color of ["#e4ae22", "#000", "#fafafa"]) expect(html).toContain(color);
+    for (const color of ["#e4ae22", "#000"]) expect(html).toContain(color);
+  });
+
+  it("always writes the text in black on white", () => {
+    const { html } = renderEmail("Site", { textColor: "#fafafa" } as Record<string, string>, text, "https://site.test");
+
+    expect(html).not.toContain("#fafafa");
+    expect(html).toContain("background:#ffffff;color:#000000;");
   });
 
   it("ignores branding values that aren't colors or web URLs", () => {

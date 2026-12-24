@@ -1708,7 +1708,6 @@
         "accentColor": "لون التمييز",
         "accentColorHint": "لون سداسي عشري للاسم والزر.",
         "backgroundColor": "لون الخلفية",
-        "textColor": "لون النص",
         "hexHint": "لون سداسي عشري.",
         "invalidUrl": "{section}: يجب أن يكون {field} رابط http أو https",
         "invalidColor": "{section}: يجب أن يكون {field} لونًا سداسيًا عشريًا مثل #9b5cff",

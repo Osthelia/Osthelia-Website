@@ -1708,7 +1708,6 @@
         "accentColor": "Warna aksen",
         "accentColorHint": "Warna heksadesimal untuk nama dan tombol.",
         "backgroundColor": "Warna latar",
-        "textColor": "Warna teks",
         "hexHint": "Warna heksadesimal.",
         "invalidUrl": "{section}: {field} harus berupa URL http atau https",
         "invalidColor": "{section}: {field} harus berupa warna heksadesimal seperti #9b5cff",

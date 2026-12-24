@@ -3,7 +3,7 @@ import type { ErrorCode, FieldErrors } from "@/lib/dashboard/validation";
 
 export const PAGE_URL_KEYS = ["verifyEmail", "resetPassword", "organizationInvitation", "login"] as const;
 export const LEGAL_LINK_KEYS = ["terms", "privacy"] as const;
-export const COLOR_KEYS = ["accentColor", "backgroundColor", "textColor"] as const;
+export const COLOR_KEYS = ["accentColor", "backgroundColor"] as const;
 export const CLIENT_AUTH_METHODS = ["client_secret_basic", "client_secret_post", "none"] as const;
 
 export type SiteInput = {

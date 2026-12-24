@@ -1708,7 +1708,6 @@
         "accentColor": "強調色",
         "accentColorHint": "名稱與按鈕的十六進位顏色。",
         "backgroundColor": "背景顏色",
-        "textColor": "文字顏色",
         "hexHint": "十六進位顏色。",
         "invalidUrl": "{section}：{field} 必須是 http 或 https URL",
         "invalidColor": "{section}：{field} 必須是像 #9b5cff 的十六進位顏色",

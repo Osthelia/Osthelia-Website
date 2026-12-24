@@ -1708,7 +1708,6 @@
         "accentColor": "Vurgu rengi",
         "accentColorHint": "Ad ve düğme için onaltılık renk.",
         "backgroundColor": "Arka plan rengi",
-        "textColor": "Metin rengi",
         "hexHint": "Onaltılık renk.",
         "invalidUrl": "{section}: {field} bir http veya https URL'si olmalıdır",
         "invalidColor": "{section}: {field} #9b5cff gibi onaltılık bir renk olmalıdır",

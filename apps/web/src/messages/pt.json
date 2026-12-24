@@ -1708,7 +1708,6 @@
         "accentColor": "Cor de destaque",
         "accentColorHint": "Cor hexadecimal do nome e do botão.",
         "backgroundColor": "Cor de fundo",
-        "textColor": "Cor do texto",
         "hexHint": "Cor hexadecimal.",
         "invalidUrl": "{section}: {field} deve ser uma URL http ou https",
         "invalidColor": "{section}: {field} deve ser uma cor hexadecimal como #9b5cff",

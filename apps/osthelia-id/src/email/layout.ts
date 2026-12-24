@@ -5,10 +5,9 @@ export interface EmailBranding {
   logoUrl?: string;
   accentColor?: string;
   backgroundColor?: string;
-  textColor?: string;
 }
 
-const defaults = { accentColor: "#9b5cff", backgroundColor: "#f4f4f5", textColor: "#18181b" };
+const defaults = { accentColor: "#9b5cff", backgroundColor: "#f4f4f5" };
 
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
@@ -29,7 +28,6 @@ export function renderEmail(siteName: string, branding: EmailBranding, { subject
   const dir = rtlLocales.includes(language.split("-")[0]!) ? "rtl" : "ltr";
   const accent = color(branding.accentColor, defaults.accentColor);
   const background = color(branding.backgroundColor, defaults.backgroundColor);
-  const textColor = color(branding.textColor, defaults.textColor);
   const logoUrl = httpUrl(branding.logoUrl);
   const header = logoUrl
     ? `<img src="${escape(logoUrl)}" alt="${escape(siteName)}" height="32" style="display:block;height:32px;margin-bottom:20px;">`
@@ -40,10 +38,10 @@ export function renderEmail(siteName: string, branding: EmailBranding, { subject
   <body style="margin:0;padding:32px 16px;background:${background};font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;">
     <table role="presentation" width="100%" style="max-width:480px;margin:0 auto;">
       <tr>
-        <td style="padding:28px;color:${textColor};">
+        <td style="padding:28px;border-radius:12px;background:#ffffff;color:#000000;">
           ${header}
-          <h1 style="margin:0 0 12px;font-size:18px;">${escape(subject)}</h1>
-          <p style="margin:0 0 24px;font-size:14px;line-height:1.6;">${escape(body)}</p>
+          <h1 style="margin:0 0 12px;font-size:18px;color:#000000;">${escape(subject)}</h1>
+          <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#000000;">${escape(body)}</p>
           <a href="${escape(link)}" style="display:inline-block;padding:11px 20px;border-radius:8px;background:${accent};color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">${escape(cta)}</a>
         </td>
       </tr>

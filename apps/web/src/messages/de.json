@@ -1708,7 +1708,6 @@
         "accentColor": "Akzentfarbe",
         "accentColorHint": "Hex-Farbe für Name und Schaltfläche.",
         "backgroundColor": "Hintergrundfarbe",
-        "textColor": "Textfarbe",
         "hexHint": "Hex-Farbe.",
         "invalidUrl": "{section}: {field} muss eine http- oder https-URL sein",
         "invalidColor": "{section}: {field} muss eine Hex-Farbe wie #9b5cff sein",

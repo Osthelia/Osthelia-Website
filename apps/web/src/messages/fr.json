@@ -1708,7 +1708,6 @@
         "accentColor": "Couleur d'accent",
         "accentColorHint": "Couleur hexadécimale du nom et du bouton.",
         "backgroundColor": "Couleur de fond",
-        "textColor": "Couleur du texte",
         "hexHint": "Couleur hexadécimale.",
         "invalidUrl": "{section} : {field} doit être une URL http ou https",
         "invalidColor": "{section} : {field} doit être une couleur hexadécimale comme #9b5cff",

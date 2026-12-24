@@ -1708,7 +1708,6 @@
         "accentColor": "アクセントカラー",
         "accentColorHint": "名前とボタンの16進カラーです。",
         "backgroundColor": "背景色",
-        "textColor": "文字色",
         "hexHint": "16進カラーです。",
         "invalidUrl": "{section}：{field} は http または https の URL にしてください",
         "invalidColor": "{section}：{field} は #9b5cff のような16進カラーにしてください",
