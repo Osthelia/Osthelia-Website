@@ -44,11 +44,7 @@ export function ProfilePicture({ name, src }: { name: string; src: string | null
         </button>
         {src ? (
           <button className="btn btn--secondary btn--sm" type="button" disabled={busy} onClick={() => save(removePicture)}>
-            {pending && removing ? (
-              <Loader2 className="animate-spin" aria-hidden="true" strokeWidth={1.6} />
-            ) : (
-              <Trash2 aria-hidden="true" strokeWidth={1.6} />
-            )}
+            {pending && removing ? <Loader2 className="animate-spin" aria-hidden="true" strokeWidth={1.6} /> : <Trash2 aria-hidden="true" strokeWidth={1.6} />}
             {t("remove")}
           </button>
         ) : null}

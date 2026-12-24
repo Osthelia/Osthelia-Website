@@ -65,9 +65,15 @@ describe("pictures", () => {
 
   it("answers a precise error when the provider's picture can't be fetched", async () => {
     const source = "https://cdn.discordapp.com/avatars/1/gone.png";
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 404 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 404 })),
+    );
     await expect(pictureService(config).importFrom("user", source)).rejects.toMatchObject({ body: { code: "INVALID_PICTURE" } });
-    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new TypeError("fetch failed"))));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Promise.reject(new TypeError("fetch failed"))),
+    );
     await expect(pictureService(config).importFrom("user", source)).rejects.toMatchObject({ body: { code: "PICTURE_UNAVAILABLE" } });
   });
 });

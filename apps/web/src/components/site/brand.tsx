@@ -21,7 +21,14 @@ export function BrandMark({ className = "brand-mark", variant = "black" }: { cla
   if (failed) return <FallbackMark className={className} />;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={`https://cdn.osthelia.org/Osthelia/logo/${variant}/250x250.webp`} alt="" width={32} height={32} onError={() => setFailed(true)} />
+    <img
+      className={className}
+      src={`https://cdn.osthelia.org/Osthelia/logo/${variant}/250x250.webp`}
+      alt=""
+      width={32}
+      height={32}
+      onError={() => setFailed(true)}
+    />
   );
 }
 
