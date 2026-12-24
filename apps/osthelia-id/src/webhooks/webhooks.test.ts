@@ -2,7 +2,7 @@ import { createHmac, randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import type { Db } from "../db/index.ts";
-import { site, user, userSite, webhookDelivery } from "../db/schema/index.ts";
+import { organizationSite, site, user, userSite, webhookDelivery } from "../db/schema/index.ts";
 import { createTestDatabase } from "../db/test-database.ts";
 import { deliverNextWebhook } from "./delivery.ts";
 import { queueOrganizationEvent, queueUserEvent } from "./queue.ts";
@@ -40,13 +40,14 @@ beforeAll(async () => {
   await db.insert(site).values([subscriber, anotherSite, unconfigured]);
   await db.insert(user).values({ id: userId, name: "Test User", email: "webhooks@example.test" });
   await db.insert(userSite).values([subscriber, unconfigured].map(({ id: siteId }) => ({ userId, siteId })));
+  await db.insert(organizationSite).values([subscriber, anotherSite, unconfigured].map(({ id: siteId }) => ({ organizationId: "42", siteId })));
 });
 afterAll(async () => drop?.());
 beforeEach(async () => {
   await db.delete(webhookDelivery);
 });
 
-it("targets user events to that user's sites and organization events to every configured site", async () => {
+it("targets user events to that user's sites and organization events to its configured sites", async () => {
   await queueUserEvent(db, userEvent);
   await queueUserEvent(db, { type: "user.deleted", data: { user_id: randomUUID() } });
   await queueOrganizationEvent(db, organizationEvent);

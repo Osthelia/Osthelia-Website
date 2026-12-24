@@ -10,6 +10,8 @@ import {
   account,
   accountActivity,
   oauthClient,
+  organization,
+  organizationClaim,
   ostheliaAdmin,
   passkey,
   rateLimit,
@@ -645,4 +647,17 @@ describe("OAuth clients", () => {
     const [stored] = await db.select().from(oauthClient).where(eq(oauthClient.clientId, clientId));
     expect(stored).toMatchObject({ name: "Cleared", postLogoutRedirectUris: null, scopes: null });
   });
+});
+
+it("announces the organization to the site of an approved claim, with its new owner", async () => {
+  const admin = await createUser("totp", { admin: true });
+  const claimant = await createUser(null);
+  const id = randomUUID();
+  await db.insert(organization).values({ id, name: "Claimed", slug: "claimed", createdAt: new Date() });
+  const [claim] = await db.insert(organizationClaim).values({ organizationId: id, userId: claimant.id, siteId, proofUrl: "https://proof.test" }).returning();
+
+  const decided = await request("/admin/organization-claims/decide", admin.cookie, { id: claim!.id, approve: true });
+  expect(decided.status, await decided.clone().text()).toBe(200);
+  const types = (await db.select().from(webhookDelivery)).map((row) => (row.payload as { type: string }).type);
+  expect(types.sort()).toEqual(["organization.created", "organization.member.added"]);
 });

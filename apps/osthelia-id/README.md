@@ -96,7 +96,7 @@ To make the first Osthelia admin, run `npm run admin:grant -- <userId>` (in the 
 
 ## Importing GC-Stats accounts
 
-`npm run import:gcs` copies the accounts and organizations of GC-Stats, with the same IDs, and turns its global roles into
+`npm run import:gcs` copies the accounts and organizations of GC-Stats, accounts with the same IDs and organizations with a new UUID (their number stays in `legacy_id`), and turns its global roles into
 groups (`gc-stats:<role>`). It reads the GC-Stats database
 without writing to it, and needs `GCS_DATABASE_URL` and `GCS_AUTH_SECRET` (its `AUTH_SECRET`) next to the usual
 `DATABASE_URL`, `BETTER_AUTH_SECRET` and `CENTRAL_URL`. The site `gc-stats` must exist.
@@ -122,7 +122,7 @@ without a username get one made from the name or email, as on a social sign-up.
 
 To change the schema:
 
-1. For Better Auth tables in `auth.ts`, edit `src/auth/options.ts` and run `npm run db:auth-schema`. Restore the sequence default on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
+1. For Better Auth tables in `auth.ts`, edit `src/auth/options.ts` and run `npm run db:auth-schema`. Restore the `$defaultFn` on `organization.id` and the unique index on `account(provider_id, account_id)`. Our own tables are in `app.ts`.
 2. Run `npm run db:generate` and commit the new migration.
 
 ## Configuration
@@ -204,8 +204,12 @@ on internal calls. Key and scope changes take effect on the next request.
   `PATCH /internal/organizations/:id/members/:userId` (`{ role }`) and
   `DELETE /internal/organizations/:id/members/:userId` require `organizations:members`.
   They return the organization with its members, send the member webhooks and write the
-  member's account activity. An organization always keeps an owner: removing or demoting
-  its last owner answers `ORGANIZATION_OWNERSHIP_REQUIRED`.
+  member's account activity. An organization with members always keeps an owner: removing
+  or demoting its last owner answers `ORGANIZATION_OWNERSHIP_REQUIRED`. Naming the first owner of an organization that
+  has just got one answers `ORGANIZATION_ALREADY_CLAIMED`.
+- The other organization routes (search, create, attach, remove, claim, roles) are listed with
+  their scopes in [`@osthelia/auth`](../../packages/auth/README.md). Pending claims are decided
+  through `/o-id/admin/organization-claims`.
 
 - `GET /internal/users/:id/discord?guild_id=` requires `discord:read`. It answers `{ discord_id, guild_member }`, to know
   who can get a Discord direct message. `guild_member` is null when it can't be told, for instance for a Discord account

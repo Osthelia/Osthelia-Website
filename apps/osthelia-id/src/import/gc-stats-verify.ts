@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { base32 } from "@better-auth/utils/base32";
 import { symmetricDecrypt, verifyPassword } from "better-auth/crypto";
-import { eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { usernameProblem, usernameRules } from "../auth/username.ts";
 import type { Db } from "../db/index.ts";
 import { account, member, organization, site, twoFactor, user, userSite, userSocial } from "../db/schema/index.ts";
@@ -116,7 +116,8 @@ export async function verifyGcs(db: Db, source: Source, { sourceSecret, targetSe
     }
   }
 
-  const organizations = new Map((await db.select().from(organization)).map((row) => [row.id, row]));
+  // Organizations are matched on the GC-Stats number, kept beside their UUID.
+  const organizations = new Map((await db.select().from(organization)).flatMap((row) => (row.legacyId ? [[row.legacyId, row] as const] : [])));
   const members = await db.select().from(member);
   const importedIds = new Set(imported.map(({ id }) => id));
   const memberList = (rows: { userId: string; organizationId: string; role: string }[], id: string) =>
@@ -136,27 +137,14 @@ export async function verifyGcs(db: Db, source: Source, { sourceSecret, targetSe
     const expect = (field: string, ok: boolean) => ok || mismatches.push({ ...at, field });
     expect("name", found.name === from.name);
     expect("slug", found.slug === from.slug);
-    expect("bio", found.bio === from.bio);
-    expect("socials", json(found.socials) === json(from.socials));
-    expect(
-      "countryCode",
-      found.countryCode === (from.country_code?.trim() || null) && found.secondaryCountryCode === (from.secondary_country_code?.trim() || null),
-    );
+    const links = ((found.socials ?? []) as { platform: string; handle: string }[]).map(({ platform, handle }) => [platform, handle]);
+    expect("socials", json(links.sort()) === json(entries(from.socials).sort()));
     const sourceMembers = source.members
       .filter(({ user_id }) => importedIds.has(user_id))
       .map((row) => ({ userId: row.user_id, organizationId: row.organization_id, role: row.is_owner ? "owner" : "member" }));
-    expect("members", memberList(members, from.id) === memberList(sourceMembers, from.id));
+    const expected = sourceMembers.filter((row) => row.organizationId === from.id).map((row) => ({ ...row, organizationId: found.id }));
+    expect("members", memberList(members, found.id) === memberList(expected, found.id));
   }
-  // New organizations must be numbered after the imported ones.
-  const highest = source.organizations.reduce((max, { id }) => (BigInt(id) > max ? BigInt(id) : max), 0n);
-  if (highest > 0n) {
-    const [sequence] = (await db.execute(sql`SELECT last_value::text AS last_value, is_called FROM organization_id_seq`)).rows as {
-      last_value: string;
-      is_called: boolean;
-    }[];
-    if (!sequence || BigInt(sequence.last_value) + (sequence.is_called ? 1n : 0n) <= highest) mismatches.push({ field: "organizationSequence" });
-  }
-
   const has = (id: string) => users.has(id);
   const counts: Verification["counts"] = {
     users: { gcStats: imported.length, osthelia: imported.filter(({ id }) => has(id)).length },
@@ -175,7 +163,7 @@ export async function verifyGcs(db: Db, source: Source, { sourceSecret, targetSe
     organizations: { gcStats: source.organizations.length, osthelia: source.organizations.filter(({ id }) => organizations.has(id)).length },
     members: {
       gcStats: source.members.filter(({ user_id }) => importedIds.has(user_id)).length,
-      osthelia: members.filter(({ organizationId }) => source.organizations.some(({ id }) => id === organizationId)).length,
+      osthelia: members.filter(({ organizationId }) => source.organizations.some(({ id }) => organizations.get(id)?.id === organizationId)).length,
     },
   };
 

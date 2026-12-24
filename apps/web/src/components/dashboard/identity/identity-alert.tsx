@@ -19,6 +19,7 @@ const KNOWN = [
   "VALIDATION_ERROR",
   "RATE_LIMITED",
   "ORGANIZATION_OWNERSHIP_REQUIRED",
+  "ORGANIZATION_ALREADY_CLAIMED",
   "invalid_client_metadata",
   "invalid_scope",
 ] as const;

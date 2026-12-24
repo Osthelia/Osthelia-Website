@@ -42,6 +42,9 @@ export default async function ProfilePage({ params }: Props) {
                 <h2 className="h3">{profile.data.name}</h2>
                 <p className="muted">{profile.data.email}</p>
               </div>
+              <ButtonLink href="/organizations" variant="secondary" small>
+                {t("organizations")}
+              </ButtonLink>
               {access === "allowed" || access === "weak" ? (
                 <ButtonLink href="/dashboard" variant="secondary" small>
                   {t("dashboard")}

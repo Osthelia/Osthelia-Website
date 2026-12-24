@@ -1,15 +1,17 @@
-import { AsyncLocalStorage } from "node:async_hooks";
 import { ErrorCode, type Organization, type OrganizationRole, type SocialLink } from "@osthelia/id-contract";
 import { APIError } from "better-auth/api";
 import type { OrganizationOptions } from "better-auth/plugins";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
-import { member, organization } from "../db/schema/index.ts";
+import { member, organization, organizationMemberRole, organizationRole, organizationSite, site } from "../db/schema/index.ts";
 import { queueOrganizationEvent } from "../webhooks/queue.ts";
 
 type Hooks = NonNullable<OrganizationOptions["organizationHooks"]>;
 
 export const roles: readonly string[] = ["owner", "member"] satisfies OrganizationRole[];
+
+/** The service scope of a site that lists organizations without owner, and keeps them when their last owner leaves. */
+export const unclaimedScope = "organizations:unclaimed";
 
 /** The role column is free text and the plugin also takes lists and custom names. Only `owner` and `member` exist here. */
 function checkRole(role: unknown) {
@@ -18,26 +20,47 @@ function checkRole(role: unknown) {
   }
 }
 
-/** The organization as sent to sites, with its members, or null when it no longer exists. */
+/** The organization as sent to sites, with its roles and members, or null when it no longer exists. */
 export async function readOrganization(db: Pick<Db, "select">, id: string): Promise<Organization | null> {
   const [row] = await db.select().from(organization).where(eq(organization.id, id));
   if (!row) return null;
   const members = await db
-    .select({ userId: member.userId, role: member.role })
+    .select({ id: member.id, userId: member.userId, role: member.role })
     .from(member)
     .where(eq(member.organizationId, id))
     .orderBy(asc(member.createdAt), asc(member.userId));
+  const shared = await db
+    .select({ id: organizationRole.id, name: organizationRole.name })
+    .from(organizationRole)
+    .where(eq(organizationRole.organizationId, id))
+    .orderBy(asc(organizationRole.createdAt), asc(organizationRole.name));
+  const held = await db
+    .select({ memberId: organizationMemberRole.memberId, roleId: organizationMemberRole.roleId })
+    .from(organizationMemberRole)
+    .innerJoin(member, eq(member.id, organizationMemberRole.memberId))
+    .where(eq(member.organizationId, id))
+    .orderBy(asc(organizationMemberRole.roleId));
   return {
     id: row.id,
+    legacy_id: row.legacyId,
     slug: row.slug,
     name: row.name,
     logo: row.logo,
-    bio: row.bio,
+    logo_light: row.logoLight,
     socials: Array.isArray(row.socials) ? (row.socials as SocialLink[]) : [],
-    country_code: row.countryCode,
-    secondary_country_code: row.secondaryCountryCode,
-    members: members.map(({ userId, role }) => ({ user_id: userId, role: role as OrganizationRole })),
+    roles: shared,
+    members: members.map(({ id: memberId, userId, role }) => ({
+      user_id: userId,
+      role: role as OrganizationRole,
+      role_ids: held.filter((entry) => entry.memberId === memberId).map((entry) => entry.roleId),
+    })),
   };
+}
+
+/** Queues an event with the organization as it is now. */
+export async function queueSnapshot(db: Pick<Db, "select" | "insert">, type: "organization.created" | "organization.updated", id: string, only?: string[]) {
+  const snapshot = await readOrganization(db, id);
+  if (snapshot) await queueOrganizationEvent(db, { type, data: { organization: snapshot } }, only);
 }
 
 /** Queues a member event with the organization as it is now. */
@@ -51,38 +74,53 @@ export async function queueMemberEvent(
   if (snapshot) await queueOrganizationEvent(db, { type, data: { organization: snapshot, user_id: userId } });
 }
 
-const givenId = new AsyncLocalStorage<string>();
+/** Tells the sites of a deleted organization, then forgets them. */
+export async function announceDeletion(db: Pick<Db, "select" | "insert" | "delete">, organizationId: string) {
+  await queueOrganizationEvent(db, { type: "organization.deleted", data: { organization_id: organizationId } });
+  await db.delete(organizationSite).where(eq(organizationSite.organizationId, organizationId));
+}
 
-/**
- * Runs `create` so that an organization created inside it gets `id` instead of the next number.
- * Only for imports; no API route offers it.
- */
-export const withOrganizationId = <T>(id: string, create: () => Promise<T>): Promise<T> => givenId.run(id, create);
+/** An owner can do everything, so holds no roles. */
+export async function clearOwnerRoles(db: Pick<Db, "select" | "delete">, organizationId: string) {
+  const owners = db
+    .select({ id: member.id })
+    .from(member)
+    .where(and(eq(member.organizationId, organizationId), eq(member.role, "owner")));
+  await db.delete(organizationMemberRole).where(inArray(organizationMemberRole.memberId, owners));
+}
 
-/** Rejects other roles and queues the organization events for every site. */
+/** Rejects other roles and queues the organization events for the sites of the organization. */
 export function organizationHooks(db: Db): Hooks {
-  async function queueSnapshot(type: "organization.created" | "organization.updated", id: string) {
-    const snapshot = await readOrganization(db, id);
-    if (snapshot) await queueOrganizationEvent(db, { type, data: { organization: snapshot } });
-  }
-
   return {
-    beforeCreateOrganization: async () => {
-      const id = givenId.getStore();
-      return id === undefined ? undefined : { data: { id } };
-    },
     beforeAddMember: async ({ member: added }) => checkRole(added.role),
     beforeUpdateMemberRole: async ({ newRole }) => checkRole(newRole),
     beforeCreateInvitation: async ({ invitation }) => checkRole(invitation.role),
-    afterCreateOrganization: ({ organization: created }) => queueSnapshot("organization.created", created.id),
-    afterUpdateOrganization: async ({ organization: updated }) => {
-      if (updated) await queueSnapshot("organization.updated", updated.id);
-    },
-    afterDeleteOrganization: ({ organization: deleted }) => queueOrganizationEvent(db, { type: "organization.deleted", data: { organization_id: deleted.id } }),
     afterAddMember: ({ member: added }) => queueMemberEvent(db, "organization.member.added", added.organizationId, added.userId),
+    // Accepting an invitation adds the member without running `afterAddMember`.
+    afterAcceptInvitation: ({ member: added }) => queueMemberEvent(db, "organization.member.added", added.organizationId, added.userId),
     afterRemoveMember: ({ member: removed }) => queueMemberEvent(db, "organization.member.removed", removed.organizationId, removed.userId),
-    afterUpdateMemberRole: ({ member: changed }) => queueMemberEvent(db, "organization.member.role_changed", changed.organizationId, changed.userId),
+    afterUpdateMemberRole: async ({ member: changed }) => {
+      await clearOwnerRoles(db, changed.organizationId);
+      await queueMemberEvent(db, "organization.member.role_changed", changed.organizationId, changed.userId);
+    },
   };
+}
+
+/** Removes the organization from the sites that don't keep organizations without owner. False when none does. */
+async function leaveToKeepers(db: Pick<Db, "select" | "insert" | "delete">, organizationId: string) {
+  const attached = await db
+    .select({ siteId: site.id, keeps: sql<boolean>`coalesce(${unclaimedScope} = ANY(${site.serviceScopes}), false)` })
+    .from(organizationSite)
+    .innerJoin(site, eq(site.id, organizationSite.siteId))
+    .where(eq(organizationSite.organizationId, organizationId));
+  const keepers = attached.filter(({ keeps }) => keeps).map(({ siteId }) => siteId);
+  if (!keepers.length) return false;
+  const others = attached.filter(({ keeps }) => !keeps).map(({ siteId }) => siteId);
+  if (others.length) {
+    await queueOrganizationEvent(db, { type: "organization.deleted", data: { organization_id: organizationId } }, others);
+    await db.delete(organizationSite).where(and(eq(organizationSite.organizationId, organizationId), notInArray(organizationSite.siteId, keepers)));
+  }
+  return true;
 }
 
 type DeletionDb = Pick<Db, "select" | "insert" | "delete">;
@@ -90,7 +128,7 @@ type DeletionDb = Pick<Db, "select" | "insert" | "delete">;
 /**
  * Takes a user out of every organization before the account is deleted. An organization the user alone owns
  * but shares with other members blocks the deletion until ownership is handed over. One the user is the only
- * member of is deleted with the account.
+ * member of is deleted with the account, unless one of its sites keeps it without owner.
  */
 export async function leaveOrganizations(db: DeletionDb, userId: string) {
   const own = () => db.select({ organizationId: member.organizationId, role: member.role }).from(member).where(eq(member.userId, userId));
@@ -115,10 +153,12 @@ export async function leaveOrganizations(db: DeletionDb, userId: string) {
   }
   for (const { organizationId } of memberships) {
     await db.delete(member).where(and(eq(member.organizationId, organizationId), eq(member.userId, userId)));
+    const empty = others.get(organizationId)!.members === 0;
+    const kept = empty && (await leaveToKeepers(db, organizationId));
     await queueMemberEvent(db, "organization.member.removed", organizationId, userId);
-    if (others.get(organizationId)!.members === 0) {
+    if (empty && !kept) {
       await db.delete(organization).where(eq(organization.id, organizationId));
-      await queueOrganizationEvent(db, { type: "organization.deleted", data: { organization_id: organizationId } });
+      await announceDeletion(db, organizationId);
     }
   }
 }

@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID đã từ chối cài đặt của client này.",
         "invalid_scope": "Một trong các scope không được chấp nhận.",
         "GROUP_NOT_FOUND": "Không tìm thấy nhóm",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Người này cần bật xác thực hai yếu tố hoặc khóa truy cập để tham gia nhóm."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Người này cần bật xác thực hai yếu tố hoặc khóa truy cập để tham gia nhóm.",
+        "ORGANIZATION_ALREADY_CLAIMED": "Tổ chức này đã có chủ sở hữu."
       },
       "nav": {
         "accounts": "Tài khoản",
@@ -1612,7 +1613,8 @@
         "groups": "Nhóm",
         "sites": "Trang web",
         "clients": "Ứng dụng OAuth",
-        "activity": "Hoạt động"
+        "activity": "Hoạt động",
+        "claims": "Yêu cầu sở hữu"
       },
       "accounts": {
         "joined": "Ngày tham gia",
@@ -1807,6 +1809,24 @@
         "bio": "Tiểu sử",
         "yes": "Có",
         "no": "Không"
+      },
+      "claims": {
+        "title": "Yêu cầu sở hữu tổ chức",
+        "lead": "Những người xin sở hữu tổ chức chưa có chủ. Kiểm tra bằng chứng trước khi duyệt.",
+        "organization": "Tổ chức",
+        "site": "Ứng dụng",
+        "proof": "Bằng chứng",
+        "date": "Ngày",
+        "status": "Trạng thái",
+        "pending": "Đang chờ",
+        "approved": "Đã duyệt",
+        "rejected": "Đã từ chối",
+        "approve": "Duyệt",
+        "reject": "Từ chối",
+        "none": "Không có yêu cầu.",
+        "decided": "Đã xử lý yêu cầu.",
+        "search": "Tìm tổ chức hoặc người dùng",
+        "allStatuses": "Mọi trạng thái"
       }
     },
     "accountPicker": {
@@ -2195,6 +2215,74 @@
     "errors": {
       "tooLong": "Văn bản quá dài.",
       "invalidHandle": "Nhập tên người dùng hoặc địa chỉ bắt đầu bằng https://."
+    },
+    "organizations": "Tổ chức"
+  },
+  "organizations": {
+    "eyebrow": "Tài khoản",
+    "title": "Tổ chức của tôi",
+    "lead": "Các tổ chức bạn tham gia, dùng chung cho các ứng dụng Osthelia.",
+    "empty": "Bạn chưa thuộc tổ chức nào.",
+    "unavailable": "Hiện không thể hiển thị tổ chức của bạn.",
+    "owner": "Chủ sở hữu",
+    "member": "Thành viên",
+    "manage": "Quản lý",
+    "view": "Xem",
+    "close": "Đóng",
+    "shared": "Tên, logo và mạng xã hội được chia sẻ với mọi ứng dụng dùng tổ chức này.",
+    "name": "Tên",
+    "logo": "Logo (nền tối)",
+    "logoLight": "Logo (nền sáng)",
+    "handlePlaceholder": "Tên người dùng hoặc https://",
+    "save": "Lưu",
+    "saved": "Đã lưu.",
+    "members": "Thành viên",
+    "email": "Email",
+    "emailPlaceholder": "ten@vidu.com",
+    "invite": "Mời",
+    "invited": "Đã gửi lời mời.",
+    "pending": "đang chờ",
+    "cancelInvitation": "Hủy lời mời",
+    "makeOwner": "Đặt làm chủ sở hữu",
+    "makeMember": "Đặt làm thành viên",
+    "remove": "Xóa",
+    "leave": "Rời tổ chức",
+    "roles": "Vai trò",
+    "rolesHint": "Vai trò dùng chung giữa các ứng dụng. Mỗi ứng dụng quyết định quyền của vai trò.",
+    "noRoles": "Chưa có vai trò.",
+    "roleName": "Tên vai trò",
+    "addRole": "Thêm vai trò",
+    "rename": "Đổi tên",
+    "deleteRole": "Xóa vai trò",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "signedOut": "Phiên đã hết hạn, hãy đăng nhập lại.",
+    "failed": "Thay đổi thất bại, hãy thử lại sau giây lát.",
+    "invitationTitle": "Lời mời vào tổ chức",
+    "invitationGone": "Lời mời này không còn hiệu lực.",
+    "accept": "Chấp nhận",
+    "decline": "Từ chối",
+    "accepted": "Bạn đã tham gia tổ chức.",
+    "declined": "Đã từ chối lời mời.",
+    "errors": {
+      "required": "Trường này là bắt buộc.",
+      "tooLong": "Văn bản quá dài.",
+      "invalidHandle": "Nhập tên người dùng hoặc địa chỉ bắt đầu bằng https://.",
+      "invalidLink": "Nhập liên kết bắt đầu bằng https://.",
+      "invalidEmail": "Nhập email hợp lệ."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "Chỉ chủ sở hữu mới làm được việc này.",
+      "ORGANIZATION_NOT_FOUND": "Không tìm thấy tổ chức.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "Tổ chức cần có chủ sở hữu: hãy đặt thành viên khác làm chủ sở hữu trước.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "Đã có vai trò trùng tên.",
+      "TOO_MANY_ROLES": "Tổ chức này có quá nhiều vai trò.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "Người này đã là thành viên.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "Người này đã được mời.",
+      "INVITATION_NOT_FOUND": "Không tìm thấy lời mời.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "Lời mời này dành cho tài khoản khác.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Hãy xác minh email của bạn trước.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "Hãy xác minh email của bạn trước."
     }
   }
 }

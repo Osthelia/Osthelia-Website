@@ -7,6 +7,7 @@ import {
   ErrorCode,
   type IssuerKeys,
   type Organization,
+  type OrganizationSummary,
   type OrganizationRole,
   type Profile,
   SESSION_COOKIE,
@@ -51,15 +52,25 @@ export class OstheliaError extends Error implements ApiError {
   }
 }
 
-type OrganizationFields = Pick<Organization, "name" | "slug" | "logo" | "bio" | "socials" | "country_code" | "secondary_country_code">;
+type OrganizationFields = Pick<Organization, "name" | "slug" | "logo" | "logo_light" | "socials">;
 
 export type NewOrganization = Pick<Organization, "name" | "slug"> & {
-  /** The user who becomes the owner. */
-  owner_user_id: string;
+  /**
+   * The user who becomes the owner. Without one the organization waits to be claimed, which needs the
+   * `organizations:unclaimed` scope.
+   */
+  owner_user_id?: string;
 } & { [Field in Exclude<keyof OrganizationFields, "name" | "slug">]?: NonNullable<OrganizationFields[Field]> };
 
 /** The fields to change. `null` clears a field. */
 export type OrganizationUpdate = Partial<OrganizationFields>;
+
+export interface NewOrganizationClaim {
+  user_id: string;
+  /** An https link showing the user speaks for the organization, such as its Discord server or X account. */
+  proof_url: string;
+  message?: string;
+}
 
 // Handler names for each event. `satisfies` makes a new event in the contract a type error here.
 const handlerNames = {
@@ -85,7 +96,9 @@ export type WebhookHandlers = {
   [Type in WebhookEventType as (typeof handlerNames)[Type]]?: (data: WebhookPayloads[Type], event: Extract<WebhookEvent, { type: Type }>) => unknown;
 };
 
-const memberPath = (id: string, userId: string) => `/organizations/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`;
+const organizationPath = (id: string) => `/organizations/${encodeURIComponent(id)}`;
+const memberPath = (id: string, userId: string) => `${organizationPath(id)}/members/${encodeURIComponent(userId)}`;
+const rolePath = (id: string, roleId: string) => `${organizationPath(id)}/roles/${encodeURIComponent(roleId)}`;
 
 /** How soon the issuer's keys are fetched again for a token signed with a key not seen yet (a key rotation). */
 const keysRefreshMs = 30_000;
@@ -334,17 +347,38 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
     },
 
     organizations: {
-      /** Needs the `organizations:create` scope. */
+      /** Searches all organizations by name or slug (2 characters or more). Needs the `organizations:read` scope. */
+      search: (query: string) => call<OrganizationSummary[]>("GET", `/organizations?query=${encodeURIComponent(query)}`, undefined),
+      /** An organization that is on the site. Needs the `organizations:read` scope. */
+      get: (id: string) => call<Organization>("GET", organizationPath(id), undefined),
+      /** The same, found by the number it had before IDs became UUIDs. Needs the `organizations:read` scope. */
+      getByLegacyId: (legacyId: string) => call<Organization>("GET", `/organizations/legacy/${encodeURIComponent(legacyId)}`, undefined),
+      /** Creates an organization on the site. Needs the `organizations:create` scope. */
       create: (organization: NewOrganization) => call<Organization>("POST", "/organizations", organization),
+      /** Puts an existing organization on the site, for one of its owners. Needs the `organizations:create` scope. */
+      attach: (id: string, ownerUserId: string) => call<Organization>("POST", `${organizationPath(id)}/sites`, { user_id: ownerUserId }),
+      /**
+       * Removes the organization from the site. `deleted` tells whether that was its only site, so it no longer exists.
+       * Needs the `organizations:delete` scope.
+       */
+      remove: (id: string) => call<{ deleted: boolean }>("DELETE", organizationPath(id), undefined),
+      /** Asks to become the owner of an organization without one. Needs the `organizations:create` scope. */
+      claim: (id: string, claim: NewOrganizationClaim) => call<{ success: true }>("POST", `${organizationPath(id)}/claims`, claim),
       /** Needs the `organizations:update` scope. */
-      update: (id: string, update: OrganizationUpdate) => call<Organization>("PATCH", `/organizations/${encodeURIComponent(id)}`, update),
+      update: (id: string, update: OrganizationUpdate) => call<Organization>("PATCH", organizationPath(id), update),
       /** Adds a user to the organization. Needs the `organizations:members` scope. */
       addMember: (id: string, userId: string, role: OrganizationRole) =>
-        call<Organization>("POST", `/organizations/${encodeURIComponent(id)}/members`, { user_id: userId, role }),
+        call<Organization>("POST", `${organizationPath(id)}/members`, { user_id: userId, role }),
       /** Changes a member's role. The last owner can't become a member. Needs the `organizations:members` scope. */
       updateMemberRole: (id: string, userId: string, role: OrganizationRole) => call<Organization>("PATCH", memberPath(id, userId), { role }),
       /** Removes a member. The last owner can't be removed. Needs the `organizations:members` scope. */
       removeMember: (id: string, userId: string) => call<Organization>("DELETE", memberPath(id, userId), undefined),
+      /** Creates a role shared by every site. Needs the `organizations:members` scope, like the other role calls. */
+      createRole: (id: string, name: string) => call<Organization>("POST", `${organizationPath(id)}/roles`, { name }),
+      renameRole: (id: string, roleId: string, name: string) => call<Organization>("PATCH", rolePath(id, roleId), { name }),
+      deleteRole: (id: string, roleId: string) => call<Organization>("DELETE", rolePath(id, roleId), undefined),
+      /** Replaces the roles a member holds. Owners hold none. */
+      setMemberRoles: (id: string, userId: string, roleIds: string[]) => call<Organization>("PUT", `${memberPath(id, userId)}/roles`, { role_ids: roleIds }),
     },
 
     /**

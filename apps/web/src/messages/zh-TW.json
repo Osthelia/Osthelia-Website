@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID 拒絕了此用戶端的設定。",
         "invalid_scope": "其中一個權限範圍不被接受。",
         "GROUP_NOT_FOUND": "找不到群組",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "此人需要啟用雙重驗證或密碼金鑰才能加入群組。"
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "此人需要啟用雙重驗證或密碼金鑰才能加入群組。",
+        "ORGANIZATION_ALREADY_CLAIMED": "此組織已有擁有者。"
       },
       "nav": {
         "accounts": "帳戶",
@@ -1612,7 +1613,8 @@
         "groups": "群組",
         "sites": "網站",
         "clients": "OAuth 用戶端",
-        "activity": "活動"
+        "activity": "活動",
+        "claims": "認領申請"
       },
       "accounts": {
         "joined": "加入時間",
@@ -1807,6 +1809,24 @@
         "bio": "簡介",
         "yes": "是",
         "no": "否"
+      },
+      "claims": {
+        "title": "組織認領申請",
+        "lead": "申請擁有無主組織的使用者。核准前請查驗證明。",
+        "organization": "組織",
+        "site": "應用程式",
+        "proof": "證明",
+        "date": "日期",
+        "status": "狀態",
+        "pending": "待處理",
+        "approved": "已核准",
+        "rejected": "已拒絕",
+        "approve": "核准",
+        "reject": "拒絕",
+        "none": "尚無申請。",
+        "decided": "申請已處理。",
+        "search": "搜尋組織或使用者",
+        "allStatuses": "所有狀態"
       }
     },
     "accountPicker": {
@@ -2182,6 +2202,74 @@
     "errors": {
       "tooLong": "文字過長。",
       "invalidHandle": "請輸入使用者名稱或以 https:// 開頭的網址。"
+    },
+    "organizations": "組織"
+  },
+  "organizations": {
+    "eyebrow": "帳戶",
+    "title": "我的組織",
+    "lead": "你所屬的組織，在 Osthelia 各應用程式中通用。",
+    "empty": "你尚未加入任何組織。",
+    "unavailable": "暫時無法顯示你的組織。",
+    "owner": "擁有者",
+    "member": "成員",
+    "manage": "管理",
+    "view": "檢視",
+    "close": "關閉",
+    "shared": "名稱、標誌和社群帳號會與所有使用此組織的應用程式共享。",
+    "name": "名稱",
+    "logo": "標誌（深色背景）",
+    "logoLight": "標誌（淺色背景）",
+    "handlePlaceholder": "使用者名稱或 https://",
+    "save": "儲存",
+    "saved": "已儲存。",
+    "members": "成員",
+    "email": "電子郵件",
+    "emailPlaceholder": "name@example.com",
+    "invite": "邀請",
+    "invited": "邀請已送出。",
+    "pending": "待處理",
+    "cancelInvitation": "取消邀請",
+    "makeOwner": "設為擁有者",
+    "makeMember": "設為成員",
+    "remove": "移除",
+    "leave": "退出組織",
+    "roles": "角色",
+    "rolesHint": "角色在各應用程式間通用，權限由各應用程式決定。",
+    "noRoles": "尚無角色。",
+    "roleName": "角色名稱",
+    "addRole": "新增角色",
+    "rename": "重新命名",
+    "deleteRole": "刪除角色",
+    "cancel": "取消",
+    "confirm": "確認",
+    "signedOut": "工作階段已過期，請重新登入。",
+    "failed": "變更失敗，請稍後再試。",
+    "invitationTitle": "組織邀請",
+    "invitationGone": "此邀請已失效。",
+    "accept": "接受",
+    "decline": "拒絕",
+    "accepted": "你已加入組織。",
+    "declined": "已拒絕邀請。",
+    "errors": {
+      "required": "此欄位為必填。",
+      "tooLong": "文字過長。",
+      "invalidHandle": "請輸入使用者名稱或以 https:// 開頭的網址。",
+      "invalidLink": "請輸入以 https:// 開頭的連結。",
+      "invalidEmail": "請輸入有效的電子郵件。"
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "只有擁有者可以執行此操作。",
+      "ORGANIZATION_NOT_FOUND": "找不到組織。",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "組織需要一位擁有者：請先將其他成員設為擁有者。",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "已有同名角色。",
+      "TOO_MANY_ROLES": "此組織的角色過多。",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "此人已是成員。",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "此人已受邀。",
+      "INVITATION_NOT_FOUND": "找不到邀請。",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "此邀請屬於其他帳戶。",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "請先驗證你的電子郵件。",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "請先驗證你的電子郵件。"
     }
   }
 }

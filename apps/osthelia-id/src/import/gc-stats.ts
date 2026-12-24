@@ -1,11 +1,24 @@
 import { createDecipheriv, randomUUID, scryptSync } from "node:crypto";
 import { symmetricEncrypt } from "better-auth/crypto";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import type pg from "pg";
 import { generateUsername } from "../auth/social.ts";
 import { usernameProblem, usernameRules } from "../auth/username.ts";
 import type { Db } from "../db/index.ts";
-import { account, gcsImport, group, member, organization, site, twoFactor, user, userGroup, userSite, userSocial } from "../db/schema/index.ts";
+import {
+  account,
+  gcsImport,
+  group,
+  member,
+  organization,
+  organizationSite,
+  site,
+  twoFactor,
+  user,
+  userGroup,
+  userSite,
+  userSocial,
+} from "../db/schema/index.ts";
 
 /** Domain of the addresses given to accounts without one. `.invalid` is never deliverable. */
 export const placeholderDomain = "no-email.invalid";
@@ -51,10 +64,7 @@ interface SourceOrganization {
   id: string;
   name: string;
   slug: string;
-  bio: string | null;
   socials: Record<string, unknown>;
-  country_code: string | null;
-  secondary_country_code: string | null;
 }
 
 interface SourceMember {
@@ -91,9 +101,7 @@ export async function readSource(client: pg.Client): Promise<Source> {
       accounts: await rows<SourceAccount>(
         "SELECT user_id, provider, provider_account_id, provider_username, access_token, refresh_token, expires_at, scope FROM accounts",
       ),
-      organizations: await rows<SourceOrganization>(
-        "SELECT id::text, name, slug, bio, socials, country_code, secondary_country_code FROM organizations ORDER BY organizations.id",
-      ),
+      organizations: await rows<SourceOrganization>("SELECT id::text, name, slug, socials FROM organizations ORDER BY organizations.id"),
       // `to_jsonb` reads the game column only while GC-Stats still has it.
       roles: await rows<SourceRole>(
         `SELECT ur.user_id, r.name, to_jsonb(ur)->>'game' AS game FROM user_roles ur JOIN roles r ON r.id = ur.role_id
@@ -176,6 +184,7 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
     userSites: [] as (typeof userSite.$inferInsert)[],
     organizations: [] as (typeof organization.$inferInsert)[],
     members: [] as (typeof member.$inferInsert)[],
+    organizationSites: [] as (typeof organizationSite.$inferInsert)[],
     imports: [] as (typeof gcsImport.$inferInsert)[],
   };
 
@@ -320,39 +329,45 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
     else report.warnings.push(`User ${id} has no password or linked account, and has to reset the password to sign in`);
   }
 
-  const existingOrganizations = await db.select({ id: organization.id, slug: organization.slug }).from(organization);
-  const slugById = new Map(existingOrganizations.map(({ id, slug }) => [id, slug]));
-  const idBySlug = new Map(existingOrganizations.map(({ id, slug }) => [slug, id]));
+  const existingOrganizations = await db.select({ id: organization.id, slug: organization.slug, legacyId: organization.legacyId }).from(organization);
+  const slugs = new Set(existingOrganizations.map(({ slug }) => slug));
+  const slugByNumber = new Map(existingOrganizations.map(({ slug, legacyId }) => [legacyId, slug]));
+  // GC-Stats numbers to Osthelia ID's UUIDs.
+  const idByNumber = new Map(existingOrganizations.flatMap(({ id, legacyId }) => (legacyId ? [[legacyId, id] as const] : [])));
+  const newOrganizations = new Set<string>();
   for (const from of source.organizations) {
     rows.imports.push({ kind: "organization", sourceId: from.id });
-    const current = slugById.get(from.id);
-    if (importedBefore.has(`organization:${from.id}`) || current === from.slug) continue;
-    if (current !== undefined) report.problems.push(`Organization number ${from.id} is already used by ${current}`);
-    if (idBySlug.has(from.slug)) report.problems.push(`Organization slug ${from.slug} is already used`);
-    rows.organizations.push({
-      id: from.id,
-      name: from.name,
-      slug: from.slug,
-      bio: from.bio,
-      socials: from.socials,
-      countryCode: from.country_code?.trim() || null,
-      secondaryCountryCode: from.secondary_country_code?.trim() || null,
-      createdAt: new Date(),
-    });
+    if (importedBefore.has(`organization:${from.id}`)) continue;
+    // Organizations made in Osthelia ID have numbers too: only the same slug means the same organization.
+    const current = slugByNumber.get(from.id);
+    if (current !== undefined) {
+      if (current !== from.slug) report.problems.push(`Organization number ${from.id} is already used by ${current}`);
+      continue;
+    }
+    if (slugs.has(from.slug)) report.problems.push(`Organization slug ${from.slug} is already used`);
+    const id = randomUUID();
+    idByNumber.set(from.id, id);
+    newOrganizations.add(from.id);
+    const socials = entries(from.socials).map(([platform, handle]) => ({ platform, handle }));
+    if (socials.length > 20 || socials.some(({ platform, handle }) => platform.length > 32 || handle.length > 256)) {
+      report.problems.push(`The social links of organization ${from.slug} are too many or too long`);
+    }
+    rows.organizations.push({ id, legacyId: from.id, name: from.name, slug: from.slug, socials, createdAt: new Date() });
+    if (gcsSite) rows.organizationSites.push({ organizationId: id, siteId: gcsSite.id });
     if (!source.members.some((row) => row.organization_id === from.id && row.is_owner && importedIds.has(row.user_id))) {
       report.warnings.push(`Organization ${from.slug} has no owner`);
     }
   }
-  const newOrganizations = new Set(rows.organizations.map(({ id }) => id));
   for (const from of source.members) {
     if (!importedIds.has(from.user_id) || !(newIds.has(from.user_id) || newOrganizations.has(from.organization_id))) continue;
     // Either side may have been deleted since it was imported.
     if (!(newIds.has(from.user_id) || existingIds.has(from.user_id))) continue;
-    if (!(newOrganizations.has(from.organization_id) || slugById.has(from.organization_id))) continue;
+    const organizationId = idByNumber.get(from.organization_id);
+    if (!organizationId) continue;
     rows.members.push({
       id: randomUUID(),
       userId: from.user_id,
-      organizationId: from.organization_id,
+      organizationId,
       role: from.is_owner ? "owner" : "member",
       createdAt: new Date(),
     });
@@ -403,6 +418,7 @@ export async function importGcs(db: Db, source: Source, options: ImportOptions):
     for (const row of rows.twoFactors) await tx.insert(twoFactor).values(row);
     for (const row of rows.userSites) await tx.insert(userSite).values(row);
     for (const row of rows.organizations) await tx.insert(organization).values(row);
+    for (const row of rows.organizationSites) await tx.insert(organizationSite).values(row);
     for (const row of rows.members) await tx.insert(member).values(row).onConflictDoNothing();
     for (const [slug, members] of groupMembers) {
       await tx.insert(group).values({ slug }).onConflictDoNothing();
@@ -410,10 +426,6 @@ export async function importGcs(db: Db, source: Source, options: ImportOptions):
       for (const id of members) await tx.insert(userGroup).values({ userId: id, groupId: saved!.id }).onConflictDoNothing();
     }
     for (const row of rows.imports) await tx.insert(gcsImport).values(row).onConflictDoNothing();
-    // New organizations are numbered after the imported ones.
-    await tx.execute(
-      sql`SELECT setval('organization_id_seq', greatest((SELECT max(id::bigint) FROM organization WHERE id ~ '^[0-9]+$'), nextval('organization_id_seq')))`,
-    );
   });
   return report;
 }

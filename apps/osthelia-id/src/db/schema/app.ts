@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { relations } from "drizzle-orm";
-import { index, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
-import { user, userRelations as authUserRelations } from "./auth.ts";
+import { relations, sql } from "drizzle-orm";
+import { index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { member, organization, user, userRelations as authUserRelations } from "./auth.ts";
 
 const id = () =>
   text("id")
@@ -142,4 +142,73 @@ export const gcsImport = pgTable(
     notifiedAt: time("notified_at"),
   },
   (table) => [primaryKey({ columns: [table.kind, table.sourceId] })],
+);
+
+/** The sites an organization is used on: they receive its webhooks. */
+export const organizationSite = pgTable(
+  "organization_site",
+  {
+    // No foreign key: the rows are still needed to announce a deletion, and are removed right after.
+    organizationId: text("organization_id").notNull(),
+    siteId: text("site_id")
+      .notNull()
+      .references(() => site.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (table) => [primaryKey({ columns: [table.organizationId, table.siteId] }), index("organization_site_site_id_idx").on(table.siteId)],
+);
+
+const organizationId = () =>
+  text("organization_id")
+    .notNull()
+    .references(() => organization.id, { onDelete: "cascade" });
+
+/** Roles shared by every site. What each one permits is up to the site. */
+export const organizationRole = pgTable(
+  "organization_role",
+  {
+    id: id(),
+    organizationId: organizationId(),
+    name: text("name").notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [uniqueIndex("organization_role_name_idx").on(table.organizationId, sql`lower(${table.name})`)],
+);
+
+export const organizationMemberRole = pgTable(
+  "organization_member_role",
+  {
+    memberId: text("member_id")
+      .notNull()
+      .references(() => member.id, { onDelete: "cascade" }),
+    roleId: text("role_id")
+      .notNull()
+      .references(() => organizationRole.id, { onDelete: "cascade" }),
+  },
+  (table) => [primaryKey({ columns: [table.memberId, table.roleId] }), index("organization_member_role_role_id_idx").on(table.roleId)],
+);
+
+/** A request to become the owner of an organization that has none. An Osthelia admin decides. */
+export const organizationClaim = pgTable(
+  "organization_claim",
+  {
+    id: id(),
+    organizationId: organizationId(),
+    userId: userId(),
+    siteId: text("site_id").references(() => site.id, { onDelete: "set null" }),
+    proofUrl: text("proof_url").notNull(),
+    message: text("message"),
+    status: text("status", { enum: ["pending", "approved", "rejected"] })
+      .default("pending")
+      .notNull(),
+    decidedBy: actor("decided_by"),
+    decidedAt: time("decided_at"),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    uniqueIndex("organization_claim_pending_idx")
+      .on(table.organizationId, table.userId)
+      .where(sql`status = 'pending'`),
+    index("organization_claim_status_created_at_idx").on(table.status, table.createdAt),
+  ],
 );

@@ -6,10 +6,9 @@ import { fileURLToPath } from "node:url";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
-import { organization } from "better-auth/plugins";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { organizationOptions, schemaOptions } from "../auth/options.ts";
+import { schemaOptions } from "../auth/options.ts";
 import { assertLocalDatabase, type Db } from "./index.ts";
 import { migrateDb, resetDb } from "./migrations.ts";
 import * as schema from "./schema/index.ts";
@@ -124,22 +123,10 @@ describe("seed", () => {
 });
 
 describe("Better Auth through the Drizzle adapter", () => {
-  /** An organization ID the next create call should use instead of the sequence. */
-  let givenId: string | undefined;
   const options = schemaOptions();
-  const plugins = options.plugins.map((plugin) =>
-    plugin.id === "organization"
-      ? organization({
-          ...organizationOptions,
-          organizationHooks: { beforeCreateOrganization: async () => (givenId ? { data: { id: givenId } } : undefined) },
-        })
-      : plugin,
-  );
-
   const createAuth = () =>
     betterAuth({
       ...options,
-      plugins,
       database: drizzleAdapter(db, { provider: "pg", schema }),
       baseURL: "http://localhost:3000",
       secret: "test-only-secret-0123456789abcdef0123456789",
@@ -175,26 +162,15 @@ describe("Better Auth through the Drizzle adapter", () => {
     expect((await auth.api.getSession({ headers }))?.user.id).toBe(userId);
   });
 
-  const createOrganization = (slug: string) =>
-    auth.api.createOrganization({ body: { name: slug, slug, userId, bio: "Bio", socials: { x: "handle" }, countryCode: "DE", secondaryCountryCode: "AT" } });
+  const createOrganization = (slug: string) => auth.api.createOrganization({ body: { name: slug, slug, userId, socials: { x: "handle" } } });
 
-  it("creates an organization with a given ID", async () => {
-    givenId = "4711";
-    const created = await createOrganization("imported");
-    givenId = undefined;
+  it("gives organizations a UUID", async () => {
+    const created = await createOrganization("first");
 
-    expect(created?.id).toBe("4711");
-    const [row] = await db.select().from(schema.organization).where(eq(schema.organization.id, "4711"));
-    expect(row).toMatchObject({ bio: "Bio", socials: { x: "handle" }, countryCode: "DE", secondaryCountryCode: "AT" });
-    expect(await db.select().from(schema.member)).toEqual([expect.objectContaining({ organizationId: "4711", userId })]);
-  });
-
-  it("numbers new organizations from the sequence", async () => {
-    const first = await createOrganization("first");
-    const second = await createOrganization("second");
-
-    expect(first?.id).toMatch(/^\d+$/);
-    expect(Number(second?.id)).toBe(Number(first?.id) + 1);
+    expect(created?.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    const [row] = await db.select().from(schema.organization).where(eq(schema.organization.id, created!.id));
+    expect(row).toMatchObject({ socials: { x: "handle" }, legacyId: null });
+    expect(await db.select().from(schema.member)).toEqual([expect.objectContaining({ organizationId: created!.id, userId })]);
   });
 
   it("stores two-factor secrets", async () => {

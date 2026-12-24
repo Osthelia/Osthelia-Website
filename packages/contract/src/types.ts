@@ -119,18 +119,57 @@ export interface AccessTokenClaims {
 export interface OrganizationMember {
   user_id: string;
   role: OrganizationRole;
+  /** The shared roles the member holds. Owners hold none. */
+  role_ids: string[];
+}
+
+/** A custom role shared by every site. What it permits is up to each site. */
+export interface SharedRole {
+  id: string;
+  name: string;
 }
 
 export interface Organization {
   id: string;
+  /** The number the organization had before IDs became UUIDs, else null. */
+  legacy_id: string | null;
   slug: string;
   name: string;
   logo: string | null;
-  bio: string | null;
+  /** The logo for light backgrounds. */
+  logo_light: string | null;
   socials: SocialLink[];
-  country_code: string | null;
-  secondary_country_code: string | null;
+  roles: SharedRole[];
+  /** Empty while nobody has claimed the organization. */
   members: OrganizationMember[];
+}
+
+/** What a search answers: enough to recognize an organization and claim it. */
+export interface OrganizationSummary {
+  id: string;
+  slug: string;
+  name: string;
+  logo: string | null;
+  claimed: boolean;
+}
+
+export interface OrganizationClaim {
+  id: string;
+  organization: Pick<Organization, "id" | "slug" | "name">;
+  user: { id: string; name: string; email: string };
+  site: string | null;
+  proof_url: string;
+  message: string | null;
+  status: "pending" | "approved" | "rejected";
+  created_at: string;
+}
+
+/** An organization of the signed in user, as the account pages show it. */
+export interface AccountOrganization extends Omit<Organization, "members"> {
+  role: OrganizationRole;
+  members: (OrganizationMember & { member_id: string; name: string; picture: string | null })[];
+  /** Pending invitations. Empty for members, who can't invite. */
+  invitations: { id: string; email: string }[];
 }
 
 /** An account as listed by the admin API. */

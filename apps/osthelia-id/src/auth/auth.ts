@@ -12,6 +12,7 @@ import type { SendEmail } from "../email/send.ts";
 import { createSiteEmails } from "../email/site-emails.ts";
 import { isLoopbackHost, requestHost } from "../host.ts";
 import { withoutQueryValues } from "../log.ts";
+import { organizationAccountApi } from "../organizations/account.ts";
 import { accountApi, validProfileName } from "../profile/account-api.ts";
 import { readProfiles } from "../profile/profiles.ts";
 import { organizationHooks } from "../organizations/hooks.ts";
@@ -221,6 +222,7 @@ export function createAuth(config: AuthConfig) {
         rotateSecret: (body, headers): Promise<object> => auth.api.rotateClientSecret({ body, headers }),
       }),
       accountApi(db, config.passkeyRpId),
+      organizationAccountApi(db),
       groupsApi(db),
     ],
     databaseHooks: {

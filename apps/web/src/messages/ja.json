@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID がこのクライアントの設定を拒否しました。",
         "invalid_scope": "使用できないスコープがあります。",
         "GROUP_NOT_FOUND": "グループが見つかりません",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "グループに参加するには、二要素認証またはパスキーが必要です。"
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "グループに参加するには、二要素認証またはパスキーが必要です。",
+        "ORGANIZATION_ALREADY_CLAIMED": "この組織にはすでにオーナーがいます。"
       },
       "nav": {
         "accounts": "アカウント",
@@ -1612,7 +1613,8 @@
         "groups": "グループ",
         "sites": "サイト",
         "clients": "OAuth クライアント",
-        "activity": "アクティビティ"
+        "activity": "アクティビティ",
+        "claims": "所有申請"
       },
       "accounts": {
         "joined": "登録日",
@@ -1807,6 +1809,24 @@
         "bio": "自己紹介",
         "yes": "はい",
         "no": "いいえ"
+      },
+      "claims": {
+        "title": "組織の所有申請",
+        "lead": "オーナーのいない組織の所有を希望する人です。承認前に証拠を確認してください。",
+        "organization": "組織",
+        "site": "アプリ",
+        "proof": "証拠",
+        "date": "日付",
+        "status": "状態",
+        "pending": "保留中",
+        "approved": "承認済み",
+        "rejected": "却下",
+        "approve": "承認",
+        "reject": "却下",
+        "none": "申請はありません。",
+        "decided": "申請を処理しました。",
+        "search": "組織またはユーザーを検索",
+        "allStatuses": "すべてのステータス"
       }
     },
     "accountPicker": {
@@ -2192,6 +2212,74 @@
     "errors": {
       "tooLong": "テキストが長すぎます。",
       "invalidHandle": "ユーザー名か https:// で始まるURLを入力してください。"
+    },
+    "organizations": "組織"
+  },
+  "organizations": {
+    "eyebrow": "アカウント",
+    "title": "所属する組織",
+    "lead": "あなたが所属する組織です。Osthelia のアプリで共通です。",
+    "empty": "まだどの組織にも所属していません。",
+    "unavailable": "現在、組織を表示できません。",
+    "owner": "オーナー",
+    "member": "メンバー",
+    "manage": "管理",
+    "view": "表示",
+    "close": "閉じる",
+    "shared": "名前、ロゴ、SNSは、この組織を使うすべてのアプリで共有されます。",
+    "name": "名前",
+    "logo": "ロゴ（暗い背景用）",
+    "logoLight": "ロゴ（明るい背景用）",
+    "handlePlaceholder": "ユーザー名または https://",
+    "save": "保存",
+    "saved": "保存しました。",
+    "members": "メンバー",
+    "email": "メールアドレス",
+    "emailPlaceholder": "name@example.com",
+    "invite": "招待",
+    "invited": "招待を送信しました。",
+    "pending": "保留中",
+    "cancelInvitation": "招待を取り消す",
+    "makeOwner": "オーナーにする",
+    "makeMember": "メンバーにする",
+    "remove": "削除",
+    "leave": "組織を脱退",
+    "roles": "役割",
+    "rolesHint": "役割はアプリ間で共通です。権限は各アプリが決めます。",
+    "noRoles": "役割はまだありません。",
+    "roleName": "役割名",
+    "addRole": "役割を追加",
+    "rename": "名前を変更",
+    "deleteRole": "役割を削除",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "signedOut": "セッションが切れました。もう一度ログインしてください。",
+    "failed": "変更に失敗しました。しばらくしてからお試しください。",
+    "invitationTitle": "組織への招待",
+    "invitationGone": "この招待は無効になりました。",
+    "accept": "承諾",
+    "decline": "辞退",
+    "accepted": "組織に参加しました。",
+    "declined": "招待を辞退しました。",
+    "errors": {
+      "required": "この項目は必須です。",
+      "tooLong": "文章が長すぎます。",
+      "invalidHandle": "ユーザー名か https:// で始まるアドレスを入力してください。",
+      "invalidLink": "https:// で始まるリンクを入力してください。",
+      "invalidEmail": "有効なメールアドレスを入力してください。"
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "この操作はオーナーのみ行えます。",
+      "ORGANIZATION_NOT_FOUND": "組織が見つかりません。",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "組織にはオーナーが必要です。先に別のメンバーをオーナーにしてください。",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "同じ名前の役割があります。",
+      "TOO_MANY_ROLES": "この組織の役割が多すぎます。",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "この人はすでにメンバーです。",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "この人はすでに招待されています。",
+      "INVITATION_NOT_FOUND": "招待が見つかりません。",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "この招待は別のアカウント宛てです。",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "先にメールアドレスを確認してください。",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "先にメールアドレスを確認してください。"
     }
   }
 }

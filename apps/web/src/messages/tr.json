@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID bu istemcinin ayarlarını reddetti.",
         "invalid_scope": "Kapsamlardan biri kabul edilmiyor.",
         "GROUP_NOT_FOUND": "Grup bulunamadı",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Bu kişinin bir gruba katılması için iki adımlı doğrulama veya geçiş anahtarı gerekir."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Bu kişinin bir gruba katılması için iki adımlı doğrulama veya geçiş anahtarı gerekir.",
+        "ORGANIZATION_ALREADY_CLAIMED": "Bu organizasyonun zaten bir sahibi var."
       },
       "nav": {
         "accounts": "Hesaplar",
@@ -1612,7 +1613,8 @@
         "groups": "Gruplar",
         "sites": "Siteler",
         "clients": "OAuth istemcileri",
-        "activity": "Etkinlik"
+        "activity": "Etkinlik",
+        "claims": "Talepler"
       },
       "accounts": {
         "joined": "Katılım",
@@ -1807,6 +1809,24 @@
         "bio": "Biyografi",
         "yes": "Evet",
         "no": "Hayır"
+      },
+      "claims": {
+        "title": "Organizasyon talepleri",
+        "lead": "Sahibi olmayan bir organizasyonu sahiplenmek isteyenler. Onaylamadan önce kanıtı kontrol et.",
+        "organization": "Organizasyon",
+        "site": "Uygulama",
+        "proof": "Kanıt",
+        "date": "Tarih",
+        "status": "Durum",
+        "pending": "Bekliyor",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi",
+        "approve": "Onayla",
+        "reject": "Reddet",
+        "none": "Talep yok.",
+        "decided": "Talep işlendi.",
+        "search": "Kuruluş veya kullanıcı ara",
+        "allStatuses": "Tüm durumlar"
       }
     },
     "accountPicker": {
@@ -2195,6 +2215,74 @@
     "errors": {
       "tooLong": "Metin çok uzun.",
       "invalidHandle": "Bir kullanıcı adı veya https:// ile başlayan bir adres girin."
+    },
+    "organizations": "Organizasyonlar"
+  },
+  "organizations": {
+    "eyebrow": "Hesap",
+    "title": "Organizasyonlarım",
+    "lead": "Üyesi olduğun, Osthelia uygulamalarında ortak organizasyonlar.",
+    "empty": "Henüz hiçbir organizasyona üye değilsin.",
+    "unavailable": "Organizasyonların şu anda gösterilemiyor.",
+    "owner": "Sahip",
+    "member": "Üye",
+    "manage": "Yönet",
+    "view": "Görüntüle",
+    "close": "Kapat",
+    "shared": "Ad, logolar ve sosyal ağlar bu organizasyonu kullanan tüm uygulamalarla paylaşılır.",
+    "name": "Ad",
+    "logo": "Logo (koyu arka plan)",
+    "logoLight": "Logo (açık arka plan)",
+    "handlePlaceholder": "Kullanıcı adı veya https://",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "members": "Üyeler",
+    "email": "E-posta",
+    "emailPlaceholder": "ad@ornek.com",
+    "invite": "Davet et",
+    "invited": "Davet gönderildi.",
+    "pending": "bekliyor",
+    "cancelInvitation": "Daveti iptal et",
+    "makeOwner": "Sahip yap",
+    "makeMember": "Üye yap",
+    "remove": "Çıkar",
+    "leave": "Organizasyondan ayrıl",
+    "roles": "Roller",
+    "rolesHint": "Roller uygulamalar arasında ortaktır. Neye izin verdiklerine her uygulama karar verir.",
+    "noRoles": "Henüz rol yok.",
+    "roleName": "Rol adı",
+    "addRole": "Rol ekle",
+    "rename": "Yeniden adlandır",
+    "deleteRole": "Rolü sil",
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "signedOut": "Oturumun sona erdi, tekrar giriş yap.",
+    "failed": "Değişiklik başarısız, birazdan tekrar dene.",
+    "invitationTitle": "Organizasyon daveti",
+    "invitationGone": "Bu davet artık geçerli değil.",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "accepted": "Organizasyona katıldın.",
+    "declined": "Davet reddedildi.",
+    "errors": {
+      "required": "Bu alan zorunlu.",
+      "tooLong": "Metin çok uzun.",
+      "invalidHandle": "Bir kullanıcı adı veya https:// ile başlayan bir adres gir.",
+      "invalidLink": "https:// ile başlayan bir bağlantı gir.",
+      "invalidEmail": "Geçerli bir e-posta gir."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "Bunu yalnızca bir sahip yapabilir.",
+      "ORGANIZATION_NOT_FOUND": "Organizasyon bulunamadı.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "Bir organizasyonun sahibi olmalı: önce başka bir üyeyi sahip yap.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "Bu adda bir rol zaten var.",
+      "TOO_MANY_ROLES": "Bu organizasyonda çok fazla rol var.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "Bu kişi zaten üye.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "Bu kişi zaten davetli.",
+      "INVITATION_NOT_FOUND": "Davet bulunamadı.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "Bu davet başka bir hesap için.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Önce e-posta adresini doğrula.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "Önce e-posta adresini doğrula."
     }
   }
 }

@@ -224,10 +224,10 @@ describe("profiles and organizations", () => {
 
     await expect(ostheliaServer.organizations.create({ name: "Team", slug: "team", owner_user_id: profile.id })).resolves.toEqual(organization);
     answer = json(200, organization);
-    await ostheliaServer.organizations.update("4/2", { bio: null });
+    await ostheliaServer.organizations.update("4/2", { logo: null });
     expect(received.map(({ method, url, body }) => [method, url, body])).toEqual([
       ["POST", "/internal/organizations", JSON.stringify({ name: "Team", slug: "team", owner_user_id: profile.id })],
-      ["PATCH", "/internal/organizations/4%2F2", JSON.stringify({ bio: null })],
+      ["PATCH", "/internal/organizations/4%2F2", JSON.stringify({ logo: null })],
     ]);
   });
 

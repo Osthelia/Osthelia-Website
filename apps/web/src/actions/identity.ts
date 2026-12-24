@@ -85,6 +85,12 @@ export async function removeGroupMember(groupId: string, userId: string) {
   return call("/admin/groups/remove-member", { group_id: text(groupId), user_id: text(userId) });
 }
 
+// Organization claims
+
+export async function decideClaim(id: string, approve: boolean) {
+  return call("/admin/organization-claims/decide", { id: text(id), approve: approve === true });
+}
+
 // Sites
 
 /** Empty options are left out, and options the form does not know are kept. */

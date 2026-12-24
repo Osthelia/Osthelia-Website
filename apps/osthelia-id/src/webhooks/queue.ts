@@ -1,7 +1,7 @@
 import type { WebhookEvent } from "@osthelia/id-contract";
-import { and, eq, isNotNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import type { Db } from "../db/index.ts";
-import { site, userSite, webhookDelivery } from "../db/schema/index.ts";
+import { organizationSite, site, userSite, webhookDelivery } from "../db/schema/index.ts";
 
 // The queue sets `occurred_at`.
 type QueuedEvent = WebhookEvent extends infer Event ? (Event extends unknown ? Omit<Event, "occurred_at"> : never) : never;
@@ -21,8 +21,14 @@ export async function queueUserEvent(db: QueueDb, payload: UserEvent) {
   await insertDeliveries(db, destinations, payload);
 }
 
-export async function queueOrganizationEvent(db: QueueDb, payload: OrganizationEvent) {
-  const destinations = await db.select({ siteId: site.id }).from(site).where(webhookConfigured);
+/** Told to the sites the organization is on, or only to those given. */
+export async function queueOrganizationEvent(db: QueueDb, payload: OrganizationEvent, only?: string[]) {
+  const id = "organization" in payload.data ? payload.data.organization.id : payload.data.organization_id;
+  const destinations = await db
+    .select({ siteId: site.id })
+    .from(organizationSite)
+    .innerJoin(site, eq(site.id, organizationSite.siteId))
+    .where(and(eq(organizationSite.organizationId, id), only && inArray(site.id, only), webhookConfigured));
   await insertDeliveries(db, destinations, payload);
 }
 

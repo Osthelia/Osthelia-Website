@@ -1,5 +1,18 @@
 # @osthelia/auth
 
+## 1.0.3
+
+Organizations are shared between sites and reworked. This release has breaking changes.
+
+- **Breaking:** IDs are UUIDs. `legacy_id` holds the number an organization had before.
+- **Breaking:** `bio`, `country_code` and `secondary_country_code` are gone from organizations.
+- **Breaking:** a site only reaches, and only gets webhooks for, the organizations on it.
+- Add `logo_light` to organizations.
+- Add `organizations.search`, `get`, `getByLegacyId`, `attach`, `remove` and `claim`.
+- Add custom roles shared between sites (`roles`, `role_ids`), with `createRole`, `renameRole`, `deleteRole` and
+  `setMemberRoles`.
+- `owner_user_id` is optional when creating: the organization then waits to be claimed.
+
 ## 1.0.2
 
 Publishes what 1.0.1 announced: its package was built from older sources and has neither

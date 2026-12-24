@@ -85,6 +85,27 @@
       "when": 1797978539865,
       "tag": "0011_shallow_zemo",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798093310792,
+      "tag": "0012_organization_sharing",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798093312371,
+      "tag": "0013_organization_per_site_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798098829926,
+      "tag": "0014_organization_social_list",
+      "breakpoints": true
     }
   ]
 }

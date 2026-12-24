@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID refused the settings of this client.",
         "invalid_scope": "One of the scopes is not accepted.",
         "GROUP_NOT_FOUND": "Group not found",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "This person needs two-factor authentication or a passkey to join a group."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "This person needs two-factor authentication or a passkey to join a group.",
+        "ORGANIZATION_ALREADY_CLAIMED": "This organization already has an owner."
       },
       "nav": {
         "accounts": "Accounts",
@@ -1612,7 +1613,8 @@
         "groups": "Groups",
         "sites": "Sites",
         "clients": "OAuth clients",
-        "activity": "Activity"
+        "activity": "Activity",
+        "claims": "Claims"
       },
       "accounts": {
         "joined": "Joined",
@@ -1807,6 +1809,24 @@
         "bio": "Bio",
         "yes": "Yes",
         "no": "No"
+      },
+      "claims": {
+        "title": "Organization claims",
+        "lead": "People asking to own an organization that has none. Check the proof before approving.",
+        "organization": "Organization",
+        "site": "App",
+        "proof": "Proof",
+        "date": "Date",
+        "status": "Status",
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "approve": "Approve",
+        "reject": "Reject",
+        "none": "No claim.",
+        "decided": "Claim processed.",
+        "search": "Search an organization or user",
+        "allStatuses": "All statuses"
       }
     },
     "accountPicker": {
@@ -2201,6 +2221,74 @@
     "errors": {
       "tooLong": "The text is too long.",
       "invalidHandle": "Enter a username or an address starting with https://."
+    },
+    "organizations": "Organizations"
+  },
+  "organizations": {
+    "eyebrow": "Account",
+    "title": "My organizations",
+    "lead": "The organizations you belong to, shared across Osthelia apps.",
+    "empty": "You don't belong to any organization yet.",
+    "unavailable": "Your organizations can't be shown right now.",
+    "owner": "Owner",
+    "member": "Member",
+    "manage": "Manage",
+    "view": "View",
+    "close": "Close",
+    "shared": "The name, logos and social networks are shared with every app using this organization.",
+    "name": "Name",
+    "logo": "Logo (dark background)",
+    "logoLight": "Logo (light background)",
+    "handlePlaceholder": "Username or https://",
+    "save": "Save",
+    "saved": "Saved.",
+    "members": "Members",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "invite": "Invite",
+    "invited": "Invitation sent.",
+    "pending": "pending",
+    "cancelInvitation": "Cancel invitation",
+    "makeOwner": "Make owner",
+    "makeMember": "Make member",
+    "remove": "Remove",
+    "leave": "Leave organization",
+    "roles": "Roles",
+    "rolesHint": "Roles are shared between apps. Each app decides what they allow.",
+    "noRoles": "No role yet.",
+    "roleName": "Role name",
+    "addRole": "Add role",
+    "rename": "Rename",
+    "deleteRole": "Delete role",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "signedOut": "Your session expired, sign in again.",
+    "failed": "The change failed, try again in a moment.",
+    "invitationTitle": "Organization invitation",
+    "invitationGone": "This invitation is no longer valid.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "accepted": "You joined the organization.",
+    "declined": "Invitation declined.",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "The text is too long.",
+      "invalidHandle": "Enter a username or an address starting with https://.",
+      "invalidLink": "Enter a link starting with https://.",
+      "invalidEmail": "Enter a valid email."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "Only an owner can do this.",
+      "ORGANIZATION_NOT_FOUND": "Organization not found.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "An organization needs an owner: make another member owner first.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "A role already has this name.",
+      "TOO_MANY_ROLES": "This organization has too many roles.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "This person is already a member.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "This person is already invited.",
+      "INVITATION_NOT_FOUND": "Invitation not found.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "This invitation is for another account.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Verify your email address first.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "Verify your email address first."
     }
   }
 }

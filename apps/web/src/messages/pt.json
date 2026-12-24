@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "O Osthelia ID recusou as configurações deste cliente.",
         "invalid_scope": "Um dos escopos não é aceito.",
         "GROUP_NOT_FOUND": "Grupo não encontrado",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Esta pessoa precisa de autenticação em dois fatores ou de uma passkey para entrar em um grupo."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Esta pessoa precisa de autenticação em dois fatores ou de uma passkey para entrar em um grupo.",
+        "ORGANIZATION_ALREADY_CLAIMED": "Esta organização já tem proprietárie."
       },
       "nav": {
         "accounts": "Contas",
@@ -1612,7 +1613,8 @@
         "groups": "Grupos",
         "sites": "Sites",
         "clients": "Clientes OAuth",
-        "activity": "Atividade"
+        "activity": "Atividade",
+        "claims": "Reivindicações"
       },
       "accounts": {
         "joined": "Cadastro",
@@ -1807,6 +1809,24 @@
         "bio": "Bio",
         "yes": "Sim",
         "no": "Não"
+      },
+      "claims": {
+        "title": "Reivindicações de organizações",
+        "lead": "Pessoas pedindo para ser proprietáries de uma organização sem proprietárie. Confira a prova antes de aprovar.",
+        "organization": "Organização",
+        "site": "Aplicativo",
+        "proof": "Prova",
+        "date": "Data",
+        "status": "Status",
+        "pending": "Pendente",
+        "approved": "Aprovada",
+        "rejected": "Recusada",
+        "approve": "Aprovar",
+        "reject": "Recusar",
+        "none": "Nenhuma reivindicação.",
+        "decided": "Reivindicação processada.",
+        "search": "Buscar organização ou usuário·a",
+        "allStatuses": "Todos os status"
       }
     },
     "accountPicker": {
@@ -2201,6 +2221,74 @@
     "errors": {
       "tooLong": "O texto é longo demais.",
       "invalidHandle": "Informe um usuário ou um endereço começando com https://."
+    },
+    "organizations": "Organizações"
+  },
+  "organizations": {
+    "eyebrow": "Conta",
+    "title": "Minhas organizações",
+    "lead": "As organizações das quais você faz parte, comuns aos aplicativos Osthelia.",
+    "empty": "Você ainda não faz parte de nenhuma organização.",
+    "unavailable": "Suas organizações não podem ser exibidas agora.",
+    "owner": "Proprietárie",
+    "member": "Membro",
+    "manage": "Gerenciar",
+    "view": "Ver",
+    "close": "Fechar",
+    "shared": "O nome, os logos e as redes sociais são compartilhados com todos os aplicativos que usam esta organização.",
+    "name": "Nome",
+    "logo": "Logo (fundo escuro)",
+    "logoLight": "Logo (fundo claro)",
+    "handlePlaceholder": "Usuário ou https://",
+    "save": "Salvar",
+    "saved": "Salvo.",
+    "members": "Membros",
+    "email": "Email",
+    "emailPlaceholder": "nome@exemplo.com",
+    "invite": "Convidar",
+    "invited": "Convite enviado.",
+    "pending": "pendente",
+    "cancelInvitation": "Cancelar convite",
+    "makeOwner": "Tornar proprietárie",
+    "makeMember": "Tornar membro",
+    "remove": "Remover",
+    "leave": "Sair da organização",
+    "roles": "Cargos",
+    "rolesHint": "Os cargos são comuns aos aplicativos. Cada aplicativo decide o que eles permitem.",
+    "noRoles": "Nenhum cargo ainda.",
+    "roleName": "Nome do cargo",
+    "addRole": "Adicionar cargo",
+    "rename": "Renomear",
+    "deleteRole": "Excluir cargo",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "signedOut": "Sua sessão expirou, entre novamente.",
+    "failed": "A alteração falhou, tente de novo em instantes.",
+    "invitationTitle": "Convite de organização",
+    "invitationGone": "Este convite não é mais válido.",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "accepted": "Você entrou na organização.",
+    "declined": "Convite recusado.",
+    "errors": {
+      "required": "Este campo é obrigatório.",
+      "tooLong": "O texto é longo demais.",
+      "invalidHandle": "Informe um usuário ou um endereço começando com https://.",
+      "invalidLink": "Informe um link começando com https://.",
+      "invalidEmail": "Informe um email válido."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "Somente quem é proprietárie pode fazer isso.",
+      "ORGANIZATION_NOT_FOUND": "Organização não encontrada.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "Uma organização precisa de proprietárie: nomeie outro membro antes.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "Já existe um cargo com esse nome.",
+      "TOO_MANY_ROLES": "Esta organização tem cargos demais.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "Esta pessoa já é membro.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "Esta pessoa já foi convidada.",
+      "INVITATION_NOT_FOUND": "Convite não encontrado.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "Este convite é para outra conta.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Verifique antes seu endereço de email.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "Verifique antes seu endereço de email."
     }
   }
 }

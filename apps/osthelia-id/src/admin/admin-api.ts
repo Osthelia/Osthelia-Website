@@ -7,6 +7,7 @@ import {
   type AdminUserDetail,
   centralSiteSlug,
   ErrorCode,
+  type OrganizationClaim,
   type OstheliaAdmin,
   type SocialProvider,
   WEBHOOK_SECRET_PREFIX,
@@ -27,8 +28,26 @@ import { recordActivity } from "../auth/activity.ts";
 import { revokeResetLinks } from "../auth/email-change.ts";
 import { hasEnrolledFactor, hasStrongAuth } from "../auth/two-factor.ts";
 import { type Db, isUniqueViolation, type Transaction } from "../db/index.ts";
-import { account, group, oauthClient, oauthConsent, ostheliaAdmin, passkey, session, site, twoFactor, user, userGroup, userSite } from "../db/schema/index.ts";
+import {
+  account,
+  group,
+  oauthClient,
+  oauthConsent,
+  organization,
+  organizationClaim,
+  organizationSite,
+  ostheliaAdmin,
+  passkey,
+  session,
+  site,
+  twoFactor,
+  user,
+  userGroup,
+  userSite,
+} from "../db/schema/index.ts";
 import { isSecureUrl } from "../host.ts";
+import { queueSnapshot } from "../organizations/hooks.ts";
+import { addFirstOwner, decideClaim } from "../organizations/service.ts";
 import { badInput, deleteUser, revokeSessions, text } from "../profile/account-api.ts";
 import { queueProfileUpdate, socialProviderIds } from "../profile/profiles.ts";
 
@@ -98,6 +117,28 @@ async function searchUsers(db: Db, query: string | undefined, limit: number): Pr
     .orderBy(desc(user.createdAt), desc(user.id))
     .limit(limit);
   return rows.map((row) => ({ ...row, two_factor_enabled: row.two_factor_enabled ?? false, created_at: row.created_at.toISOString() }));
+}
+
+/** Pending claims first, then the latest decided ones. */
+async function listClaims(db: Db): Promise<OrganizationClaim[]> {
+  const rows = await db
+    .select({
+      id: organizationClaim.id,
+      organization: { id: organization.id, slug: organization.slug, name: organization.name },
+      user: { id: user.id, name: user.name, email: user.email },
+      site: site.name,
+      proof_url: organizationClaim.proofUrl,
+      message: organizationClaim.message,
+      status: organizationClaim.status,
+      created_at: organizationClaim.createdAt,
+    })
+    .from(organizationClaim)
+    .innerJoin(organization, eq(organization.id, organizationClaim.organizationId))
+    .innerJoin(user, eq(user.id, organizationClaim.userId))
+    .leftJoin(site, eq(site.id, organizationClaim.siteId))
+    .orderBy(sql`${organizationClaim.status} <> 'pending'`, desc(organizationClaim.createdAt))
+    .limit(200);
+  return rows.map((row) => ({ ...row, created_at: row.created_at.toISOString() }));
 }
 
 async function readUserDetail(db: Db, id: string): Promise<AdminUserDetail> {
@@ -406,6 +447,29 @@ export function adminApi(db: Db, centralUrl: URL, optionalTwoFactor: boolean, cl
           const changed = await ctx.context.internalAdapter.findUserById(id);
           if (changed) await sendVerificationEmailFn(ctx, changed);
           if (revoked.some((row) => row.id === ctx.context.session.session.id)) deleteSessionCookie(ctx);
+          return ctx.json({ success: true });
+        },
+      ),
+      adminListClaims: createAuthEndpoint("/admin/organization-claims", { method: "GET", use: [sensitiveSessionMiddleware] }, async (ctx) => {
+        ctx.setHeader("cache-control", "private, no-store");
+        return ctx.json(await listClaims(db));
+      }),
+      adminDecideClaim: createAuthEndpoint(
+        "/admin/organization-claims/decide",
+        { method: "POST", body: z.unknown(), use: [sensitiveSessionMiddleware] },
+        async (ctx) => {
+          const { id, approve } = parse(z.strictObject({ id: text(128).min(1), approve: z.boolean() }), ctx.body);
+          await db.transaction(async (tx) => {
+            const claim = await decideClaim(tx, id, approve, ctx.context.session.user.id);
+            if (!approve) return;
+            // The site the claim came from, attached first so that it hears about its new owner.
+            if (claim.siteId) {
+              const link = { organizationId: claim.organizationId, siteId: claim.siteId };
+              const [attached] = await tx.insert(organizationSite).values(link).onConflictDoNothing().returning();
+              if (attached) await queueSnapshot(tx, "organization.created", claim.organizationId, [claim.siteId]);
+            }
+            await addFirstOwner(tx, claim.organizationId, claim.userId);
+          });
           return ctx.json({ success: true });
         },
       ),

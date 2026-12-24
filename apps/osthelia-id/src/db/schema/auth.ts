@@ -1,6 +1,6 @@
+import { randomUUID } from "node:crypto";
 import { relations, sql } from "drizzle-orm";
 import { pgTable, text, bigint, timestamp, boolean, integer, jsonb, index, uniqueIndex } from "drizzle-orm/pg-core";
-import { organizationIdSequence } from "./sequences.ts";
 
 export const user = pgTable(
   "user",
@@ -131,19 +131,18 @@ export const passkey = pgTable(
 );
 
 export const organization = pgTable("organization", {
-  // Added by hand, restore after `db:auth-schema`: new organizations are numbered, imported ones keep their number.
+  // Added by hand, restore after `db:auth-schema`: rows inserted outside Better Auth get an ID too.
   id: text("id")
     .primaryKey()
-    .default(sql.raw(`nextval('${organizationIdSequence.seqName}')::text`)),
+    .$defaultFn(() => randomUUID()),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   logo: text("logo"),
   createdAt: timestamp("created_at").notNull(),
   metadata: text("metadata"),
-  bio: text("bio"),
   socials: jsonb("socials"),
-  countryCode: text("country_code"),
-  secondaryCountryCode: text("secondary_country_code"),
+  logoLight: text("logo_light"),
+  legacyId: text("legacy_id").unique(),
 });
 
 export const member = pgTable(

@@ -23,10 +23,10 @@ export const organizationOptions = {
   schema: {
     organization: {
       additionalFields: {
-        bio: optionalText,
         socials: { type: "json", required: false, input: true },
-        countryCode: optionalText,
-        secondaryCountryCode: optionalText,
+        logoLight: optionalText,
+        /** The number the organization had before IDs became UUIDs. */
+        legacyId: { type: "string", required: false, input: false },
       },
     },
   },
@@ -59,8 +59,7 @@ export const schemaOptions = (passkeyOptions?: PasskeyOptions, issuer?: IssuerOp
     basePath: "/o-id",
     advanced: {
       database: {
-        // `false` leaves the ID to the database: organizations are numbered by a sequence.
-        generateId: ({ model }) => (model === "organization" ? false : randomUUID()),
+        generateId: () => randomUUID(),
       },
     },
     user: {

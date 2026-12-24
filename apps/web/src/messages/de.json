@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID hat die Einstellungen dieses Clients abgelehnt.",
         "invalid_scope": "Einer der Scopes wird nicht akzeptiert.",
         "GROUP_NOT_FOUND": "Gruppe nicht gefunden",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Diese Person braucht die Zwei-Faktor-Authentifizierung oder einen Passkey, um einer Gruppe beizutreten."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Diese Person braucht die Zwei-Faktor-Authentifizierung oder einen Passkey, um einer Gruppe beizutreten.",
+        "ORGANIZATION_ALREADY_CLAIMED": "Diese Organisation hat bereits eine Inhaber·in."
       },
       "nav": {
         "accounts": "Konten",
@@ -1612,7 +1613,8 @@
         "groups": "Gruppen",
         "sites": "Websites",
         "clients": "OAuth-Clients",
-        "activity": "Aktivität"
+        "activity": "Aktivität",
+        "claims": "Ansprüche"
       },
       "accounts": {
         "joined": "Beigetreten",
@@ -1807,6 +1809,24 @@
         "bio": "Bio",
         "yes": "Ja",
         "no": "Nein"
+      },
+      "claims": {
+        "title": "Ansprüche auf Organisationen",
+        "lead": "Personen, die eine Organisation ohne Inhaber·in übernehmen möchten. Prüfe den Nachweis vor der Freigabe.",
+        "organization": "Organisation",
+        "site": "App",
+        "proof": "Nachweis",
+        "date": "Datum",
+        "status": "Status",
+        "pending": "Ausstehend",
+        "approved": "Angenommen",
+        "rejected": "Abgelehnt",
+        "approve": "Annehmen",
+        "reject": "Ablehnen",
+        "none": "Keine Ansprüche.",
+        "decided": "Anspruch bearbeitet.",
+        "search": "Organisation oder Nutzer·in suchen",
+        "allStatuses": "Alle Status"
       }
     },
     "accountPicker": {
@@ -2201,6 +2221,74 @@
     "errors": {
       "tooLong": "Der Text ist zu lang.",
       "invalidHandle": "Gib einen Benutzernamen oder eine Adresse mit https:// am Anfang ein."
+    },
+    "organizations": "Organisationen"
+  },
+  "organizations": {
+    "eyebrow": "Konto",
+    "title": "Meine Organisationen",
+    "lead": "Die Organisationen, denen du angehörst, gemeinsam für alle Osthelia Apps.",
+    "empty": "Du gehörst noch keiner Organisation an.",
+    "unavailable": "Deine Organisationen können gerade nicht angezeigt werden.",
+    "owner": "Inhaber·in",
+    "member": "Mitglied",
+    "manage": "Verwalten",
+    "view": "Ansehen",
+    "close": "Schließen",
+    "shared": "Name, Logos und soziale Netzwerke werden mit allen Apps geteilt, die diese Organisation nutzen.",
+    "name": "Name",
+    "logo": "Logo (dunkler Hintergrund)",
+    "logoLight": "Logo (heller Hintergrund)",
+    "handlePlaceholder": "Benutzername oder https://",
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "members": "Mitglieder",
+    "email": "E-Mail",
+    "emailPlaceholder": "name@beispiel.de",
+    "invite": "Einladen",
+    "invited": "Einladung gesendet.",
+    "pending": "ausstehend",
+    "cancelInvitation": "Einladung zurückziehen",
+    "makeOwner": "Zur Inhaber·in machen",
+    "makeMember": "Zum Mitglied machen",
+    "remove": "Entfernen",
+    "leave": "Organisation verlassen",
+    "roles": "Rollen",
+    "rolesHint": "Rollen gelten in allen Apps. Jede App legt fest, was sie erlauben.",
+    "noRoles": "Noch keine Rolle.",
+    "roleName": "Name der Rolle",
+    "addRole": "Rolle hinzufügen",
+    "rename": "Umbenennen",
+    "deleteRole": "Rolle löschen",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "signedOut": "Deine Sitzung ist abgelaufen, melde dich erneut an.",
+    "failed": "Die Änderung ist fehlgeschlagen, versuche es gleich noch einmal.",
+    "invitationTitle": "Einladung zu einer Organisation",
+    "invitationGone": "Diese Einladung ist nicht mehr gültig.",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "accepted": "Du bist der Organisation beigetreten.",
+    "declined": "Einladung abgelehnt.",
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "tooLong": "Der Text ist zu lang.",
+      "invalidHandle": "Gib einen Benutzernamen oder eine Adresse mit https:// ein.",
+      "invalidLink": "Gib einen Link mit https:// ein.",
+      "invalidEmail": "Gib eine gültige E-Mail ein."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "Das kann nur eine Inhaber·in.",
+      "ORGANIZATION_NOT_FOUND": "Organisation nicht gefunden.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "Eine Organisation braucht eine Inhaber·in: Ernenne zuerst ein anderes Mitglied.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "Eine Rolle hat diesen Namen bereits.",
+      "TOO_MANY_ROLES": "Diese Organisation hat zu viele Rollen.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "Diese Person ist bereits Mitglied.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "Diese Person ist bereits eingeladen.",
+      "INVITATION_NOT_FOUND": "Einladung nicht gefunden.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "Diese Einladung gehört zu einem anderen Konto.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Bestätige zuerst deine E-Mail Adresse.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "Bestätige zuerst deine E-Mail Adresse."
     }
   }
 }

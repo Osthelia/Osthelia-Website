@@ -34,19 +34,34 @@ Adding a passkey needs the same: pass `password` or `code` to `usePasskeys().add
 
 ## Organizations
 
-`createOstheliaServer()` from `@osthelia/auth/server` changes organizations with the site's service key. Each call
-returns the organization with its members, or throws an `OstheliaError` with the contract error code.
+`createOstheliaServer()` from `@osthelia/auth/server` changes organizations with the site's service key, and
+throws an `OstheliaError` with the contract error code.
 
-| Call                                               | Scope                   |
-| -------------------------------------------------- | ----------------------- |
-| `organizations.create(organization)`               | `organizations:create`  |
-| `organizations.update(id, fields)`                 | `organizations:update`  |
-| `organizations.addMember(id, userId, role)`        | `organizations:members` |
-| `organizations.updateMemberRole(id, userId, role)` | `organizations:members` |
-| `organizations.removeMember(id, userId)`           | `organizations:members` |
+| Call                                                | Scope                   |
+| --------------------------------------------------- | ----------------------- |
+| `organizations.search(query)`                       | `organizations:read`    |
+| `organizations.get(id)`                             | `organizations:read`    |
+| `organizations.create(organization)`                | `organizations:create`  |
+| `organizations.attach(id, ownerUserId)`             | `organizations:create`  |
+| `organizations.claim(id, claim)`                    | `organizations:create`  |
+| `organizations.remove(id)`                          | `organizations:delete`  |
+| `organizations.update(id, fields)`                  | `organizations:update`  |
+| `organizations.addMember(id, userId, role)`         | `organizations:members` |
+| `organizations.updateMemberRole(id, userId, role)`  | `organizations:members` |
+| `organizations.removeMember(id, userId)`            | `organizations:members` |
+| `organizations.createRole(id, name)`                | `organizations:members` |
+| `organizations.renameRole(id, roleId, name)`        | `organizations:members` |
+| `organizations.deleteRole(id, roleId)`              | `organizations:members` |
+| `organizations.setMemberRoles(id, userId, roleIds)` | `organizations:members` |
 
-Roles are `owner` and `member`. An organization always keeps an owner: removing its last owner, or making them a
-member, throws `ORGANIZATION_OWNERSHIP_REQUIRED`. Every change is sent to all sites as a webhook.
+- An organization shares its name, logos, socials, members and custom roles. What a role permits is up to each site.
+- A site only reaches, and only gets webhooks for, the organizations that are on it. Removing one from its last site
+  deletes it.
+- Members are `owner` or `member`. Removing the last owner, or making them a member, throws
+  `ORGANIZATION_OWNERSHIP_REQUIRED`.
+- An organization without members waits to be claimed; an Osthelia admin decides the claims. Only a site with the
+  `organizations:unclaimed` scope can create one, give it its first owner, and keeps it when its last owner deletes
+  their account.
 
 ## Routing
 

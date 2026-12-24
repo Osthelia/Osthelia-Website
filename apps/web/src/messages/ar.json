@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "رفض Osthelia ID إعدادات هذا العميل.",
         "invalid_scope": "أحد النطاقات غير مقبول.",
         "GROUP_NOT_FOUND": "المجموعة غير موجودة",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "يحتاج هذا الشخص إلى المصادقة الثنائية أو مفتاح مرور للانضمام إلى مجموعة."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "يحتاج هذا الشخص إلى المصادقة الثنائية أو مفتاح مرور للانضمام إلى مجموعة.",
+        "ORGANIZATION_ALREADY_CLAIMED": "لهذه المنظمة مالك بالفعل."
       },
       "nav": {
         "accounts": "الحسابات",
@@ -1612,7 +1613,8 @@
         "groups": "المجموعات",
         "sites": "المواقع",
         "clients": "عملاء OAuth",
-        "activity": "النشاط"
+        "activity": "النشاط",
+        "claims": "المطالبات"
       },
       "accounts": {
         "joined": "تاريخ الانضمام",
@@ -1807,6 +1809,24 @@
         "bio": "نبذة",
         "yes": "نعم",
         "no": "لا"
+      },
+      "claims": {
+        "title": "مطالبات المنظمات",
+        "lead": "أشخاص يطلبون امتلاك منظمة بلا مالك. تحقق من الإثبات قبل الموافقة.",
+        "organization": "المنظمة",
+        "site": "التطبيق",
+        "proof": "الإثبات",
+        "date": "التاريخ",
+        "status": "الحالة",
+        "pending": "قيد الانتظار",
+        "approved": "مقبولة",
+        "rejected": "مرفوضة",
+        "approve": "قبول",
+        "reject": "رفض",
+        "none": "لا توجد مطالبات.",
+        "decided": "تمت معالجة المطالبة.",
+        "search": "ابحث عن منظمة أو مستخدم·ة",
+        "allStatuses": "كل الحالات"
       }
     },
     "accountPicker": {
@@ -2191,6 +2211,74 @@
     "errors": {
       "tooLong": "النص طويل جداً.",
       "invalidHandle": "أدخلوا اسم مستخدم أو عنواناً يبدأ بـ https://."
+    },
+    "organizations": "المنظمات"
+  },
+  "organizations": {
+    "eyebrow": "الحساب",
+    "title": "منظماتي",
+    "lead": "المنظمات التي تنتمي إليها، وهي مشتركة بين تطبيقات Osthelia.",
+    "empty": "لا تنتمي إلى أي منظمة بعد.",
+    "unavailable": "يتعذر عرض منظماتك حاليًا.",
+    "owner": "مالك",
+    "member": "عضو",
+    "manage": "إدارة",
+    "view": "عرض",
+    "close": "إغلاق",
+    "shared": "يُشارك الاسم والشعارات والشبكات الاجتماعية مع كل التطبيقات التي تستخدم هذه المنظمة.",
+    "name": "الاسم",
+    "logo": "الشعار (خلفية داكنة)",
+    "logoLight": "الشعار (خلفية فاتحة)",
+    "handlePlaceholder": "اسم المستخدم أو https://",
+    "save": "حفظ",
+    "saved": "تم الحفظ.",
+    "members": "الأعضاء",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "name@example.com",
+    "invite": "دعوة",
+    "invited": "تم إرسال الدعوة.",
+    "pending": "قيد الانتظار",
+    "cancelInvitation": "إلغاء الدعوة",
+    "makeOwner": "تعيين كمالك",
+    "makeMember": "تعيين كعضو",
+    "remove": "إزالة",
+    "leave": "مغادرة المنظمة",
+    "roles": "الأدوار",
+    "rolesHint": "الأدوار مشتركة بين التطبيقات، ويقرر كل تطبيق ما تسمح به.",
+    "noRoles": "لا توجد أدوار بعد.",
+    "roleName": "اسم الدور",
+    "addRole": "إضافة دور",
+    "rename": "إعادة تسمية",
+    "deleteRole": "حذف الدور",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "signedOut": "انتهت جلستك، سجّل الدخول من جديد.",
+    "failed": "فشل التغيير، حاول بعد قليل.",
+    "invitationTitle": "دعوة إلى منظمة",
+    "invitationGone": "هذه الدعوة لم تعد صالحة.",
+    "accept": "قبول",
+    "decline": "رفض",
+    "accepted": "لقد انضممت إلى المنظمة.",
+    "declined": "تم رفض الدعوة.",
+    "errors": {
+      "required": "هذا الحقل مطلوب.",
+      "tooLong": "النص طويل جدًا.",
+      "invalidHandle": "أدخل اسم مستخدم أو عنوانًا يبدأ بـ https://.",
+      "invalidLink": "أدخل رابطًا يبدأ بـ https://.",
+      "invalidEmail": "أدخل بريدًا إلكترونيًا صالحًا."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "المالك وحده يمكنه ذلك.",
+      "ORGANIZATION_NOT_FOUND": "المنظمة غير موجودة.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "تحتاج المنظمة إلى مالك: عيّن عضوًا آخر مالكًا أولًا.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "يوجد دور بهذا الاسم.",
+      "TOO_MANY_ROLES": "لهذه المنظمة أدوار كثيرة جدًا.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "هذا الشخص عضو بالفعل.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "هذا الشخص مدعو بالفعل.",
+      "INVITATION_NOT_FOUND": "الدعوة غير موجودة.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "هذه الدعوة لحساب آخر.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "تحقق من بريدك الإلكتروني أولًا.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "تحقق من بريدك الإلكتروني أولًا."
     }
   }
 }

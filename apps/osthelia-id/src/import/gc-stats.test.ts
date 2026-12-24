@@ -64,7 +64,7 @@ beforeAll(async () => {
     [ids.full, ids.noEmail],
   );
   await client.query("UPDATE accounts SET access_token = 'discord-access', scope = 'identify email guilds' WHERE provider = 'discord'");
-  await client.query("INSERT INTO organizations (id, name, slug) VALUES (14, 'Org', 'org')");
+  await client.query(`INSERT INTO organizations (id, name, slug, socials) VALUES (14, 'Org', 'org', '{"twitter": "org", "twitch": " "}')`);
   await client.query("INSERT INTO organization_access VALUES ($1, 14, true), ($2, 14, false)", [ids.full, ids.noName]);
   await client.query("INSERT INTO roles VALUES (1, 'LoL Esport Editor', 'global')");
   await client.query("INSERT INTO user_roles VALUES ($1, 1, NULL, 'lol')", [ids.full]);
@@ -135,7 +135,7 @@ describe("GC-Stats import", () => {
     const [secondFactor] = await target.db.select().from(twoFactor);
     expect(await symmetricDecrypt({ key: targetSecret, data: secondFactor!.secret })).toBe("base32:JBSWY3DPEHPK3PXP");
     expect(await target.db.select().from(userSocial)).toMatchObject([{ platform: "twitch", handle: "full" }]);
-    expect(await target.db.select().from(organization)).toMatchObject([{ id: "14", slug: "org" }]);
+    expect(await target.db.select().from(organization)).toMatchObject([{ legacyId: "14", slug: "org", socials: [{ platform: "twitter", handle: "org" }] }]);
     expect(await target.db.select().from(member).orderBy(member.role)).toMatchObject([
       { userId: ids.noName, role: "member" },
       { userId: ids.full, role: "owner" },
@@ -144,9 +144,6 @@ describe("GC-Stats import", () => {
     expect(await target.db.select({ slug: group.slug }).from(userGroup).innerJoin(group, eq(group.id, userGroup.groupId))).toEqual([
       { slug: "gc-stats:lol-esport-editor-lol" },
     ]);
-
-    const [next] = await target.db.insert(organization).values({ name: "New", slug: "new", createdAt: new Date() }).returning({ id: organization.id });
-    expect(Number(next!.id)).toBeGreaterThan(14);
   });
 
   it("can run again", async () => {
@@ -184,7 +181,7 @@ describe("GC-Stats import", () => {
     await target.db.update(user).set({ bio: "changed", emailEverVerified: false }).where(eq(user.id, ids.full));
     await target.db.delete(userSite).where(eq(userSite.userId, ids.short));
     await target.db.delete(twoFactor);
-    await target.db.update(organization).set({ slug: "renamed" }).where(eq(organization.id, "14"));
+    await target.db.update(organization).set({ slug: "renamed" }).where(eq(organization.legacyId, "14"));
 
     const verification = await verifyGcs(target.db, source, { sourceSecret, targetSecret });
     expect(verification.passed).toBe(false);
@@ -209,12 +206,19 @@ describe("GC-Stats import", () => {
   it("doesn't restore what was removed since the import", async () => {
     await target.db.delete(userGroup);
     await target.db.delete(user).where(eq(user.id, ids.noEmail));
-    await target.db.delete(organization).where(eq(organization.id, "14"));
+    await target.db.delete(organization).where(eq(organization.legacyId, "14"));
 
     const report = await run(true);
     expect(report).toMatchObject({ problems: [], counts: { users: 0, organizations: 0, members: 0, groupMembers: 0 } });
     expect(await imported(ids.noEmail)).toBeUndefined();
     expect(await target.db.select().from(userGroup)).toEqual([]);
-    expect(await target.db.select().from(organization).where(eq(organization.id, "14"))).toEqual([]);
+    expect(await target.db.select().from(organization).where(eq(organization.legacyId, "14"))).toEqual([]);
+  });
+
+  it("leaves alone an organization of Osthelia ID that has the same number", async () => {
+    await target.db.insert(organization).values({ legacyId: "99", name: "Native", slug: "native", createdAt: new Date() });
+    const clash = { ...source, organizations: [{ id: "99", name: "Other", slug: "other", socials: {} }] };
+    const report = await importGcs(target.db, clash, { sourceSecret, targetSecret, apply: true });
+    expect(report.problems).toEqual(["Organization number 99 is already used by native"]);
   });
 });

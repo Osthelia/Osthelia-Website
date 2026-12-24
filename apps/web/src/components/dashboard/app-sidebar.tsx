@@ -2,6 +2,7 @@
 
 import {
   Activity,
+  Building2,
   ArrowUpRight,
   Briefcase,
   Globe,
@@ -46,10 +47,11 @@ const ITEMS: { href: string; key: "overview" | "team" | "sponsors" | "news" | "p
   { href: "/dashboard/carbon", key: "carbon", icon: Leaf },
 ];
 
-const IDENTITY_ITEMS: { href: string; key: "accounts" | "admins" | "groups" | "sites" | "clients" | "activity"; icon: LucideIcon }[] = [
+const IDENTITY_ITEMS: { href: string; key: "accounts" | "admins" | "groups" | "claims" | "sites" | "clients" | "activity"; icon: LucideIcon }[] = [
   { href: "/dashboard/accounts", key: "accounts", icon: UserRound },
   { href: "/dashboard/admins", key: "admins", icon: ShieldCheck },
   { href: "/dashboard/groups", key: "groups", icon: UsersRound },
+  { href: "/dashboard/organization-claims", key: "claims", icon: Building2 },
   { href: "/dashboard/sites", key: "sites", icon: Globe },
   { href: "/dashboard/clients", key: "clients", icon: KeyRound },
   { href: "/dashboard/activity", key: "activity", icon: Activity },

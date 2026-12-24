@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID ปฏิเสธการตั้งค่าของไคลเอนต์นี้",
         "invalid_scope": "ไม่ยอมรับขอบเขตบางรายการ",
         "GROUP_NOT_FOUND": "ไม่พบกลุ่ม",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "บุคคลนี้ต้องเปิดการยืนยันตัวตนสองขั้นตอนหรือใช้พาสคีย์ก่อนเข้าร่วมกลุ่ม"
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "บุคคลนี้ต้องเปิดการยืนยันตัวตนสองขั้นตอนหรือใช้พาสคีย์ก่อนเข้าร่วมกลุ่ม",
+        "ORGANIZATION_ALREADY_CLAIMED": "องค์กรนี้มีเจ้าของแล้ว"
       },
       "nav": {
         "accounts": "บัญชี",
@@ -1612,7 +1613,8 @@
         "groups": "กลุ่ม",
         "sites": "เว็บไซต์",
         "clients": "ไคลเอนต์ OAuth",
-        "activity": "กิจกรรม"
+        "activity": "กิจกรรม",
+        "claims": "คำขอเป็นเจ้าของ"
       },
       "accounts": {
         "joined": "วันที่สมัคร",
@@ -1807,6 +1809,24 @@
         "bio": "ประวัติย่อ",
         "yes": "ใช่",
         "no": "ไม่"
+      },
+      "claims": {
+        "title": "คำขอเป็นเจ้าขององค์กร",
+        "lead": "ผู้ที่ขอเป็นเจ้าขององค์กรที่ยังไม่มีเจ้าของ ตรวจสอบหลักฐานก่อนอนุมัติ",
+        "organization": "องค์กร",
+        "site": "แอป",
+        "proof": "หลักฐาน",
+        "date": "วันที่",
+        "status": "สถานะ",
+        "pending": "รอดำเนินการ",
+        "approved": "อนุมัติแล้ว",
+        "rejected": "ปฏิเสธแล้ว",
+        "approve": "อนุมัติ",
+        "reject": "ปฏิเสธ",
+        "none": "ไม่มีคำขอ",
+        "decided": "ดำเนินการคำขอแล้ว",
+        "search": "ค้นหาองค์กรหรือผู้ใช้",
+        "allStatuses": "ทุกสถานะ"
       }
     },
     "accountPicker": {
@@ -2184,6 +2204,74 @@
     "errors": {
       "tooLong": "ข้อความยาวเกินไป",
       "invalidHandle": "ใส่ชื่อผู้ใช้หรือที่อยู่ที่ขึ้นต้นด้วย https://"
+    },
+    "organizations": "องค์กร"
+  },
+  "organizations": {
+    "eyebrow": "บัญชี",
+    "title": "องค์กรของฉัน",
+    "lead": "องค์กรที่คุณสังกัด ใช้ร่วมกันในแอปของ Osthelia",
+    "empty": "คุณยังไม่ได้สังกัดองค์กรใด",
+    "unavailable": "ไม่สามารถแสดงองค์กรของคุณได้ในขณะนี้",
+    "owner": "เจ้าของ",
+    "member": "สมาชิก",
+    "manage": "จัดการ",
+    "view": "ดู",
+    "close": "ปิด",
+    "shared": "ชื่อ โลโก้ และโซเชียลจะใช้ร่วมกับทุกแอปที่ใช้องค์กรนี้",
+    "name": "ชื่อ",
+    "logo": "โลโก้ (พื้นหลังเข้ม)",
+    "logoLight": "โลโก้ (พื้นหลังสว่าง)",
+    "handlePlaceholder": "ชื่อผู้ใช้หรือ https://",
+    "save": "บันทึก",
+    "saved": "บันทึกแล้ว",
+    "members": "สมาชิก",
+    "email": "อีเมล",
+    "emailPlaceholder": "name@example.com",
+    "invite": "เชิญ",
+    "invited": "ส่งคำเชิญแล้ว",
+    "pending": "รอดำเนินการ",
+    "cancelInvitation": "ยกเลิกคำเชิญ",
+    "makeOwner": "ตั้งเป็นเจ้าของ",
+    "makeMember": "ตั้งเป็นสมาชิก",
+    "remove": "นำออก",
+    "leave": "ออกจากองค์กร",
+    "roles": "บทบาท",
+    "rolesHint": "บทบาทใช้ร่วมกันระหว่างแอป แต่ละแอปกำหนดสิทธิ์เอง",
+    "noRoles": "ยังไม่มีบทบาท",
+    "roleName": "ชื่อบทบาท",
+    "addRole": "เพิ่มบทบาท",
+    "rename": "เปลี่ยนชื่อ",
+    "deleteRole": "ลบบทบาท",
+    "cancel": "ยกเลิก",
+    "confirm": "ยืนยัน",
+    "signedOut": "เซสชันหมดอายุ โปรดเข้าสู่ระบบอีกครั้ง",
+    "failed": "การเปลี่ยนแปลงล้มเหลว โปรดลองอีกครั้ง",
+    "invitationTitle": "คำเชิญเข้าองค์กร",
+    "invitationGone": "คำเชิญนี้ใช้ไม่ได้แล้ว",
+    "accept": "ตอบรับ",
+    "decline": "ปฏิเสธ",
+    "accepted": "คุณเข้าร่วมองค์กรแล้ว",
+    "declined": "ปฏิเสธคำเชิญแล้ว",
+    "errors": {
+      "required": "ต้องกรอกช่องนี้",
+      "tooLong": "ข้อความยาวเกินไป",
+      "invalidHandle": "กรอกชื่อผู้ใช้หรือที่อยู่ที่ขึ้นต้นด้วย https://",
+      "invalidLink": "กรอกลิงก์ที่ขึ้นต้นด้วย https://",
+      "invalidEmail": "กรอกอีเมลที่ถูกต้อง"
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "เฉพาะเจ้าของเท่านั้นที่ทำได้",
+      "ORGANIZATION_NOT_FOUND": "ไม่พบองค์กร",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "องค์กรต้องมีเจ้าของ โปรดตั้งสมาชิกคนอื่นเป็นเจ้าของก่อน",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "มีบทบาทชื่อนี้แล้ว",
+      "TOO_MANY_ROLES": "องค์กรนี้มีบทบาทมากเกินไป",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "บุคคลนี้เป็นสมาชิกอยู่แล้ว",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "เชิญบุคคลนี้แล้ว",
+      "INVITATION_NOT_FOUND": "ไม่พบคำเชิญ",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "คำเชิญนี้สำหรับบัญชีอื่น",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "โปรดยืนยันอีเมลก่อน",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "โปรดยืนยันอีเมลก่อน"
     }
   }
 }

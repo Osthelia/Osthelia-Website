@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Tinanggihan ng Osthelia ID ang mga setting ng client na ito.",
         "invalid_scope": "Hindi tinatanggap ang isa sa mga scope.",
         "GROUP_NOT_FOUND": "Hindi nakita ang grupo",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Kailangan ng taong ito ng two-factor authentication o passkey para makasali sa grupo."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Kailangan ng taong ito ng two-factor authentication o passkey para makasali sa grupo.",
+        "ORGANIZATION_ALREADY_CLAIMED": "May ari na ang organisasyong ito."
       },
       "nav": {
         "accounts": "Mga account",
@@ -1612,7 +1613,8 @@
         "groups": "Mga grupo",
         "sites": "Mga site",
         "clients": "Mga OAuth client",
-        "activity": "Aktibidad"
+        "activity": "Aktibidad",
+        "claims": "Mga claim"
       },
       "accounts": {
         "joined": "Sumali",
@@ -1807,6 +1809,24 @@
         "bio": "Bio",
         "yes": "Oo",
         "no": "Hindi"
+      },
+      "claims": {
+        "title": "Mga claim sa organisasyon",
+        "lead": "Mga humihiling na magmay ari ng organisasyong walang may ari. Suriin ang patunay bago aprubahan.",
+        "organization": "Organisasyon",
+        "site": "App",
+        "proof": "Patunay",
+        "date": "Petsa",
+        "status": "Status",
+        "pending": "Naghihintay",
+        "approved": "Naaprubahan",
+        "rejected": "Tinanggihan",
+        "approve": "Aprubahan",
+        "reject": "Tanggihan",
+        "none": "Walang claim.",
+        "decided": "Naproseso ang claim.",
+        "search": "Maghanap ng organisasyon o user",
+        "allStatuses": "Lahat ng status"
       }
     },
     "accountPicker": {
@@ -2201,6 +2221,74 @@
     "errors": {
       "tooLong": "Masyadong mahaba ang teksto.",
       "invalidHandle": "Maglagay ng username o address na nagsisimula sa https://."
+    },
+    "organizations": "Mga organisasyon"
+  },
+  "organizations": {
+    "eyebrow": "Account",
+    "title": "Aking mga organisasyon",
+    "lead": "Ang mga organisasyong kinabibilangan mo, magkakapareho sa mga app ng Osthelia.",
+    "empty": "Wala ka pang kinabibilangang organisasyon.",
+    "unavailable": "Hindi maipakita ang iyong mga organisasyon ngayon.",
+    "owner": "May ari",
+    "member": "Miyembro",
+    "manage": "Pamahalaan",
+    "view": "Tingnan",
+    "close": "Isara",
+    "shared": "Ang pangalan, mga logo at social network ay ibinabahagi sa lahat ng app na gumagamit ng organisasyong ito.",
+    "name": "Pangalan",
+    "logo": "Logo (madilim na background)",
+    "logoLight": "Logo (maliwanag na background)",
+    "handlePlaceholder": "Username o https://",
+    "save": "I save",
+    "saved": "Na save.",
+    "members": "Mga miyembro",
+    "email": "Email",
+    "emailPlaceholder": "pangalan@halimbawa.com",
+    "invite": "Imbitahan",
+    "invited": "Naipadala ang imbitasyon.",
+    "pending": "naghihintay",
+    "cancelInvitation": "Kanselahin ang imbitasyon",
+    "makeOwner": "Gawing may ari",
+    "makeMember": "Gawing miyembro",
+    "remove": "Alisin",
+    "leave": "Umalis sa organisasyon",
+    "roles": "Mga role",
+    "rolesHint": "Magkakapareho ang mga role sa mga app. Bawat app ang nagpapasya kung ano ang pinapayagan nito.",
+    "noRoles": "Wala pang role.",
+    "roleName": "Pangalan ng role",
+    "addRole": "Magdagdag ng role",
+    "rename": "Palitan ang pangalan",
+    "deleteRole": "Burahin ang role",
+    "cancel": "Kanselahin",
+    "confirm": "Kumpirmahin",
+    "signedOut": "Nag expire ang iyong session, mag sign in muli.",
+    "failed": "Hindi nagawa ang pagbabago, subukan muli maya maya.",
+    "invitationTitle": "Imbitasyon sa organisasyon",
+    "invitationGone": "Hindi na balido ang imbitasyong ito.",
+    "accept": "Tanggapin",
+    "decline": "Tanggihan",
+    "accepted": "Sumali ka na sa organisasyon.",
+    "declined": "Tinanggihan ang imbitasyon.",
+    "errors": {
+      "required": "Kailangan ang field na ito.",
+      "tooLong": "Masyadong mahaba ang teksto.",
+      "invalidHandle": "Maglagay ng username o address na nagsisimula sa https://.",
+      "invalidLink": "Maglagay ng link na nagsisimula sa https://.",
+      "invalidEmail": "Maglagay ng wastong email."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "May ari lang ang makagagawa nito.",
+      "ORGANIZATION_NOT_FOUND": "Hindi nakita ang organisasyon.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "Kailangan ng organisasyon ang may ari: gawin munang may ari ang ibang miyembro.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "May role na sa pangalang ito.",
+      "TOO_MANY_ROLES": "Masyadong maraming role ang organisasyong ito.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "Miyembro na ang taong ito.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "Naimbitahan na ang taong ito.",
+      "INVITATION_NOT_FOUND": "Hindi nakita ang imbitasyon.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "Para sa ibang account ang imbitasyong ito.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "I verify muna ang iyong email.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "I verify muna ang iyong email."
     }
   }
 }

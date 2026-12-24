@@ -1604,7 +1604,8 @@
         "invalid_client_metadata": "Osthelia ID menolak pengaturan klien ini.",
         "invalid_scope": "Salah satu scope tidak diterima.",
         "GROUP_NOT_FOUND": "Grup tidak ditemukan",
-        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Orang ini memerlukan autentikasi dua faktor atau passkey untuk bergabung ke grup."
+        "GROUP_MEMBER_TWO_FACTOR_REQUIRED": "Orang ini memerlukan autentikasi dua faktor atau passkey untuk bergabung ke grup.",
+        "ORGANIZATION_ALREADY_CLAIMED": "Organisasi ini sudah memiliki pemilik."
       },
       "nav": {
         "accounts": "Akun",
@@ -1612,7 +1613,8 @@
         "groups": "Grup",
         "sites": "Situs",
         "clients": "Klien OAuth",
-        "activity": "Aktivitas"
+        "activity": "Aktivitas",
+        "claims": "Klaim"
       },
       "accounts": {
         "joined": "Bergabung",
@@ -1807,6 +1809,24 @@
         "bio": "Bio",
         "yes": "Ya",
         "no": "Tidak"
+      },
+      "claims": {
+        "title": "Klaim organisasi",
+        "lead": "Orang yang meminta memiliki organisasi tanpa pemilik. Periksa bukti sebelum menyetujui.",
+        "organization": "Organisasi",
+        "site": "Aplikasi",
+        "proof": "Bukti",
+        "date": "Tanggal",
+        "status": "Status",
+        "pending": "Menunggu",
+        "approved": "Disetujui",
+        "rejected": "Ditolak",
+        "approve": "Setujui",
+        "reject": "Tolak",
+        "none": "Tidak ada klaim.",
+        "decided": "Klaim diproses.",
+        "search": "Cari organisasi atau pengguna",
+        "allStatuses": "Semua status"
       }
     },
     "accountPicker": {
@@ -2195,6 +2215,74 @@
     "errors": {
       "tooLong": "Teks terlalu panjang.",
       "invalidHandle": "Isi nama pengguna atau alamat yang diawali https://."
+    },
+    "organizations": "Organisasi"
+  },
+  "organizations": {
+    "eyebrow": "Akun",
+    "title": "Organisasi saya",
+    "lead": "Organisasi yang Anda ikuti, dipakai bersama oleh aplikasi Osthelia.",
+    "empty": "Anda belum tergabung dalam organisasi mana pun.",
+    "unavailable": "Organisasi Anda tidak dapat ditampilkan saat ini.",
+    "owner": "Pemilik",
+    "member": "Anggota",
+    "manage": "Kelola",
+    "view": "Lihat",
+    "close": "Tutup",
+    "shared": "Nama, logo, dan media sosial dibagikan ke semua aplikasi yang memakai organisasi ini.",
+    "name": "Nama",
+    "logo": "Logo (latar gelap)",
+    "logoLight": "Logo (latar terang)",
+    "handlePlaceholder": "Nama pengguna atau https://",
+    "save": "Simpan",
+    "saved": "Tersimpan.",
+    "members": "Anggota",
+    "email": "Email",
+    "emailPlaceholder": "nama@contoh.com",
+    "invite": "Undang",
+    "invited": "Undangan terkirim.",
+    "pending": "menunggu",
+    "cancelInvitation": "Batalkan undangan",
+    "makeOwner": "Jadikan pemilik",
+    "makeMember": "Jadikan anggota",
+    "remove": "Keluarkan",
+    "leave": "Keluar dari organisasi",
+    "roles": "Peran",
+    "rolesHint": "Peran dipakai bersama antar aplikasi. Tiap aplikasi menentukan izinnya.",
+    "noRoles": "Belum ada peran.",
+    "roleName": "Nama peran",
+    "addRole": "Tambah peran",
+    "rename": "Ganti nama",
+    "deleteRole": "Hapus peran",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "signedOut": "Sesi Anda berakhir, masuk kembali.",
+    "failed": "Perubahan gagal, coba lagi sebentar.",
+    "invitationTitle": "Undangan organisasi",
+    "invitationGone": "Undangan ini sudah tidak berlaku.",
+    "accept": "Terima",
+    "decline": "Tolak",
+    "accepted": "Anda telah bergabung dengan organisasi.",
+    "declined": "Undangan ditolak.",
+    "errors": {
+      "required": "Kolom ini wajib diisi.",
+      "tooLong": "Teks terlalu panjang.",
+      "invalidHandle": "Masukkan nama pengguna atau alamat yang diawali https://.",
+      "invalidLink": "Masukkan tautan yang diawali https://.",
+      "invalidEmail": "Masukkan email yang valid."
+    },
+    "error": {
+      "NOT_ORGANIZATION_OWNER": "Hanya pemilik yang dapat melakukan ini.",
+      "ORGANIZATION_NOT_FOUND": "Organisasi tidak ditemukan.",
+      "ORGANIZATION_OWNERSHIP_REQUIRED": "Organisasi membutuhkan pemilik: jadikan anggota lain pemilik terlebih dahulu.",
+      "ROLE_NAME_IS_ALREADY_TAKEN": "Sudah ada peran dengan nama ini.",
+      "TOO_MANY_ROLES": "Organisasi ini memiliki terlalu banyak peran.",
+      "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION": "Orang ini sudah menjadi anggota.",
+      "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION": "Orang ini sudah diundang.",
+      "INVITATION_NOT_FOUND": "Undangan tidak ditemukan.",
+      "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION": "Undangan ini untuk akun lain.",
+      "EMAIL_VERIFICATION_REQUIRED_BEFORE_ACCEPTING_OR_REJECTING_INVITATION": "Verifikasi alamat email Anda terlebih dahulu.",
+      "EMAIL_VERIFICATION_REQUIRED_FOR_INVITATION": "Verifikasi alamat email Anda terlebih dahulu."
     }
   }
 }
