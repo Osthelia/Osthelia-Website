@@ -53,9 +53,12 @@ beforeAll(async () => {
   );
   await client.query("INSERT INTO users (id, username, email) VALUES ($1, 'el', 'el@example.test')", [ids.short]);
   await client.query("INSERT INTO users (id, name, username) VALUES ($1, 'No Email', 'no_email')", [ids.noEmail]);
-  await client.query("INSERT INTO users (id, email) VALUES ($1, 'noname@example.test')", [ids.noName]);
-  // Its name makes the username of the first user.
-  await client.query("INSERT INTO users (id, name, username) VALUES ($1, 'Full User', ' ')", [ids.takenName]);
+  await client.query("INSERT INTO users (id, email, password_hash) VALUES ($1, 'noname@example.test', $2)", [
+    ids.noName,
+    await bcrypt.hash("never-confirmed", 4),
+  ]);
+  // Its name makes the username of the first user, and it is older than that account.
+  await client.query("INSERT INTO users (id, name, username, created_at) VALUES ($1, 'Full User', ' ', '2000-01-01')", [ids.takenName]);
   await client.query(
     "INSERT INTO accounts (user_id, provider, provider_account_id, provider_username) VALUES ($1, 'discord', '1', 'full'), ($1, 'webauthn', '2', null), ($2, 'twitter', '3', null)",
     [ids.full, ids.noEmail],
@@ -104,10 +107,12 @@ describe("GC-Stats import", () => {
     const made = (await imported(ids.takenName))!.username!;
     expect(made).toMatch(/^full_user_[a-z0-9]{6}$/);
     expect(report.renames).toEqual([
+      { userId: ids.takenName, previous: null, username: made, email: null },
       { userId: ids.short, previous: "el", username: "el_", email: "el@example.test" },
       { userId: ids.noName, previous: null, username: "noname_example_test", email: "noname@example.test" },
-      { userId: ids.takenName, previous: null, username: made, email: null },
     ]);
+    // A password account that never confirmed its address.
+    expect(await imported(ids.noName)).toMatchObject({ emailVerified: false, emailEverVerified: false });
 
     expect(await imported(ids.full)).toMatchObject({
       username: "full_user",

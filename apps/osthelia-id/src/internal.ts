@@ -149,7 +149,9 @@ export function internalApi(db: Db, auth: Auth, issuer: string, sessionUpgradeUn
       if (!seen) return c.json({ code: ErrorCode.USER_NOT_FOUND, message: "User not found" } satisfies ApiError, 404);
       const ctx = await auth.$context;
       // Created outside a request, so the session keeps the calling site's ID: it only works on that site's host.
-      const created = await ctx.internalAdapter.createSession(seen.userId, false, { siteId: seen.siteId });
+      // Dated past the fresh age: an old cookie is no recent sign-in.
+      const createdAt = new Date(Date.now() - ctx.sessionConfig.freshAge * 1000);
+      const created = await ctx.internalAdapter.createSession(seen.userId, false, { siteId: seen.siteId, createdAt });
       await db.insert(accountActivity).values({ type: "session.upgraded", userId: seen.userId, actorUserId: null, siteId: seen.siteId });
       const value = `${created.token}.${await makeSignature(created.token, ctx.secret)}`;
       return c.json({

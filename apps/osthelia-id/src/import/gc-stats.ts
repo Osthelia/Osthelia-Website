@@ -150,6 +150,12 @@ export interface ImportOptions {
   apply: boolean;
 }
 
+/**
+ * Whether confirming the address (or resetting the password) after the move keeps the 2FA and linked accounts. Not for
+ * a password account that never confirmed its address: anyone could have registered it and added ways back in.
+ */
+export const countsAsVerified = ({ email, email_verified, password_hash }: SourceUser) => !email?.trim() || email_verified !== null || password_hash === null;
+
 export const httpsUrl = (value: string | null) => (value && URL.parse(value)?.protocol === "https:" ? value : null);
 export const entries = (socials: Record<string, unknown>) =>
   Object.entries(socials ?? {}).flatMap(([platform, handle]) => (typeof handle === "string" && handle.trim() ? [[platform, handle.trim()] as const] : []));
@@ -193,6 +199,11 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
     owners.set(key, id);
   };
 
+  // All reserved up front: a made-up one must not take the name of an account further down.
+  const sourceUsernames = new Set(
+    source.users.flatMap(({ username }) => (username?.trim() ? [username.trim().padEnd(usernameRules.minUsernameLength, "_").toLowerCase()] : [])),
+  );
+
   const importedIds = new Set<string>();
   for (const from of source.users) {
     const original = from.username?.trim() || null;
@@ -205,7 +216,7 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
     const username =
       original?.padEnd(usernameRules.minUsernameLength, "_") ??
       (already ? existingUsernames.get(from.id) : null) ??
-      (await generateUsername(from.name?.trim() || realEmail || "", async (candidate) => usernameOwners.has(candidate)));
+      (await generateUsername(from.name?.trim() || realEmail || "", async (candidate) => usernameOwners.has(candidate) || sourceUsernames.has(candidate)));
     if (username !== original) report.renames.push({ userId: from.id, previous: original, username, email: realEmail });
 
     if (already) {
@@ -228,9 +239,7 @@ async function buildPlan(db: Db, source: Source, { sourceSecret, targetSecret }:
       displayUsername: username,
       email,
       emailVerified,
-      // Every GC-Stats account counts as verified once: confirming the address (or a password reset) after the move must
-      // keep the 2FA and linked accounts, as for an address that was never a placeholder.
-      emailEverVerified: true,
+      emailEverVerified: countsAsVerified(from),
       image: httpsUrl(from.image),
       pronouns: from.pronouns === null ? null : (pronounLabels[from.pronouns] ?? null),
       bio: from.bio?.trim() || null,

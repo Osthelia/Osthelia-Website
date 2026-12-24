@@ -114,8 +114,10 @@ and of the provider tokens only Discord's, so the server membership check works 
 
 Run `--verify` right after `--apply`, before anyone signs in, since sign-ins change what it compares. It passes with no
 mismatch, and checks the 2FA secrets and backup codes too. `--sample-logins <file>` (a JSON list of `{ "email",
-"password" }`) also tries those passwords against the imported ones, without changing them. Every imported account
-counts as having had a verified email, so confirming one after the move keeps its 2FA and linked accounts. Accounts
+"password" }`) also tries those passwords against the imported ones, without changing them. Imported accounts
+count as having had a verified email, so confirming one after the move keeps its 2FA and linked accounts. The
+exception is a password account that never confirmed its address: confirming it, or resetting its password, removes
+them, since anyone could have registered it. Accounts
 without a username get one made from the name or email, as on a social sign-up.
 
 To change the schema:

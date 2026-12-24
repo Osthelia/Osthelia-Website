@@ -95,6 +95,8 @@ describe("upgrading a site's old login to a session", () => {
 
     const sessions = await db.select().from(session).where(eq(session.userId, id));
     expect(sessions).toMatchObject([{ siteId, authMethod: null }]);
+    // Not a recent sign-in: nothing that needs one accepts this session.
+    expect(sessions[0]!.createdAt.getTime()).toBeLessThanOrEqual(Date.now() - 24 * 60 * 60 * 1000);
     expect(cookie.value.startsWith(`${sessions[0]!.token}.`)).toBe(true);
 
     const header = `${cookie.name}=${encodeURIComponent(cookie.value)}`;

@@ -93,6 +93,9 @@ const keysRefreshMs = 30_000;
 /** A session check that takes longer counts as signed out. */
 const sessionTimeoutMs = 500;
 
+/** The same for the calls a page or API request of the site waits on: the session upgrade and the issuer's keys. */
+const blockingTimeoutMs = 2_000;
+
 function sessionToken(cookieHeader: string | null) {
   for (const part of cookieHeader?.split(";") ?? []) {
     const separator = part.indexOf("=");
@@ -195,8 +198,9 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
     });
   };
 
-  async function call<T>(method: string, path: string, body: unknown): Promise<T> {
-    const response = await request(path, { method, body: JSON.stringify(body) });
+  async function call<T>(method: string, path: string, body: unknown, timeoutMs?: number): Promise<T> {
+    const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs);
+    const response = await request(path, { method, body: JSON.stringify(body), signal });
     const json = (await response.json().catch(() => undefined)) as unknown;
     if (response.ok) return json as T;
     const error = (json ?? {}) as Partial<ApiError>;
@@ -207,7 +211,7 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
   let keys: Promise<Keys> | undefined;
   // One fetch at a time; a failed one is forgotten, so the next token tries again.
   function loadKeys(): Promise<Keys> {
-    keys = call<IssuerKeys>("GET", "/jwks", undefined).then(({ issuer, keys }) => ({
+    keys = call<IssuerKeys>("GET", "/jwks", undefined, blockingTimeoutMs).then(({ issuer, keys }) => ({
       issuer,
       keySet: createLocalJWKSet({ keys: keys as JWK[] }),
       fetchedAt: Date.now(),
@@ -289,7 +293,7 @@ export function createOstheliaServer(options: OstheliaServerOptions) {
      * before its move to Osthelia ID. Checking that cookie is the site's job. Only while Osthelia ID allows it, and
      * only for users who have used the site. Needs the `sessions:upgrade` scope.
      */
-    upgradeSession: (userId: string) => call<SessionUpgradeResponse>("POST", "/session-upgrade", { user_id: userId }),
+    upgradeSession: (userId: string) => call<SessionUpgradeResponse>("POST", "/session-upgrade", { user_id: userId }, blockingTimeoutMs),
 
     /**
      * The claims of an Osthelia ID access token for this site's own API (`audience`, its resource identifier): signed by

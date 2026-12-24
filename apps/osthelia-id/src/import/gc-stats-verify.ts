@@ -5,7 +5,7 @@ import { eq, sql } from "drizzle-orm";
 import { usernameProblem, usernameRules } from "../auth/username.ts";
 import type { Db } from "../db/index.ts";
 import { account, member, organization, site, twoFactor, user, userSite, userSocial } from "../db/schema/index.ts";
-import { decryptGcs, entries, gcsSiteSlug, httpsUrl, placeholderDomain, pronounLabels, socialProviders, type Source } from "./gc-stats.ts";
+import { countsAsVerified, decryptGcs, entries, gcsSiteSlug, httpsUrl, placeholderDomain, pronounLabels, socialProviders, type Source } from "./gc-stats.ts";
 
 export interface Mismatch {
   userId?: string;
@@ -67,7 +67,7 @@ export async function verifyGcs(db: Db, source: Source, { sourceSecret, targetSe
 
     expect("email", found.email === (realEmail ?? `${from.id}@${placeholderDomain}`));
     expect("emailVerified", found.emailVerified === (realEmail !== null && from.email_verified !== null));
-    expect("emailEverVerified", found.emailEverVerified);
+    expect("emailEverVerified", found.emailEverVerified === countsAsVerified(from));
     expect("name", found.name === (from.name?.trim() || username).slice(0, 255));
     expect("username", !usernameProblem(username) && found.username === username.toLowerCase() && found.displayUsername === username);
     expect("image", found.image === httpsUrl(from.image));

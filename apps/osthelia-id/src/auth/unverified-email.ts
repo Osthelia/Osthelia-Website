@@ -95,16 +95,16 @@ export const unverifiedEmailGuards = () => {
  * of the account was ever verified, whoever registered it may have added ways back in: remove passkeys, linked
  * accounts, 2FA, sessions and issued OAuth tokens, and the password too unless `keepPassword` (a reset that just set
  * it, or a confirmation from the browser that registered the account). Imported accounts that set
- * `emailEverVerified` are left alone.
+ * `emailEverVerified` are left alone. Returns whether it cleared the account, which tells the sites too.
  */
-export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, userId: string, { keepPassword }: { keepPassword: boolean }) {
-  await db.transaction(async (tx) => {
+export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, userId: string, { keepPassword }: { keepPassword: boolean }): Promise<boolean> {
+  return db.transaction(async (tx) => {
     const [current] = await tx
       .select({ emailVerified: user.emailVerified, emailEverVerified: user.emailEverVerified, twoFactorEnabled: user.twoFactorEnabled })
       .from(user)
       .where(eq(user.id, userId))
       .for("update");
-    if (!current || current.emailVerified || current.emailEverVerified) return;
+    if (!current || current.emailVerified || current.emailEverVerified) return false;
 
     await tx.delete(passkey).where(eq(passkey.userId, userId));
     const unlinked = await tx
@@ -139,13 +139,14 @@ export async function clearNeverVerifiedAccount(db: Db, ctx: ActivityContext, us
     }
     await tx.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, userId));
     await tx.delete(oauthRefreshToken).where(eq(oauthRefreshToken.userId, userId));
-    const revoked = await tx.delete(session).where(eq(session.userId, userId)).returning({ id: session.id });
-    if (revoked.length) await queueUserEvent(tx, { type: "sessions.revoked", data: { user_id: userId } });
+    await tx.delete(session).where(eq(session.userId, userId));
+    await queueUserEvent(tx, { type: "sessions.revoked", data: { user_id: userId } });
 
     for (const removed of unlinked) {
       const provider = socialProviderIds.find((id) => id === removed.providerId)!;
       await recordActivity(tx, ctx, "account.unlinked", userId, userId);
       await queueAccountChange(tx, removed, provider, "account.unlinked");
     }
+    return true;
   });
 }

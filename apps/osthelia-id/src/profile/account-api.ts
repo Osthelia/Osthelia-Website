@@ -192,7 +192,8 @@ export async function revokeSessions(tx: Transaction, userId: string, id?: strin
     .where(and(eq(session.userId, userId), id === undefined ? undefined : eq(session.id, id)))
     .returning({ id: session.id });
   if (id === undefined) await revokeOAuthTokens(tx, { userId });
-  if (rows.length) await queueUserEvent(tx, { type: "sessions.revoked", data: { user_id: userId } });
+  // Signing out everywhere is told even without a session here: a site may still hold an older login.
+  if (rows.length || id === undefined) await queueUserEvent(tx, { type: "sessions.revoked", data: { user_id: userId } });
   return rows;
 }
 
