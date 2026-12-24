@@ -1,5 +1,15 @@
 # @osthelia/auth
 
+## 1.0.2
+
+Publishes what 1.0.1 announced: its package was built from older sources and has neither
+`upgradeSession()` nor `verifyAccessToken()`. Use 1.0.2 instead.
+
+- Add `upgradeSession(userId)`: while a site moves to Osthelia ID, it exchanges a valid login cookie of
+  its own for an Osthelia ID session of the user. Needs the `sessions:upgrade` scope.
+- Add `verifyAccessToken(token, { audience })`: checks an Osthelia ID access token for the site's own API.
+- The session upgrade and the fetch of the issuer's keys give up after 2 seconds.
+
 ## 1.0.1
 Add a session upgrade endpoint so GC-Stats users stay signed in at the
 switch. It is off unless SESSION_UPGRADE_UNTIL is set.
