@@ -675,18 +675,18 @@
       "esport": "E-Sport"
     },
     "roles": {
-      "president": "Präsident:in",
-      "coPresident": "Copräsident:in",
+      "president": "{gender, select, female {Präsidentin} male {Präsident} other {Präsident:in}}",
+      "coPresident": "{gender, select, female {Copräsidentin} male {Copräsident} other {Copräsident:in}}",
       "leadTech": "Technikleitung",
       "leadCommunication": "Kommunikationsleitung",
       "leadGraphicDesign": "Grafikdesignleitung",
       "leadValorant": "Leitung Valorant E-Sport",
       "leadLol": "Leitung LoL E-Sport",
-      "developer": "Entwickler:in",
-      "communityManager": "Community Manager:in",
-      "graphicDesign": "Grafikdesigner:in",
-      "valorantEditor": "Valorant Redakteur:in",
-      "lolEditor": "LoL Redakteur:in"
+      "developer": "{gender, select, female {Entwicklerin} male {Entwickler} other {Entwickler:in}}",
+      "communityManager": "{gender, select, female {Community Managerin} male {Community Manager} other {Community Manager:in}}",
+      "graphicDesign": "{gender, select, female {Grafikdesignerin} male {Grafikdesigner} other {Grafikdesigner:in}}",
+      "valorantEditor": "{gender, select, female {Valorant Redakteurin} male {Valorant Redakteur} other {Valorant Redakteur:in}}",
+      "lolEditor": "{gender, select, female {LoL Redakteurin} male {LoL Redakteur} other {LoL Redakteur:in}}"
     },
     "socialsOf": "Links von {name}",
     "socialHandle": "{label}: {handle}",

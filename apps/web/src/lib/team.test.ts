@@ -1,6 +1,6 @@
 import type { Profile } from "@osthelia/id-contract";
 import { describe, expect, it } from "vitest";
-import { groupTeam, socialLink } from "./team";
+import { groupTeam, pronounGender, socialLink } from "./team";
 
 const profile = (id: string, name: string) => ({ id, name }) as Profile;
 
@@ -16,6 +16,12 @@ describe("groupTeam", () => {
     );
     expect(groups.map((group) => group.category)).toEqual(["executive", "esport"]);
     expect(groups[0]!.members[0]!.roles).toEqual(["president", "developer"]);
+  });
+});
+
+describe("pronounGender", () => {
+  it("only genders she/her and he/him", () => {
+    expect(["She/her", "he/him", "They/them", "xe/xem", null].map(pronounGender)).toEqual(["female", "male", "other", "other", "other"]);
   });
 });
 

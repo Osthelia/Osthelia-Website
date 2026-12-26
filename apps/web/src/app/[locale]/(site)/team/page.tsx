@@ -8,7 +8,7 @@ import { SOCIALS } from "@/lib/site";
 import { listTeamMembers } from "@/db/queries";
 import { fetchProfiles } from "@/lib/identity/profiles";
 import { reportError } from "@/lib/monitoring/report-error";
-import { groupTeam, socialLink } from "@/lib/team";
+import { groupTeam, pronounGender, socialLink } from "@/lib/team";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -59,7 +59,7 @@ export default async function TeamPage({ params }: Props) {
                       <div className="team-roles">
                         {roles.map((role) => (
                           <span className="tag tag--accent" key={role}>
-                            {t(`roles.${role}`)}
+                            {t(`roles.${role}`, { gender: pronounGender(profile.pronouns) })}
                           </span>
                         ))}
                       </div>

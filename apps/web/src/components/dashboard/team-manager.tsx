@@ -89,7 +89,7 @@ function MemberForm({ member, onDone }: { member?: TeamManagerRow; onDone: () =>
                 checked={values.roles.includes(role)}
                 onCheckedChange={(checked) => set("roles", checked === true ? [...values.roles, role] : values.roles.filter((value) => value !== role))}
               />
-              {roles(role)}
+              {roles(role, { gender: "other" })}
             </label>
           ))}
         </div>
@@ -147,7 +147,7 @@ export function TeamManager({ members }: { members: TeamManagerRow[] }) {
           <span className="flex flex-wrap gap-1">
             {row.original.roles.map((role) => (
               <Badge key={role} variant="secondary">
-                {roles(role)}
+                {roles(role, { gender: "other" })}
               </Badge>
             ))}
           </span>
@@ -201,7 +201,7 @@ export function TeamManager({ members }: { members: TeamManagerRow[] }) {
               columnId="roles"
               label={t("columns.roles")}
               allLabel={t("allRoles")}
-              options={TEAM_ROLES.map((value) => ({ value, label: roles(value) }))}
+              options={TEAM_ROLES.map((value) => ({ value, label: roles(value, { gender: "other" }) }))}
             />
           </div>
         )}

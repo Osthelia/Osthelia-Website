@@ -675,18 +675,18 @@
       "esport": "الرياضات الإلكترونية"
     },
     "roles": {
-      "president": "الرئاسة",
-      "coPresident": "الرئاسة المشتركة",
+      "president": "{gender, select, female {الرئيسة} male {الرئيس} other {الرئاسة}}",
+      "coPresident": "{gender, select, female {الرئيسة المشاركة} male {الرئيس المشارك} other {الرئاسة المشتركة}}",
       "leadTech": "قيادة التقنية",
       "leadCommunication": "قيادة التواصل",
       "leadGraphicDesign": "قيادة التصميم الغرافيكي",
       "leadValorant": "قيادة رياضات Valorant الإلكترونية",
       "leadLol": "قيادة رياضات LoL الإلكترونية",
-      "developer": "التطوير",
+      "developer": "{gender, select, female {مطوّرة} male {مطوّر} other {التطوير}}",
       "communityManager": "إدارة المجتمع",
-      "graphicDesign": "التصميم الغرافيكي",
-      "valorantEditor": "تحرير Valorant",
-      "lolEditor": "تحرير LoL"
+      "graphicDesign": "{gender, select, female {مصممة غرافيك} male {مصمم غرافيك} other {التصميم الغرافيكي}}",
+      "valorantEditor": "{gender, select, female {محررة Valorant} male {محرر Valorant} other {تحرير Valorant}}",
+      "lolEditor": "{gender, select, female {محررة LoL} male {محرر LoL} other {تحرير LoL}}"
     },
     "socialsOf": "روابط {name}",
     "socialHandle": "{label}: {handle}",

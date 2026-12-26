@@ -6,6 +6,13 @@ export type TeamMember = { profile: Profile; roles: TeamRoleValue[]; category: T
 
 export const sortRoles = (roles: readonly TeamRoleValue[]) => TEAM_ROLES.filter((role) => roles.includes(role));
 
+/** Picks the `{gender, select, ...}` form of a role label. Any other pronouns get the inclusive one. */
+export function pronounGender(pronouns: string | null | undefined): "female" | "male" | "other" {
+  const value = pronouns?.trim().toLowerCase();
+  if (value === "she/her") return "female";
+  return value === "he/him" ? "male" : "other";
+}
+
 const rank = (member: TeamMember) => TEAM_ROLES.indexOf(member.roles[0]!);
 
 /** Groups by the category of each member, most senior first. Members without an account are left out. */
