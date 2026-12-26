@@ -197,9 +197,9 @@ describe("groups claim", () => {
     );
   };
 
-  async function signInTo(internal: boolean, cookie: string) {
+  async function signInTo(internal: boolean, cookie: string, scope = "openid profile") {
     const created = await instance.auth.api.adminCreateOAuthClient({
-      body: { skip_consent: true, redirect_uris: [redirect], token_endpoint_auth_method: "none", application_type: "native", scope: "openid profile" } as never,
+      body: { skip_consent: true, redirect_uris: [redirect], token_endpoint_auth_method: "none", application_type: "native", scope } as never,
       headers: new Headers({ cookie: admin.cookie, "x-forwarded-host": centralHost }),
     });
     if (internal) {
@@ -216,7 +216,7 @@ describe("groups claim", () => {
     const state = client.randomState();
     const url = client.buildAuthorizationUrl(config, {
       redirect_uri: redirect,
-      scope: "openid profile",
+      scope,
       state,
       code_challenge: await client.calculatePKCECodeChallenge(verifier),
       code_challenge_method: "S256",
@@ -232,8 +232,8 @@ describe("groups claim", () => {
     return { id: tokens.claims()!, info };
   }
 
-  async function signedInTo(internal: boolean, cookie: string) {
-    const result = await signInTo(internal, cookie);
+  async function signedInTo(internal: boolean, cookie: string, scope?: string) {
+    const result = await signInTo(internal, cookie, scope);
     if ("refused" in result) throw new Error(result.refused!);
     return result;
   }
@@ -278,6 +278,15 @@ describe("groups claim", () => {
     } finally {
       await db.update(user).set({ twoFactorEnabled: true }).where(eq(user.id, member.id));
     }
+  });
+
+  it("puts the email and name in the ID token only with their scopes", async () => {
+    const [account] = await db.select().from(user).where(eq(user.id, member.id));
+    const full = await signedInTo(true, await sessionCookie(member.id, "totp"), "openid profile email");
+    expect(full.id).toMatchObject({ email: account!.email, name: account!.name, email_verified: true });
+
+    const { id } = await signedInTo(true, await sessionCookie(member.id, "totp"), "openid");
+    for (const claim of ["email", "email_verified", "name"]) expect(id).not.toHaveProperty(claim);
   });
 
   it("never goes to a client that is not internal", async () => {

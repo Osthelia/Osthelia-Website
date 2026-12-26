@@ -117,6 +117,12 @@ export const schemaOptions = (passkeyOptions?: PasskeyOptions, issuer?: IssuerOp
         clientReference: () => adminClientOwner,
         resourcePrivileges: issuer?.privileges,
         extensions: issuer?.extensions,
+        // Some tools (Rustrak) read the email from the ID token only, never from userinfo. Same scopes as userinfo, so
+        // a client learns nothing more.
+        customIdTokenClaims: ({ user, scopes }) => ({
+          ...(scopes.includes("email") && { email: user.email, email_verified: user.emailVerified }),
+          ...(scopes.includes("profile") && { name: user.name }),
+        }),
       }),
       pluginFields,
     ],
