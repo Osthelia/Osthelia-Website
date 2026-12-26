@@ -11,6 +11,9 @@ apps/web/public/login/
 apps/web/public/consent/
 apps/web/public/passkey/
 apps/web/public/error/
+apps/web/public/register/
+apps/web/public/reset-password/
+apps/web/public/verify-email/
 # Tests of the example site
 examples/site/next-env.d.ts
 examples/site/.e2e/
