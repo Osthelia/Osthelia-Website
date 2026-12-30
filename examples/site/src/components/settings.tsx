@@ -16,6 +16,7 @@ export function ProfileSection() {
   const [username, setUsername] = useState("");
   const [pronouns, setPronouns] = useState("");
   const [bio, setBio] = useState("");
+  const [filled, setFilled] = useState(false);
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (!profile) return;
@@ -23,6 +24,7 @@ export function ProfileSection() {
     setUsername(profile.username ?? "");
     setPronouns(profile.pronouns ?? "");
     setBio(profile.bio ?? "");
+    setFilled(true);
   }, [profile]);
 
   return (
@@ -39,7 +41,7 @@ export function ProfileSection() {
           setSaved(!result.error);
         })}
       >
-        <fieldset disabled={!profile}>
+        <fieldset disabled={!filled}>
           <Field label="Name" value={name} onChange={setName} required />
           <Field label="Username" value={username} onChange={setUsername} />
           <Field label="Pronouns" value={pronouns} onChange={setPronouns} />
