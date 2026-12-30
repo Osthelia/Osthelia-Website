@@ -18,7 +18,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1196.0",
     "@fontsource-variable/geist": "^6.0.0",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^6.0.0",
     "@osthelia/dashboard-ui": "^1.0.3",
     "@osthelia/db": "*",
     "@sentry/nextjs": "^11.29.0",
