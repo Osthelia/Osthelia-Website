@@ -39,13 +39,15 @@ export function ProfileSection() {
           setSaved(!result.error);
         })}
       >
-        <Field label="Name" value={name} onChange={setName} required />
-        <Field label="Username" value={username} onChange={setUsername} />
-        <Field label="Pronouns" value={pronouns} onChange={setPronouns} />
-        <Field label="Bio" value={bio} onChange={setBio} />
-        <button type="submit" disabled={pending}>
-          Save profile
-        </button>
+        <fieldset disabled={!profile}>
+          <Field label="Name" value={name} onChange={setName} required />
+          <Field label="Username" value={username} onChange={setUsername} />
+          <Field label="Pronouns" value={pronouns} onChange={setPronouns} />
+          <Field label="Bio" value={bio} onChange={setBio} />
+          <button type="submit" disabled={pending}>
+            Save profile
+          </button>
+        </fieldset>
         {saved && <output>Profile saved</output>}
       </form>
       <p>Pictures to choose from: {pictures?.length ?? 0}</p>

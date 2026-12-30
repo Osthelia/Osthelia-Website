@@ -43,12 +43,21 @@ const server = join(root, "apps/osthelia-id");
 for (const script of ["db:reset", "db:seed"])
   execFileSync(process.execPath, [process.env.npm_execpath!, "run", script, "--silent"], { cwd: server, env, stdio: "inherit" });
 
-// Gives the seeded `osthelia` site a service key, as an admin would through the admin API.
+// Gives the seeded `osthelia` site a service key and the example site's own pages, as an admin would through the admin API.
+// The seed lists no pages for it, so its emails would link to the central host.
+const siteUrl = process.env.E2E_SITE_URL ?? "http://osthelia.localhost:3002";
+const pageUrls = {
+  login: `${siteUrl}/login`,
+  resetPassword: `${siteUrl}/reset-password`,
+  verifyEmail: `${siteUrl}/verify-email`,
+  organizationInvitation: `${siteUrl}/organization-invitation`,
+};
 const sites = new pg.Client({ connectionString: databaseUrl });
 await sites.connect();
-await sites.query("UPDATE site SET service_key_hash = $1, service_scopes = $2 WHERE slug = 'osthelia'", [
+await sites.query("UPDATE site SET service_key_hash = $1, service_scopes = $2, page_urls = $3 WHERE slug = 'osthelia'", [
   createHash("sha256").update(serviceKey).digest("hex"),
   ["sessions:read", "organizations:create", "organizations:update", "profiles:read"],
+  JSON.stringify(pageUrls),
 ]);
 await sites.end();
 
