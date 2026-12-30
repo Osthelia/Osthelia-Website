@@ -15,11 +15,14 @@ permissions:
 jobs:
   ci:
     name: CI
+    # Forks cannot push to the registry of Osthelia, so nothing is built there.
+    if: github.repository_owner == 'Osthelia'
     uses: ./.github/workflows/osthelia-id-ci.yml
 
   image:
     name: Build and push image
     needs: ci
+    if: github.repository_owner == 'Osthelia'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
