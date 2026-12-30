@@ -21,7 +21,8 @@ permissions:
 jobs:
   ci:
     name: CI
-    if: github.event_name != 'pull_request'
+    # Forks cannot push to the registry of Osthelia, so nothing is built there.
+    if: github.repository_owner == 'Osthelia' && github.event_name != 'pull_request'
     uses: ./.github/workflows/ci.yml
 
   image:
@@ -30,7 +31,7 @@ jobs:
     # `ci` is skipped on a pull request (ci.yml already runs on its own `pull_request` trigger): run when it succeeded
     # or was skipped, never when it failed.
     if: >-
-      !cancelled() && (needs.ci.result == 'success' || needs.ci.result == 'skipped') && (
+      github.repository_owner == 'Osthelia' && !cancelled() && (needs.ci.result == 'success' || needs.ci.result == 'skipped') && (
         github.event_name != 'pull_request' || (
           contains(github.event.pull_request.labels.*.name, 'preview') &&
           github.event.pull_request.head.repo.full_name == github.repository
